@@ -1,0 +1,16 @@
+version: "3"
+
+services:
+  api:
+    container_name: api
+    build:
+      context: .
+    command: npm run dev
+    ports:
+      - ${PORT}:${PORT}
+    expose:
+      - ${PORT}
+    environment:
+      PORT: ${PORT}
+    volumes:
+      - ./app:/api/app
