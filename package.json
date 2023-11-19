@@ -3,7 +3,7 @@
 	"private": true,
 	"version": "1.0.0",
 	"scripts": {
-		"dev": "nodemon app/main.js"
+		"dev": "nodemon -L app/"
 	},
 	"devDependencies": {
 		"eslint": "^8.53.0",
