@@ -1,5 +1,11 @@
 version: "3"
 
+networks:
+  formula_one:
+
+volumes:
+  db_data:
+
 services:
   api:
     container_name: api
@@ -14,10 +20,32 @@ services:
       API_PORT: ${API_PORT}
     volumes:
       - ./app:/api/app
+    networks:
+      - formula_one
+
+  db:
+    container_name: db
+    image: mysql:latest
+    ports:
+      - 3306:3306
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - formula_one
 
   adminer:
     container_name: adminer
-    image: adminer:latest
-    restart: always
+    build:
+      context: .
+      dockerfile: docker/adminer/adminer.dockerfile
     ports:
-      - 9090:9090
+      - 9090:8080
+    depends_on:
+      - db
+    networks:
+      - formula_one
