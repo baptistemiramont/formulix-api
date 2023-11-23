@@ -1,8 +1,6 @@
 /* eslint-disable no-unused-vars */
 const { sequelize } = require("./index.js");
-const { Driver } = require("../models/DriverModel.js");
-const { Team } = require("../models/TeamModel.js");
-const { TeamDriver } = require("../models/TeamDriverModel.js");
+const { Driver, Team, TeamDriver } = require("../models/index.js");
 
 async function connect() {
 	try {

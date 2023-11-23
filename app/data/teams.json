@@ -1,0 +1,62 @@
+[
+	{
+		"name": "Mercedes",
+		"fullName": "Mercedes-AMG PETRONAS F1 Team",
+		"worldChampionships": 8,
+		"firstTeamEntry": 1970
+	},
+	{
+		"name": "Red Bull",
+		"fullName": "Oracle Red Bull Racing",
+		"worldChampionships": 6,
+		"firstTeamEntry": 1997
+	},
+	{
+		"name": "Ferrari",
+		"fullName": "Scuderia Ferrari",
+		"worldChampionships": 16,
+		"firstTeamEntry": 1950
+	},
+	{
+		"name": "McLaren",
+		"fullName": "McLaren Formula 1 Team",
+		"worldChampionships": 8,
+		"firstTeamEntry": 1966
+	},
+	{
+		"name": "Alpine",
+		"fullName": "BWT Alpine F1 Team",
+		"worldChampionships": 0,
+		"firstTeamEntry": 2021
+	},
+	{
+		"name": "AlphaTauri",
+		"fullName": "Scuderia AlphaTauri",
+		"worldChampionships": 0,
+		"firstTeamEntry": 1985
+	},
+	{
+		"name": "Aston Martin",
+		"fullName": "Aston Martin Aramco Cognizant F1 Team",
+		"worldChampionships": 0,
+		"firstTeamEntry": 2021
+	},
+	{
+		"name": "Williams",
+		"fullName": "Williams Racing",
+		"worldChampionships": 9,
+		"firstTeamEntry": 1978
+	},
+	{
+		"name": "Alfa Romeo",
+		"fullName": "Alfa Romeo F1 Team Stake",
+		"worldChampionships": 0,
+		"firstTeamEntry": 1993
+	},
+	{
+		"name": "Haas",
+		"fullName": "MoneyGram Haas F1 Team",
+		"worldChampionships": 0,
+		"firstTeamEntry": 2016
+	}
+]
