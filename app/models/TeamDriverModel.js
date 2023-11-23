@@ -7,12 +7,12 @@ const TeamDriver = sequelize.define("TeamDriver", {
 	driverId: {
 		type: DataTypes.INTEGER.UNSIGNED,
 		primaryKey: true,
-		references: { model: Driver.tableName },
+		references: { model: Driver, key: "id" },
 	},
 	teamId: {
 		type: DataTypes.INTEGER.UNSIGNED,
 		primaryKey: true,
-		references: { model: Team.tableName },
+		references: { model: Team, key: "id" },
 	},
 	isActive: {
 		type: DataTypes.BOOLEAN,

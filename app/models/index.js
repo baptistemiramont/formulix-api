@@ -7,11 +7,16 @@ Driver.belongsTo(Team, {
 	as: "currentTeam"
 });
 
+Team.hasMany(Driver, {
+	foreignKey: "currentTeamId",
+	as: "currentDrivers"
+});
+
 Team.belongsToMany(Driver, {
 	through: TeamDriver,
 	foreignKey: "teamId",
 	otherKey: "driverId",
-	as: "drivers"
+	as: "allDrivers"
 });
 
 Driver.belongsToMany(Team, {
@@ -20,3 +25,5 @@ Driver.belongsToMany(Team, {
 	otherKey: "teamId",
 	as: "teams"
 });
+
+module.exports = { Driver, Team, TeamDriver };
