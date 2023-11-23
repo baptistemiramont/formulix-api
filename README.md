@@ -21,5 +21,11 @@ npm install
 4. Launch the Docker containers with the following command :
 
 ```sh
-docker-compose up --build -d
+docker compose up --build -d
+```
+
+5. Seed database
+
+```sh
+docker exec -it api npm run seed
 ```
