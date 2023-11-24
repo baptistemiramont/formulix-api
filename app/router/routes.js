@@ -9,7 +9,7 @@ router.get("/teams/:id", TeamController.show);
 
 router.post("/teams", TeamController.create);
 
-router.put("/teams/:id", TeamController.update);
+router.patch("/teams/:id", TeamController.update);
 
 router.delete("/teams/:id", TeamController.delete);
 
