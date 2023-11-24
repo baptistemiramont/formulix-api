@@ -1,0 +1,11 @@
+_id: env_47375b3b39f8946aabb3bc2a934c788c26847acb
+type: Environment
+parentId: wrk_e667593a1e0845609036dd1d5ada90dd
+modified: 1700854015569
+created: 1700854015569
+name: Base Environment
+data: {}
+dataPropertyOrder: null
+color: null
+isPrivate: false
+metaSortKey: 1700854015569
