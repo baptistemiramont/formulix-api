@@ -1,0 +1,30 @@
+_id: req_7a9236f270d3496ca8268d4becc8e87a
+type: Request
+parentId: fld_9ccdc69075ff4470b75224853d16524d
+modified: 1700856752086
+created: 1700856574194
+url: "{{ _.url.local }}/{{ _.resource }}/12"
+name: Update a team
+description: ""
+method: PATCH
+body:
+  mimeType: application/json
+  text: |-
+    {
+    	"firstTeamEntry": "2006"
+    }
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+  - name: User-Agent
+    value: insomnia/2023.5.8
+authentication: {}
+metaSortKey: -1700855867456
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global
