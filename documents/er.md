@@ -4,7 +4,6 @@
 
 ```mermaid
 erDiagram
-    DRIVER ||--|{ TEAM_DRIVER : "is part of"
     TEAM ||--|{ TEAM_DRIVER : "has"
     DRIVER ||--o| TEAM : "is currently in"
 
