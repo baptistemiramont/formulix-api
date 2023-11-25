@@ -4,7 +4,8 @@
 	"version": "1.0.0",
 	"scripts": {
 		"dev": "nodemon -L app/",
-		"seed": "npx sequelize-cli db:seed:all --config ./app/config/config.js --seeders-path ./app/seeders"
+		"seed": "npx sequelize-cli db:seed:all --config ./app/config/config.js --seeders-path ./app/seeders",
+		"unseed": "npx sequelize-cli db:seed:undo:all --config ./app/config/config.js --seeders-path ./app/seeders"
 	},
 	"devDependencies": {
 		"eslint": "^8.53.0",
