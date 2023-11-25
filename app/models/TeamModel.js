@@ -11,19 +11,33 @@ const Team = sequelize.define("Team",
 		},
 		name: {
 			type: DataTypes.STRING,
-			allowNull: false
+			allowNull: false,
+			validate: {
+				notEmpty: true
+			}
 		},
 		fullName: {
 			type: DataTypes.STRING,
-			allowNull: false
+			allowNull: false,
+			validate: {
+				notEmpty: true
+			}
 		},
 		worldChampionships: {
 			type: DataTypes.INTEGER.UNSIGNED,
-			allowNull: false
+			allowNull: false,
+			validate: {
+				isInt: true,
+				min: 0
+			}
 		},
 		firstTeamEntry: {
 			type: DataTypes.INTEGER.UNSIGNED,
-			allowNull: false
+			allowNull: false,
+			validate: {
+				isInt: true,
+				min: 0
+			}
 		}
 	},
 	{
