@@ -26,7 +26,8 @@ const TeamController = {
 				attributes: { exclude: ["createdAt", "updatedAt"] },
 				include: {
 					model: Driver,
-					attributes: { exclude: ["createdAt", "updatedAt"] }
+					attributes: { exclude: ["createdAt", "updatedAt"] },
+					through: { attributes: [] }
 				}
 			});
 			if (team === null) {

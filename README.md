@@ -27,5 +27,5 @@ docker compose up --build -d
 5. Seed database
 
 ```sh
-docker exec -it api npm run seed
+docker exec api npm run seed
 ```
