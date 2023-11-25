@@ -3,7 +3,7 @@ const { sequelize } = require("../database/index.js");
 const { Driver } = require("./DriverModel.js");
 const { Team } = require("./TeamModel.js");
 
-const TeamDriver = sequelize.define("TeamDriver", {
+const DriverTeam = sequelize.define("DriverTeam", {
 	driverId: {
 		type: DataTypes.INTEGER.UNSIGNED,
 		primaryKey: true,
@@ -17,16 +17,10 @@ const TeamDriver = sequelize.define("TeamDriver", {
 	isActive: {
 		type: DataTypes.BOOLEAN,
 		allowNull: false,
-		defaultValue: true
-	},
-	startDate: {
-		type: DataTypes.DATE,
-		allowNull: false
-	},
-	endDate: {
-		type: DataTypes.DATE,
-		allowNull: true
+		defaultValue: false
 	}
+}, {
+	timestamps: false,
 });
 
-module.exports = { TeamDriver };
+module.exports = { DriverTeam };

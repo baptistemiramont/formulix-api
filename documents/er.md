@@ -12,8 +12,6 @@ erDiagram
         int driverId FK
         int teamId FK
         bool isActive
-        date startDate
-        date endDate
     }
 
     DRIVER {
