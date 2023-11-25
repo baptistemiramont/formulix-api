@@ -5,8 +5,7 @@
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 7,
 		"podiums": 197,
-		"grandPrixParticipation": 331,
-		"currentTeamId": 1
+		"grandPrixParticipation": 331
 	},
 	{
 		"firstName": "George",
@@ -14,8 +13,7 @@
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 0,
 		"podiums": 10,
-		"grandPrixParticipation": 103,
-		"currentTeamId": 1
+		"grandPrixParticipation": 103
 	},
 	{
 		"firstName": "Max",
@@ -23,8 +21,7 @@
 		"country": "Netherlands",
 		"worldChampionshipsTitle": 3,
 		"podiums": 97,
-		"grandPrixParticipation": 184,
-		"currentTeamId": 2
+		"grandPrixParticipation": 184
 	},
 	{
 		"firstName": "Sergio",
@@ -32,8 +29,7 @@
 		"country": "Mexico",
 		"worldChampionshipsTitle": 0,
 		"podiums": 35,
-		"grandPrixParticipation": 257,
-		"currentTeamId": 2
+		"grandPrixParticipation": 257
 	},
 	{
 		"firstName": "Charles",
@@ -41,8 +37,7 @@
 		"country": "Monaco",
 		"worldChampionshipsTitle": 0,
 		"podiums": 29,
-		"grandPrixParticipation": 124,
-		"currentTeamId": 3
+		"grandPrixParticipation": 124
 	},
 	{
 		"firstName": "Carlos",
@@ -50,8 +45,7 @@
 		"country": "Spain",
 		"worldChampionshipsTitle": 0,
 		"podiums": 18,
-		"grandPrixParticipation": 184,
-		"currentTeamId": 3
+		"grandPrixParticipation": 184
 	},
 	{
 		"firstName": "Oscar",
@@ -59,8 +53,7 @@
 		"country": "Australia",
 		"worldChampionshipsTitle": 0,
 		"podiums": 2,
-		"grandPrixParticipation": 21,
-		"currentTeamId": 4
+		"grandPrixParticipation": 21
 	},
 	{
 		"firstName": "Lando",
@@ -68,8 +61,7 @@
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 0,
 		"podiums": 13,
-		"grandPrixParticipation": 103,
-		"currentTeamId": 4
+		"grandPrixParticipation": 103
 	},
 	{
 		"firstName": "Pierre",
@@ -77,8 +69,7 @@
 		"country": "France",
 		"worldChampionshipsTitle": 0,
 		"podiums": 4,
-		"grandPrixParticipation": 129,
-		"currentTeamId": 5
+		"grandPrixParticipation": 129
 	},
 	{
 		"firstName": "Esteban",
@@ -86,8 +77,7 @@
 		"country": "France",
 		"worldChampionshipsTitle": 0,
 		"podiums": 3,
-		"grandPrixParticipation": 132,
-		"currentTeamId": 5
+		"grandPrixParticipation": 132
 	},
 	{
 		"firstName": "Yuki",
@@ -95,8 +85,7 @@
 		"country": "Japan",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 65,
-		"currentTeamId": 6
+		"grandPrixParticipation": 65
 	},
 	{
 		"firstName": "Daniel",
@@ -104,8 +93,7 @@
 		"country": "Australia",
 		"worldChampionshipsTitle": 0,
 		"podiums": 32,
-		"grandPrixParticipation": 238,
-		"currentTeamId": 6
+		"grandPrixParticipation": 238
 	},
 	{
 		"firstName": "Fernando",
@@ -113,8 +101,7 @@
 		"country": "Spain",
 		"worldChampionshipsTitle": 2,
 		"podiums": 106,
-		"grandPrixParticipation": 379,
-		"currentTeamId": 7
+		"grandPrixParticipation": 379
 	},
 	{
 		"firstName": "Lance",
@@ -122,8 +109,7 @@
 		"country": "Canada",
 		"worldChampionshipsTitle": 0,
 		"podiums": 3,
-		"grandPrixParticipation": 142,
-		"currentTeamId": 7
+		"grandPrixParticipation": 142
 	},
 	{
 		"firstName": "Alexander",
@@ -131,8 +117,7 @@
 		"country": "Thailand",
 		"worldChampionshipsTitle": 0,
 		"podiums": 2,
-		"grandPrixParticipation": 80,
-		"currentTeamId": 8
+		"grandPrixParticipation": 80
 	},
 	{
 		"firstName": "Logan",
@@ -140,8 +125,7 @@
 		"country": "United States of America",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 21,
-		"currentTeamId": 8
+		"grandPrixParticipation": 21
 	},
 	{
 		"firstName": "Valtteri",
@@ -149,8 +133,7 @@
 		"country": "Finland",
 		"worldChampionshipsTitle": 0,
 		"podiums": 67,
-		"grandPrixParticipation": 221,
-		"currentTeamId": 9
+		"grandPrixParticipation": 221
 	},
 	{
 		"firstName": "Zhou",
@@ -158,8 +141,7 @@
 		"country": "China",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 43,
-		"currentTeamId": 9
+		"grandPrixParticipation": 43
 	},
 	{
 		"firstName": "Kevin",
@@ -167,8 +149,7 @@
 		"country": "Denmark",
 		"worldChampionshipsTitle": 0,
 		"podiums": 1,
-		"grandPrixParticipation": 163,
-		"currentTeamId": 10
+		"grandPrixParticipation": 1630
 	},
 	{
 		"firstName": "Nico",
@@ -176,7 +157,6 @@
 		"country": "Germany",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 205,
-		"currentTeamId": 10
+		"grandPrixParticipation": 2050
 	}
 ]
