@@ -32,10 +32,6 @@ const Driver = sequelize.define("Driver",
 		grandPrixParticipation: {
 			type: DataTypes.INTEGER.UNSIGNED,
 			allowNull: false
-		},
-		currentTeamId: {
-			type: DataTypes.INTEGER.UNSIGNED,
-			allowNull: true
 		}
 	},
 	{

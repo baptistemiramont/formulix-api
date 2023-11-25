@@ -1,29 +1,16 @@
-const { DriverTeam } = require("./DriverTeamModel.js");
+const { Driver_Team } = require("./DriverTeamModel.js");
 const { Driver } = require("./DriverModel.js");
 const { Team } = require("./TeamModel.js");
 
-Driver.belongsTo(Team, {
-	foreignKey: "currentTeamId",
-	as: "currentTeam"
-});
-
-Team.hasMany(Driver, {
-	foreignKey: "currentTeamId",
-	as: "currentDrivers"
-});
 
 Team.belongsToMany(Driver, {
-	through: DriverTeam,
-	foreignKey: "teamId",
-	otherKey: "driverId",
-	as: "allDrivers"
+	through: Driver_Team,
+	foreignKey: "teamId"
 });
 
 Driver.belongsToMany(Team, {
-	through: DriverTeam,
-	foreignKey: "driverId",
-	otherKey: "teamId",
-	as: "teams"
+	through: Driver_Team,
+	foreignKey: "driverId"
 });
 
-module.exports = { Driver, Team, DriverTeam };
+module.exports = { Driver, Team, Driver_Team };
