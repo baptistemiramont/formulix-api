@@ -1,9 +1,9 @@
 _id: req_bffbe3b30fcc4bd7afdfed813cd8267c
 type: Request
 parentId: fld_9ccdc69075ff4470b75224853d16524d
-modified: 1700856608226
+modified: 1700868319575
 created: 1700856585310
-url: "{{ _.url.local }}/{{ _.resource }}/11"
+url: "{{ _.url.local }}/{{ _.resource }}/2"
 name: Delete a team
 description: ""
 method: DELETE
