@@ -1,0 +1,21 @@
+_id: req_fd9d039b4b7840eeb87b9a0d142bbce8
+type: Request
+parentId: fld_6e57356329584aa8b2935f2beb58cf26
+modified: 1700924979778
+created: 1700924487045
+url: "{{ _.url }}/{{ _.ressource }}/1"
+name: Delete a team by ID
+description: ""
+method: DELETE
+body: {}
+parameters: []
+headers: []
+authentication: {}
+metaSortKey: -1700924487045
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

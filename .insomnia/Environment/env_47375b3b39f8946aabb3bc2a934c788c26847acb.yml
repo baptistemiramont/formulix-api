@@ -1,17 +1,14 @@
 _id: env_47375b3b39f8946aabb3bc2a934c788c26847acb
 type: Environment
 parentId: wrk_e667593a1e0845609036dd1d5ada90dd
-modified: 1700856152417
+modified: 1700938511214
 created: 1700854015569
 name: Base Environment
 data:
-  url:
-    local: http://localhost:3000/api/v1
+  url: http://localhost:3000/api/v1
 dataPropertyOrder:
   "&":
     - url
-  "&~|url":
-    - local
 color: null
 isPrivate: false
 metaSortKey: 1700854015569

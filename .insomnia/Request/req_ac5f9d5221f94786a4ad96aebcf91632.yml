@@ -1,19 +1,17 @@
-_id: req_fe0ca971d425466a862fced58f1d80e6
+_id: req_ac5f9d5221f94786a4ad96aebcf91632
 type: Request
-parentId: fld_9ccdc69075ff4470b75224853d16524d
-modified: 1700873237739
-created: 1700856172962
-url: "{{ _.url.local }}/{{ _.resource }}/1"
+parentId: fld_6e57356329584aa8b2935f2beb58cf26
+modified: 1700924982216
+created: 1700924487040
+url: "{{ _.url }}/{{ _.ressource }}/1"
 name: Get a team by ID
 description: ""
 method: GET
 body: {}
 parameters: []
-headers:
-  - name: User-Agent
-    value: insomnia/2023.5.8
+headers: []
 authentication: {}
-metaSortKey: -1700855867606
+metaSortKey: -1700924487040
 isPrivate: false
 settingStoreCookies: true
 settingSendCookies: true

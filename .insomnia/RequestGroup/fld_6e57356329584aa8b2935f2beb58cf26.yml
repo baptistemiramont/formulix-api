@@ -1,0 +1,13 @@
+_id: fld_6e57356329584aa8b2935f2beb58cf26
+type: RequestGroup
+parentId: wrk_e667593a1e0845609036dd1d5ada90dd
+modified: 1700924970523
+created: 1700924487030
+name: Team
+description: Operations related to teams
+environment:
+  ressource: teams
+environmentPropertyOrder:
+  "&":
+    - ressource
+metaSortKey: -1700924487031

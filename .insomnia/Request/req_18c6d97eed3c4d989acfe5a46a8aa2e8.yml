@@ -1,0 +1,35 @@
+_id: req_18c6d97eed3c4d989acfe5a46a8aa2e8
+type: Request
+parentId: fld_6bd7cd2065564b418a05b4d2bb1b8519
+modified: 1700924932022
+created: 1700924487052
+url: "{{ _.url }}/{{ _.ressource }}"
+name: Create a new driver
+description: ""
+method: POST
+body:
+  mimeType: application/json
+  text: |-
+    {
+      "id": 0,
+      "firstName": "string",
+      "lastName": "string",
+      "country": "string",
+      "worldChampionshipsTitle": 0,
+      "podiums": 0,
+      "grandPrixParticipation": 0
+    }
+parameters: []
+headers:
+  - name: Content-Type
+    disabled: false
+    value: application/json
+authentication: {}
+metaSortKey: -1700924487052
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global
