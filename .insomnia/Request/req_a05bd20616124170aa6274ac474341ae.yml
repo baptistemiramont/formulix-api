@@ -1,0 +1,21 @@
+_id: req_a05bd20616124170aa6274ac474341ae
+type: Request
+parentId: fld_6e57356329584aa8b2935f2beb58cf26
+modified: 1700924989071
+created: 1700924487035
+url: "{{ _.url }}/{{ _.ressource }}"
+name: All teams
+description: ""
+method: GET
+body: {}
+parameters: []
+headers: []
+authentication: {}
+metaSortKey: -1700924487036
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

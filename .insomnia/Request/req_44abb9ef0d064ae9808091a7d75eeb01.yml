@@ -1,26 +1,29 @@
-_id: req_7a9236f270d3496ca8268d4becc8e87a
+_id: req_44abb9ef0d064ae9808091a7d75eeb01
 type: Request
-parentId: fld_9ccdc69075ff4470b75224853d16524d
-modified: 1700856752086
-created: 1700856574194
-url: "{{ _.url.local }}/{{ _.resource }}/12"
-name: Update a team
+parentId: fld_6e57356329584aa8b2935f2beb58cf26
+modified: 1700924977352
+created: 1700924487043
+url: "{{ _.url }}/{{ _.ressource }}/1"
+name: Update a team by ID
 description: ""
 method: PATCH
 body:
   mimeType: application/json
   text: |-
     {
-    	"firstTeamEntry": "2006"
+      "id": 0,
+      "name": "string",
+      "fullName": "string",
+      "worldChampionships": 0,
+      "firstTeamEntry": 0
     }
 parameters: []
 headers:
   - name: Content-Type
+    disabled: false
     value: application/json
-  - name: User-Agent
-    value: insomnia/2023.5.8
 authentication: {}
-metaSortKey: -1700855867456
+metaSortKey: -1700924487043
 isPrivate: false
 settingStoreCookies: true
 settingSendCookies: true

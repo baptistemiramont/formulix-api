@@ -1,0 +1,21 @@
+_id: req_9f31542df4964c26a28eff3b940f2deb
+type: Request
+parentId: fld_6bd7cd2065564b418a05b4d2bb1b8519
+modified: 1700924926751
+created: 1700924487061
+url: "{{ _.url }}/{{ _.ressource }}/1"
+name: Get a driver by ID
+description: ""
+method: GET
+body: {}
+parameters: []
+headers: []
+authentication: {}
+metaSortKey: -1700924487061
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global
