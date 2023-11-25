@@ -3,7 +3,7 @@ const { sequelize } = require("../database/index.js");
 const { Driver } = require("./DriverModel.js");
 const { Team } = require("./TeamModel.js");
 
-const DriverTeam = sequelize.define("DriverTeam", {
+const Driver_Team = sequelize.define("Driver_Team", {
 	driverId: {
 		type: DataTypes.INTEGER.UNSIGNED,
 		primaryKey: true,
@@ -23,4 +23,4 @@ const DriverTeam = sequelize.define("DriverTeam", {
 	timestamps: false,
 });
 
-module.exports = { DriverTeam };
+module.exports = { Driver_Team };

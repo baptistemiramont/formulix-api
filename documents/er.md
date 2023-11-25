@@ -22,7 +22,6 @@ erDiagram
         int worldChampionshipsTitle
         int podiums
 		int grandPrixParticipation
-        int currentTeamId FK
     }
 
     TEAM {

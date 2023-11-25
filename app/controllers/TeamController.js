@@ -1,4 +1,4 @@
-const { Team } = require("../models/index.js");
+const { Team, Driver } = require("../models/index.js");
 
 const TeamController = {
 	async index(req, res) {
@@ -22,8 +22,13 @@ const TeamController = {
 	},
 	async show(req, res) {
 		try {
-			const team = await Team.findByPk(req.params.id, { attributes: { exclude: ["createdAt", "updatedAt"] } });
-
+			const team = await Team.findByPk(req.params.id, {
+				attributes: { exclude: ["createdAt", "updatedAt"] },
+				include: {
+					model: Driver,
+					attributes: { exclude: ["createdAt", "updatedAt"] }
+				}
+			});
 			if (team === null) {
 				return res.status(204).json({ message: "No team found" });
 			}

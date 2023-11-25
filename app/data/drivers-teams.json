@@ -91,12 +91,12 @@
 	},
 	{
 		"driverId": 19,
-		"teamId": 1,
+		"teamId": 10,
 		"isActive": true
 	},
 	{
 		"driverId": 20,
-		"teamId": 1,
+		"teamId": 10,
 		"isActive": true
 	}
 ]
