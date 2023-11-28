@@ -1,9 +1,9 @@
-const { Team, Driver } = require("../models/index.js");
+const { sequelize, Driver, Team } = require("../models/index.js");
 
 const TeamController = {
 	async index(req, res) {
 		try {
-			const teams = await Team.findAll({ attributes: { exclude: ["createdAt", "updatedAt"] } });
+			const teams = await Team.findAll();
 
 			if (!teams.length) {
 				return res.status(204).json({ message: "No team found" });
@@ -16,17 +16,15 @@ const TeamController = {
 		} catch (error) {
 			return res.json({
 				message: "Error finding teams",
-				error
+				error,
 			});
 		}
 	},
 	async show(req, res) {
 		try {
 			const team = await Team.findByPk(req.params.id, {
-				attributes: { exclude: ["createdAt", "updatedAt"] },
 				include: {
 					model: Driver,
-					attributes: { exclude: ["createdAt", "updatedAt"] },
 					through: { attributes: [] }
 				}
 			});
@@ -45,14 +43,39 @@ const TeamController = {
 			});
 		}
 	},
-	async create(req, res) {
+	async store(req, res) {
 		try {
-			const team = await Team.create(req.body);
+			const transaction = await sequelize.transaction();
 
-			return res.status(201).json({
-				message: "Team created successfully",
-				data: team
-			});
+			try {
+				const team = await Team.create(req.body, { transaction });
+
+				if (req.body.driverIds) {
+					const drivers = await Driver.findAll({
+						where: { id: req.body.driverIds },
+						transaction
+					});
+
+					for (const driver of drivers) {
+						await team.addDriver(driver, { transaction });
+					}
+				}
+
+				await transaction.commit();
+
+				return res.status(201).json({
+					message: "Team created successfully",
+					data: team
+				});
+			} catch (error) {
+				// If there's an error, roll back the transaction
+				await transaction.rollback();
+
+				return res.json({
+					message: "Error creating team",
+					error
+				});
+			}
 		} catch (error) {
 			return res.json({
 				message: "Error creating team",

@@ -1,26 +1,29 @@
-const { DataTypes } = require("sequelize");
-const { sequelize } = require("../database/index.js");
-const { Driver } = require("./DriverModel.js");
-const { Team } = require("./TeamModel.js");
+const { Model } = require("sequelize");
 
-const Driver_Team = sequelize.define("Driver_Team", {
-	driverId: {
-		type: DataTypes.INTEGER.UNSIGNED,
-		primaryKey: true,
-		references: { model: Driver, key: "id" },
-	},
-	teamId: {
-		type: DataTypes.INTEGER.UNSIGNED,
-		primaryKey: true,
-		references: { model: Team, key: "id" },
-	},
-	isActive: {
-		type: DataTypes.BOOLEAN,
-		allowNull: false,
-		defaultValue: false
-	}
-}, {
-	timestamps: false,
-});
+module.exports = (sequelize, DataTypes) => {
+	class Driver_Team extends Model { }
 
-module.exports = { Driver_Team };
+	Driver_Team.init({
+		driverId: {
+			type: DataTypes.INTEGER.UNSIGNED,
+			primaryKey: true,
+			references: { model: "Driver", key: "id" },
+		},
+		teamId: {
+			type: DataTypes.INTEGER.UNSIGNED,
+			primaryKey: true,
+			references: { model: "Team", key: "id" },
+		},
+		isActive: {
+			type: DataTypes.BOOLEAN,
+			allowNull: false,
+			defaultValue: false
+		}
+	}, {
+		sequelize,
+		modelName: "Driver_Team",
+		timestamps: false,
+	});
+
+	return Driver_Team;
+};

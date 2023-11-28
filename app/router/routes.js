@@ -8,7 +8,7 @@ router.get("/teams", TeamController.index);
 
 router.get("/teams/:id", TeamController.show);
 
-router.post("/teams", TeamController.create);
+router.post("/teams", TeamController.store);
 
 router.patch("/teams/:id", TeamController.update);
 
@@ -18,7 +18,7 @@ router.get("/drivers", DriverController.index);
 
 router.get("/drivers/:id", DriverController.show);
 
-router.post("/drivers", DriverController.create);
+router.post("/drivers", DriverController.store);
 
 router.patch("/drivers/:id", DriverController.update);
 
