@@ -1,48 +1,58 @@
-const { DataTypes } = require("sequelize");
-const { sequelize } = require("../database/index.js");
+const { Model } = require("sequelize");
 
-const Team = sequelize.define("Team",
-	{
-		id: {
-			type: DataTypes.INTEGER.UNSIGNED,
-			primaryKey: true,
-			autoIncrement: true,
-			allowNull: false
-		},
+module.exports = (sequelize, DataTypes) => {
+	class Team extends Model {
+		static associate(models) {
+			this.belongsToMany(models.Driver, {
+				through: models.Driver_Team,
+				foreignKey: "teamId",
+			});
+		}
+
+		toJSON() {
+			return {
+				...this.get(),
+				id: undefined,
+				createdAt: undefined,
+				updatedAt: undefined
+			};
+		}
+	}
+
+	Team.init({
 		name: {
 			type: DataTypes.STRING,
 			allowNull: false,
 			validate: {
-				notEmpty: true
-			}
+				notEmpty: true,
+			},
 		},
 		fullName: {
 			type: DataTypes.STRING,
 			allowNull: false,
 			validate: {
-				notEmpty: true
-			}
+				notEmpty: true,
+			},
 		},
 		worldChampionships: {
 			type: DataTypes.INTEGER.UNSIGNED,
-			allowNull: false,
 			validate: {
 				isInt: true,
 				min: 0
-			}
+			},
 		},
 		firstTeamEntry: {
 			type: DataTypes.INTEGER.UNSIGNED,
-			allowNull: false,
 			validate: {
 				isInt: true,
 				min: 0
-			}
-		}
-	},
-	{
+			},
+		},
+	}, {
+		sequelize,
+		modelName: "Team",
 		timestamps: true,
-	}
-);
+	});
 
-module.exports = { Team };
+	return Team;
+};
