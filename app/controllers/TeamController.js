@@ -3,7 +3,7 @@ const { Driver, Team } = require("../models/index.js");
 const TeamController = {
 	async index(req, res) {
 		try {
-			const teams = await Team.findAll({ attributes: { exclude: ["createdAt", "updatedAt"] } });
+			const teams = await Team.findAll();
 
 			if (!teams.length) {
 				return res.status(204).json({ message: "No team found" });
@@ -16,17 +16,15 @@ const TeamController = {
 		} catch (error) {
 			return res.json({
 				message: "Error finding teams",
-				error
+				error,
 			});
 		}
 	},
 	async show(req, res) {
 		try {
 			const team = await Team.findByPk(req.params.id, {
-				attributes: { exclude: ["createdAt", "updatedAt"] },
 				include: {
 					model: Driver,
-					attributes: { exclude: ["createdAt", "updatedAt"] },
 					through: { attributes: [] }
 				}
 			});
@@ -45,7 +43,7 @@ const TeamController = {
 			});
 		}
 	},
-	async create(req, res) {
+	async store(req, res) {
 		try {
 			const team = await Team.create(req.body);
 

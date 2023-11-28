@@ -1,10 +1,10 @@
-const { db } = require("../models/index.js");
+const { sequelize } = require("../models/index.js");
 
 async function connect() {
 	try {
-		await db.sequelize.authenticate();
+		await sequelize.authenticate();
 
-		await db.sequelize.sync();
+		await sequelize.sync();
 
 		console.log("Connection has been established successfully ✅");
 	} catch (error) {
