@@ -1,4 +1,4 @@
-const { Driver, Team } = require("../models/index.js");
+const { sequelize, Driver, Team } = require("../models/index.js");
 
 const TeamController = {
 	async index(req, res) {
@@ -45,12 +45,37 @@ const TeamController = {
 	},
 	async store(req, res) {
 		try {
-			const team = await Team.create(req.body);
+			const transaction = await sequelize.transaction();
 
-			return res.status(201).json({
-				message: "Team created successfully",
-				data: team
-			});
+			try {
+				const team = await Team.create(req.body, { transaction });
+
+				if (req.body.driverIds) {
+					const drivers = await Driver.findAll({
+						where: { id: req.body.driverIds },
+						transaction
+					});
+
+					for (const driver of drivers) {
+						await team.addDriver(driver, { transaction });
+					}
+				}
+
+				await transaction.commit();
+
+				return res.status(201).json({
+					message: "Team created successfully",
+					data: team
+				});
+			} catch (error) {
+				// If there's an error, roll back the transaction
+				await transaction.rollback();
+
+				return res.json({
+					message: "Error creating team",
+					error
+				});
+			}
 		} catch (error) {
 			return res.json({
 				message: "Error creating team",
