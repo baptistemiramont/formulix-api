@@ -1,42 +1,61 @@
-const { DataTypes } = require("sequelize");
-const { sequelize } = require("../database/index.js");
+const { Model } = require("sequelize");
 
-const Driver = sequelize.define("Driver",
-	{
-		id: {
-			type: DataTypes.INTEGER.UNSIGNED,
-			primaryKey: true,
-			autoIncrement: true,
-			allowNull: false
-		},
+module.exports = (sequelize, DataTypes) => {
+	class Driver extends Model {
+		static associate(models) {
+			this.belongsToMany(models.Team, {
+				through: models.Driver_Team,
+				foreignKey: "driverId",
+			});
+		}
+	}
+
+	Driver.init({
 		firstName: {
 			type: DataTypes.STRING,
-			allowNull: false
+			validate: {
+				notEmpty: true,
+			},
 		},
 		lastName: {
 			type: DataTypes.STRING,
-			allowNull: false
+			validate: {
+				notEmpty: true,
+			},
 		},
 		country: {
 			type: DataTypes.STRING,
-			allowNull: false
+			validate: {
+				notEmpty: true,
+			},
 		},
 		worldChampionshipsTitle: {
 			type: DataTypes.INTEGER.UNSIGNED,
-			allowNull: false
+			validate: {
+				isInt: true,
+				min: 0
+			},
 		},
 		podiums: {
 			type: DataTypes.INTEGER.UNSIGNED,
-			allowNull: false
+			validate: {
+				isInt: true,
+				min: 0
+			},
 		},
 		grandPrixParticipation: {
 			type: DataTypes.INTEGER.UNSIGNED,
-			allowNull: false
+			validate: {
+				isInt: true,
+				min: 0
+			},
 		}
-	},
-	{
+	}, {
+		sequelize,
+		modelName: "Driver",
 		timestamps: true,
 	}
-);
+	);
 
-module.exports = { Driver };
+	return Driver;
+};

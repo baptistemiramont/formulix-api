@@ -1,4 +1,4 @@
-const { Team, Driver } = require("../models/index.js");
+const { Driver, Team } = require("../models/index.js");
 
 const TeamController = {
 	async index(req, res) {

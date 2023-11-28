@@ -1,12 +1,10 @@
-/* eslint-disable no-unused-vars */
-const { sequelize } = require("./index.js");
-const { Driver, Team, Driver_Team } = require("../models/index.js");
+const { db } = require("../models/index.js");
 
 async function connect() {
 	try {
-		await sequelize.authenticate();
+		await db.sequelize.authenticate();
 
-		await sequelize.sync();
+		await db.sequelize.sync();
 
 		console.log("Connection has been established successfully ✅");
 	} catch (error) {
