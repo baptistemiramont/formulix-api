@@ -8,6 +8,15 @@ module.exports = (sequelize, DataTypes) => {
 				foreignKey: "teamId",
 			});
 		}
+
+		toJSON() {
+			return {
+				...this.get(),
+				id: undefined,
+				createdAt: undefined,
+				updatedAt: undefined
+			};
+		}
 	}
 
 	Team.init({

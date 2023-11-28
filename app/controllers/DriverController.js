@@ -3,7 +3,7 @@ const { Driver, Team } = require("../models/index.js");
 const DriverController = {
 	async index(req, res) {
 		try {
-			const drivers = await Driver.findAll({ attributes: { exclude: ["createdAt", "updatedAt"] } });
+			const drivers = await Driver.findAll();
 
 			if (!drivers.length) {
 				return res.status(204).json({ message: "No driver found" });
@@ -23,10 +23,8 @@ const DriverController = {
 	async show(req, res) {
 		try {
 			const driver = await Driver.findByPk(req.params.id, {
-				attributes: { exclude: ["createdAt", "updatedAt"] },
 				include: {
 					model: Team,
-					attributes: { exclude: ["createdAt", "updatedAt"] },
 					through: { attributes: [] }
 				}
 			});
@@ -45,7 +43,7 @@ const DriverController = {
 			});
 		}
 	},
-	async create(req, res) {
+	async store(req, res) {
 		try {
 			const driver = await Driver.create(req.body);
 
