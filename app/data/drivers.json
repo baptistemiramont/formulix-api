@@ -1,162 +1,262 @@
 [
 	{
+		"id": 1,
 		"firstName": "Lewis",
 		"lastName": "Hamilton",
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 7,
 		"podiums": 197,
-		"grandPrixParticipation": 331
+		"grandPrixParticipation": 331,
+		"activeTeam": 1,
+		"teams": [
+			1
+		]
 	},
 	{
+		"id": 2,
 		"firstName": "George",
 		"lastName": "Russell",
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 0,
 		"podiums": 10,
-		"grandPrixParticipation": 103
+		"grandPrixParticipation": 103,
+		"activeTeam": 1,
+		"teams": [
+			1
+		]
 	},
 	{
+		"id": 3,
 		"firstName": "Max",
 		"lastName": "Verstappen",
 		"country": "Netherlands",
 		"worldChampionshipsTitle": 3,
 		"podiums": 97,
-		"grandPrixParticipation": 184
+		"grandPrixParticipation": 184,
+		"activeTeam": 2,
+		"teams": [
+			2
+		]
 	},
 	{
+		"id": 4,
 		"firstName": "Sergio",
 		"lastName": "Perez",
 		"country": "Mexico",
 		"worldChampionshipsTitle": 0,
 		"podiums": 35,
-		"grandPrixParticipation": 257
+		"grandPrixParticipation": 257,
+		"activeTeam": 2,
+		"teams": [
+			2
+		]
 	},
 	{
+		"id": 5,
 		"firstName": "Charles",
 		"lastName": "Leclerc",
 		"country": "Monaco",
 		"worldChampionshipsTitle": 0,
 		"podiums": 29,
-		"grandPrixParticipation": 124
+		"grandPrixParticipation": 124,
+		"activeTeam": 3,
+		"teams": [
+			3
+		]
 	},
 	{
+		"id": 6,
 		"firstName": "Carlos",
 		"lastName": "Sainz",
 		"country": "Spain",
 		"worldChampionshipsTitle": 0,
 		"podiums": 18,
-		"grandPrixParticipation": 184
+		"grandPrixParticipation": 184,
+		"activeTeam": 3,
+		"teams": [
+			3
+		]
 	},
 	{
+		"id": 7,
 		"firstName": "Oscar",
 		"lastName": "Piastri",
 		"country": "Australia",
 		"worldChampionshipsTitle": 0,
 		"podiums": 2,
-		"grandPrixParticipation": 21
+		"grandPrixParticipation": 21,
+		"activeTeam": 4,
+		"teams": [
+			4
+		]
 	},
 	{
+		"id": 8,
 		"firstName": "Lando",
 		"lastName": "Norris",
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 0,
 		"podiums": 13,
-		"grandPrixParticipation": 103
+		"grandPrixParticipation": 103,
+		"activeTeam": 4,
+		"teams": [
+			4
+		]
 	},
 	{
+		"id": 9,
 		"firstName": "Pierre",
 		"lastName": "Gasly",
 		"country": "France",
 		"worldChampionshipsTitle": 0,
 		"podiums": 4,
-		"grandPrixParticipation": 129
+		"grandPrixParticipation": 129,
+		"activeTeam": 5,
+		"teams": [
+			5
+		]
 	},
 	{
+		"id": 10,
 		"firstName": "Esteban",
 		"lastName": "Ocon",
 		"country": "France",
 		"worldChampionshipsTitle": 0,
 		"podiums": 3,
-		"grandPrixParticipation": 132
+		"grandPrixParticipation": 132,
+		"activeTeam": 5,
+		"teams": [
+			5
+		]
 	},
 	{
+		"id": 11,
 		"firstName": "Yuki",
 		"lastName": "Tsunoda",
 		"country": "Japan",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 65
+		"grandPrixParticipation": 65,
+		"activeTeam": 6,
+		"teams": [
+			6
+		]
 	},
 	{
+		"id": 12,
 		"firstName": "Daniel",
 		"lastName": "Ricciardo",
 		"country": "Australia",
 		"worldChampionshipsTitle": 0,
 		"podiums": 32,
-		"grandPrixParticipation": 238
+		"grandPrixParticipation": 238,
+		"activeTeam": 6,
+		"teams": [
+			6
+		]
 	},
 	{
+		"id": 13,
 		"firstName": "Fernando",
 		"lastName": "Alonso",
 		"country": "Spain",
 		"worldChampionshipsTitle": 2,
 		"podiums": 106,
-		"grandPrixParticipation": 379
+		"grandPrixParticipation": 379,
+		"activeTeam": 7,
+		"teams": [
+			7
+		]
 	},
 	{
+		"id": 14,
 		"firstName": "Lance",
 		"lastName": "Stroll",
 		"country": "Canada",
 		"worldChampionshipsTitle": 0,
 		"podiums": 3,
-		"grandPrixParticipation": 142
+		"grandPrixParticipation": 142,
+		"activeTeam": 7,
+		"teams": [
+			7
+		]
 	},
 	{
+		"id": 15,
 		"firstName": "Alexander",
 		"lastName": "Albon",
 		"country": "Thailand",
 		"worldChampionshipsTitle": 0,
 		"podiums": 2,
-		"grandPrixParticipation": 80
+		"grandPrixParticipation": 80,
+		"activeTeam": 8,
+		"teams": [
+			8
+		]
 	},
 	{
+		"id": 16,
 		"firstName": "Logan",
 		"lastName": "Sargeant",
 		"country": "United States of America",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 21
+		"grandPrixParticipation": 21,
+		"activeTeam": 8,
+		"teams": [
+			8
+		]
 	},
 	{
+		"id": 17,
 		"firstName": "Valtteri",
 		"lastName": "Bottas",
 		"country": "Finland",
 		"worldChampionshipsTitle": 0,
 		"podiums": 67,
-		"grandPrixParticipation": 221
+		"grandPrixParticipation": 221,
+		"activeTeam": 9,
+		"teams": [
+			9
+		]
 	},
 	{
+		"id": 18,
 		"firstName": "Zhou",
 		"lastName": "Guanyu",
 		"country": "China",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 43
+		"grandPrixParticipation": 43,
+		"activeTeam": 9,
+		"teams": [
+			9
+		]
 	},
 	{
+		"id": 19,
 		"firstName": "Kevin",
 		"lastName": "Magnussen",
 		"country": "Denmark",
 		"worldChampionshipsTitle": 0,
 		"podiums": 1,
-		"grandPrixParticipation": 1630
+		"grandPrixParticipation": 1630,
+		"activeTeam": 10,
+		"teams": [
+			10
+		]
 	},
 	{
+		"id": 20,
 		"firstName": "Nico",
 		"lastName": "Hulkenberg",
 		"country": "Germany",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 2050
+		"grandPrixParticipation": 2050,
+		"activeTeam": 10,
+		"teams": [
+			10
+		]
 	}
 ]
