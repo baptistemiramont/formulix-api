@@ -1,7 +1,7 @@
 _id: spc_0bf570a3c8744390b29fe72276335a8d
 type: ApiSpec
 parentId: wrk_e667593a1e0845609036dd1d5ada90dd
-modified: 1700938477692
+modified: 1701383124326
 created: 1700854015566
 fileName: Formula 1
 contents: >-
@@ -38,6 +38,26 @@ contents: >-
                   type: array
                   items:
                     $ref: '#/components/schemas/Team'
+          '204':
+            description: No team found
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+          default:
+            description: Error finding team
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+                    error:
+                      type: object
       post:
         tags:
           - Team
@@ -76,7 +96,27 @@ contents: >-
             content:
               application/json:
                 schema:
-                  $ref: '#/components/schemas/Team'
+                  $ref: '#/components/schemas/DriverWithTeams'
+          '204':
+            description: No team found
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+          default:
+            description: Error finding team
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+                    error:
+                      type: object
       patch:
         tags:
           - Team
@@ -217,10 +257,6 @@ contents: >-
       Team:
         type: object
         properties:
-          id:
-            type: integer
-            format: int32
-            description: Unique identifier for the team
           name:
             type: string
             description: Name of the team
@@ -236,7 +272,6 @@ contents: >-
             format: int32
             description: Year of the team's first entry
         required:
-          - id
           - name
           - fullName
           - worldChampionships
@@ -244,10 +279,6 @@ contents: >-
       Driver:
         type: object
         properties:
-          id:
-            type: integer
-            format: int32
-            description: Unique identifier for the driver
           firstName:
             type: string
             description: First name of the driver
@@ -270,11 +301,37 @@ contents: >-
             format: int32
             description: Number of Grand Prix participated by the driver
         required:
-          - id
           - firstName
           - lastName
           - country
           - worldChampionshipsTitle
           - podiums
           - grandPrixParticipation
+      DriverWithTeams:
+        type: object
+        properties:
+          firstName:
+            type: string
+          lastName:
+            type: string
+          country:
+            type: string
+          worldChampionshipsTitle:
+            type: integer
+          podiums:
+            type: integer
+          grandPrixParticipation:
+            type: integer
+          Teams:
+            type: array
+            items:
+              $ref: '#/components/schemas/Team'
+        required:
+          - firstName
+          - lastName
+          - country
+          - worldChampionshipsTitle
+          - podiums
+          - grandPrixParticipation
+          - Teams
 contentType: yaml
