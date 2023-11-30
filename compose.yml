@@ -12,7 +12,6 @@ services:
     build:
       context: .
       dockerfile: docker/node/node.dockerfile
-    restart: always
     command: npm run dev
     ports:
       - ${API_PORT}:${API_PORT}
