@@ -4,15 +4,6 @@
 
 ```mermaid
 erDiagram
-    TEAM ||--|{ TEAM_DRIVER : "has"
-    DRIVER ||--o| TEAM : "is currently in"
-
-    TEAM_DRIVER {
-        int driverId FK
-        int teamId FK
-        bool isActive
-    }
-
     DRIVER {
         int id PK
         string firstName
@@ -20,7 +11,7 @@ erDiagram
         string country
         int worldChampionshipsTitle
         int podiums
-		int grandPrixParticipation
+        int grandPrixParticipation
     }
 
     TEAM {
@@ -30,4 +21,13 @@ erDiagram
         int worldChampionships
         int firstTeamEntry
     }
+
+    DRIVER_TEAM {
+        int driverId FK
+        int teamId FK
+        bool isActive
+    }
+
+    DRIVER ||--o{ DRIVER_TEAM : "is in"
+	TEAM ||--|{ DRIVER_TEAM : "has"
 ```
