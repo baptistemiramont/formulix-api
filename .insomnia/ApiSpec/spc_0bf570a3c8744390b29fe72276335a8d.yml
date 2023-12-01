@@ -1,7 +1,7 @@
 _id: spc_0bf570a3c8744390b29fe72276335a8d
 type: ApiSpec
 parentId: wrk_e667593a1e0845609036dd1d5ada90dd
-modified: 1701383124326
+modified: 1701471492787
 created: 1700854015566
 fileName: Formula 1
 contents: >-
@@ -30,15 +30,15 @@ contents: >-
         description: Returns a list of all teams.
         operationId: "getTeams"
         responses:
-          '200':
+          "200":
             description: A list of teams
             content:
               application/json:
                 schema:
                   type: array
                   items:
-                    $ref: '#/components/schemas/Team'
-          '204':
+                    $ref: "#/components/schemas/Team"
+          "204":
             description: No team found
             content:
               application/json:
@@ -62,21 +62,37 @@ contents: >-
         tags:
           - Team
         summary: Create a new team
-        description: Creates a new team and returns the details of the created team.
+        description: Creates a new team with the given details.
         operationId: "createTeam"
         requestBody:
           required: true
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Team'
+                $ref: "#/components/schemas/Team"
         responses:
-          '201':
-            description: The created team
+          "201":
+            description: Team created
             content:
               application/json:
                 schema:
-                  $ref: '#/components/schemas/Team'
+                  $ref: "#/components/schemas/Team"
+          default:
+            description: Error creating team
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+                    error:
+                      type: object
+                      properties:
+                        code:
+                          type: string
+                        message:
+                          type: string
     /teams/{id}:
       get:
         tags:
@@ -91,13 +107,13 @@ contents: >-
             schema:
               type: integer
         responses:
-          '200':
+          "200":
             description: A team
             content:
               application/json:
                 schema:
-                  $ref: '#/components/schemas/TeamWithDrivers'
-          '204':
+                  $ref: "#/components/schemas/TeamWithDrivers"
+          "204":
             description: No team found
             content:
               application/json:
@@ -134,25 +150,25 @@ contents: >-
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Team'
+                $ref: "#/components/schemas/Team"
         responses:
-          '200':
+          "200":
             description: The updated team
             content:
               application/json:
                 schema:
-                  $ref: '#/components/schemas/Team'
-          '400':
-          description: Error message
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-                  error:
-                    type: object
+                  $ref: "#/components/schemas/Team"
+          "400":
+            description: Error message
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+                    error:
+                      type: object
       delete:
         tags:
           - Team
@@ -166,16 +182,16 @@ contents: >-
             schema:
               type: integer
         responses:
-          '200':
-          description: Success message
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-          '400':
+          "200":
+            description: Success message
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+          "400":
             description: Error message
             content:
               application/json:
@@ -194,20 +210,20 @@ contents: >-
         description: Returns a list of all drivers.
         operationId: "getDrivers"
         responses:
-          '200':
-          description: A list of drivers
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/DriverWithTeams'
-          '204':
+          "200":
+            description: A list of drivers
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+                    data:
+                      type: array
+                      items:
+                        $ref: "#/components/schemas/DriverWithTeams"
+          "204":
             description: No drivers found
             content:
               application/json:
@@ -238,9 +254,9 @@ contents: >-
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Driver'
+                $ref: "#/components/schemas/Driver"
         responses:
-          '201':
+          "201":
             description: Success message
             content:
               application/json:
@@ -250,8 +266,8 @@ contents: >-
                     message:
                       type: string
                     data:
-                      $ref: '#/components/schemas/DriverWithTeams'
-          '400':
+                      $ref: "#/components/schemas/DriverWithTeams"
+          "400":
             description: Error message
             content:
               application/json:
@@ -276,7 +292,7 @@ contents: >-
             schema:
               type: integer
         responses:
-          '200':
+          "200":
             description: A single driver
             content:
               application/json:
@@ -286,8 +302,8 @@ contents: >-
                     message:
                       type: string
                     data:
-                      $ref: '#/components/schemas/DriverWithTeams'
-          '204':
+                      $ref: "#/components/schemas/DriverWithTeams"
+          "204":
             description: No driver found
             content:
               application/json:
@@ -324,9 +340,9 @@ contents: >-
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Driver'
+                $ref: "#/components/schemas/Driver"
         responses:
-          '200':
+          "200":
             description: Success message
             content:
               application/json:
@@ -335,7 +351,7 @@ contents: >-
                   properties:
                     message:
                       type: string
-          '400':
+          "400":
             description: Error message
             content:
               application/json:
@@ -359,7 +375,7 @@ contents: >-
             schema:
               type: integer
         responses:
-          '200':
+          "200":
             description: Success message
             content:
               application/json:
@@ -368,7 +384,7 @@ contents: >-
                   properties:
                     message:
                       type: string
-          '400':
+          "400":
             description: Error message
             content:
               application/json:
@@ -452,7 +468,7 @@ contents: >-
           Teams:
             type: array
             items:
-              $ref: '#/components/schemas/Team'
+              $ref: "#/components/schemas/Team"
         required:
           - firstName
           - lastName
@@ -481,7 +497,7 @@ contents: >-
           Drivers:
             type: array
             items:
-              $ref: '#/components/schemas/Driver'
+              $ref: "#/components/schemas/Driver"
         required:
           - name
           - fullName
