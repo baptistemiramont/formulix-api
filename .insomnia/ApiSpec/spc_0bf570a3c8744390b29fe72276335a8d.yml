@@ -96,7 +96,7 @@ contents: >-
             content:
               application/json:
                 schema:
-                  $ref: '#/components/schemas/DriverWithTeams'
+                  $ref: '#/components/schemas/TeamWithDrivers'
           '204':
             description: No team found
             content:
@@ -142,6 +142,17 @@ contents: >-
               application/json:
                 schema:
                   $ref: '#/components/schemas/Team'
+          '400':
+          description: Error message
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  error:
+                    type: object
       delete:
         tags:
           - Team
@@ -155,8 +166,26 @@ contents: >-
             schema:
               type: integer
         responses:
-          '204':
-            description: No Content
+          '200':
+          description: Success message
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+          '400':
+            description: Error message
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+                    error:
+                      type: object
     /drivers:
       get:
         tags:
@@ -166,13 +195,38 @@ contents: >-
         operationId: "getDrivers"
         responses:
           '200':
-            description: A list of drivers
+          description: A list of drivers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/DriverWithTeams'
+          '204':
+            description: No drivers found
             content:
               application/json:
                 schema:
-                  type: array
-                  items:
-                    $ref: '#/components/schemas/Driver'
+                  type: object
+                  properties:
+                    message:
+                      type: string
+          default:
+            description: Error finding drivers
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+                    error:
+                      type: object
       post:
         tags:
           - Driver
@@ -187,11 +241,27 @@ contents: >-
                 $ref: '#/components/schemas/Driver'
         responses:
           '201':
-            description: The created driver
+            description: Success message
             content:
               application/json:
                 schema:
-                  $ref: '#/components/schemas/Driver'
+                  type: object
+                  properties:
+                    message:
+                      type: string
+                    data:
+                      $ref: '#/components/schemas/DriverWithTeams'
+          '400':
+            description: Error message
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+                    error:
+                      type: object
     /drivers/{id}:
       get:
         tags:
@@ -207,11 +277,36 @@ contents: >-
               type: integer
         responses:
           '200':
-            description: A driver
+            description: A single driver
             content:
               application/json:
                 schema:
-                  $ref: '#/components/schemas/Driver'
+                  type: object
+                  properties:
+                    message:
+                      type: string
+                    data:
+                      $ref: '#/components/schemas/DriverWithTeams'
+          '204':
+            description: No driver found
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+          default:
+            description: Error finding driver
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+                    error:
+                      type: object
       patch:
         tags:
           - Driver
@@ -232,11 +327,25 @@ contents: >-
                 $ref: '#/components/schemas/Driver'
         responses:
           '200':
-            description: The updated driver
+            description: Success message
             content:
               application/json:
                 schema:
-                  $ref: '#/components/schemas/Driver'
+                  type: object
+                  properties:
+                    message:
+                      type: string
+          '400':
+            description: Error message
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+                    error:
+                      type: object
       delete:
         tags:
           - Driver
@@ -250,8 +359,26 @@ contents: >-
             schema:
               type: integer
         responses:
-          '204':
-            description: No Content
+          '200':
+            description: Success message
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+          '400':
+            description: Error message
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+                    error:
+                      type: object
   components:
     schemas:
       Team:
@@ -334,4 +461,31 @@ contents: >-
           - podiums
           - grandPrixParticipation
           - Teams
+      TeamWithDrivers:
+        type: object
+        properties:
+          name:
+            type: string
+            description: Name of the team
+          fullName:
+            type: string
+            description: Full name of the team
+          worldChampionships:
+            type: integer
+            format: int32
+            description: Number of world championships won by the team
+          firstTeamEntry:
+            type: integer
+            format: int32
+            description: Year of the team's first entry
+          Drivers:
+            type: array
+            items:
+              $ref: '#/components/schemas/Driver'
+        required:
+          - name
+          - fullName
+          - worldChampionships
+          - firstTeamEntry
+          - Drivers
 contentType: yaml
