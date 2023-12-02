@@ -1,7 +1,7 @@
 _id: req_a66fca86721049b2a7e2449a79e7dfbe
 type: Request
 parentId: fld_6e57356329584aa8b2935f2beb58cf26
-modified: 1701211214960
+modified: 1701525956084
 created: 1700924487038
 url: "{{ _.url }}/{{ _.ressource }}"
 name: Create a new team
@@ -11,10 +11,10 @@ body:
   mimeType: application/json
   text: |-
     {
-      "name": "Racing Point",
-      "fullName": "Racing Point F1 Team",
-      "worldChampionships": 0,
-      "firstTeamEntry": 2019
+    	"name": "Racing Point",
+    	"fullName": "Racing Point F1 Team",
+    	"worldChampionships": 0,
+    	"firstTeamEntry": 2019
     }
 parameters: []
 headers:

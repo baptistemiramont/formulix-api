@@ -1,9 +1,9 @@
 _id: req_ac5f9d5221f94786a4ad96aebcf91632
 type: Request
 parentId: fld_6e57356329584aa8b2935f2beb58cf26
-modified: 1701212100901
+modified: 1701474645206
 created: 1700924487040
-url: "{{ _.url }}/{{ _.ressource }}/3"
+url: "{{ _.url }}/{{ _.ressource }}/1"
 name: Get a team by ID
 description: ""
 method: GET
