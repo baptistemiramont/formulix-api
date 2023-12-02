@@ -1,7 +1,7 @@
 _id: req_fc2d0d84ddcd498ba13ad0097f316c1e
 type: Request
 parentId: fld_6bd7cd2065564b418a05b4d2bb1b8519
-modified: 1700924916213
+modified: 1701526023148
 created: 1700924487063
 url: "{{ _.url }}/{{ _.ressource }}/1"
 name: Update a driver by ID
@@ -11,13 +11,14 @@ body:
   mimeType: application/json
   text: |-
     {
-      "id": 0,
-      "firstName": "string",
-      "lastName": "string",
-      "country": "string",
-      "worldChampionshipsTitle": 0,
-      "podiums": 0,
-      "grandPrixParticipation": 0
+    	"firstName": "string",
+    	"lastName": "string",
+    	"country": "string",
+    	"worldChampionshipsTitle": 0,
+    	"podiums": 0,
+    	"grandPrixParticipation": 0,
+    	"activeTeam": 0,
+    	"teams": []
     }
 parameters: []
 headers:
