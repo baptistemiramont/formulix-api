@@ -28,6 +28,7 @@ const DriverController = {
 					through: { attributes: [] }
 				}
 			});
+
 			if (driver === null) {
 				return res.status(204).json({ message: "No driver found" });
 			}
@@ -50,9 +51,9 @@ const DriverController = {
 			try {
 				const driver = await Driver.create(req.body, { transaction });
 
-				if (req.body.teamIds) {
+				if (req.body.teams) {
 					const teams = await Team.findAll({
-						where: { id: req.body.teamIds },
+						where: { id: req.body.teams },
 						transaction
 					});
 
