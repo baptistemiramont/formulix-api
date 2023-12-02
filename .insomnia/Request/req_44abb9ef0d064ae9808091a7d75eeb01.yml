@@ -1,7 +1,7 @@
 _id: req_44abb9ef0d064ae9808091a7d75eeb01
 type: Request
 parentId: fld_6e57356329584aa8b2935f2beb58cf26
-modified: 1700924977352
+modified: 1701526038048
 created: 1700924487043
 url: "{{ _.url }}/{{ _.ressource }}/1"
 name: Update a team by ID
@@ -11,11 +11,10 @@ body:
   mimeType: application/json
   text: |-
     {
-      "id": 0,
-      "name": "string",
-      "fullName": "string",
-      "worldChampionships": 0,
-      "firstTeamEntry": 0
+    	"name": "string",
+    	"fullName": "string",
+    	"worldChampionships": 0,
+    	"firstTeamEntry": 0
     }
 parameters: []
 headers:
