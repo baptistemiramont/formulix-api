@@ -25,7 +25,10 @@ const TeamController = {
 			const team = await Team.findByPk(req.params.id, {
 				include: {
 					model: Driver,
-					through: { attributes: [] }
+					through: {
+						where: { isActive: true },
+						attributes: []
+					}
 				}
 			});
 

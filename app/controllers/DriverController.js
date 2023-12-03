@@ -112,10 +112,7 @@ const DriverController = {
 
 				await transaction.commit();
 
-				return res.status(200).json({
-					message: "Driver updated successfully",
-					data: driver
-				});
+				return res.status(200).json({ message: "Driver updated successfully" });
 			} catch (error) {
 				await transaction.rollback();
 
