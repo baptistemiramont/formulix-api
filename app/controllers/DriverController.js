@@ -86,9 +86,44 @@ const DriverController = {
 	},
 	async update(req, res) {
 		try {
-			await Driver.update(req.body, { where: { id: req.params.id } });
+			const transaction = await sequelize.transaction();
 
-			return res.status(200).json({ message: "Driver updated successfully" });
+			try {
+				const { id: driverId } = req.params;
+				const { teams: teamIds } = req.body;
+
+				const driver = await Driver.findByPk(driverId);
+
+				if (!driver) {
+					return res.status(404).json({ message: "Driver not found" });
+				}
+
+				await driver.update(req.body, { transaction });
+
+				if (teamIds) {
+					const teams = await Team.findAll({ where: { id: teamIds } });
+
+					if (teams.length !== teamIds.length) {
+						throw new Error("One or more team ids are invalid");
+					}
+
+					await driver.setTeams(teams, { transaction });
+				}
+
+				await transaction.commit();
+
+				return res.status(200).json({
+					message: "Driver updated successfully",
+					data: driver
+				});
+			} catch (error) {
+				await transaction.rollback();
+
+				return res.status(500).json({
+					message: "Error updating driver",
+					error
+				});
+			}
 		} catch (error) {
 			return res.status(400).json({
 				message: "Error updating driver",
