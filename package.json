@@ -1,7 +1,22 @@
 {
 	"name": "formula-one",
+	"description": "A Formula 1 API",
 	"private": true,
 	"version": "1.0.0",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/baptistemiramont/formula-one.git"
+	},
+	"keywords": [
+		"formula one",
+		"api"
+	],
+	"author": "Baptiste Miramont",
+	"bugs": {
+		"url": "https://github.com/baptistemiramont/formula-one/issues"
+	},
+	"homepage": "https://github.com/baptistemiramont/formula-one#readme",
+	"main": "app/index.js",
 	"scripts": {
 		"dev": "nodemon -L app/",
 		"seed": "npx sequelize-cli db:seed:all --config ./app/config/config.js --seeders-path ./app/seeders"
