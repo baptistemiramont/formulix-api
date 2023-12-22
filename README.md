@@ -24,7 +24,13 @@ npm install
 docker compose up --build -d
 ```
 
-5. Seed database
+5. Run migrations
+
+```sh
+docker exec api npm run migrate
+```
+
+6. Seed database
 
 ```sh
 docker exec api npm run seed
