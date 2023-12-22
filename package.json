@@ -18,9 +18,11 @@
 	"homepage": "https://github.com/baptistemiramont/formula-one#readme",
 	"main": "app/index.js",
 	"scripts": {
-		"dev": "nodemon -L app/",
-		"seed": "npx sequelize-cli db:seed:all --config ./app/config/config.js --seeders-path ./app/seeders",
-		"lint": "eslint . --ext .js"
+		"start": "npm install && npm run dev",
+		"dev": "nodemon -L index.js",
+		"migrate": "npx sequelize-cli db:migrate",
+		"seed": "npx sequelize-cli db:seed:all",
+		"lint": "eslint --ext .js ."
 	},
 	"devDependencies": {
 		"eslint": "^8.56.0",
