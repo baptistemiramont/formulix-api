@@ -3,6 +3,12 @@
 module.exports = {
 	async up(queryInterface, Sequelize) {
 		await queryInterface.createTable("Teams", {
+			id: {
+				type: Sequelize.INTEGER.UNSIGNED,
+				allowNull: false,
+				autoIncrement: true,
+				primaryKey: true,
+			},
 			name: {
 				type: Sequelize.STRING,
 				allowNull: false,
@@ -30,6 +36,16 @@ module.exports = {
 					isInt: true,
 					min: 0
 				},
+			},
+			createdAt: {
+				type: Sequelize.DATE,
+				allowNull: false,
+				defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
+			},
+			updatedAt: {
+				type: Sequelize.DATE,
+				allowNull: false,
+				defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
 			},
 		});
 	},

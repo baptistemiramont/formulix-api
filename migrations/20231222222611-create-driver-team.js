@@ -6,12 +6,12 @@ module.exports = {
 			driverId: {
 				type: Sequelize.INTEGER.UNSIGNED,
 				primaryKey: true,
-				references: { model: "Driver", key: "id" },
+				references: { model: "Drivers", key: "id" },
 			},
 			teamId: {
 				type: Sequelize.INTEGER.UNSIGNED,
 				primaryKey: true,
-				references: { model: "Team", key: "id" },
+				references: { model: "Teams", key: "id" },
 			},
 			isActive: {
 				type: Sequelize.BOOLEAN,
