@@ -1,6 +1,8 @@
-const teams = require("../data/teams.json");
+'use strict';
+
 const drivers = require("../data/drivers.json");
 
+/** @type {import('sequelize-cli').Migration} */
 module.exports = {
 	async up(queryInterface, Sequelize) {
 		const date = new Date();
@@ -13,16 +15,6 @@ module.exports = {
 			worldChampionshipsTitle: driver.worldChampionshipsTitle,
 			podiums: driver.podiums,
 			grandPrixParticipation: driver.grandPrixParticipation,
-			createdAt: date,
-			updatedAt: date
-		})), {});
-
-		await queryInterface.bulkInsert("Teams", teams.map(team => ({
-			id: team.id,
-			name: team.name,
-			fullName: team.fullName,
-			worldChampionships: team.worldChampionships,
-			firstTeamEntry: team.firstTeamEntry,
 			createdAt: date,
 			updatedAt: date
 		})), {});
@@ -40,7 +32,6 @@ module.exports = {
 
 	async down(queryInterface, Sequelize) {
 		await queryInterface.bulkDelete("Drivers", null, {});
-		await queryInterface.bulkDelete("Teams", null, {});
 		await queryInterface.bulkDelete("Driver_Teams", null, {});
 	}
 };

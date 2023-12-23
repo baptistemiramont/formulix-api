@@ -6,7 +6,7 @@ const DriverController = {
 			const drivers = await Driver.findAll();
 
 			if (!drivers.length) {
-				return res.status(204).json({ message: "No driver found" });
+				return res.status(404).json({ message: "No driver found" });
 			}
 
 			return res.status(200).json({
@@ -14,10 +14,7 @@ const DriverController = {
 				data: drivers
 			});
 		} catch (error) {
-			return res.json({
-				message: "Error finding drivers",
-				error
-			});
+			return res.status(500).json({ message: error });
 		}
 	},
 	async show(req, res) {
@@ -28,8 +25,9 @@ const DriverController = {
 					through: { attributes: [] }
 				}
 			});
+
 			if (driver === null) {
-				return res.status(204).json({ message: "No driver found" });
+				return res.status(404).json({ message: "No driver found" });
 			}
 
 			return res.status(200).json({
@@ -37,10 +35,7 @@ const DriverController = {
 				data: driver
 			});
 		} catch (error) {
-			return res.json({
-				message: "Error finding driver",
-				error
-			});
+			return res.status(500).json({ message: error });
 		}
 	},
 	async store(req, res) {
@@ -50,9 +45,9 @@ const DriverController = {
 			try {
 				const driver = await Driver.create(req.body, { transaction });
 
-				if (req.body.teamIds) {
+				if (req.body.teams) {
 					const teams = await Team.findAll({
-						where: { id: req.body.teamIds },
+						where: { id: req.body.teams },
 						transaction
 					});
 
@@ -60,7 +55,6 @@ const DriverController = {
 						await team.addDriver(driver, { transaction });
 					}
 				}
-
 
 				await transaction.commit();
 
@@ -71,28 +65,48 @@ const DriverController = {
 			} catch (error) {
 				await transaction.rollback();
 
-				return res.json({
-					message: "Error creating driver",
-					error
-				});
+				return res.status(500).json({ message: error });
 			}
 		} catch (error) {
-			return res.json({
-				message: "Error creating driver",
-				error
-			});
+			return res.status(500).json({ message: error });
 		}
 	},
 	async update(req, res) {
 		try {
-			await Driver.update(req.body, { where: { id: req.params.id } });
+			const transaction = await sequelize.transaction();
 
-			return res.status(200).json({ message: "Driver updated successfully" });
+			try {
+				const { id: driverId } = req.params;
+				const { teams: teamIds } = req.body;
+
+				const driver = await Driver.findByPk(driverId);
+
+				if (!driver) {
+					return res.status(404).json({ message: "Driver not found" });
+				}
+
+				await driver.update(req.body, { transaction });
+
+				if (teamIds) {
+					const teams = await Team.findAll({ where: { id: teamIds } });
+
+					if (teams.length !== teamIds.length) {
+						throw new Error("One or more team ids are invalid");
+					}
+
+					await driver.setTeams(teams, { transaction });
+				}
+
+				await transaction.commit();
+
+				return res.status(200).json({ message: "Driver updated successfully" });
+			} catch (error) {
+				await transaction.rollback();
+
+				return res.status(500).json({ message: error });
+			}
 		} catch (error) {
-			return res.status(400).json({
-				message: "Error updating driver",
-				error
-			});
+			return res.status(500).json({ message: error });
 		}
 	},
 	async delete(req, res) {
@@ -101,10 +115,7 @@ const DriverController = {
 
 			return res.status(200).json({ message: "Driver deleted successfully" });
 		} catch (error) {
-			return res.status(400).json({
-				message: "Error deleting driver",
-				error
-			});
+			return res.status(500).json({ message: error });
 		}
 	},
 };
