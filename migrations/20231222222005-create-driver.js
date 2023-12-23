@@ -3,6 +3,12 @@
 module.exports = {
 	async up(queryInterface, Sequelize) {
 		await queryInterface.createTable("Drivers", {
+			id: {
+				type: Sequelize.INTEGER.UNSIGNED,
+				allowNull: false,
+				autoIncrement: true,
+				primaryKey: true,
+			},
 			firstName: {
 				type: Sequelize.STRING,
 				validate: {
@@ -41,7 +47,17 @@ module.exports = {
 					isInt: true,
 					min: 0
 				},
-			}
+			},
+			createdAt: {
+				type: Sequelize.DATE,
+				allowNull: false,
+				defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
+			},
+			updatedAt: {
+				type: Sequelize.DATE,
+				allowNull: false,
+				defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
+			},
 		});
 	},
 	async down(queryInterface, Sequelize) {
