@@ -6,7 +6,7 @@ const DriverController = {
 			const drivers = await Driver.findAll();
 
 			if (!drivers.length) {
-				return res.status(204).json({ message: "No driver found" });
+				return res.status(404).json({ message: "No driver found" });
 			}
 
 			return res.status(200).json({
@@ -14,10 +14,7 @@ const DriverController = {
 				data: drivers
 			});
 		} catch (error) {
-			return res.json({
-				message: "Error finding drivers",
-				error
-			});
+			return res.status(500).json({ message: error });
 		}
 	},
 	async show(req, res) {
@@ -30,7 +27,7 @@ const DriverController = {
 			});
 
 			if (driver === null) {
-				return res.status(204).json({ message: "No driver found" });
+				return res.status(404).json({ message: "No driver found" });
 			}
 
 			return res.status(200).json({
@@ -38,10 +35,7 @@ const DriverController = {
 				data: driver
 			});
 		} catch (error) {
-			return res.json({
-				message: "Error finding driver",
-				error
-			});
+			return res.status(500).json({ message: error });
 		}
 	},
 	async store(req, res) {
@@ -62,7 +56,6 @@ const DriverController = {
 					}
 				}
 
-
 				await transaction.commit();
 
 				return res.status(201).json({
@@ -72,16 +65,10 @@ const DriverController = {
 			} catch (error) {
 				await transaction.rollback();
 
-				return res.json({
-					message: "Error creating driver",
-					error
-				});
+				return res.status(500).json({ message: error });
 			}
 		} catch (error) {
-			return res.json({
-				message: "Error creating driver",
-				error
-			});
+			return res.status(500).json({ message: error });
 		}
 	},
 	async update(req, res) {
@@ -116,16 +103,10 @@ const DriverController = {
 			} catch (error) {
 				await transaction.rollback();
 
-				return res.status(500).json({
-					message: "Error updating driver",
-					error
-				});
+				return res.status(500).json({ message: error });
 			}
 		} catch (error) {
-			return res.status(400).json({
-				message: "Error updating driver",
-				error
-			});
+			return res.status(500).json({ message: error });
 		}
 	},
 	async delete(req, res) {
@@ -134,10 +115,7 @@ const DriverController = {
 
 			return res.status(200).json({ message: "Driver deleted successfully" });
 		} catch (error) {
-			return res.status(400).json({
-				message: "Error deleting driver",
-				error
-			});
+			return res.status(500).json({ message: error });
 		}
 	},
 };
