@@ -6,7 +6,7 @@ const TeamController = {
 			const teams = await Team.findAll();
 
 			if (!teams.length) {
-				return res.status(204).json({ message: "No team found" });
+				return res.status(404).json({ message: "No team found" });
 			}
 
 			return res.status(200).json({
@@ -14,10 +14,7 @@ const TeamController = {
 				data: teams
 			});
 		} catch (error) {
-			return res.json({
-				message: "Error finding teams",
-				error,
-			});
+			return res.status(500).json({ message: error });
 		}
 	},
 	async show(req, res) {
@@ -33,7 +30,7 @@ const TeamController = {
 			});
 
 			if (team === null) {
-				return res.status(204).json({ message: "No team found" });
+				return res.status(404).json({ message: "No team found" });
 			}
 
 			return res.status(200).json({
@@ -41,10 +38,7 @@ const TeamController = {
 				data: team
 			});
 		} catch (error) {
-			return res.json({
-				message: "Error finding team",
-				error
-			});
+			return res.status(500).json({ message: error });
 		}
 	},
 	async store(req, res) {
@@ -56,10 +50,7 @@ const TeamController = {
 				data: team
 			});
 		} catch (error) {
-			return res.json({
-				message: "Error creating team",
-				error
-			});
+			return res.status(500).json({ message: error });
 		}
 	},
 	async update(req, res) {
@@ -68,10 +59,7 @@ const TeamController = {
 
 			return res.status(200).json({ message: "Team updated successfully" });
 		} catch (error) {
-			return res.status(400).json({
-				message: "Error updating team",
-				error
-			});
+			return res.status(500).json({ message: error });
 		}
 	},
 	async delete(req, res) {
@@ -80,10 +68,7 @@ const TeamController = {
 
 			return res.status(200).json({ message: "Team deleted successfully" });
 		} catch (error) {
-			return res.status(400).json({
-				message: "Error deleting team",
-				error
-			});
+			return res.status(500).json({ message: error });
 		}
 	},
 };
