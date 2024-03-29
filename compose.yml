@@ -8,7 +8,7 @@ volumes:
 
 services:
   api:
-    image: node:19
+    image: node:20
     container_name: api
     command: npm start
     ports:
