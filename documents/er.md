@@ -23,11 +23,11 @@ erDiagram
     }
 
     DRIVER_TEAM {
-        int driverId FK
-        int teamId FK
+        int driverId PK, FK
+        int teamId PK, FK
         bool isActive
     }
 
-    DRIVER ||--o{ DRIVER_TEAM : "is in"
-	TEAM ||--|{ DRIVER_TEAM : "has"
+   	DRIVER ||--o{ DRIVER_TEAM : "drives for"
+	TEAM ||--o{ DRIVER_TEAM : employs
 ```
