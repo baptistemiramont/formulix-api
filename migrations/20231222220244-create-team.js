@@ -23,6 +23,13 @@ module.exports = {
 					notEmpty: true,
 				},
 			},
+			slug: {
+				type: Sequelize.STRING,
+				allowNull: false,
+				validate: {
+					notEmpty: true,
+				},
+			},
 			worldChampionships: {
 				type: Sequelize.INTEGER.UNSIGNED,
 				validate: {
@@ -35,6 +42,13 @@ module.exports = {
 				validate: {
 					isInt: true,
 					min: 0
+				},
+			},
+			favicon: {
+				type: Sequelize.STRING,
+				allowNull: false,
+				validate: {
+					notEmpty: true,
 				},
 			},
 			createdAt: {
