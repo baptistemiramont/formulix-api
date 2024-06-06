@@ -1,4 +1,4 @@
-'use strict';
+"use strict";
 
 const teams = require("../data/teams.json");
 
@@ -11,8 +11,11 @@ module.exports = {
 			id: team.id,
 			name: team.name,
 			fullName: team.fullName,
+			slug: team.slug,
 			worldChampionships: team.worldChampionships,
 			firstTeamEntry: team.firstTeamEntry,
+			favicon: team.favicon,
+			color: team.color,
 			createdAt: date,
 			updatedAt: date
 		})), {});
