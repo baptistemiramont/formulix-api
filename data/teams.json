@@ -4,6 +4,7 @@
 		"name": "Mercedes",
 		"slug": "mercedes",
 		"fullName": "Mercedes-AMG PETRONAS F1 Team",
+		"color": "6CD3BF",
 		"worldChampionships": 8,
 		"firstTeamEntry": 1970,
 		"favicon": "mercedes-favicon.png"
@@ -13,6 +14,7 @@
 		"name": "Red Bull",
 		"slug": "red-bull",
 		"fullName": "Oracle Red Bull Racing",
+		"color": "3671C6",
 		"worldChampionships": 6,
 		"firstTeamEntry": 1997,
 		"favicon": "red-bull-favicon.png"
@@ -22,6 +24,7 @@
 		"name": "Ferrari",
 		"slug": "ferrari",
 		"fullName": "Scuderia Ferrari",
+		"color": "F91536",
 		"worldChampionships": 16,
 		"firstTeamEntry": 1950,
 		"favicon": "ferrari-favicon.png"
@@ -31,6 +34,7 @@
 		"name": "McLaren",
 		"slug": "mclaren",
 		"fullName": "McLaren Formula 1 Team",
+		"color": "F58020",
 		"worldChampionships": 8,
 		"firstTeamEntry": 1966,
 		"favicon": "mclaren-favicon.png"
@@ -40,6 +44,7 @@
 		"name": "Alpine",
 		"slug": "alpine",
 		"fullName": "BWT Alpine F1 Team",
+		"color": "2293D1",
 		"worldChampionships": 0,
 		"firstTeamEntry": 2021,
 		"favicon": "alpine-favicon.png"
@@ -49,6 +54,7 @@
 		"name": "Alpha Tauri",
 		"slug": "alpha-tauri",
 		"fullName": "Scuderia Alpha Tauri",
+		"color": "5E8FAA",
 		"worldChampionships": 0,
 		"firstTeamEntry": 1985,
 		"favicon": "alpha-tauri-favicon.png"
@@ -58,6 +64,7 @@
 		"name": "Aston Martin",
 		"slug": "aston-martin",
 		"fullName": "Aston Martin Aramco Cognizant F1 Team",
+		"color": "358C75",
 		"worldChampionships": 0,
 		"firstTeamEntry": 2021,
 		"favicon": "aston-martin-favicon.png"
@@ -67,6 +74,7 @@
 		"name": "Williams",
 		"slug": "williams",
 		"fullName": "Williams Racing",
+		"color": "37BEDD",
 		"worldChampionships": 9,
 		"firstTeamEntry": 1978,
 		"favicon": "williams-favicon.png"
@@ -76,6 +84,7 @@
 		"name": "Alfa Romeo",
 		"slug": "alfa-romeo",
 		"fullName": "Alfa Romeo F1 Team Stake",
+		"color": "C92D4B",
 		"worldChampionships": 0,
 		"firstTeamEntry": 1993,
 		"favicon": "alfa-romeo-favicon.png"
@@ -85,6 +94,7 @@
 		"name": "Haas",
 		"slug": "haas",
 		"fullName": "MoneyGram Haas F1 Team",
+		"color": "B6BABD",
 		"worldChampionships": 0,
 		"firstTeamEntry": 2016,
 		"favicon": "haas-favicon.png"

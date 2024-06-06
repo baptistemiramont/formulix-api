@@ -62,6 +62,16 @@ module.exports = (sequelize, DataTypes) => {
 				notEmpty: true,
 			},
 		},
+		color: {
+			type: DataTypes.STRING(6),
+			allowNull: false,
+			validate: {
+				is: {
+					args: /^[A-Fa-f0-9]{6}$/,
+				},
+				notEmpty: true,
+			},
+		},
 	}, {
 		sequelize,
 		modelName: "Team",

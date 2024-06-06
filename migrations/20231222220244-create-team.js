@@ -1,4 +1,4 @@
-'use strict';
+"use strict";
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
 	async up(queryInterface, Sequelize) {
@@ -48,6 +48,16 @@ module.exports = {
 				type: Sequelize.STRING,
 				allowNull: false,
 				validate: {
+					notEmpty: true,
+				},
+			},
+			color: {
+				type: Sequelize.STRING(6),
+				allowNull: false,
+				validate: {
+					is: {
+						args: /^[A-Fa-f0-9]{6}$/,
+					},
 					notEmpty: true,
 				},
 			},

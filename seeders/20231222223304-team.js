@@ -15,6 +15,7 @@ module.exports = {
 			worldChampionships: team.worldChampionships,
 			firstTeamEntry: team.firstTeamEntry,
 			favicon: team.favicon,
+			color: team.color,
 			createdAt: date,
 			updatedAt: date
 		})), {});
