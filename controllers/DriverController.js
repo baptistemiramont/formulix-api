@@ -3,15 +3,52 @@ const { sequelize, Driver, Team } = require("../models/index.js");
 const DriverController = {
 	async index(req, res) {
 		try {
-			const drivers = await Driver.findAll();
+			const drivers = await Driver.findAll({
+				include: {
+					model: Team,
+					through: {
+						where: { isActive: true },
+						attributes: []
+					},
+					attributes: ["name"]
+				}
+			});
 
 			if (!drivers.length) {
 				return res.status(404).json({ message: "No driver found" });
 			}
 
+			const driversWithTeam = drivers.map((driver) => {
+				const {
+					id,
+					firstName,
+					lastName,
+					avatar,
+					country,
+					worldChampionshipsTitle,
+					podiums,
+					grandPrixParticipation,
+					Teams
+				} = driver.toJSON();
+
+				const { name: team } = Teams[0].toJSON();
+
+				return {
+					id,
+					firstName,
+					lastName,
+					avatar,
+					country,
+					worldChampionshipsTitle,
+					podiums,
+					grandPrixParticipation,
+					team
+				};
+			});
+
 			return res.status(200).json({
 				message: "ok",
-				data: drivers
+				data: driversWithTeam
 			});
 		} catch (error) {
 			return res.status(500).json({ message: error });
