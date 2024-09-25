@@ -21,6 +21,12 @@ module.exports = {
 					notEmpty: true,
 				},
 			},
+			avatar: {
+				type: Sequelize.STRING,
+				validate: {
+					notEmpty: true,
+				},
+			},
 			country: {
 				type: Sequelize.STRING,
 				validate: {
