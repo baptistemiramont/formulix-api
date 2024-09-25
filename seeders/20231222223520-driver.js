@@ -11,6 +11,7 @@ module.exports = {
 			id: driver.id,
 			firstName: driver.firstName,
 			lastName: driver.lastName,
+			avatar: driver.avatar,
 			country: driver.country,
 			worldChampionshipsTitle: driver.worldChampionshipsTitle,
 			podiums: driver.podiums,
