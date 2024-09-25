@@ -18,10 +18,14 @@
 	"homepage": "https://github.com/baptistemiramont/formula-one#readme",
 	"main": "app/index.js",
 	"scripts": {
-		"start": "npm install && npm run dev",
+		"start": "npm install && npm run up",
+		"up": "docker compose up --build -d",
+		"down": "docker compose down -v",
 		"dev": "nodemon -L index.js",
-		"migrate": "npx sequelize-cli db:migrate",
-		"seed": "npx sequelize-cli db:seed:all",
+		"migrate": "docker exec api npx sequelize-cli db:migrate",
+		"unmigrate": "docker exec api npx sequelize-cli db:migrate:undo:all",
+		"seed": "docker exec api npx sequelize-cli db:seed:all",
+		"unseed": "docker exec api npx sequelize-cli db:seed:undo:all",
 		"lint": "eslint --ext .js ."
 	},
 	"devDependencies": {
