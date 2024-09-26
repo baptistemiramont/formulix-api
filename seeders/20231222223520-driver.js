@@ -11,6 +11,7 @@ module.exports = {
 			id: driver.id,
 			firstName: driver.firstName,
 			lastName: driver.lastName,
+			avatar: driver.avatar,
 			country: driver.country,
 			worldChampionshipsTitle: driver.worldChampionshipsTitle,
 			podiums: driver.podiums,
@@ -31,7 +32,7 @@ module.exports = {
 	},
 
 	async down(queryInterface, Sequelize) {
-		await queryInterface.bulkDelete("Drivers", null, {});
 		await queryInterface.bulkDelete("Driver_Teams", null, {});
+		await queryInterface.bulkDelete("Drivers", null, {});
 	}
 };

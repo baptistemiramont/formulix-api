@@ -12,7 +12,7 @@ module.exports = (sequelize, DataTypes) => {
 		toJSON() {
 			return {
 				...this.get(),
-				id: undefined,
+				avatar: `${process.env.API_URL}/assets/images/drivers/${this.avatar}`,
 				createdAt: undefined,
 				updatedAt: undefined
 			};
@@ -27,6 +27,12 @@ module.exports = (sequelize, DataTypes) => {
 			},
 		},
 		lastName: {
+			type: DataTypes.STRING,
+			validate: {
+				notEmpty: true,
+			},
+		},
+		avatar: {
 			type: DataTypes.STRING,
 			validate: {
 				notEmpty: true,

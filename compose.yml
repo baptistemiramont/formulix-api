@@ -8,7 +8,7 @@ services:
   api:
     image: node:20
     container_name: api
-    command: npm start
+    command: npm run dev
     ports:
       - ${API_PORT}:${API_PORT}
     environment:
@@ -23,7 +23,6 @@ services:
     working_dir: /app
     volumes:
       - .:/app
-      - /app/node_modules
     depends_on:
       - db
     networks:
