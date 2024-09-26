@@ -59,8 +59,8 @@ const DriverController = {
 			let driver = await Driver.findByPk(req.params.id, {
 				include: {
 					model: Team,
-					attributes: ["name", "favicon"],
-					through: { attributes: [] }
+					attributes: ["id", "name", "favicon"],
+					through: { attributes: ["isActive"] }
 				}
 			});
 
@@ -89,10 +89,17 @@ const DriverController = {
 				worldChampionshipsTitle,
 				podiums,
 				grandPrixParticipation,
-				teams: Teams.map((team) => ({
-					name: team.name,
-					favicon: `${process.env.API_URL}/assets/images/logos/${team.favicon}`
-				}))
+				teams: Teams.map((team) => {
+					const { isActive } = team.Driver_Team;
+
+					return {
+						id: team.id,
+						name: team.name,
+						favicon: `${process.env.API_URL}/assets/images/logos/${team.favicon}`,
+						isCurrentTeam: isActive
+					};
+				}
+				)
 			};
 
 			return res.status(200).json({
