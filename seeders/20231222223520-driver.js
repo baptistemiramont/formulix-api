@@ -32,7 +32,7 @@ module.exports = {
 	},
 
 	async down(queryInterface, Sequelize) {
-		await queryInterface.bulkDelete("Drivers", null, {});
 		await queryInterface.bulkDelete("Driver_Teams", null, {});
+		await queryInterface.bulkDelete("Drivers", null, {});
 	}
 };

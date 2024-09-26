@@ -56,9 +56,10 @@ const DriverController = {
 	},
 	async show(req, res) {
 		try {
-			const driver = await Driver.findByPk(req.params.id, {
+			let driver = await Driver.findByPk(req.params.id, {
 				include: {
 					model: Team,
+					attributes: ["name", "favicon"],
 					through: { attributes: [] }
 				}
 			});
@@ -66,6 +67,33 @@ const DriverController = {
 			if (driver === null) {
 				return res.status(404).json({ message: "No driver found" });
 			}
+
+			const {
+				id,
+				firstName,
+				lastName,
+				avatar,
+				country,
+				worldChampionshipsTitle,
+				podiums,
+				grandPrixParticipation,
+				Teams
+			} = driver.toJSON();
+
+			driver = {
+				id,
+				firstName,
+				lastName,
+				avatar,
+				country,
+				worldChampionshipsTitle,
+				podiums,
+				grandPrixParticipation,
+				teams: Teams.map((team) => ({
+					name: team.name,
+					favicon: `${process.env.API_URL}/assets/images/logos/${team.favicon}`
+				}))
+			};
 
 			return res.status(200).json({
 				message: "ok",
