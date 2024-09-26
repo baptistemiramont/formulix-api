@@ -6,8 +6,8 @@
 		"avatar": "lewham01.avif",
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 7,
-		"podiums": 197,
-		"grandPrixParticipation": 331,
+		"podiums": 201,
+		"grandPrixParticipation": 350,
 		"activeTeam": 1,
 		"teams": [
 			1,
@@ -21,8 +21,8 @@
 		"avatar": "georus01.avif",
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 0,
-		"podiums": 10,
-		"grandPrixParticipation": 103,
+		"podiums": 14,
+		"grandPrixParticipation": 122,
 		"activeTeam": 1,
 		"teams": [
 			1,
@@ -36,11 +36,12 @@
 		"avatar": "maxver01.avif",
 		"country": "Netherlands",
 		"worldChampionshipsTitle": 3,
-		"podiums": 97,
-		"grandPrixParticipation": 184,
+		"podiums": 109,
+		"grandPrixParticipation": 203,
 		"activeTeam": 2,
 		"teams": [
-			2
+			2,
+			6
 		]
 	},
 	{
@@ -50,11 +51,12 @@
 		"avatar": "serper01.avif",
 		"country": "Mexico",
 		"worldChampionshipsTitle": 0,
-		"podiums": 35,
-		"grandPrixParticipation": 257,
+		"podiums": 39,
+		"grandPrixParticipation": 276,
 		"activeTeam": 2,
 		"teams": [
-			2
+			2,
+			7
 		]
 	},
 	{
@@ -64,11 +66,12 @@
 		"avatar": "chalec01.avif",
 		"country": "Monaco",
 		"worldChampionshipsTitle": 0,
-		"podiums": 29,
-		"grandPrixParticipation": 124,
+		"podiums": 39,
+		"grandPrixParticipation": 143,
 		"activeTeam": 3,
 		"teams": [
-			3
+			3,
+			9
 		]
 	},
 	{
@@ -78,11 +81,13 @@
 		"avatar": "carsai01.avif",
 		"country": "Spain",
 		"worldChampionshipsTitle": 0,
-		"podiums": 18,
-		"grandPrixParticipation": 184,
+		"podiums": 23,
+		"grandPrixParticipation": 202,
 		"activeTeam": 3,
 		"teams": [
-			3
+			3,
+			5,
+			6
 		]
 	},
 	{
@@ -92,8 +97,8 @@
 		"avatar": "oscpia01.avif",
 		"country": "Australia",
 		"worldChampionshipsTitle": 0,
-		"podiums": 2,
-		"grandPrixParticipation": 21,
+		"podiums": 9,
+		"grandPrixParticipation": 40,
 		"activeTeam": 4,
 		"teams": [
 			4
@@ -106,8 +111,8 @@
 		"avatar": "lannor01.avif",
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 0,
-		"podiums": 13,
-		"grandPrixParticipation": 103,
+		"podiums": 24,
+		"grandPrixParticipation": 122,
 		"activeTeam": 4,
 		"teams": [
 			4
@@ -121,10 +126,12 @@
 		"country": "France",
 		"worldChampionshipsTitle": 0,
 		"podiums": 4,
-		"grandPrixParticipation": 129,
+		"grandPrixParticipation": 148,
 		"activeTeam": 5,
 		"teams": [
-			5
+			5,
+			2,
+			6
 		]
 	},
 	{
@@ -135,10 +142,11 @@
 		"country": "France",
 		"worldChampionshipsTitle": 0,
 		"podiums": 3,
-		"grandPrixParticipation": 132,
+		"grandPrixParticipation": 151,
 		"activeTeam": 5,
 		"teams": [
-			5
+			5,
+			7
 		]
 	},
 	{
@@ -149,7 +157,7 @@
 		"country": "Japan",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 65,
+		"grandPrixParticipation": 84,
 		"activeTeam": 6,
 		"teams": [
 			6
@@ -163,10 +171,13 @@
 		"country": "Australia",
 		"worldChampionshipsTitle": 0,
 		"podiums": 32,
-		"grandPrixParticipation": 238,
+		"grandPrixParticipation": 257,
 		"activeTeam": 6,
 		"teams": [
-			6
+			6,
+			2,
+			4,
+			5
 		]
 	},
 	{
@@ -177,10 +188,13 @@
 		"country": "Spain",
 		"worldChampionshipsTitle": 2,
 		"podiums": 106,
-		"grandPrixParticipation": 379,
+		"grandPrixParticipation": 398,
 		"activeTeam": 7,
 		"teams": [
-			7
+			7,
+			3,
+			4,
+			5
 		]
 	},
 	{
@@ -191,10 +205,11 @@
 		"country": "Canada",
 		"worldChampionshipsTitle": 0,
 		"podiums": 3,
-		"grandPrixParticipation": 142,
+		"grandPrixParticipation": 161,
 		"activeTeam": 7,
 		"teams": [
-			7
+			7,
+			8
 		]
 	},
 	{
@@ -205,10 +220,11 @@
 		"country": "Thailand",
 		"worldChampionshipsTitle": 0,
 		"podiums": 2,
-		"grandPrixParticipation": 80,
+		"grandPrixParticipation": 99,
 		"activeTeam": 8,
 		"teams": [
-			8
+			8,
+			2
 		]
 	},
 	{
@@ -219,7 +235,7 @@
 		"country": "United States of America",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 21,
+		"grandPrixParticipation": 35,
 		"activeTeam": 8,
 		"teams": [
 			8
@@ -233,10 +249,12 @@
 		"country": "Finland",
 		"worldChampionshipsTitle": 0,
 		"podiums": 67,
-		"grandPrixParticipation": 221,
+		"grandPrixParticipation": 240,
 		"activeTeam": 9,
 		"teams": [
-			9
+			9,
+			1,
+			8
 		]
 	},
 	{
@@ -247,7 +265,7 @@
 		"country": "China",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 43,
+		"grandPrixParticipation": 62,
 		"activeTeam": 9,
 		"teams": [
 			9
@@ -261,7 +279,7 @@
 		"country": "Denmark",
 		"worldChampionshipsTitle": 0,
 		"podiums": 1,
-		"grandPrixParticipation": 1630,
+		"grandPrixParticipation": 181,
 		"activeTeam": 10,
 		"teams": [
 			10
@@ -275,10 +293,11 @@
 		"country": "Germany",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 2050,
+		"grandPrixParticipation": 224,
 		"activeTeam": 10,
 		"teams": [
-			10
+			10,
+			5
 		]
 	},
 	{
