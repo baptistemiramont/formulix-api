@@ -1,5 +1,5 @@
 {
-	"name": "formula-one",
+	"name": "formulix_api",
 	"description": "A Formula 1 API",
 	"private": true,
 	"version": "1.0.0",
@@ -22,10 +22,10 @@
 		"up": "docker compose up --build -d",
 		"down": "docker compose down -v",
 		"dev": "nodemon -L index.js",
-		"migrate": "docker exec api npx sequelize-cli db:migrate",
-		"unmigrate": "docker exec api npx sequelize-cli db:migrate:undo:all",
-		"seed": "docker exec api npx sequelize-cli db:seed:all",
-		"unseed": "docker exec api npx sequelize-cli db:seed:undo:all",
+		"migrate": "docker exec formulix_api npx sequelize-cli db:migrate",
+		"unmigrate": "docker exec formulix_api npx sequelize-cli db:migrate:undo:all",
+		"seed": "docker exec formulix_api npx sequelize-cli db:seed:all",
+		"unseed": "docker exec formulix_api npx sequelize-cli db:seed:undo:all",
 		"lint": "eslint --ext .js ."
 	},
 	"devDependencies": {
