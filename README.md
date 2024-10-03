@@ -1,37 +1,56 @@
-# Formula 1 🏎️
+# Formulix API 🏎️
 
 ## Summary
 
 - [Project Setup](#project-setup)
+- [Troubleshoot](#troubleshoot)
 - Documents
   - [Entity Relationship Diagram](./documents/er.md)
 
 ## Project Setup
 
-1. Duplicate the `.env.example` file and rename the copy to `.env`
+1. Duplicate file and define environnement variables :
 
-2. Set the environment variables in the `.env` file
+   ```sh
+   cp .env.example .env
+   ```
 
-3. To avoid import issues and ensure a smooth development experience, install the dependencies locally by running:
+1. Set the environment variables in the `.env` file
 
-```sh
-npm install
-```
+1. Launch the Docker containers with the following command :
 
-4. Launch the Docker containers with the following command :
+   ```sh
+   npm run start
+   ```
 
-```sh
-docker compose up --build -d
-```
+1. Run database migrations :
 
-5. Run migrations
+   ```sh
+   npm run migrate
+   ```
 
-```sh
-docker exec api npm run migrate
-```
+1. Seed database :
 
-6. Seed database
+   ```sh
+   npm run seed
+   ```
 
-```sh
-docker exec api npm run seed
-```
+## Troubleshoot
+
+- Unseed database
+
+  ```sh
+  npm run unseed
+  ```
+
+- Unmigrate database
+
+  ```sh
+  npm run unmigrate
+  ```
+
+- Down containers and remove volumes (data)
+
+  ```sh
+  npm run down
+  ```
