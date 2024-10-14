@@ -20,6 +20,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       DB_HOST: ${DB_HOST}
       DB_DIALECT: ${DB_DIALECT}
+      API_KEY: ${API_KEY}
     working_dir: /app
     volumes:
       - .:/app
