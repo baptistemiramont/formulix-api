@@ -2,7 +2,7 @@
 	{
 		"name": "Mercedes",
 		"slug": "mercedes",
-		"fullName": "Mercedes-AMG PETRONAS F1 Team",
+		"fullName": "Mercedes-AMG Petronas F1 Team",
 		"color": "6CD3BF",
 		"worldChampionships": 8,
 		"firstTeamEntry": 1970,
@@ -29,7 +29,7 @@
 	{
 		"name": "McLaren",
 		"slug": "mclaren",
-		"fullName": "McLaren Formula 1 Team",
+		"fullName": "McLaren F1 Team",
 		"color": "F58020",
 		"worldChampionships": 8,
 		"firstTeamEntry": 1966,
@@ -45,31 +45,13 @@
 		"favicon": "alpine-favicon.png"
 	},
 	{
-		"name": "Renault",
-		"slug": "renault",
-		"fullName": "Alpine Renault F1 Team",
-		"color": "FFF500",
-		"worldChampionships": 2,
-		"firstTeamEntry": 1977,
-		"favicon": ""
-	},
-	{
-		"name": "Alpha Tauri",
-		"slug": "alpha-tauri",
-		"fullName": "Scuderia Alpha Tauri",
-		"color": "5E8FAA",
+		"name": "RB",
+		"slug": "rb",
+		"fullName": "Visa Cash App RB Formula One Team",
+		"color": "1434CB",
 		"worldChampionships": 0,
-		"firstTeamEntry": 1985,
-		"favicon": "alpha-tauri-favicon.png"
-	},
-	{
-		"name": "Toro Rosso",
-		"slug": "toro-rosso",
-		"fullName": "Scuderia Toro Rosso",
-		"color": "2B4562",
-		"worldChampionships": 0,
-		"firstTeamEntry": 2006,
-		"favicon": ""
+		"firstTeamEntry": 2024,
+		"favicon": "rb-favicon.png"
 	},
 	{
 		"name": "Aston Martin",
@@ -79,15 +61,6 @@
 		"worldChampionships": 0,
 		"firstTeamEntry": 2021,
 		"favicon": "aston-martin-favicon.png"
-	},
-	{
-		"name": "Racing Point",
-		"slug": "racing-point",
-		"fullName": "BWT Racing Point F1 Team",
-		"color": "F596C8",
-		"worldChampionships": 0,
-		"firstTeamEntry": 2018,
-		"favicon": "racing-point-favicon.png"
 	},
 	{
 		"name": "Williams",
@@ -115,5 +88,41 @@
 		"worldChampionships": 0,
 		"firstTeamEntry": 2016,
 		"favicon": "haas-favicon.png"
+	},
+	{
+		"name": "Renault",
+		"slug": "renault",
+		"fullName": "Renault F1 Team",
+		"color": "FFF500",
+		"worldChampionships": 2,
+		"firstTeamEntry": 1977,
+		"favicon": "renault-favicon.png"
+	},
+	{
+		"name": "Alpha Tauri",
+		"slug": "alpha-tauri",
+		"fullName": "Scuderia Alpha Tauri",
+		"color": "5E8FAA",
+		"worldChampionships": 0,
+		"firstTeamEntry": 2020,
+		"favicon": "alpha-tauri-favicon.png"
+	},
+	{
+		"name": "Toro Rosso",
+		"slug": "toro-rosso",
+		"fullName": "Scuderia Toro Rosso",
+		"color": "2B4562",
+		"worldChampionships": 0,
+		"firstTeamEntry": 2006,
+		"favicon": "toro-rosso-favicon.png"
+	},
+	{
+		"name": "Racing Point",
+		"slug": "racing-point",
+		"fullName": "BWT Racing Point F1 Team",
+		"color": "F596C8",
+		"worldChampionships": 0,
+		"firstTeamEntry": 2018,
+		"favicon": "racing-point-favicon.png"
 	}
 ]

@@ -150,8 +150,9 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 84,
-		"activeTeam": "alpha-tauri",
+		"activeTeam": "rb",
 		"teams": [
+			"rb",
 			"alpha-tauri"
 		]
 	},
@@ -163,8 +164,9 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 32,
 		"grandPrixParticipation": 257,
-		"activeTeam": "alpha-tauri",
+		"activeTeam": "rb",
 		"teams": [
+			"rb",
 			"alpha-tauri",
 			"mclaren",
 			"renault",
