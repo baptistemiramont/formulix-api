@@ -164,7 +164,7 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 32,
 		"grandPrixParticipation": 257,
-		"activeTeam": "rb",
+		"activeTeam": "none",
 		"teams": [
 			"rb",
 			"alpha-tauri",
@@ -227,7 +227,7 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 35,
-		"activeTeam": "williams",
+		"activeTeam": "none",
 		"teams": [
 			"williams"
 		]
@@ -336,7 +336,7 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 11,
-		"activeTeam": "alpha-tauri",
+		"activeTeam": "none",
 		"teams": [
 			"alpha-tauri"
 		]

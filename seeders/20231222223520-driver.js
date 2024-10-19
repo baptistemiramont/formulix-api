@@ -39,6 +39,8 @@ module.exports = {
 
 		for (const driver of driversWithIds) {
 			for (const teamSlug of driver.teams) {
+				if (teamSlug === "none") continue;
+
 				const { id: teamId } = teams.find((team) => team.slug === teamSlug);
 
 				await queryInterface.bulkInsert("Driver_Teams", [{
