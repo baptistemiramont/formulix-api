@@ -7,8 +7,7 @@ const DriverController = {
 				include: {
 					model: Team,
 					through: {
-						where: { isActive: true },
-						attributes: []
+						attributes: ["isActive"]
 					},
 					attributes: ["name"]
 				}
@@ -31,7 +30,14 @@ const DriverController = {
 					Teams
 				} = driver.toJSON();
 
-				const { name: team } = Teams[0].toJSON();
+				const activeTeam = Teams.find((team) => {
+					const { Driver_Team } = team.toJSON();
+					const { isActive } = Driver_Team.toJSON();
+
+					return isActive;
+				});
+
+				const team = activeTeam ? activeTeam.name : "No team";
 
 				return {
 					id,
