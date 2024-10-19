@@ -1,7 +1,7 @@
 const { sequelize, Driver, Team } = require("../models/index.js");
 
 const DriverController = {
-	async drivers(req, res) {
+	async getDrivers(req, res) {
 		try {
 			const drivers = await Driver.findAll({
 				include: {
@@ -54,7 +54,7 @@ const DriverController = {
 			return res.status(500).json({ message: error });
 		}
 	},
-	async driver(req, res) {
+	async getDriver(req, res) {
 		try {
 			let driver = await Driver.findByPk(req.params.id, {
 				include: {
@@ -110,7 +110,7 @@ const DriverController = {
 			return res.status(500).json({ message: error });
 		}
 	},
-	async store(req, res) {
+	async createDriver(req, res) {
 		try {
 			const transaction = await sequelize.transaction();
 
@@ -143,7 +143,7 @@ const DriverController = {
 			return res.status(500).json({ message: error });
 		}
 	},
-	async update(req, res) {
+	async updateDriver(req, res) {
 		try {
 			const transaction = await sequelize.transaction();
 
@@ -181,7 +181,7 @@ const DriverController = {
 			return res.status(500).json({ message: error });
 		}
 	},
-	async delete(req, res) {
+	async deleteDriver(req, res) {
 		try {
 			await Driver.destroy({ where: { id: req.params.id } });
 

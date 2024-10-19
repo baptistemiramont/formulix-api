@@ -1,7 +1,7 @@
 const { Driver, Team } = require("../models/index.js");
 
 const TeamController = {
-	async index(req, res) {
+	async getTeams(req, res) {
 		try {
 			const teams = await Team.findAll();
 
@@ -17,21 +17,54 @@ const TeamController = {
 			return res.status(500).json({ message: error });
 		}
 	},
-	async show(req, res) {
+	async getTeam(req, res) {
 		try {
-			const team = await Team.findByPk(req.params.id, {
+			let team = await Team.findByPk(req.params.id, {
 				include: {
 					model: Driver,
-					through: {
-						where: { isActive: true },
-						attributes: []
-					}
+					attributes: ["id", "firstName", "lastName", "avatar"],
+					through: { attributes: ["isActive"] }
 				}
 			});
 
 			if (team === null) {
 				return res.status(404).json({ message: "No team found" });
 			}
+
+			const {
+				id,
+				name,
+				fullName,
+				slug,
+				worldChampionships,
+				firstTeamEntry,
+				favicon,
+				color,
+				Drivers
+			} = team.toJSON();
+
+			team = {
+				id,
+				name,
+				fullName,
+				slug,
+				worldChampionships,
+				firstTeamEntry,
+				favicon,
+				color,
+				drivers: Drivers.map((driver) => {
+					const { isActive } = driver.Driver_Team;
+
+					return {
+						id: driver.id,
+						firstName: driver.firstName,
+						lastName: driver.lastName,
+						avatar: `${process.env.API_URL}/assets/images/drivers/${driver.avatar}`,
+						isActive
+					};
+				}
+				)
+			};
 
 			return res.status(200).json({
 				message: "ok",
@@ -41,7 +74,7 @@ const TeamController = {
 			return res.status(500).json({ message: error });
 		}
 	},
-	async store(req, res) {
+	async createTeam(req, res) {
 		try {
 			const team = await Team.create(req.body);
 
@@ -53,7 +86,7 @@ const TeamController = {
 			return res.status(500).json({ message: error });
 		}
 	},
-	async update(req, res) {
+	async updateTeam(req, res) {
 		try {
 			await Team.update(req.body, { where: { id: req.params.id } });
 
@@ -62,7 +95,7 @@ const TeamController = {
 			return res.status(500).json({ message: error });
 		}
 	},
-	async delete(req, res) {
+	async deleteTeam(req, res) {
 		try {
 			await Team.destroy({ where: { id: req.params.id } });
 
