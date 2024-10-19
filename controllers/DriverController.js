@@ -1,7 +1,7 @@
 const { sequelize, Driver, Team } = require("../models/index.js");
 
 const DriverController = {
-	async index(req, res) {
+	async drivers(req, res) {
 		try {
 			const drivers = await Driver.findAll({
 				include: {
@@ -54,7 +54,7 @@ const DriverController = {
 			return res.status(500).json({ message: error });
 		}
 	},
-	async show(req, res) {
+	async driver(req, res) {
 		try {
 			let driver = await Driver.findByPk(req.params.id, {
 				include: {
@@ -95,7 +95,7 @@ const DriverController = {
 					return {
 						id: team.id,
 						name: team.name,
-						favicon: `${process.env.API_URL}/assets/images/drivers/${team.favicon}`,
+						favicon: `${process.env.API_URL}/assets/images/teams/${team.favicon}`,
 						isCurrentTeam: isActive
 					};
 				}
