@@ -1,6 +1,5 @@
 [
 	{
-		"id": 1,
 		"firstName": "Lewis",
 		"lastName": "Hamilton",
 		"avatar": "lewham01.avif",
@@ -8,14 +7,13 @@
 		"worldChampionshipsTitle": 7,
 		"podiums": 201,
 		"grandPrixParticipation": 350,
-		"activeTeam": 1,
+		"activeTeam": "mercedes",
 		"teams": [
-			1,
-			4
+			"mercedes",
+			"mclaren"
 		]
 	},
 	{
-		"id": 2,
 		"firstName": "George",
 		"lastName": "Russell",
 		"avatar": "georus01.avif",
@@ -23,14 +21,13 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 14,
 		"grandPrixParticipation": 122,
-		"activeTeam": 1,
+		"activeTeam": "mercedes",
 		"teams": [
-			1,
-			8
+			"mercedes",
+			"williams"
 		]
 	},
 	{
-		"id": 3,
 		"firstName": "Max",
 		"lastName": "Verstappen",
 		"avatar": "maxver01.avif",
@@ -38,14 +35,13 @@
 		"worldChampionshipsTitle": 3,
 		"podiums": 109,
 		"grandPrixParticipation": 203,
-		"activeTeam": 2,
+		"activeTeam": "red-bull",
 		"teams": [
-			2,
-			6
+			"red-bull",
+			"toro-rosso"
 		]
 	},
 	{
-		"id": 4,
 		"firstName": "Sergio",
 		"lastName": "Perez",
 		"avatar": "serper01.avif",
@@ -53,14 +49,13 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 39,
 		"grandPrixParticipation": 276,
-		"activeTeam": 2,
+		"activeTeam": "red-bull",
 		"teams": [
-			2,
-			7
+			"red-bull",
+			"racing-point"
 		]
 	},
 	{
-		"id": 5,
 		"firstName": "Charles",
 		"lastName": "Leclerc",
 		"avatar": "chalec01.avif",
@@ -68,14 +63,13 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 39,
 		"grandPrixParticipation": 143,
-		"activeTeam": 3,
+		"activeTeam": "ferrari",
 		"teams": [
-			3,
-			9
+			"ferrari",
+			"alfa-romeo"
 		]
 	},
 	{
-		"id": 6,
 		"firstName": "Carlos",
 		"lastName": "Sainz",
 		"avatar": "carsai01.avif",
@@ -83,15 +77,15 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 23,
 		"grandPrixParticipation": 202,
-		"activeTeam": 3,
+		"activeTeam": "ferrari",
 		"teams": [
-			3,
-			5,
-			6
+			"ferrari",
+			"mclaren",
+			"renault",
+			"toro-rosso"
 		]
 	},
 	{
-		"id": 7,
 		"firstName": "Oscar",
 		"lastName": "Piastri",
 		"avatar": "oscpia01.avif",
@@ -99,13 +93,12 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 9,
 		"grandPrixParticipation": 40,
-		"activeTeam": 4,
+		"activeTeam": "mclaren",
 		"teams": [
-			4
+			"mclaren"
 		]
 	},
 	{
-		"id": 8,
 		"firstName": "Lando",
 		"lastName": "Norris",
 		"avatar": "lannor01.avif",
@@ -113,13 +106,12 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 24,
 		"grandPrixParticipation": 122,
-		"activeTeam": 4,
+		"activeTeam": "mclaren",
 		"teams": [
-			4
+			"mclaren"
 		]
 	},
 	{
-		"id": 9,
 		"firstName": "Pierre",
 		"lastName": "Gasly",
 		"avatar": "piegas01.avif",
@@ -127,15 +119,15 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 4,
 		"grandPrixParticipation": 148,
-		"activeTeam": 5,
+		"activeTeam": "alpine",
 		"teams": [
-			5,
-			2,
-			6
+			"alpine",
+			"red-bull",
+			"alpha-tauri",
+			"toro-rosso"
 		]
 	},
 	{
-		"id": 10,
 		"firstName": "Esteban",
 		"lastName": "Ocon",
 		"avatar": "estoco01.avif",
@@ -143,14 +135,14 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 3,
 		"grandPrixParticipation": 151,
-		"activeTeam": 5,
+		"activeTeam": "alpine",
 		"teams": [
-			5,
-			7
+			"alpine",
+			"renault",
+			"racing-point"
 		]
 	},
 	{
-		"id": 11,
 		"firstName": "Yuki",
 		"lastName": "Tsunoda",
 		"avatar": "yuktsu01.avif",
@@ -158,13 +150,13 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 84,
-		"activeTeam": 6,
+		"activeTeam": "rb",
 		"teams": [
-			6
+			"rb",
+			"alpha-tauri"
 		]
 	},
 	{
-		"id": 12,
 		"firstName": "Daniel",
 		"lastName": "Ricciardo",
 		"avatar": "danric01.avif",
@@ -172,16 +164,16 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 32,
 		"grandPrixParticipation": 257,
-		"activeTeam": 6,
+		"activeTeam": "rb",
 		"teams": [
-			6,
-			2,
-			4,
-			5
+			"rb",
+			"alpha-tauri",
+			"mclaren",
+			"renault",
+			"red-bull"
 		]
 	},
 	{
-		"id": 13,
 		"firstName": "Fernando",
 		"lastName": "Alonso",
 		"avatar": "feralo01.avif",
@@ -189,16 +181,16 @@
 		"worldChampionshipsTitle": 2,
 		"podiums": 106,
 		"grandPrixParticipation": 398,
-		"activeTeam": 7,
+		"activeTeam": "aston-martin",
 		"teams": [
-			7,
-			3,
-			4,
-			5
+			"aston-martin",
+			"alpine",
+			"mclaren",
+			"ferrari",
+			"renault"
 		]
 	},
 	{
-		"id": 14,
 		"firstName": "Lance",
 		"lastName": "Stroll",
 		"avatar": "lanstr01.avif",
@@ -206,14 +198,14 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 3,
 		"grandPrixParticipation": 161,
-		"activeTeam": 7,
+		"activeTeam": "aston-martin",
 		"teams": [
-			7,
-			8
+			"aston-martin",
+			"racing-point",
+			"williams"
 		]
 	},
 	{
-		"id": 15,
 		"firstName": "Alexander",
 		"lastName": "Albon",
 		"avatar": "alealb01.avif",
@@ -221,14 +213,13 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 2,
 		"grandPrixParticipation": 99,
-		"activeTeam": 8,
+		"activeTeam": "williams",
 		"teams": [
-			8,
-			2
+			"williams",
+			"red-bull"
 		]
 	},
 	{
-		"id": 16,
 		"firstName": "Logan",
 		"lastName": "Sargeant",
 		"avatar": "logsar01.avif",
@@ -236,13 +227,12 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 35,
-		"activeTeam": 8,
+		"activeTeam": "williams",
 		"teams": [
-			8
+			"williams"
 		]
 	},
 	{
-		"id": 17,
 		"firstName": "Valtteri",
 		"lastName": "Bottas",
 		"avatar": "valbot01.avif",
@@ -250,15 +240,14 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 67,
 		"grandPrixParticipation": 240,
-		"activeTeam": 9,
+		"activeTeam": "kick-sauber",
 		"teams": [
-			9,
-			1,
-			8
+			"kick-sauber",
+			"mercedes",
+			"williams"
 		]
 	},
 	{
-		"id": 18,
 		"firstName": "Zhou",
 		"lastName": "Guanyu",
 		"avatar": "guazho01.avif",
@@ -266,13 +255,12 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 62,
-		"activeTeam": 9,
+		"activeTeam": "kick-sauber",
 		"teams": [
-			9
+			"kick-sauber"
 		]
 	},
 	{
-		"id": 19,
 		"firstName": "Kevin",
 		"lastName": "Magnussen",
 		"avatar": "kevmag01.avif",
@@ -280,13 +268,12 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 1,
 		"grandPrixParticipation": 181,
-		"activeTeam": 10,
+		"activeTeam": "haas",
 		"teams": [
-			10
+			"haas"
 		]
 	},
 	{
-		"id": 20,
 		"firstName": "Nico",
 		"lastName": "Hulkenberg",
 		"avatar": "nichul01.avif",
@@ -294,14 +281,13 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 224,
-		"activeTeam": 10,
+		"activeTeam": "haas",
 		"teams": [
-			10,
-			5
+			"haas",
+			"renault"
 		]
 	},
 	{
-		"id": 21,
 		"firstName": "Oliver",
 		"lastName": "Bearman",
 		"avatar": "olibea01.avif",
@@ -309,13 +295,13 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 2,
-		"activeTeam": 10,
+		"activeTeam": "haas",
 		"teams": [
-			10
+			"haas",
+			"ferrari"
 		]
 	},
 	{
-		"id": 22,
 		"firstName": "Franco",
 		"lastName": "Colapinto",
 		"avatar": "fracol01.avif",
@@ -323,9 +309,36 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 3,
-		"activeTeam": 8,
+		"activeTeam": "williams",
 		"teams": [
-			8
+			"williams"
+		]
+	},
+	{
+		"firstName": "Liam",
+		"lastName": "Lawson",
+		"avatar": "lialaw01.avif",
+		"country": "New Zealand",
+		"worldChampionshipsTitle": 0,
+		"podiums": 0,
+		"grandPrixParticipation": 5,
+		"activeTeam": "rb",
+		"teams": [
+			"rb",
+			"alpha-tauri"
+		]
+	},
+	{
+		"firstName": "Nyck",
+		"lastName": "De Vries",
+		"avatar": "nycdev01.png",
+		"country": "Netherlands",
+		"worldChampionshipsTitle": 0,
+		"podiums": 0,
+		"grandPrixParticipation": 11,
+		"activeTeam": "alpha-tauri",
+		"teams": [
+			"alpha-tauri"
 		]
 	}
 ]

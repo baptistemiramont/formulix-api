@@ -1,16 +1,14 @@
 [
 	{
-		"id": 1,
 		"name": "Mercedes",
 		"slug": "mercedes",
-		"fullName": "Mercedes-AMG PETRONAS F1 Team",
+		"fullName": "Mercedes-AMG Petronas F1 Team",
 		"color": "6CD3BF",
 		"worldChampionships": 8,
 		"firstTeamEntry": 1970,
 		"favicon": "mercedes-favicon.png"
 	},
 	{
-		"id": 2,
 		"name": "Red Bull",
 		"slug": "red-bull",
 		"fullName": "Oracle Red Bull Racing",
@@ -20,7 +18,6 @@
 		"favicon": "red-bull-favicon.png"
 	},
 	{
-		"id": 3,
 		"name": "Ferrari",
 		"slug": "ferrari",
 		"fullName": "Scuderia Ferrari",
@@ -30,17 +27,15 @@
 		"favicon": "ferrari-favicon.png"
 	},
 	{
-		"id": 4,
 		"name": "McLaren",
 		"slug": "mclaren",
-		"fullName": "McLaren Formula 1 Team",
+		"fullName": "McLaren F1 Team",
 		"color": "F58020",
 		"worldChampionships": 8,
 		"firstTeamEntry": 1966,
 		"favicon": "mclaren-favicon.png"
 	},
 	{
-		"id": 5,
 		"name": "Alpine",
 		"slug": "alpine",
 		"fullName": "BWT Alpine F1 Team",
@@ -50,17 +45,15 @@
 		"favicon": "alpine-favicon.png"
 	},
 	{
-		"id": 6,
-		"name": "Alpha Tauri",
-		"slug": "alpha-tauri",
-		"fullName": "Scuderia Alpha Tauri",
-		"color": "5E8FAA",
+		"name": "RB",
+		"slug": "rb",
+		"fullName": "Visa Cash App RB Formula One Team",
+		"color": "1434CB",
 		"worldChampionships": 0,
-		"firstTeamEntry": 1985,
-		"favicon": "alpha-tauri-favicon.png"
+		"firstTeamEntry": 2024,
+		"favicon": "rb-favicon.png"
 	},
 	{
-		"id": 7,
 		"name": "Aston Martin",
 		"slug": "aston-martin",
 		"fullName": "Aston Martin Aramco Cognizant F1 Team",
@@ -70,7 +63,6 @@
 		"favicon": "aston-martin-favicon.png"
 	},
 	{
-		"id": 8,
 		"name": "Williams",
 		"slug": "williams",
 		"fullName": "Williams Racing",
@@ -80,7 +72,15 @@
 		"favicon": "williams-favicon.png"
 	},
 	{
-		"id": 9,
+		"name": "Kick Sauber",
+		"slug": "kick-sauber",
+		"fullName": "Stake F1 Team Kick Sauber",
+		"color": "0000FF",
+		"worldChampionships": 0,
+		"firstTeamEntry": 2024,
+		"favicon": "kick-sauber-favicon.png"
+	},
+	{
 		"name": "Alfa Romeo",
 		"slug": "alfa-romeo",
 		"fullName": "Alfa Romeo F1 Team Stake",
@@ -90,7 +90,6 @@
 		"favicon": "alfa-romeo-favicon.png"
 	},
 	{
-		"id": 10,
 		"name": "Haas",
 		"slug": "haas",
 		"fullName": "MoneyGram Haas F1 Team",
@@ -98,5 +97,41 @@
 		"worldChampionships": 0,
 		"firstTeamEntry": 2016,
 		"favicon": "haas-favicon.png"
+	},
+	{
+		"name": "Renault",
+		"slug": "renault",
+		"fullName": "Renault F1 Team",
+		"color": "FFF500",
+		"worldChampionships": 2,
+		"firstTeamEntry": 1977,
+		"favicon": "renault-favicon.png"
+	},
+	{
+		"name": "Alpha Tauri",
+		"slug": "alpha-tauri",
+		"fullName": "Scuderia Alpha Tauri",
+		"color": "5E8FAA",
+		"worldChampionships": 0,
+		"firstTeamEntry": 2020,
+		"favicon": "alpha-tauri-favicon.png"
+	},
+	{
+		"name": "Toro Rosso",
+		"slug": "toro-rosso",
+		"fullName": "Scuderia Toro Rosso",
+		"color": "2B4562",
+		"worldChampionships": 0,
+		"firstTeamEntry": 2006,
+		"favicon": "toro-rosso-favicon.png"
+	},
+	{
+		"name": "Racing Point",
+		"slug": "racing-point",
+		"fullName": "BWT Racing Point F1 Team",
+		"color": "F596C8",
+		"worldChampionships": 0,
+		"firstTeamEntry": 2018,
+		"favicon": "racing-point-favicon.png"
 	}
 ]
