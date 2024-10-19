@@ -309,6 +309,33 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 3,
+		"activeTeam": "williams",
+		"teams": [
+			"williams"
+		]
+	},
+	{
+		"firstName": "Liam",
+		"lastName": "Lawson",
+		"avatar": "lialaw01.avif",
+		"country": "New Zealand",
+		"worldChampionshipsTitle": 0,
+		"podiums": 0,
+		"grandPrixParticipation": 5,
+		"activeTeam": "rb",
+		"teams": [
+			"rb",
+			"alpha-tauri"
+		]
+	},
+	{
+		"firstName": "Nyck",
+		"lastName": "De Vries",
+		"avatar": "nycdev01.png",
+		"country": "Netherlands",
+		"worldChampionshipsTitle": 0,
+		"podiums": 0,
+		"grandPrixParticipation": 11,
 		"activeTeam": "alpha-tauri",
 		"teams": [
 			"alpha-tauri"
