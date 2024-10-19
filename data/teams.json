@@ -72,6 +72,15 @@
 		"favicon": "williams-favicon.png"
 	},
 	{
+		"name": "Kick Sauber",
+		"slug": "kick-sauber",
+		"fullName": "Stake F1 Team Kick Sauber",
+		"color": "0000FF",
+		"worldChampionships": 0,
+		"firstTeamEntry": 2024,
+		"favicon": "kick-sauber-favicon.png"
+	},
+	{
 		"name": "Alfa Romeo",
 		"slug": "alfa-romeo",
 		"fullName": "Alfa Romeo F1 Team Stake",
