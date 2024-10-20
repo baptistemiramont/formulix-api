@@ -73,21 +73,12 @@
 	},
 	{
 		"name": "Kick Sauber",
-		"slug": "kick-sauber",
+		"slug": "sauber",
 		"fullName": "Stake F1 Team Kick Sauber",
 		"color": "0000FF",
 		"worldChampionships": 0,
-		"firstTeamEntry": 2024,
-		"favicon": "kick-sauber-favicon.png"
-	},
-	{
-		"name": "Alfa Romeo",
-		"slug": "alfa-romeo",
-		"fullName": "Alfa Romeo F1 Team Stake",
-		"color": "C92D4B",
-		"worldChampionships": 0,
 		"firstTeamEntry": 1993,
-		"favicon": "alfa-romeo-favicon.png"
+		"favicon": "kick-sauber-favicon.png"
 	},
 	{
 		"name": "Haas",
@@ -133,5 +124,50 @@
 		"worldChampionships": 0,
 		"firstTeamEntry": 2018,
 		"favicon": "racing-point-favicon.png"
+	},
+	{
+		"name": "Force India",
+		"slug": "force-india",
+		"fullName": "Sahara Force India F1 Team",
+		"color": "FF80C7",
+		"worldChampionships": 0,
+		"firstTeamEntry": 2008,
+		"favicon": "force-india-favicon.png"
+	},
+	{
+		"name": "Manor",
+		"slug": "manor",
+		"fullName": "Manor Racing MRT",
+		"color": "00D2BE",
+		"worldChampionships": 0,
+		"firstTeamEntry": 2016,
+		"favicon": "manor-favicon.png"
+	},
+	{
+		"name": "HRT",
+		"slug": "hrt",
+		"fullName": "Hispania Racing F1 Team",
+		"color": "E60000",
+		"worldChampionships": 0,
+		"firstTeamEntry": 2010,
+		"favicon": "hrt-favicon.png"
+	},
+	{
+		"name": "Minardi",
+		"slug": "minardi",
+		"fullName": "Minardi F1 Team",
+		"color": "FF0000",
+		"worldChampionships": 0,
+		"firstTeamEntry": 1985,
+		"favicon": "minardi-favicon.png"
+	},
+	{
+		"name": "Lotus",
+		"slug": "lotus",
+		"fullName": "Lotus F1 Team",
+		"color": "BC9E5D",
+		"worldChampionships": 0,
+		"firstTeamEntry": 2012,
+		"favicon": "lotus-favicon.png"
 	}
 ]

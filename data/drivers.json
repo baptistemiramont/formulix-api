@@ -52,7 +52,10 @@
 		"activeTeam": "red-bull",
 		"teams": [
 			"red-bull",
-			"racing-point"
+			"racing-point",
+			"force-india",
+			"mclaren",
+			"sauber"
 		]
 	},
 	{
@@ -66,7 +69,7 @@
 		"activeTeam": "ferrari",
 		"teams": [
 			"ferrari",
-			"alfa-romeo"
+			"sauber"
 		]
 	},
 	{
@@ -122,8 +125,8 @@
 		"activeTeam": "alpine",
 		"teams": [
 			"alpine",
-			"red-bull",
 			"alpha-tauri",
+			"red-bull",
 			"toro-rosso"
 		]
 	},
@@ -139,7 +142,9 @@
 		"teams": [
 			"alpine",
 			"renault",
-			"racing-point"
+			"racing-point",
+			"force-india",
+			"manor"
 		]
 	},
 	{
@@ -170,7 +175,9 @@
 			"alpha-tauri",
 			"mclaren",
 			"renault",
-			"red-bull"
+			"red-bull",
+			"toro-rosso",
+			"hrt"
 		]
 	},
 	{
@@ -185,9 +192,10 @@
 		"teams": [
 			"aston-martin",
 			"alpine",
-			"mclaren",
 			"ferrari",
-			"renault"
+			"mclaren",
+			"renault",
+			"minardi"
 		]
 	},
 	{
@@ -216,7 +224,8 @@
 		"activeTeam": "williams",
 		"teams": [
 			"williams",
-			"red-bull"
+			"red-bull",
+			"toro-rosso"
 		]
 	},
 	{
@@ -240,9 +249,9 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 67,
 		"grandPrixParticipation": 240,
-		"activeTeam": "kick-sauber",
+		"activeTeam": "sauber",
 		"teams": [
-			"kick-sauber",
+			"sauber",
 			"mercedes",
 			"williams"
 		]
@@ -255,9 +264,9 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 62,
-		"activeTeam": "kick-sauber",
+		"activeTeam": "sauber",
 		"teams": [
-			"kick-sauber"
+			"sauber"
 		]
 	},
 	{
@@ -270,7 +279,9 @@
 		"grandPrixParticipation": 181,
 		"activeTeam": "haas",
 		"teams": [
-			"haas"
+			"haas",
+			"renault",
+			"mclaren"
 		]
 	},
 	{
@@ -284,7 +295,11 @@
 		"activeTeam": "haas",
 		"teams": [
 			"haas",
-			"renault"
+			"racing-point",
+			"renault",
+			"sauber",
+			"force-india",
+			"williams"
 		]
 	},
 	{
@@ -295,7 +310,7 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 2,
-		"activeTeam": "haas",
+		"activeTeam": "none",
 		"teams": [
 			"haas",
 			"ferrari"
@@ -338,7 +353,123 @@
 		"grandPrixParticipation": 11,
 		"activeTeam": "none",
 		"teams": [
-			"alpha-tauri"
+			"alpha-tauri",
+			"williams"
+		]
+	},
+	{
+		"firstName": "Sebastian",
+		"lastName": "Vettel",
+		"avatar": "sebvet01.png",
+		"country": "Germany",
+		"worldChampionshipsTitle": 4,
+		"podiums": 122,
+		"grandPrixParticipation": 300,
+		"activeTeam": "none",
+		"teams": [
+			"aston-martin",
+			"ferrari",
+			"red-bull",
+			"toro-rosso",
+			"sauber"
+		]
+	},
+	{
+		"firstName": "Mick",
+		"lastName": "Schumacher",
+		"avatar": "micsch01.png",
+		"country": "Germany",
+		"worldChampionshipsTitle": 0,
+		"podiums": 0,
+		"grandPrixParticipation": 34,
+		"activeTeam": "none",
+		"teams": [
+			"haas"
+		]
+	},
+	{
+		"firstName": "Nicolas",
+		"lastName": "Latifi",
+		"avatar": "niclat01.png",
+		"country": "Canada",
+		"worldChampionshipsTitle": 0,
+		"podiums": 0,
+		"grandPrixParticipation": 61,
+		"activeTeam": "none",
+		"teams": [
+			"williams"
+		]
+	},
+	{
+		"firstName": "Nikita",
+		"lastName": "Mazepin",
+		"avatar": "nikmaz01.png",
+		"country": "Russia",
+		"worldChampionshipsTitle": 0,
+		"podiums": 0,
+		"grandPrixParticipation": 21,
+		"activeTeam": "none",
+		"teams": [
+			"haas"
+		]
+	},
+	{
+		"firstName": "Antonio",
+		"lastName": "Giovinazzi",
+		"avatar": "antgio01.png",
+		"country": "Italy",
+		"worldChampionshipsTitle": 0,
+		"podiums": 0,
+		"grandPrixParticipation": 62,
+		"activeTeam": "none",
+		"teams": [
+			"sauber"
+		]
+	},
+	{
+		"firstName": "Robert",
+		"lastName": "Kubica",
+		"avatar": "robkub01.png",
+		"country": "Poland",
+		"worldChampionshipsTitle": 0,
+		"podiums": 12,
+		"grandPrixParticipation": 99,
+		"activeTeam": "none",
+		"teams": [
+			"williams",
+			"renault",
+			"sauber"
+		]
+	},
+	{
+		"firstName": "Kimi",
+		"lastName": "Raikkonen",
+		"avatar": "kimrai01.png",
+		"country": "Finland",
+		"worldChampionshipsTitle": 1,
+		"podiums": 103,
+		"grandPrixParticipation": 353,
+		"activeTeam": "none",
+		"teams": [
+			"lotus",
+			"ferrari",
+			"mclaren",
+			"sauber"
+		]
+	},
+	{
+		"firstName": "Daniil",
+		"lastName": "Kvyat",
+		"avatar": "dankvy01.png",
+		"country": "Russia",
+		"worldChampionshipsTitle": 0,
+		"podiums": 3,
+		"grandPrixParticipation": 112,
+		"activeTeam": "none",
+		"teams": [
+			"alpha-tauri",
+			"red-bull",
+			"toro-rosso"
 		]
 	}
 ]
