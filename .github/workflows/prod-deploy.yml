@@ -20,6 +20,7 @@ jobs:
       - name: Deploy
         run: |
           ssh -o StrictHostKeyChecking=no baptiste@${{ secrets.SERVER_IP }} << 'EOF'
+            ssh-keyscan github.com >> ~/.ssh/known_hosts
             eval $(ssh-agent -s)
             ssh-add <(echo "${{ secrets.SERVER_SSH_KEY }}")
             mkdir -p /home/baptiste/formulix-api
@@ -28,7 +29,6 @@ jobs:
               git init
               git remote add origin git@github.com:baptistemiramont/formulix-api.git
             fi
-            ssh-keyscan github.com >> ~/.ssh/known_hosts
             git pull origin main
             echo "${{ secrets.ENV_VARS }}" > .env
             npm run start
