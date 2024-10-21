@@ -37,7 +37,7 @@ jobs:
               git remote add origin git@github.com:baptistemiramont/formulix-api.git
             fi
             git pull origin main
-            echo "${{ secrets.ENV_VARS }}" > .env
+            echo "${{ vars.ENV_VARS }}" > .env
             npm run start
             npm run migrate
             npm run seed
