@@ -19,7 +19,7 @@ jobs:
 
       - name: Deploy
         run: |
-          ssh -o StrictHostKeyChecking=no root@${{ secrets.SERVER_IP }} << 'EOF'
+          ssh -o StrictHostKeyChecking=no baptiste@${{ secrets.SERVER_IP }} << 'EOF'
             cd /home/baptiste/formulix
             git pull origin main
             echo "${{ secrets.ENV_VARS }}" > .env
