@@ -20,8 +20,11 @@ jobs:
       - name: Deploy
         run: |
           ssh -o StrictHostKeyChecking=no baptiste@${{ secrets.SERVER_IP }} << 'EOF'
-			pwd
             cd /formulix
+			if [ ! -d ".git" ]; then
+              git init
+              git remote add origin git@github.com:baptistemiramont/formulix-api.git
+            fi
             git pull origin main
             echo "${{ secrets.ENV_VARS }}" > .env
             npm run start
