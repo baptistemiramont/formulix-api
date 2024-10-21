@@ -20,7 +20,7 @@ jobs:
       - name: Deploy
         run: |
           ssh -o StrictHostKeyChecking=no baptiste@${{ secrets.SERVER_IP }} << 'EOF'
-            cd /home/baptiste/formulix
+            cd /formulix
             git pull origin main
             echo "${{ secrets.ENV_VARS }}" > .env
             npm run start
