@@ -43,6 +43,11 @@ services:
       - db_data:/var/lib/mysql
     networks:
       - formulix
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   formulix_adminer:
     container_name: formulix_adminer
