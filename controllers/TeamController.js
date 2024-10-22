@@ -59,7 +59,7 @@ const TeamController = {
 						id: driver.id,
 						firstName: driver.firstName,
 						lastName: driver.lastName,
-						avatar: `${process.env.API_URL}/assets/images/drivers/${driver.avatar}`,
+						avatar: `/assets/images/drivers/${driver.avatar}`,
 						isActive
 					};
 				}
