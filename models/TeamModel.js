@@ -12,7 +12,7 @@ module.exports = (sequelize, DataTypes) => {
 		toJSON() {
 			return {
 				...this.get(),
-				favicon: `${process.env.API_URL}/assets/images/teams/${this.favicon}`,
+				favicon: `/assets/images/teams/${this.favicon}`,
 				createdAt: undefined,
 				updatedAt: undefined
 			};

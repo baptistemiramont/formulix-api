@@ -101,7 +101,7 @@ const DriverController = {
 					return {
 						id: team.id,
 						name: team.name,
-						favicon: `${process.env.API_URL}/assets/images/teams/${team.favicon}`,
+						favicon: `/assets/images/teams/${team.favicon}`,
 						isCurrentTeam: isActive
 					};
 				}
