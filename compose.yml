@@ -8,12 +8,11 @@ services:
   formulix_api:
     image: node:20
     container_name: formulix_api
-    command: npm run dev
+    command: ${API_START_COMMAND:-npm run dev}
     ports:
       - ${API_PORT}:${API_PORT}
     environment:
       API_PORT: ${API_PORT}
-      API_URL: ${API_URL}
       DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
