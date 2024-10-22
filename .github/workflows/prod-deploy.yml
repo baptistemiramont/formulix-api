@@ -17,21 +17,9 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.SERVER_SSH_KEY }}
 
-      - name: Install npm and Docker Compose on remote server
-        run: |
-          ssh -o StrictHostKeyChecking=no root@${{ secrets.SERVER_IP }} << 'EOF'
-            sudo apt update
-            sudo apt install -y npm
-            sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-            sudo chmod +x /usr/local/bin/docker-compose
-          EOF
-
       - name: Deploy
         run: |
-          ssh -o StrictHostKeyChecking=no root@${{ secrets.SERVER_IP }} << 'EOF'
-            ssh-keyscan github.com >> ~/.ssh/known_hosts
-            eval $(ssh-agent -s)
-            ssh-add <(echo "${{ secrets.SERVER_SSH_KEY }}")
+          ssh -o StrictHostKeyChecking=no root@${{  secrets.SERVER_IP }} << 'EOF'
             mkdir -p /formulix-api
             cd /formulix-api
             if [ ! -d ".git" ]; then
@@ -40,9 +28,8 @@ jobs:
             fi
             git pull origin main
             echo "${{ vars.ENV_VARS }}" > .env
-            npm run start
-            sleep 30
+            npm install
+            npm run up
             npm run migrate
-            sleep 10
             npm run seed
           EOF
