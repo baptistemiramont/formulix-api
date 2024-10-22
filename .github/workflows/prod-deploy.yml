@@ -19,19 +19,19 @@ jobs:
 
       - name: Install npm on remote server
         run: |
-          ssh -o StrictHostKeyChecking=no github@${{ secrets.SERVER_IP }} << 'EOF'
+          ssh -o StrictHostKeyChecking=no root@${{ secrets.SERVER_IP }} << 'EOF'
             sudo apt update
             sudo apt install -y npm
           EOF
 
       - name: Deploy
         run: |
-          ssh -o StrictHostKeyChecking=no github@${{ secrets.SERVER_IP }} << 'EOF'
+          ssh -o StrictHostKeyChecking=no root@${{ secrets.SERVER_IP }} << 'EOF'
             ssh-keyscan github.com >> ~/.ssh/known_hosts
             eval $(ssh-agent -s)
             ssh-add <(echo "${{ secrets.SERVER_SSH_KEY }}")
-            mkdir -p /home/github/formulix-api
-            cd /home/github/formulix-api
+            mkdir -p /formulix-api
+            cd /formulix-api
             if [ ! -d ".git" ]; then
               git init
               git remote add origin git@github.com:baptistemiramont/formulix-api.git
