@@ -41,6 +41,8 @@ jobs:
             git pull origin main
             echo "${{ vars.ENV_VARS }}" > .env
             npm run start
+            sleep 30
             npm run migrate
+            sleep 10
             npm run seed
           EOF
