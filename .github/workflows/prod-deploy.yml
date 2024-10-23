@@ -34,6 +34,7 @@ jobs:
             npm install
             npm run down
             npm run up
+            sleep 30
             npm run migrate
             npm run seed
           EOF
