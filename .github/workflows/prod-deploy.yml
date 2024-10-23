@@ -32,6 +32,7 @@ jobs:
             git pull origin main
             echo "${{ vars.ENV_VARS }}" > .env
             npm install
+            npm run down
             npm run up
             npm run migrate
             npm run seed
