@@ -23,8 +23,8 @@ jobs:
             ssh-keyscan github.com >> ~/.ssh/known_hosts
             eval $(ssh-agent -s)
             ssh-add <(echo "${{ secrets.SERVER_SSH_KEY }}")
-            mkdir -p /formulix-api
-            cd /formulix-api
+            mkdir -p /home/github/formulix-api
+            cd /home/github/formulix-api
             if [ ! -d ".git" ]; then
               git init
               git remote add origin git@github.com:baptistemiramont/formulix-api.git
