@@ -20,8 +20,6 @@ jobs:
       - name: Deploy
         run: |
           ssh -o StrictHostKeyChecking=no github@${{ secrets.SERVER_IP }} << 'EOF'
-            eval $(ssh-agent -s)
-            ssh-add <(echo "${{ secrets.SERVER_SSH_KEY }}")
             mkdir -p /home/github/formulix-api
             cd /home/github/formulix-api
             if [ ! -d ".git" ]; then
