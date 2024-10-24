@@ -19,15 +19,15 @@ jobs:
 
       - name: Deploy
         run: |
-          ssh -o -tt StrictHostKeyChecking=no github@${{ secrets.SERVER_IP }} << 'EOF'
+          ssh -o StrictHostKeyChecking=no -t github@${{ secrets.SERVER_IP }} << 'EOF'
             ssh-keyscan github.com >> ~/.ssh/known_hosts
             mkdir -p /home/github/formulix-api
+          EOF
+
+          rsync -avz --exclude='.git' ./ github@${{ secrets.SERVER_IP }}:/home/github/formulix-api/
+
+          ssh -o StrictHostKeyChecking=no -t github@${{ secrets.SERVER_IP }} << 'EOF'
             cd /home/github/formulix-api
-            if [ ! -d ".git" ]; then
-              git init
-              git remote add origin git@github.com:baptistemiramont/formulix-api.git
-            fi
-            git pull origin main
             echo "${{ vars.ENV_VARS }}" > .env
             npm install
             npm run down
