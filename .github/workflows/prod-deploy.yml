@@ -19,8 +19,8 @@ jobs:
 
       - name: Deploy
         run: |
+          ssh-keyscan -H github.com >> ~/.ssh/known_hosts
           ssh -o StrictHostKeyChecking=no github@${{  secrets.SERVER_IP }} << 'EOF'
-            ssh-keyscan github.com >> ~/.ssh/known_hosts
             eval $(ssh-agent -s)
             ssh-add <(echo "${{ secrets.SERVER_SSH_KEY }}")
             mkdir -p /home/github/formulix-api
