@@ -19,7 +19,7 @@ jobs:
 
       - name: Deploy
         run: |
-          ssh github@${{ secrets.SERVER_IP }} << 'EOF'
+          ssh github@${{ secrets.SERVER_IP }} -tt << 'EOF'
             mkdir -p /home/github/formulix-api
             cd /home/github/formulix-api
             if [ ! -d ".git" ]; then
