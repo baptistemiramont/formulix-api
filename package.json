@@ -34,7 +34,7 @@
 	},
 	"dependencies": {
 		"cors": "^2.8.5",
-		"express": "^4.21.0",
+		"express": "^4.21.1",
 		"mysql2": "^3.9.8",
 		"sequelize": "^6.35.0"
 	}
