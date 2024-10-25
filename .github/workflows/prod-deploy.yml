@@ -32,6 +32,8 @@ jobs:
           ssh -o StrictHostKeyChecking=no -t ubuntu@${{ secrets.SERVER_IP }} << 'EOF'
             cd ~/formulix-api
             echo "${{ vars.ENV_VARS }}" > .env
+            export NVM_DIR=~/.nvm
+            source ~/.nvm/nvm.sh
             npm install
             npm run down
             npm run up
