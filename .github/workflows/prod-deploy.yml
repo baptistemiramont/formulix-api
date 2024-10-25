@@ -30,7 +30,7 @@ jobs:
       - name: Deploy
         run: |
           ssh -o StrictHostKeyChecking=no -t ubuntu@${{ secrets.SERVER_IP }} << 'EOF'
-            cd /formulix-api
+            cd ~/formulix-api
             echo "${{ vars.ENV_VARS }}" > .env
             npm install
             npm run down
