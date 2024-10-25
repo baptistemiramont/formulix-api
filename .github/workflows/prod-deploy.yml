@@ -25,7 +25,7 @@ jobs:
           EOF
 
       - name: Rsync files to remote server
-        run: rsync -avz --exclude='.git' --exclude='node_modules' ./ ubuntu@${{ secrets.SERVER_IP }}:~/formulix-api/
+        run: rsync -avz --exclude='.insomnia' --exclude='documents' --exclude='README.md' --exclude='.github' ./ ubuntu@${{ secrets.SERVER_IP }}:~/formulix-api/
 
       - name: Deploy
         run: |
