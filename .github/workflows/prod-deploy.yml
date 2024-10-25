@@ -25,13 +25,15 @@ jobs:
           EOF
 
       - name: Rsync files to remote server
-        run: rsync -avz --exclude='.insomnia' --exclude='documents' --exclude='README.md' --exclude='.github' ./ ubuntu@${{ secrets.SERVER_IP }}:~/formulix-api/
+        run: rsync -rtgovh --delete --progress --chmod=a-w -e "ssh -o StrictHostKeyChecking=no" --exclude='.insomnia' --exclude='documents' --exclude='README.md' --exclude='.github' ./ ubuntu@${{ secrets.SERVER_IP }}:~/formulix-api/
 
       - name: Deploy
         run: |
           ssh -o StrictHostKeyChecking=no -t ubuntu@${{ secrets.SERVER_IP }} << 'EOF'
             cd ~/formulix-api
             echo "${{ vars.ENV_VARS }}" > .env
+            export NVM_DIR=~/.nvm
+            source ~/.nvm/nvm.sh
             npm install
             npm run down
             npm run up
