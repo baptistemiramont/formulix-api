@@ -1,12 +1,37 @@
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+const rateLimit = require("express-rate-limit");
 const { router } = require("./routers/index.js");
 
 const app = express();
 
+const allowedOrigins = ["https://formulix.baptistemiramont.fr"];
+
+const corsOptions = {
+	origin: (origin, callback) => {
+		if (process.env.NODE_ENV === "production") {
+			if (!origin) return callback(null, true);
+
+			if (allowedOrigins.indexOf(origin) === -1) {
+				return callback(new Error("The CORS policy for this site does not allow access from the specified Origin."), false);
+			}
+		}
+
+		return callback(null, true);
+	},
+};
+
+const limiter = rateLimit({
+	windowMs: 15 * 60 * 1000,
+	limit: 200,
+	standardHeaders: true,
+	legacyHeaders: false,
+});
+
 app.use(express.json())
-	.use(cors("*"))
+	.use(cors(corsOptions))
+	.use(limiter)
 	.use("/api/v1", router)
 	.use("/assets/images", express.static(path.join(__dirname, "assets/images")));
 
