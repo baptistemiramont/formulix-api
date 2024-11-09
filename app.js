@@ -30,9 +30,13 @@ const limiter = rateLimit({
 });
 
 app.use(express.json())
-	.use(cors(corsOptions))
-	.use(limiter)
-	.use("/api/v1", router)
+	.use(cors(corsOptions));
+
+if (process.env.NODE_ENV === "production") {
+	app.use(limiter);
+}
+
+app.use("/api/v1", router)
 	.use("/assets/images", express.static(path.join(__dirname, "assets/images")));
 
 module.exports = { app };
