@@ -1,21 +1,15 @@
 async function checkToken(request, response, next) {
 	try {
-		const { authorization: bearer } = request.headers;
+		const { apikey: userApiKey } = request.headers;
 
-		if (!bearer) {
-			return response.status(401).json({ message: "Token is required" });
-		}
-
-		const token = bearer.split("Bearer")[1]?.trim();
-
-		if (!token) {
-			return response.status(401).json({ message: "Token is required" });
+		if (!userApiKey) {
+			return response.status(401).json({ message: "API key is required" });
 		}
 
 		const apiKey = process.env.API_KEY;
 
-		if (token !== apiKey) {
-			return response.status(401).json({ message: "Invalid token" });
+		if (userApiKey !== apiKey) {
+			return response.status(401).json({ message: "Invalid API key" });
 		}
 
 		next();
