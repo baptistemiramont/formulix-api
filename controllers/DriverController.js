@@ -9,7 +9,7 @@ const DriverController = {
 					through: {
 						attributes: ["isActive"]
 					},
-					attributes: ["name"]
+					attributes: ["name", "slug"]
 				}
 			});
 
@@ -37,8 +37,6 @@ const DriverController = {
 					return isActive;
 				});
 
-				const team = activeTeam ? activeTeam.name : "No team";
-
 				return {
 					id,
 					firstName,
@@ -48,7 +46,10 @@ const DriverController = {
 					worldChampionshipsTitle,
 					podiums,
 					grandPrixParticipation,
-					team
+					team: {
+						name: activeTeam ? activeTeam.name : "No team",
+						slug: activeTeam ? activeTeam.slug : ""
+					}
 				};
 			});
 
