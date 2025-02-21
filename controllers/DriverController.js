@@ -9,13 +9,97 @@ const DriverController = {
 					through: {
 						attributes: ["isActive"]
 					},
-					attributes: ["name"]
+					attributes: ["name", "slug"]
 				}
 			});
 
 			if (!drivers.length) {
 				return res.status(404).json({ message: "No driver found" });
 			}
+
+			const driversWithTeam = drivers.map((driver) => {
+				const {
+					id,
+					firstName,
+					lastName,
+					avatar,
+					country,
+					worldChampionshipsTitle,
+					podiums,
+					grandPrixParticipation,
+					Teams
+				} = driver.toJSON();
+
+				const activeTeam = Teams.find((team) => {
+					const { Driver_Team } = team.toJSON();
+					const { isActive } = Driver_Team.toJSON();
+
+					return isActive;
+				});
+
+				return {
+					id,
+					firstName,
+					lastName,
+					avatar,
+					country,
+					worldChampionshipsTitle,
+					podiums,
+					grandPrixParticipation,
+					currentTeam: {
+						name: activeTeam ? activeTeam.name : "No team",
+						slug: activeTeam ? activeTeam.slug : "no-team"
+					},
+					formerTeams: Teams.filter((team) => {
+						const { Driver_Team } = team.toJSON();
+						const { isActive } = Driver_Team.toJSON();
+
+						return !isActive;
+					}).map((team) => {
+						const { name, slug } = team.toJSON();
+
+						return { name, slug };
+					})
+				};
+			});
+
+			return res.status(200).json({
+				message: "ok",
+				data: driversWithTeam
+			});
+		} catch (error) {
+			return res.status(500).json({ message: error });
+		}
+	},
+	async getDriversByFilter(req, res) {
+		try {
+			const { teamName, withoutActiveDrivers } = req.query;
+
+			if (!teamName) {
+				return res.status(400).json({ message: "Invalid filter" });
+			}
+
+			const team = await Team.findOne({ where: { slug: teamName } });
+
+			if (!team) {
+				return res.status(404).json({ message: "Team not found" });
+			}
+
+			const isActive = withoutActiveDrivers === "true" ? {} : { isActive: true };
+
+			const drivers = await Driver.findAll({
+				include: {
+					model: Team,
+					where: {
+						slug: teamName,
+					},
+					through: {
+						where: isActive,
+						attributes: ["isActive"]
+					},
+					attributes: ["name"]
+				}
+			});
 
 			const driversWithTeam = drivers.map((driver) => {
 				const {
