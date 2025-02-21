@@ -46,10 +46,20 @@ const DriverController = {
 					worldChampionshipsTitle,
 					podiums,
 					grandPrixParticipation,
-					team: {
+					currentTeam: {
 						name: activeTeam ? activeTeam.name : "No team",
-						slug: activeTeam ? activeTeam.slug : ""
-					}
+						slug: activeTeam ? activeTeam.slug : "no-team"
+					},
+					formerTeams: Teams.filter((team) => {
+						const { Driver_Team } = team.toJSON();
+						const { isActive } = Driver_Team.toJSON();
+
+						return !isActive;
+					}).map((team) => {
+						const { name, slug } = team.toJSON();
+
+						return { name, slug };
+					})
 				};
 			});
 
