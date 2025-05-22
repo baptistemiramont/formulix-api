@@ -25,6 +25,7 @@ module.exports = {
 			},
 			slug: {
 				type: Sequelize.STRING,
+				unique: true,
 				allowNull: false,
 				validate: {
 					notEmpty: true,
@@ -73,7 +74,7 @@ module.exports = {
 			},
 		});
 	},
-	async down(queryInterface, Sequelize) {
+	async down(queryInterface) {
 		await queryInterface.dropTable("Teams");
 	}
 };

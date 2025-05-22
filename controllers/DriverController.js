@@ -22,6 +22,7 @@ const DriverController = {
 					id,
 					firstName,
 					lastName,
+					slug,
 					avatar,
 					country,
 					worldChampionshipsTitle,
@@ -41,6 +42,7 @@ const DriverController = {
 					id,
 					firstName,
 					lastName,
+					slug,
 					avatar,
 					country,
 					worldChampionshipsTitle,
@@ -71,88 +73,18 @@ const DriverController = {
 			return res.status(500).json({ message: error });
 		}
 	},
-	async getDriversByFilter(req, res) {
-		try {
-			const { teamName, withoutActiveDrivers } = req.query;
-
-			if (!teamName) {
-				return res.status(400).json({ message: "Invalid filter" });
-			}
-
-			const team = await Team.findOne({ where: { slug: teamName } });
-
-			if (!team) {
-				return res.status(404).json({ message: "Team not found" });
-			}
-
-			const isActive = withoutActiveDrivers === "true" ? {} : { isActive: true };
-
-			const drivers = await Driver.findAll({
-				include: {
-					model: Team,
-					where: {
-						slug: teamName,
-					},
-					through: {
-						where: isActive,
-						attributes: ["isActive"]
-					},
-					attributes: ["name"]
-				}
-			});
-
-			const driversWithTeam = drivers.map((driver) => {
-				const {
-					id,
-					firstName,
-					lastName,
-					avatar,
-					country,
-					worldChampionshipsTitle,
-					podiums,
-					grandPrixParticipation,
-					Teams
-				} = driver.toJSON();
-
-				const activeTeam = Teams.find((team) => {
-					const { Driver_Team } = team.toJSON();
-					const { isActive } = Driver_Team.toJSON();
-
-					return isActive;
-				});
-
-				const team = activeTeam ? activeTeam.name : "No team";
-
-				return {
-					id,
-					firstName,
-					lastName,
-					avatar,
-					country,
-					worldChampionshipsTitle,
-					podiums,
-					grandPrixParticipation,
-					team
-				};
-			});
-
-			return res.status(200).json({
-				message: "ok",
-				data: driversWithTeam
-			});
-		} catch (error) {
-			return res.status(500).json({ message: error });
-		}
-	},
 	async getDriver(req, res) {
 		try {
-			let driver = await Driver.findByPk(req.params.id, {
+			let driver = await Driver.findOne({
+				where: { slug: req.params.slug },
 				include: {
 					model: Team,
-					attributes: ["id", "name", "favicon"],
-					through: { attributes: ["isActive"] }
+					attributes: ["id", "slug", "name", "favicon"],
+					through: { attributes: ["isActive"], where: {} }
 				}
 			});
+
+			console.log(driver);
 
 			if (driver === null) {
 				return res.status(404).json({ message: "No driver found" });
@@ -162,6 +94,7 @@ const DriverController = {
 				id,
 				firstName,
 				lastName,
+				slug,
 				avatar,
 				country,
 				worldChampionshipsTitle,
@@ -174,6 +107,7 @@ const DriverController = {
 				id,
 				firstName,
 				lastName,
+				slug,
 				avatar,
 				country,
 				worldChampionshipsTitle,
@@ -185,6 +119,7 @@ const DriverController = {
 					return {
 						id: team.id,
 						name: team.name,
+						slug: team.slug,
 						favicon: `/assets/images/teams/${team.favicon}`,
 						isCurrentTeam: isActive
 					};

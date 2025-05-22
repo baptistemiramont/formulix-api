@@ -19,10 +19,11 @@ const TeamController = {
 	},
 	async getTeam(req, res) {
 		try {
-			let team = await Team.findByPk(req.params.id, {
+			let team = await Team.findOne({
+				where: { slug: req.params.slug },
 				include: {
 					model: Driver,
-					attributes: ["id", "firstName", "lastName", "avatar"],
+					attributes: ["id", "firstName", "lastName", "slug", "avatar"],
 					through: { attributes: ["isActive"] }
 				}
 			});
@@ -59,6 +60,7 @@ const TeamController = {
 						id: driver.id,
 						firstName: driver.firstName,
 						lastName: driver.lastName,
+						slug: driver.slug,
 						avatar: `/assets/images/drivers/${driver.avatar}`,
 						isActive
 					};

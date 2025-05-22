@@ -8,6 +8,7 @@ erDiagram
         int id PK
         string firstName
         string lastName
+        string slug
         string country
         int worldChampionshipsTitle
         int podiums
@@ -18,6 +19,7 @@ erDiagram
         int id PK
         string name
         string fullName
+        string slug
         int worldChampionships
         int firstTeamEntry
     }
@@ -28,6 +30,6 @@ erDiagram
         bool isActive
     }
 
-   	DRIVER ||--o{ DRIVER_TEAM : "drives for"
-	TEAM ||--o{ DRIVER_TEAM : employs
+    DRIVER ||--o{ DRIVER_TEAM : "drives for"
+    TEAM ||--o{ DRIVER_TEAM : employs
 ```
