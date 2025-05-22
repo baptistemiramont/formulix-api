@@ -1,4 +1,4 @@
-'use strict';
+"use strict";
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
 	async up(queryInterface, Sequelize) {
@@ -17,6 +17,13 @@ module.exports = {
 			},
 			lastName: {
 				type: Sequelize.STRING,
+				validate: {
+					notEmpty: true,
+				},
+			},
+			slug: {
+				type: Sequelize.STRING,
+				unique: true,
 				validate: {
 					notEmpty: true,
 				},
@@ -66,7 +73,7 @@ module.exports = {
 			},
 		});
 	},
-	async down(queryInterface, Sequelize) {
+	async down(queryInterface) {
 		await queryInterface.dropTable("Drivers");
 	}
 };
