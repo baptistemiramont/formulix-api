@@ -10,6 +10,7 @@ module.exports = {
 		await queryInterface.bulkInsert("Drivers", drivers.map(driver => ({
 			firstName: driver.firstName,
 			lastName: driver.lastName,
+			slug: driver.slug,
 			avatar: driver.avatar ? driver.avatar : "default-driver-avatar.avif",
 			country: driver.country,
 			worldChampionshipsTitle: driver.worldChampionshipsTitle,
@@ -19,17 +20,17 @@ module.exports = {
 			updatedAt: date
 		})));
 
-		const insertedDriverIds = await queryInterface.sequelize.query(
-			`SELECT id
+		const insertedDrivers = await queryInterface.sequelize.query(
+			`SELECT id, slug
 			 FROM Drivers`,
 			{ type: Sequelize.QueryTypes.SELECT }
 		);
 
-		const driversWithIds = drivers.map((driver, index) => ({
-			...driver,
-			id: insertedDriverIds[index].id
-		}));
+		const slugToId = {};
 
+		for (const d of insertedDrivers) {
+			slugToId[d.slug] = d.id;
+		}
 
 		const teams = await queryInterface.sequelize.query(
 			`SELECT id, slug
@@ -37,15 +38,20 @@ module.exports = {
 			{ type: Sequelize.QueryTypes.SELECT }
 		);
 
-		for (const driver of driversWithIds) {
-			for (const teamSlug of driver.teams) {
-				if (teamSlug === "none") continue;
+		for (const driver of drivers) {
+			const driverId = slugToId[driver.slug];
+			if (!driverId) continue;
 
-				const { id: teamId } = teams.find((team) => team.slug === teamSlug);
+			for (const teamSlug of driver.teams) {
+				if (!teamSlug) continue;
+
+				const team = teams.find((team) => team.slug === teamSlug);
+
+				if (!team) continue;
 
 				await queryInterface.bulkInsert("Driver_Teams", [{
-					teamId: teamId,
-					driverId: driver.id,
+					teamId: team.id,
+					driverId: driverId,
 					isActive: driver.activeTeam === teamSlug
 				}], {});
 			}
