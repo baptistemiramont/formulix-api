@@ -32,6 +32,14 @@ module.exports = (sequelize, DataTypes) => {
 				notEmpty: true,
 			},
 		},
+		slug: {
+			type: DataTypes.STRING,
+			unique: true,
+			allowNull: false,
+			validate: {
+				notEmpty: true,
+			},
+		},
 		avatar: {
 			type: DataTypes.STRING,
 			validate: {
