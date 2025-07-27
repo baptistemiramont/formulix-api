@@ -20,7 +20,7 @@
 1. Launch the Docker containers with the following command :
 
    ```sh
-   npm run start
+   npm run up.dev
    ```
 
 1. Run database migrations :
