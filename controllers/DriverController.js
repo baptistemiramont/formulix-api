@@ -65,9 +65,17 @@ const DriverController = {
 				};
 			});
 
+			const sortedDrivers = driversWithTeam.sort((a, b) => {
+				const aTeamName = a.currentTeam.name.toLowerCase();
+				const bTeamName = b.currentTeam.name.toLowerCase();
+				if (aTeamName < bTeamName) return -1;
+				if (aTeamName > bTeamName) return 1;
+				return 0;
+			});
+
 			return res.status(200).json({
 				message: "ok",
-				data: driversWithTeam
+				data: sortedDrivers
 			});
 		} catch (error) {
 			return res.status(500).json({ message: error });
