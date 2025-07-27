@@ -59,3 +59,5 @@ services:
             - formulix_db
         networks:
             - formulix
+        profiles:
+            - dev
