@@ -11,7 +11,7 @@ module.exports = {
 			firstName: driver.firstName,
 			lastName: driver.lastName,
 			slug: driver.slug,
-			avatar: driver.avatar ? driver.avatar : "default-driver-avatar.avif",
+			avatar: driver.avatar ? driver.avatar : "default-driver-avatar.png",
 			country: driver.country,
 			worldChampionshipsTitle: driver.worldChampionshipsTitle,
 			podiums: driver.podiums,
