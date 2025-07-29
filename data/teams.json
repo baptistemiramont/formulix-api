@@ -9,7 +9,7 @@
 		"favicon": "mercedes-favicon.png"
 	},
 	{
-		"name": "Red Bull",
+		"name": "Red Bull Racing",
 		"slug": "red-bull",
 		"fullName": "Oracle Red Bull Racing",
 		"color": "3671C6",
@@ -20,7 +20,7 @@
 	{
 		"name": "Ferrari",
 		"slug": "ferrari",
-		"fullName": "Scuderia Ferrari",
+		"fullName": "Scuderia Ferrari HP",
 		"color": "F91536",
 		"worldChampionships": 16,
 		"firstTeamEntry": 1950,
@@ -31,7 +31,7 @@
 		"slug": "mclaren",
 		"fullName": "McLaren F1 Team",
 		"color": "F58020",
-		"worldChampionships": 8,
+		"worldChampionships": 9,
 		"firstTeamEntry": 1966,
 		"favicon": "mclaren-favicon.png"
 	},
@@ -45,9 +45,9 @@
 		"favicon": "alpine-favicon.png"
 	},
 	{
-		"name": "RB",
+		"name": "Racing Bulls",
 		"slug": "rb",
-		"fullName": "Visa Cash App RB Formula One Team",
+		"fullName": "Visa Cash App Racing Bulls F1 Team",
 		"color": "1434CB",
 		"worldChampionships": 0,
 		"firstTeamEntry": 2024,
@@ -56,7 +56,7 @@
 	{
 		"name": "Aston Martin",
 		"slug": "aston-martin",
-		"fullName": "Aston Martin Aramco Cognizant F1 Team",
+		"fullName": "Aston Martin Aramco F1 Team",
 		"color": "358C75",
 		"worldChampionships": 0,
 		"firstTeamEntry": 2021,
@@ -65,7 +65,7 @@
 	{
 		"name": "Williams",
 		"slug": "williams",
-		"fullName": "Williams Racing",
+		"fullName": "Atlassian Williams Racing",
 		"color": "37BEDD",
 		"worldChampionships": 9,
 		"firstTeamEntry": 1978,
