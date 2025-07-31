@@ -3,9 +3,12 @@ const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
 	class Driver extends Model {
 		static associate(models) {
-			this.belongsToMany(models.Team, {
-				through: models.Driver_Team,
-				foreignKey: "driverId",
+			this.belongsTo(models.Team, {
+				foreignKey: "currentTeamId",
+			});
+			this.belongsToMany(models.Team_Detail, {
+				through: models.Driver_Team_Detail,
+				foreignKey: "driverId"
 			});
 		}
 
@@ -20,6 +23,13 @@ module.exports = (sequelize, DataTypes) => {
 	}
 
 	Driver.init({
+		currentTeamId: {
+			type: DataTypes.INTEGER.UNSIGNED,
+			references: {
+				model: "Team",
+				key: "id"
+			},
+		},
 		firstName: {
 			type: DataTypes.STRING,
 			validate: {

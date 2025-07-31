@@ -9,6 +9,13 @@ module.exports = {
 				autoIncrement: true,
 				primaryKey: true,
 			},
+			currentTeamId: {
+				type: Sequelize.INTEGER.UNSIGNED,
+				references: {
+					model: "Teams",
+					key: "id"
+				},
+			},
 			firstName: {
 				type: Sequelize.STRING,
 				validate: {

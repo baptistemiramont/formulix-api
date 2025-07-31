@@ -9,6 +9,11 @@ module.exports = {
 				autoIncrement: true,
 				primaryKey: true,
 			},
+			isActive: {
+				type: Sequelize.BOOLEAN,
+				defaultValue: true,
+				allowNull: false,
+			},
 			name: {
 				type: Sequelize.STRING,
 				allowNull: false,
@@ -31,21 +36,7 @@ module.exports = {
 					notEmpty: true,
 				},
 			},
-			worldChampionships: {
-				type: Sequelize.INTEGER.UNSIGNED,
-				validate: {
-					isInt: true,
-					min: 0
-				},
-			},
-			firstTeamEntry: {
-				type: Sequelize.INTEGER.UNSIGNED,
-				validate: {
-					isInt: true,
-					min: 0
-				},
-			},
-			favicon: {
+			logoFilename: {
 				type: Sequelize.STRING,
 				allowNull: false,
 				validate: {
@@ -60,6 +51,28 @@ module.exports = {
 						args: /^[A-Fa-f0-9]{6}$/,
 					},
 					notEmpty: true,
+				},
+			},
+			worldChampionships: {
+				type: Sequelize.INTEGER.UNSIGNED,
+				validate: {
+					isInt: true,
+					min: 0
+				},
+			},
+			yearOfStart: {
+				type: Sequelize.INTEGER.UNSIGNED,
+				validate: {
+					isInt: true,
+					max: new Date().getFullYear(),
+				},
+			},
+			yearOfEnd: {
+				type: Sequelize.INTEGER.UNSIGNED,
+				allowNull: true,
+				validate: {
+					isInt: true,
+					max: new Date().getFullYear(),
 				},
 			},
 			createdAt: {
