@@ -5,21 +5,6 @@ const drivers = require("../data/drivers.json");
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
 	async up(queryInterface, Sequelize) {
-		const date = new Date();
-
-		await queryInterface.bulkInsert("Drivers", drivers.map(driver => ({
-			firstName: driver.firstName,
-			lastName: driver.lastName,
-			slug: driver.slug,
-			avatar: driver.avatar ? driver.avatar : "default-driver-avatar.png",
-			country: driver.country,
-			worldChampionshipsTitle: driver.worldChampionshipsTitle,
-			podiums: driver.podiums,
-			grandPrixParticipation: driver.grandPrixParticipation,
-			createdAt: date,
-			updatedAt: date
-		})));
-
 		const insertedDrivers = await queryInterface.sequelize.query(
 			`SELECT id, slug
 			 FROM Drivers`,
@@ -28,13 +13,13 @@ module.exports = {
 
 		const slugToId = {};
 
-		for (const d of insertedDrivers) {
-			slugToId[d.slug] = d.id;
+		for (const { slug, id } of insertedDrivers) {
+			slugToId[slug] = id;
 		}
 
 		const teams = await queryInterface.sequelize.query(
 			`SELECT id, slug
-			 FROM Teams`,
+			 FROM TeamDetails`,
 			{ type: Sequelize.QueryTypes.SELECT }
 		);
 
@@ -49,17 +34,15 @@ module.exports = {
 
 				if (!team) continue;
 
-				await queryInterface.bulkInsert("Driver_Teams", [{
-					teamId: team.id,
+				await queryInterface.bulkInsert("Driver_Team_Details", [{
 					driverId: driverId,
-					isActive: driver.activeTeam === teamSlug
+					teamDetailId: team.id
 				}], {});
 			}
 		}
 	},
 
 	async down(queryInterface) {
-		await queryInterface.bulkDelete("Driver_Teams", null, {});
-		await queryInterface.bulkDelete("Drivers", null, {});
+		await queryInterface.bulkDelete("Driver_Team_Details", null, {});
 	}
 };

@@ -2,25 +2,26 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
 	async up(queryInterface, Sequelize) {
-		await queryInterface.createTable("Driver_Teams", {
+		await queryInterface.createTable("Driver_Team_Details", {
 			driverId: {
 				type: Sequelize.INTEGER.UNSIGNED,
 				primaryKey: true,
-				references: { model: "Drivers", key: "id" },
+				references: {
+					model: "Drivers",
+					key: "id"
+				},
 			},
-			teamId: {
+			teamDetailId: {
 				type: Sequelize.INTEGER.UNSIGNED,
 				primaryKey: true,
-				references: { model: "Teams", key: "id" },
-			},
-			isActive: {
-				type: Sequelize.BOOLEAN,
-				allowNull: false,
-				defaultValue: false
+				references: {
+					model: "TeamDetails",
+					key: "id"
+				}
 			}
 		});
 	},
 	async down(queryInterface) {
-		await queryInterface.dropTable("Driver_Teams");
+		await queryInterface.dropTable("Driver_Team_Details");
 	}
 };
