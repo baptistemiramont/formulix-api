@@ -1,9 +1,9 @@
 const { Model } = require("sequelize");
 
 module.exports = (sequelize, DataTypes) => {
-	class Driver_Team_Detail extends Model { }
+	class DriverTeamDetail extends Model { }
 
-	Driver_Team_Detail.init({
+	DriverTeamDetail.init({
 		driverId: {
 			type: DataTypes.INTEGER.UNSIGNED,
 			primaryKey: true,
@@ -22,8 +22,8 @@ module.exports = (sequelize, DataTypes) => {
 		}
 	}, {
 		sequelize,
-		modelName: "Driver_Team_Detail"
+		modelName: "DriverTeamDetail"
 	});
 
-	return Driver_Team_Detail;
+	return DriverTeamDetail;
 };

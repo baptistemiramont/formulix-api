@@ -1,6 +1,7 @@
 "use strict";
 
 const drivers = require("../data/drivers.json");
+const { TABLE_NAMES } = require("../utils/constants.js");
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -10,7 +11,7 @@ module.exports = {
 		for (const driver of drivers) {
 			const team = await queryInterface.sequelize.query(
 				`SELECT id
-				 FROM Teams
+				 FROM ${TABLE_NAMES.Teams}
 				 WHERE slug LIKE '${driver.activeTeam}'`,
 				{
 					type: Sequelize.QueryTypes.SELECT,
@@ -33,9 +34,9 @@ module.exports = {
 			});
 		}
 
-		await queryInterface.bulkInsert("Drivers", driversToInsert);
+		await queryInterface.bulkInsert(TABLE_NAMES.Drivers, driversToInsert);
 	},
 	async down(queryInterface) {
-		await queryInterface.bulkDelete("Drivers", null, {});
+		await queryInterface.bulkDelete(TABLE_NAMES.Drivers, null, {});
 	}
 };
