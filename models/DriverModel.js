@@ -6,8 +6,8 @@ module.exports = (sequelize, DataTypes) => {
 			this.belongsTo(models.Team, {
 				foreignKey: "currentTeamId",
 			});
-			this.belongsToMany(models.Team_Detail, {
-				through: models.Driver_Team_Detail,
+			this.belongsToMany(models.TeamDetail, {
+				through: models.DriverTeamDetail,
 				foreignKey: "driverId"
 			});
 		}

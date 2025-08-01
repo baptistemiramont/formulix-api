@@ -1,11 +1,13 @@
 "use strict";
 
 const teams = require("../data/teams.json");
+const { TABLE_NAMES } = require("../utils/constants.js");
 
 /** @type {import('sequelize-cli').Migration} */
+
 module.exports = {
 	async up(queryInterface) {
-		await queryInterface.bulkInsert("Teams", teams.map(team => ({
+		await queryInterface.bulkInsert(TABLE_NAMES.Teams, teams.map(team => ({
 			isActive: Boolean(!team.yearOfEnd),
 			name: team.name,
 			fullName: team.fullName,
@@ -18,6 +20,6 @@ module.exports = {
 		})));
 	},
 	async down(queryInterface) {
-		await queryInterface.bulkDelete("Teams", null, {});
+		await queryInterface.bulkDelete(TABLE_NAMES.Teams, null, {});
 	}
 };

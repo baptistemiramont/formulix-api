@@ -4,7 +4,7 @@ module.exports = (sequelize, DataTypes) => {
 	class TeamDetail extends Model {
 		static associate(models) {
 			this.belongsToMany(models.Driver, {
-				through: models.Driver_Team_Detail,
+				through: models.DriverTeamDetail,
 				foreignKey: "teamDetailId",
 			});
 			this.belongsTo(models.Team, {

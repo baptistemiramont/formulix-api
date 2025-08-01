@@ -1,6 +1,7 @@
 "use strict";
 
 const teams = require("../data/teams.json");
+const { TABLE_NAMES } = require("../utils/constants.js");
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -10,7 +11,7 @@ module.exports = {
 		for (const { name, slug, yearOfStart, yearOfEnd, formerNames } of teams) {
 			const { id: teamId } = await queryInterface.sequelize.query(
 				`SELECT id
-				 FROM Teams
+				 FROM ${TABLE_NAMES.Teams}
 				 WHERE slug LIKE '${slug}'`,
 				{
 					type: Sequelize.QueryTypes.SELECT,
@@ -38,9 +39,9 @@ module.exports = {
 			teamDetailsToInsert.push(...teamDetails);
 		}
 
-		await queryInterface.bulkInsert("TeamDetails", teamDetailsToInsert);
+		await queryInterface.bulkInsert(TABLE_NAMES.TeamDetails, teamDetailsToInsert);
 	},
 	async down(queryInterface) {
-		await queryInterface.bulkDelete("TeamDetails", null, {});
+		await queryInterface.bulkDelete(TABLE_NAMES.TeamDetails, null, {});
 	}
 };

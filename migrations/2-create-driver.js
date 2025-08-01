@@ -1,8 +1,12 @@
 "use strict";
+
+const { TABLE_NAMES } = require("../utils/constants.js");
+
 /** @type {import('sequelize-cli').Migration} */
+
 module.exports = {
 	async up(queryInterface, Sequelize) {
-		await queryInterface.createTable("Drivers", {
+		await queryInterface.createTable(TABLE_NAMES.Drivers, {
 			id: {
 				type: Sequelize.INTEGER.UNSIGNED,
 				allowNull: false,
@@ -12,7 +16,7 @@ module.exports = {
 			currentTeamId: {
 				type: Sequelize.INTEGER.UNSIGNED,
 				references: {
-					model: "Teams",
+					model: TABLE_NAMES.Teams,
 					key: "id"
 				},
 			},
@@ -81,6 +85,6 @@ module.exports = {
 		});
 	},
 	async down(queryInterface) {
-		await queryInterface.dropTable("Drivers");
+		await queryInterface.dropTable(TABLE_NAMES.Drivers);
 	}
 };

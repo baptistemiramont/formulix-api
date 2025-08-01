@@ -1,13 +1,14 @@
 "use strict";
 
 const drivers = require("../data/drivers.json");
+const { TABLE_NAMES } = require("../utils/constants.js");
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
 	async up(queryInterface, Sequelize) {
 		const insertedDrivers = await queryInterface.sequelize.query(
 			`SELECT id, slug
-			 FROM Drivers`,
+			 FROM ${TABLE_NAMES.Drivers}`,
 			{ type: Sequelize.QueryTypes.SELECT }
 		);
 
@@ -19,7 +20,7 @@ module.exports = {
 
 		const teams = await queryInterface.sequelize.query(
 			`SELECT id, slug
-			 FROM TeamDetails`,
+			 FROM ${TABLE_NAMES.TeamDetails}`,
 			{ type: Sequelize.QueryTypes.SELECT }
 		);
 
@@ -34,7 +35,7 @@ module.exports = {
 
 				if (!team) continue;
 
-				await queryInterface.bulkInsert("Driver_Team_Details", [{
+				await queryInterface.bulkInsert(TABLE_NAMES.DriverTeamDetails, [{
 					driverId: driverId,
 					teamDetailId: team.id
 				}], {});
@@ -43,6 +44,6 @@ module.exports = {
 	},
 
 	async down(queryInterface) {
-		await queryInterface.bulkDelete("Driver_Team_Details", null, {});
+		await queryInterface.bulkDelete(TABLE_NAMES.DriverTeamDetails, null, {});
 	}
 };
