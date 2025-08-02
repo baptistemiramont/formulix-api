@@ -14,7 +14,7 @@ module.exports = (sequelize, DataTypes) => {
 		toJSON() {
 			return {
 				...this.get(),
-				logo: `/assets/images/teams/${this.logoFilename}`,
+				logo: `${process.env.API_URL}/assets/images/teams/${this.logo}`,
 				createdAt: undefined,
 				updatedAt: undefined
 			};
@@ -49,7 +49,7 @@ module.exports = (sequelize, DataTypes) => {
 				notEmpty: true,
 			},
 		},
-		logoFilename: {
+		logo: {
 			type: DataTypes.STRING,
 			allowNull: false,
 			validate: {

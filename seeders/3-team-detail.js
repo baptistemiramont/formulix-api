@@ -31,7 +31,7 @@ module.exports = {
 				teamId,
 				name: team.name,
 				slug: team.slug,
-				logoFilename: `${team.slug}.png`,
+				logo: `${team.slug}.png`,
 				yearOfStart: team.yearOfStart,
 				yearOfEnd: team.yearOfEnd
 			}));
