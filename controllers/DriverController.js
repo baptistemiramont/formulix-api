@@ -4,13 +4,12 @@ const DriverController = {
 	async getDrivers(req, res) {
 		try {
 			const drivers = await Driver.findAll({
-				include: {
-					model: Team,
-					through: {
-						attributes: ["isActive"]
-					},
-					attributes: ["name", "slug"]
-				}
+				include: [
+					{
+						model: Team,
+						attributes: ["name", "slug"]
+					}
+				]
 			});
 
 			if (!drivers.length) {
@@ -18,64 +17,38 @@ const DriverController = {
 			}
 
 			const driversWithTeam = drivers.map((driver) => {
-				const {
-					id,
-					firstName,
-					lastName,
-					slug,
-					avatar,
-					country,
-					worldChampionshipsTitle,
-					podiums,
-					grandPrixParticipation,
-					Teams
-				} = driver.toJSON();
-
-				const activeTeam = Teams.find((team) => {
-					const { Driver_Team } = team.toJSON();
-					const { isActive } = Driver_Team.toJSON();
-
-					return isActive;
-				});
+				const driverJson = driver.toJSON();
 
 				return {
-					id,
-					firstName,
-					lastName,
-					slug,
-					avatar,
-					country,
-					worldChampionshipsTitle,
-					podiums,
-					grandPrixParticipation,
-					currentTeam: {
-						name: activeTeam ? activeTeam.name : "No team",
-						slug: activeTeam ? activeTeam.slug : "no-team"
-					},
-					formerTeams: Teams.filter((team) => {
-						const { Driver_Team } = team.toJSON();
-						const { isActive } = Driver_Team.toJSON();
-
-						return !isActive;
-					}).map((team) => {
-						const { name, slug } = team.toJSON();
-
-						return { name, slug };
-					})
+					id: driverJson.id,
+					firstName: driverJson.firstName,
+					lastName: driverJson.lastName,
+					slug: driverJson.slug,
+					avatar: driverJson.avatar,
+					country: driverJson.country,
+					worldChampionshipsTitle: driverJson.worldChampionshipsTitle,
+					podiums: driverJson.podiums,
+					grandPrixParticipation: driverJson.grandPrixParticipation,
+					currentTeam: driverJson.Team ? {
+						name: driverJson.Team.name,
+						slug: driverJson.Team.slug
+					} : null
 				};
-			});
+			}).sort((a, b) => {
+				if (a.currentTeam === null && b.currentTeam !== null) return 1;
+				if (a.currentTeam !== null && b.currentTeam === null) return -1;
 
-			const sortedDrivers = driversWithTeam.sort((a, b) => {
-				const aTeamName = a.currentTeam.name.toLowerCase();
-				const bTeamName = b.currentTeam.name.toLowerCase();
-				if (aTeamName < bTeamName) return -1;
-				if (aTeamName > bTeamName) return 1;
+				if (a.currentTeam && b.currentTeam) {
+					if (a.currentTeam.slug < b.currentTeam.slug) return -1;
+					if (a.currentTeam.slug > b.currentTeam.slug) return 1;
+				}
+
 				return 0;
 			});
 
 			return res.status(200).json({
 				message: "ok",
-				data: sortedDrivers
+				data: driversWithTeam
 			});
 		} catch (error) {
 			return res.status(500).json({ message: error });

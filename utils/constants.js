@@ -5,4 +5,6 @@ const TABLE_NAMES = {
 	DriverTeamDetails: "DriverTeamDetails"
 };
 
-module.exports = { TABLE_NAMES };
+const CURRENT_API_PATH = "/api/v1";
+
+module.exports = { TABLE_NAMES, CURRENT_API_PATH };

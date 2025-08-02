@@ -9,9 +9,30 @@ const TeamController = {
 				return res.status(404).json({ message: "No team found" });
 			}
 
+			const sortedTeams = teams.map((team) => {
+				const { id, isActive, name, fullName, slug, worldChampionships, yearOfStart, yearOfEnd, logo, color } = team.toJSON();
+
+				return {
+					id,
+					isActive,
+					name,
+					fullName,
+					slug,
+					worldChampionships,
+					yearOfStart,
+					yearOfEnd,
+					logo,
+					color
+				};
+			}).sort((a, b) => {
+				if (a.isActive && !b.isActive) return -1;
+				if (!a.isActive && b.isActive) return 1;
+				return 0;
+			});
+
 			return res.status(200).json({
 				message: "ok",
-				data: teams
+				data: sortedTeams
 			});
 		} catch (error) {
 			return res.status(500).json({ message: error });
