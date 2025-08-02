@@ -15,7 +15,7 @@ module.exports = (sequelize, DataTypes) => {
 		toJSON() {
 			return {
 				...this.get(),
-				avatar: `/assets/images/drivers/${this.avatar}`,
+				avatar: `${process.env.API_URL}/assets/images/drivers/${this.avatar}`,
 				createdAt: undefined,
 				updatedAt: undefined
 			};

@@ -22,7 +22,7 @@ erDiagram
         string name
         string fullName
         string slug
-        string logoFilename
+        string logo
         string color
         int worldChampionships
         int yearOfStart
@@ -34,7 +34,7 @@ erDiagram
         int teamId FK
         string name
         string slug
-        string logoFilename
+        string logo
         int yearOfStart
         int yearOfEnd
     }

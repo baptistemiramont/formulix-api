@@ -36,7 +36,7 @@ module.exports = {
 					notEmpty: true,
 				},
 			},
-			logoFilename: {
+			logo: {
 				type: Sequelize.STRING,
 				allowNull: false,
 				validate: {

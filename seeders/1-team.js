@@ -13,7 +13,7 @@ module.exports = {
 			fullName: team.fullName,
 			slug: team.slug,
 			worldChampionships: team.worldChampionships,
-			logoFilename: `${team.slug}.png`,
+			logo: `${team.slug}.png`,
 			color: team.color,
 			yearOfStart: team.yearOfStart,
 			yearOfEnd: team.yearOfEnd
