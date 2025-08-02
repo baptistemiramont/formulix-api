@@ -96,37 +96,7 @@ const TeamController = {
 		} catch (error) {
 			return res.status(500).json({ message: error });
 		}
-	},
-	async createTeam(req, res) {
-		try {
-			const team = await Team.create(req.body);
-
-			return res.status(201).json({
-				message: "Team created successfully",
-				data: team
-			});
-		} catch (error) {
-			return res.status(500).json({ message: error });
-		}
-	},
-	async updateTeam(req, res) {
-		try {
-			await Team.update(req.body, { where: { id: req.params.id } });
-
-			return res.status(200).json({ message: "Team updated successfully" });
-		} catch (error) {
-			return res.status(500).json({ message: error });
-		}
-	},
-	async deleteTeam(req, res) {
-		try {
-			await Team.destroy({ where: { id: req.params.id } });
-
-			return res.status(200).json({ message: "Team deleted successfully" });
-		} catch (error) {
-			return res.status(500).json({ message: error });
-		}
-	},
+	}
 };
 
 module.exports = { TeamController };
