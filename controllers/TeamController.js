@@ -1,4 +1,5 @@
 const { Driver, DriverTeamDetail, TeamDetail, Team } = require("../models/index.js");
+const { formatDriverAvatar } = require("../utils/functions.js");
 
 const TeamController = {
 	async getTeams(req, res) {
@@ -58,7 +59,7 @@ const TeamController = {
 					},
 					{
 						model: Driver,
-						attributes: ["id", "firstName", "lastName", "slug", "avatar"],
+						attributes: ["slug"],
 					}
 				]
 			});
@@ -93,12 +94,11 @@ const TeamController = {
 						firstName: driver.firstName,
 						lastName: driver.lastName,
 						slug: driver.slug,
-						avatar: driver.avatar,
+						avatar: driver.avatar
 					});
 				});
 
 				return { id, name, slug, yearOfStart, yearOfEnd, logo };
-
 			});
 
 			teamWithDetails.drivers = Array.from(mappedDrivers, ([, driver]) => ({
@@ -107,7 +107,7 @@ const TeamController = {
 				firstName: driver.firstName,
 				lastName: driver.lastName,
 				slug: driver.slug,
-				avatar: driver.avatar
+				avatar: formatDriverAvatar(driver.avatar),
 			}));
 
 
