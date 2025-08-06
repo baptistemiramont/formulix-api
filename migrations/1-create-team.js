@@ -5,7 +5,7 @@ const { TABLE_NAMES } = require("../utils/constants.js");
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
 	async up(queryInterface, Sequelize) {
-		await queryInterface.createTable(TABLE_NAMES.Teams, {
+		await queryInterface.createTable(TABLE_NAMES.TEAMS, {
 			id: {
 				type: Sequelize.INTEGER.UNSIGNED,
 				allowNull: false,
@@ -91,6 +91,6 @@ module.exports = {
 		});
 	},
 	async down(queryInterface) {
-		await queryInterface.dropTable(TABLE_NAMES.Teams);
+		await queryInterface.dropTable(TABLE_NAMES.TEAMS);
 	}
 };

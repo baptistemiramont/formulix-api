@@ -7,7 +7,7 @@ const { TABLE_NAMES } = require("../utils/constants.js");
 
 module.exports = {
 	async up(queryInterface) {
-		await queryInterface.bulkInsert(TABLE_NAMES.Teams, teams.map(team => ({
+		await queryInterface.bulkInsert(TABLE_NAMES.TEAMS, teams.map(team => ({
 			isActive: Boolean(!team.yearOfEnd),
 			name: team.name,
 			fullName: team.fullName,
@@ -20,6 +20,6 @@ module.exports = {
 		})));
 	},
 	async down(queryInterface) {
-		await queryInterface.bulkDelete(TABLE_NAMES.Teams, null, {});
+		await queryInterface.bulkDelete(TABLE_NAMES.TEAMS, null, {});
 	}
 };

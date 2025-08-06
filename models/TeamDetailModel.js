@@ -1,4 +1,5 @@
 const { Model } = require("sequelize");
+const { RESOURCES_PATH } = require("../utils/constants.js");
 
 module.exports = (sequelize, DataTypes) => {
 	class TeamDetail extends Model {
@@ -15,7 +16,7 @@ module.exports = (sequelize, DataTypes) => {
 		toJSON() {
 			return {
 				...this.get(),
-				logo: `${process.env.API_URL}/assets/images/teams/${this.logo}`,
+				logo: `${process.env.API_URL}${RESOURCES_PATH.TEAMS_ASSETS}/${this.logo}`,
 				createdAt: undefined,
 				updatedAt: undefined
 			};

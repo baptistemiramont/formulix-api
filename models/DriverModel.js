@@ -1,4 +1,5 @@
 const { Model } = require("sequelize");
+const { RESOURCES_PATH } = require("../utils/constants.js");
 
 module.exports = (sequelize, DataTypes) => {
 	class Driver extends Model {
@@ -15,7 +16,7 @@ module.exports = (sequelize, DataTypes) => {
 		toJSON() {
 			return {
 				...this.get(),
-				avatar: `${process.env.API_URL}/assets/images/drivers/${this.avatar}`,
+				avatar: `${process.env.API_URL}${RESOURCES_PATH.DRIVERS_ASSETS}/${this.avatar}`,
 				createdAt: undefined,
 				updatedAt: undefined
 			};

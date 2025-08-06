@@ -1,10 +1,14 @@
 const TABLE_NAMES = {
-	Teams: "Teams",
-	TeamDetails: "TeamDetails",
-	Drivers: "Drivers",
-	DriverTeamDetails: "DriverTeamDetails"
+	TEAMS: "Teams",
+	TEAM_DETAILS: "TeamDetails",
+	DRIVERS: "Drivers",
+	DRIVER_TEAM_DETAILS: "DriverTeamDetails"
 };
 
-const ROOT_RESOURCES_PATH = "/api/v1";
+const RESOURCES_PATH = {
+	ENDPOINTS_ROOT: "/api/v1",
+	TEAMS_ASSETS: "/assets/images/teams",
+	DRIVERS_ASSETS: "/assets/images/drivers"
+};
 
-module.exports = { TABLE_NAMES, ROOT_RESOURCES_PATH };
+module.exports = { TABLE_NAMES, RESOURCES_PATH };

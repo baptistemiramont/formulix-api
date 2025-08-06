@@ -8,7 +8,7 @@ module.exports = {
 	async up(queryInterface, Sequelize) {
 		const insertedDrivers = await queryInterface.sequelize.query(
 			`SELECT id, slug
-			 FROM ${TABLE_NAMES.Drivers}`,
+			 FROM ${TABLE_NAMES.DRIVERS}`,
 			{ type: Sequelize.QueryTypes.SELECT }
 		);
 
@@ -20,7 +20,7 @@ module.exports = {
 
 		const teams = await queryInterface.sequelize.query(
 			`SELECT id, slug
-			 FROM ${TABLE_NAMES.TeamDetails}`,
+			 FROM ${TABLE_NAMES.TEAM_DETAILS}`,
 			{ type: Sequelize.QueryTypes.SELECT }
 		);
 
@@ -35,7 +35,7 @@ module.exports = {
 
 				if (!team) continue;
 
-				await queryInterface.bulkInsert(TABLE_NAMES.DriverTeamDetails, [{
+				await queryInterface.bulkInsert(TABLE_NAMES.DRIVER_TEAM_DETAILS, [{
 					driverId: driverId,
 					teamDetailId: team.id
 				}], {});
@@ -44,6 +44,6 @@ module.exports = {
 	},
 
 	async down(queryInterface) {
-		await queryInterface.bulkDelete(TABLE_NAMES.DriverTeamDetails, null, {});
+		await queryInterface.bulkDelete(TABLE_NAMES.DRIVER_TEAM_DETAILS, null, {});
 	}
 };
