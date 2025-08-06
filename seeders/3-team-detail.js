@@ -11,7 +11,7 @@ module.exports = {
 		for (const { name, slug, yearOfStart, yearOfEnd, formerNames } of teams) {
 			const { id: teamId } = await queryInterface.sequelize.query(
 				`SELECT id
-				 FROM ${TABLE_NAMES.Teams}
+				 FROM ${TABLE_NAMES.TEAMS}
 				 WHERE slug LIKE '${slug}'`,
 				{
 					type: Sequelize.QueryTypes.SELECT,
@@ -39,9 +39,9 @@ module.exports = {
 			teamDetailsToInsert.push(...teamDetails);
 		}
 
-		await queryInterface.bulkInsert(TABLE_NAMES.TeamDetails, teamDetailsToInsert);
+		await queryInterface.bulkInsert(TABLE_NAMES.TEAM_DETAILS, teamDetailsToInsert);
 	},
 	async down(queryInterface) {
-		await queryInterface.bulkDelete(TABLE_NAMES.TeamDetails, null, {});
+		await queryInterface.bulkDelete(TABLE_NAMES.TEAM_DETAILS, null, {});
 	}
 };

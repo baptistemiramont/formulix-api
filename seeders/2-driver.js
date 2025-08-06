@@ -11,7 +11,7 @@ module.exports = {
 		for (const driver of drivers) {
 			const team = await queryInterface.sequelize.query(
 				`SELECT id
-				 FROM ${TABLE_NAMES.Teams}
+				 FROM ${TABLE_NAMES.TEAMS}
 				 WHERE slug LIKE '${driver.activeTeam}'`,
 				{
 					type: Sequelize.QueryTypes.SELECT,
@@ -34,9 +34,9 @@ module.exports = {
 			});
 		}
 
-		await queryInterface.bulkInsert(TABLE_NAMES.Drivers, driversToInsert);
+		await queryInterface.bulkInsert(TABLE_NAMES.DRIVERS, driversToInsert);
 	},
 	async down(queryInterface) {
-		await queryInterface.bulkDelete(TABLE_NAMES.Drivers, null, {});
+		await queryInterface.bulkDelete(TABLE_NAMES.DRIVERS, null, {});
 	}
 };

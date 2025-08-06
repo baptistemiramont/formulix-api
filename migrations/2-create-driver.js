@@ -6,7 +6,7 @@ const { TABLE_NAMES } = require("../utils/constants.js");
 
 module.exports = {
 	async up(queryInterface, Sequelize) {
-		await queryInterface.createTable(TABLE_NAMES.Drivers, {
+		await queryInterface.createTable(TABLE_NAMES.DRIVERS, {
 			id: {
 				type: Sequelize.INTEGER.UNSIGNED,
 				allowNull: false,
@@ -16,7 +16,7 @@ module.exports = {
 			currentTeamId: {
 				type: Sequelize.INTEGER.UNSIGNED,
 				references: {
-					model: TABLE_NAMES.Teams,
+					model: TABLE_NAMES.TEAMS,
 					key: "id"
 				},
 			},
@@ -85,6 +85,6 @@ module.exports = {
 		});
 	},
 	async down(queryInterface) {
-		await queryInterface.dropTable(TABLE_NAMES.Drivers);
+		await queryInterface.dropTable(TABLE_NAMES.DRIVERS);
 	}
 };
