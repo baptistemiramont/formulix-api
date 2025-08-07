@@ -1,4 +1,4 @@
-const { sequelize, Driver, DriverTeamDetail, Team, TeamDetail } = require("../models/index.js");
+const { Driver, DriverTeamDetail, Team, TeamDetail } = require("../models/index.js");
 
 const DriverController = {
 	async getDrivers(req, res) {
@@ -72,7 +72,13 @@ const DriverController = {
 						through: {
 							model: DriverTeamDetail,
 							attributes: []
-						}
+						},
+						include: [
+							{
+								model: Team,
+								attributes: ["slug"]
+							}
+						]
 					},
 					{
 						model: Team,
@@ -100,13 +106,14 @@ const DriverController = {
 				podiums: driverJson.podiums,
 				grandPrixParticipation: driverJson.grandPrixParticipation,
 				teams: driverJson.TeamDetails.map((teamDetail) => {
-					const { id, name, slug, logo } = teamDetail.toJSON();
+					const { id, name, slug, logo, Team } = teamDetail.toJSON();
 
 					return {
 						id: id,
 						isCurrentTeam: currentTeamSlug === slug,
 						name: name,
 						slug: slug,
+						originalTeamSlug: Team.slug,
 						logo: logo
 					};
 				}),
