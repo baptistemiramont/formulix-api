@@ -51,7 +51,8 @@ const DriverController = {
 				data: driversWithTeam
 			});
 		} catch (error) {
-			return res.status(500).json({ message: error });
+			console.error(error);
+			return res.status(500).json({ message: error.message });
 		}
 	},
 	async getDriver(req, res) {
