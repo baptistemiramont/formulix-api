@@ -1,22 +1,27 @@
 "use strict";
+
+const { TABLE_NAMES } = require("../utils/constants.js");
+
 /** @type {import('sequelize-cli').Migration} */
+
 module.exports = {
 	async up(queryInterface, Sequelize) {
-		await queryInterface.createTable("Teams", {
+		await queryInterface.createTable(TABLE_NAMES.TEAM_DETAILS, {
 			id: {
 				type: Sequelize.INTEGER.UNSIGNED,
 				allowNull: false,
 				autoIncrement: true,
 				primaryKey: true,
 			},
-			name: {
-				type: Sequelize.STRING,
+			teamId: {
+				type: Sequelize.INTEGER.UNSIGNED,
 				allowNull: false,
-				validate: {
-					notEmpty: true,
-				},
+				references: {
+					model: TABLE_NAMES.TEAMS,
+					key: "id",
+				}
 			},
-			fullName: {
+			name: {
 				type: Sequelize.STRING,
 				allowNull: false,
 				validate: {
@@ -31,50 +36,41 @@ module.exports = {
 					notEmpty: true,
 				},
 			},
-			worldChampionships: {
-				type: Sequelize.INTEGER.UNSIGNED,
-				validate: {
-					isInt: true,
-					min: 0
-				},
-			},
-			firstTeamEntry: {
-				type: Sequelize.INTEGER.UNSIGNED,
-				validate: {
-					isInt: true,
-					min: 0
-				},
-			},
-			favicon: {
+			logo: {
 				type: Sequelize.STRING,
 				allowNull: false,
 				validate: {
 					notEmpty: true,
 				},
 			},
-			color: {
-				type: Sequelize.STRING(6),
+			yearOfStart: {
+				type: Sequelize.INTEGER.UNSIGNED,
 				allowNull: false,
 				validate: {
-					is: {
-						args: /^[A-Fa-f0-9]{6}$/,
-					},
-					notEmpty: true,
+					isInt: true,
+					max: new Date().getFullYear(),
+				},
+			},
+			yearOfEnd: {
+				type: Sequelize.INTEGER.UNSIGNED,
+				validate: {
+					isInt: true,
+					max: new Date().getFullYear(),
 				},
 			},
 			createdAt: {
 				type: Sequelize.DATE,
 				allowNull: false,
-				defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
+				defaultValue: Sequelize.literal("CURRENT_TIMESTAMP")
 			},
 			updatedAt: {
 				type: Sequelize.DATE,
 				allowNull: false,
-				defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
-			},
+				defaultValue: Sequelize.literal("CURRENT_TIMESTAMP")
+			}
 		});
 	},
 	async down(queryInterface) {
-		await queryInterface.dropTable("Teams");
+		await queryInterface.dropTable(TABLE_NAMES.TEAM_DETAILS);
 	}
 };

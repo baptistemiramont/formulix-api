@@ -1,16 +1,15 @@
-const { sequelize, Driver, Team } = require("../models/index.js");
+const { Driver, DriverTeamDetail, Team, TeamDetail } = require("../models/index.js");
 
 const DriverController = {
 	async getDrivers(req, res) {
 		try {
 			const drivers = await Driver.findAll({
-				include: {
-					model: Team,
-					through: {
-						attributes: ["isActive"]
-					},
-					attributes: ["name", "slug"]
-				}
+				include: [
+					{
+						model: Team,
+						attributes: ["name", "slug"]
+					}
+				]
 			});
 
 			if (!drivers.length) {
@@ -18,209 +17,115 @@ const DriverController = {
 			}
 
 			const driversWithTeam = drivers.map((driver) => {
-				const {
-					id,
-					firstName,
-					lastName,
-					slug,
-					avatar,
-					country,
-					worldChampionshipsTitle,
-					podiums,
-					grandPrixParticipation,
-					Teams
-				} = driver.toJSON();
-
-				const activeTeam = Teams.find((team) => {
-					const { Driver_Team } = team.toJSON();
-					const { isActive } = Driver_Team.toJSON();
-
-					return isActive;
-				});
+				const driverJson = driver.toJSON();
 
 				return {
-					id,
-					firstName,
-					lastName,
-					slug,
-					avatar,
-					country,
-					worldChampionshipsTitle,
-					podiums,
-					grandPrixParticipation,
-					currentTeam: {
-						name: activeTeam ? activeTeam.name : "No team",
-						slug: activeTeam ? activeTeam.slug : "no-team"
-					},
-					formerTeams: Teams.filter((team) => {
-						const { Driver_Team } = team.toJSON();
-						const { isActive } = Driver_Team.toJSON();
-
-						return !isActive;
-					}).map((team) => {
-						const { name, slug } = team.toJSON();
-
-						return { name, slug };
-					})
+					id: driverJson.id,
+					firstName: driverJson.firstName,
+					lastName: driverJson.lastName,
+					slug: driverJson.slug,
+					avatar: driverJson.avatar,
+					country: driverJson.country,
+					worldChampionshipsTitle: driverJson.worldChampionshipsTitle,
+					podiums: driverJson.podiums,
+					grandPrixParticipation: driverJson.grandPrixParticipation,
+					currentTeam: driverJson.Team ? {
+						name: driverJson.Team.name,
+						slug: driverJson.Team.slug
+					} : null
 				};
-			});
+			}).sort((a, b) => {
+				if (a.currentTeam === null && b.currentTeam !== null) return 1;
+				if (a.currentTeam !== null && b.currentTeam === null) return -1;
 
-			const sortedDrivers = driversWithTeam.sort((a, b) => {
-				const aTeamName = a.currentTeam.name.toLowerCase();
-				const bTeamName = b.currentTeam.name.toLowerCase();
-				if (aTeamName < bTeamName) return -1;
-				if (aTeamName > bTeamName) return 1;
+				if (a.currentTeam && b.currentTeam) {
+					if (a.currentTeam.slug < b.currentTeam.slug) return -1;
+					if (a.currentTeam.slug > b.currentTeam.slug) return 1;
+				}
+
 				return 0;
 			});
 
 			return res.status(200).json({
 				message: "ok",
-				data: sortedDrivers
+				data: driversWithTeam
 			});
 		} catch (error) {
-			return res.status(500).json({ message: error });
+			console.error(error);
+			return res.status(500).json({ message: error.message });
 		}
 	},
 	async getDriver(req, res) {
 		try {
-			let driver = await Driver.findOne({
-				where: { slug: req.params.slug },
-				include: {
-					model: Team,
-					attributes: ["id", "slug", "name", "favicon"],
-					through: { attributes: ["isActive"], where: {} }
-				}
-			});
+			const { slug: querySlug } = req.params;
 
-			console.log(driver);
+			if (!querySlug) {
+				return res.status(400).json({ message: "Driver slug is required" });
+			}
+
+			const driver = await Driver.findOne({
+				where: { slug: querySlug },
+				include: [
+					{
+						model: TeamDetail,
+						attributes: ["id", "name", "slug", "logo"],
+						through: {
+							model: DriverTeamDetail,
+							attributes: []
+						},
+						include: [
+							{
+								model: Team,
+								attributes: ["slug"]
+							}
+						]
+					},
+					{
+						model: Team,
+						attributes: ["slug"],
+					}
+				]
+			});
 
 			if (driver === null) {
 				return res.status(404).json({ message: "No driver found" });
 			}
 
-			const {
-				id,
-				firstName,
-				lastName,
-				slug,
-				avatar,
-				country,
-				worldChampionshipsTitle,
-				podiums,
-				grandPrixParticipation,
-				Teams
-			} = driver.toJSON();
+			const driverJson = driver.toJSON();
+			const currentTeamJson = driverJson.Team && driverJson.Team.toJSON();
+			const currentTeamSlug = currentTeamJson ? currentTeamJson.slug : null;
 
-			driver = {
-				id,
-				firstName,
-				lastName,
-				slug,
-				avatar,
-				country,
-				worldChampionshipsTitle,
-				podiums,
-				grandPrixParticipation,
-				teams: Teams.map((team) => {
-					const { isActive } = team.Driver_Team;
+			const driverWithTeams = {
+				id: driverJson.id,
+				firstName: driverJson.firstName,
+				lastName: driverJson.lastName,
+				slug: driverJson.slug,
+				avatar: driverJson.avatar,
+				country: driverJson.country,
+				worldChampionshipsTitle: driverJson.worldChampionshipsTitle,
+				podiums: driverJson.podiums,
+				grandPrixParticipation: driverJson.grandPrixParticipation,
+				teams: driverJson.TeamDetails.map((teamDetail) => {
+					const { id, name, slug, logo, Team } = teamDetail.toJSON();
 
 					return {
-						id: team.id,
-						name: team.name,
-						slug: team.slug,
-						favicon: `/assets/images/teams/${team.favicon}`,
-						isCurrentTeam: isActive
+						id: id,
+						isCurrentTeam: currentTeamSlug === slug,
+						name: name,
+						slug: slug,
+						originalTeamSlug: Team.slug,
+						logo: logo
 					};
-				}
-				)
+				}),
 			};
 
 			return res.status(200).json({
 				message: "ok",
-				data: driver
+				data: driverWithTeams
 			});
 		} catch (error) {
-			return res.status(500).json({ message: error });
-		}
-	},
-	async createDriver(req, res) {
-		try {
-			const transaction = await sequelize.transaction();
-
-			try {
-				const driver = await Driver.create(req.body, { transaction });
-
-				if (req.body.teams) {
-					const teams = await Team.findAll({
-						where: { id: req.body.teams },
-						transaction
-					});
-
-					for (const team of teams) {
-						await team.addDriver(driver, { transaction });
-					}
-				}
-
-				await transaction.commit();
-
-				return res.status(201).json({
-					message: "Driver created successfully",
-					data: driver
-				});
-			} catch (error) {
-				await transaction.rollback();
-
-				return res.status(500).json({ message: error });
-			}
-		} catch (error) {
-			return res.status(500).json({ message: error });
-		}
-	},
-	async updateDriver(req, res) {
-		try {
-			const transaction = await sequelize.transaction();
-
-			try {
-				const { id: driverId } = req.params;
-				const { teams: teamIds } = req.body;
-
-				const driver = await Driver.findByPk(driverId);
-
-				if (!driver) {
-					return res.status(404).json({ message: "Driver not found" });
-				}
-
-				await driver.update(req.body, { transaction });
-
-				if (teamIds) {
-					const teams = await Team.findAll({ where: { id: teamIds } });
-
-					if (teams.length !== teamIds.length) {
-						throw new Error("One or more team ids are invalid");
-					}
-
-					await driver.setTeams(teams, { transaction });
-				}
-
-				await transaction.commit();
-
-				return res.status(200).json({ message: "Driver updated successfully" });
-			} catch (error) {
-				await transaction.rollback();
-
-				return res.status(500).json({ message: error });
-			}
-		} catch (error) {
-			return res.status(500).json({ message: error });
-		}
-	},
-	async deleteDriver(req, res) {
-		try {
-			await Driver.destroy({ where: { id: req.params.id } });
-
-			return res.status(200).json({ message: "Driver deleted successfully" });
-		} catch (error) {
-			return res.status(500).json({ message: error });
+			console.error(error);
+			return res.status(500).json({ message: error.message });
 		}
 	},
 };

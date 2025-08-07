@@ -1,4 +1,5 @@
-const { Driver, Team } = require("../models/index.js");
+const { Driver, DriverTeamDetail, TeamDetail, Team } = require("../models/index.js");
+const { formatDriverAvatar } = require("../utils/functions.js");
 
 const TeamController = {
 	async getTeams(req, res) {
@@ -9,103 +10,117 @@ const TeamController = {
 				return res.status(404).json({ message: "No team found" });
 			}
 
+			const sortedTeams = teams.map((team) => {
+				const { id, isActive, name, fullName, slug, worldChampionships, yearOfStart, yearOfEnd, logo, color } = team.toJSON();
+
+				return {
+					id,
+					isActive,
+					name,
+					fullName,
+					slug,
+					worldChampionships,
+					yearOfStart,
+					yearOfEnd,
+					logo,
+					color
+				};
+			}).sort((a, b) => {
+				if (a.isActive && !b.isActive) return -1;
+				if (!a.isActive && b.isActive) return 1;
+				return 0;
+			});
+
 			return res.status(200).json({
 				message: "ok",
-				data: teams
+				data: sortedTeams
 			});
 		} catch (error) {
-			return res.status(500).json({ message: error });
+			console.error(error);
+			return res.status(500).json({ message: error.message });
 		}
 	},
 	async getTeam(req, res) {
 		try {
-			let team = await Team.findOne({
+			const team = await Team.findOne({
 				where: { slug: req.params.slug },
-				include: {
-					model: Driver,
-					attributes: ["id", "firstName", "lastName", "slug", "avatar"],
-					through: { attributes: ["isActive"] }
-				}
+				include: [
+					{
+						model: TeamDetail,
+						include: [
+							{
+								model: Driver,
+								attributes: ["id", "firstName", "lastName", "slug", "avatar"],
+								through: {
+									model: DriverTeamDetail,
+									attributes: []
+								}
+							}
+						]
+					},
+					{
+						model: Driver,
+						attributes: ["slug"],
+					}
+				]
 			});
 
 			if (team === null) {
 				return res.status(404).json({ message: "No team found" });
 			}
 
-			const {
+			const { id, isActive, name, fullName, slug, logo, color, worldChampionships, yearOfStart, yearOfEnd, TeamDetails, Drivers } = team.toJSON();
+
+			const currentDrivers = Drivers.map(({ slug }) => slug);
+			const mappedDrivers = new Map();
+			const teamWithDetails = {
 				id,
+				isActive,
 				name,
 				fullName,
 				slug,
-				worldChampionships,
-				firstTeamEntry,
-				favicon,
+				logo,
 				color,
-				Drivers
-			} = team.toJSON();
-
-			team = {
-				id,
-				name,
-				fullName,
-				slug,
 				worldChampionships,
-				firstTeamEntry,
-				favicon,
-				color,
-				drivers: Drivers.map((driver) => {
-					const { isActive } = driver.Driver_Team;
+				yearOfStart,
+				yearOfEnd,
+			};
 
-					return {
+			teamWithDetails.teamDetails = TeamDetails.map((teamDetail) => {
+				const { id, name, slug, yearOfStart, yearOfEnd, logo, Drivers } = teamDetail.toJSON();
+
+				Drivers.forEach((driver) => {
+					mappedDrivers.set(driver.slug, {
 						id: driver.id,
 						firstName: driver.firstName,
 						lastName: driver.lastName,
 						slug: driver.slug,
-						avatar: `/assets/images/drivers/${driver.avatar}`,
-						isActive
-					};
-				}
-				)
-			};
+						avatar: driver.avatar
+					});
+				});
+
+				return { id, name, slug, yearOfStart, yearOfEnd, logo };
+			});
+
+			teamWithDetails.drivers = Array.from(mappedDrivers, ([, driver]) => ({
+				id: driver.id,
+				isCurrentDriver: currentDrivers.includes(driver.slug),
+				firstName: driver.firstName,
+				lastName: driver.lastName,
+				slug: driver.slug,
+				avatar: formatDriverAvatar(driver.avatar),
+			}));
+
 
 			return res.status(200).json({
 				message: "ok",
-				data: team
+				data: teamWithDetails
 			});
 		} catch (error) {
-			return res.status(500).json({ message: error });
+			console.error(error);
+			return res.status(500).json({ message: error.message });
 		}
-	},
-	async createTeam(req, res) {
-		try {
-			const team = await Team.create(req.body);
-
-			return res.status(201).json({
-				message: "Team created successfully",
-				data: team
-			});
-		} catch (error) {
-			return res.status(500).json({ message: error });
-		}
-	},
-	async updateTeam(req, res) {
-		try {
-			await Team.update(req.body, { where: { id: req.params.id } });
-
-			return res.status(200).json({ message: "Team updated successfully" });
-		} catch (error) {
-			return res.status(500).json({ message: error });
-		}
-	},
-	async deleteTeam(req, res) {
-		try {
-			await Team.destroy({ where: { id: req.params.id } });
-
-			return res.status(200).json({ message: "Team deleted successfully" });
-		} catch (error) {
-			return res.status(500).json({ message: error });
-		}
-	},
+	}
 };
 
 module.exports = { TeamController };

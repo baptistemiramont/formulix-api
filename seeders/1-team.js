@@ -1,27 +1,25 @@
 "use strict";
 
 const teams = require("../data/teams.json");
+const { TABLE_NAMES } = require("../utils/constants.js");
 
 /** @type {import('sequelize-cli').Migration} */
+
 module.exports = {
 	async up(queryInterface) {
-		const date = new Date();
-
-		await queryInterface.bulkInsert("Teams", teams.map(team => ({
-			id: team.id,
+		await queryInterface.bulkInsert(TABLE_NAMES.TEAMS, teams.map(team => ({
+			isActive: Boolean(!team.yearOfEnd),
 			name: team.name,
 			fullName: team.fullName,
 			slug: team.slug,
 			worldChampionships: team.worldChampionships,
-			firstTeamEntry: team.firstTeamEntry,
-			favicon: team.favicon ? team.favicon : "default-team-favicon.png",
+			logo: `${team.slug}.png`,
 			color: team.color,
-			createdAt: date,
-			updatedAt: date
+			yearOfStart: team.yearOfStart,
+			yearOfEnd: team.yearOfEnd
 		})));
 	},
-
 	async down(queryInterface) {
-		await queryInterface.bulkDelete("Teams", null, {});
+		await queryInterface.bulkDelete(TABLE_NAMES.TEAMS, null, {});
 	}
 };

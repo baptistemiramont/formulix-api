@@ -6,6 +6,7 @@
 erDiagram
     DRIVER {
         int id PK
+        int currentTeamId FK
         string firstName
         string lastName
         string slug
@@ -17,19 +18,34 @@ erDiagram
 
     TEAM {
         int id PK
+        bool isActive
         string name
         string fullName
         string slug
+        string logo
+        string color
         int worldChampionships
-        int firstTeamEntry
+        int yearOfStart
+        int yearOfEnd
     }
 
-    DRIVER_TEAM {
+    TEAM_DETAIL {
+        int id PK
+        int teamId FK
+        string name
+        string slug
+        string logo
+        int yearOfStart
+        int yearOfEnd
+    }
+
+    DRIVER_TEAM_DETAIL {
         int driverId PK, FK
-        int teamId PK, FK
-        bool isActive
+        int teamDetailId PK, FK
     }
 
-    DRIVER ||--o{ DRIVER_TEAM : "drives for"
-    TEAM ||--o{ DRIVER_TEAM : employs
+    DRIVER ||--|| TEAM : ""
+    DRIVER ||--o{ DRIVER_TEAM_DETAIL : ""
+    TEAM_DETAIL ||--o{ DRIVER_TEAM_DETAIL : ""
+    TEAM ||--o{ TEAM_DETAIL : ""
 ```
