@@ -1,10 +1,13 @@
 const { Model } = require("sequelize");
+const { RESOURCES_PATH } = require("../utils/constants.js");
 
 module.exports = (sequelize, DataTypes) => {
 	class Team extends Model {
 		static associate(models) {
-			this.belongsToMany(models.Driver, {
-				through: models.Driver_Team,
+			this.hasMany(models.Driver, {
+				foreignKey: "currentTeamId"
+			});
+			this.hasMany(models.TeamDetail, {
 				foreignKey: "teamId",
 			});
 		}
@@ -12,7 +15,7 @@ module.exports = (sequelize, DataTypes) => {
 		toJSON() {
 			return {
 				...this.get(),
-				favicon: `/assets/images/teams/${this.favicon}`,
+				logo: `${process.env.API_URL}${RESOURCES_PATH.TEAMS_ASSETS}/${this.logo}`,
 				createdAt: undefined,
 				updatedAt: undefined
 			};
@@ -20,6 +23,11 @@ module.exports = (sequelize, DataTypes) => {
 	}
 
 	Team.init({
+		isActive: {
+			type: DataTypes.BOOLEAN,
+			defaultValue: true,
+			allowNull: false,
+		},
 		name: {
 			type: DataTypes.STRING,
 			allowNull: false,
@@ -42,21 +50,7 @@ module.exports = (sequelize, DataTypes) => {
 				notEmpty: true,
 			},
 		},
-		worldChampionships: {
-			type: DataTypes.INTEGER.UNSIGNED,
-			validate: {
-				isInt: true,
-				min: 0
-			},
-		},
-		firstTeamEntry: {
-			type: DataTypes.INTEGER.UNSIGNED,
-			validate: {
-				isInt: true,
-				min: 0
-			},
-		},
-		favicon: {
+		logo: {
 			type: DataTypes.STRING,
 			allowNull: false,
 			validate: {
@@ -71,6 +65,28 @@ module.exports = (sequelize, DataTypes) => {
 					args: /^[A-Fa-f0-9]{6}$/,
 				},
 				notEmpty: true,
+			},
+		},
+		worldChampionships: {
+			type: DataTypes.INTEGER.UNSIGNED,
+			validate: {
+				isInt: true,
+				min: 0
+			},
+		},
+		yearOfStart: {
+			type: DataTypes.INTEGER.UNSIGNED,
+			validate: {
+				isInt: true,
+				max: new Date().getFullYear(),
+			},
+		},
+		yearOfEnd: {
+			type: DataTypes.INTEGER.UNSIGNED,
+			allowNull: true,
+			validate: {
+				isInt: true,
+				max: new Date().getFullYear(),
 			},
 		},
 	}, {

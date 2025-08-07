@@ -1,173 +1,296 @@
 [
 	{
 		"name": "Mercedes",
-		"slug": "mercedes",
 		"fullName": "Mercedes-AMG Petronas F1 Team",
+		"slug": "mercedes",
 		"color": "6CD3BF",
 		"worldChampionships": 8,
-		"firstTeamEntry": 1970,
-		"favicon": "mercedes-favicon.png"
+		"yearOfStart": 1970,
+		"yearOfEnd": null,
+		"formerNames": [
+			{
+				"name": "Tyrrell Racing",
+				"slug": "tyrrell-racing",
+				"yearOfStart": 1970,
+				"yearOfEnd": 1998
+			},
+			{
+				"name": "British American Racing",
+				"slug": "british-american-racing",
+				"yearOfStart": 1999,
+				"yearOfEnd": 2006
+			},
+			{
+				"name": "Honda F1 Team",
+				"slug": "honda-f1-team",
+				"yearOfStart": 2007,
+				"yearOfEnd": 2008
+			},
+			{
+				"name": "Brawn GP",
+				"slug": "brawn-gp",
+				"yearOfStart": 2009,
+				"yearOfEnd": 2010
+			}
+		]
 	},
 	{
 		"name": "Red Bull Racing",
-		"slug": "red-bull",
 		"fullName": "Oracle Red Bull Racing",
+		"slug": "red-bull",
 		"color": "3671C6",
 		"worldChampionships": 6,
-		"firstTeamEntry": 1997,
-		"favicon": "red-bull-favicon.png"
+		"yearOfStart": 1997,
+		"yearOfEnd": null,
+		"formerNames": [
+			{
+				"name": "Stewart Grand Prix",
+				"slug": "stewart-grand-prix",
+				"yearOfStart": 1997,
+				"yearOfEnd": 1999
+			},
+			{
+				"name": "Jaguar Racing",
+				"slug": "jaguar-racing",
+				"yearOfStart": 2000,
+				"yearOfEnd": 2004
+			}
+		]
 	},
 	{
 		"name": "Ferrari",
-		"slug": "ferrari",
 		"fullName": "Scuderia Ferrari HP",
+		"slug": "ferrari",
 		"color": "F91536",
 		"worldChampionships": 16,
-		"firstTeamEntry": 1950,
-		"favicon": "ferrari-favicon.png"
+		"yearOfStart": 1950,
+		"yearOfEnd": null,
+		"formerNames": []
 	},
 	{
 		"name": "McLaren",
-		"slug": "mclaren",
 		"fullName": "McLaren F1 Team",
+		"slug": "mclaren",
 		"color": "F58020",
 		"worldChampionships": 9,
-		"firstTeamEntry": 1966,
-		"favicon": "mclaren-favicon.png"
+		"yearOfStart": 1966,
+		"yearOfEnd": null,
+		"formerNames": []
 	},
 	{
 		"name": "Alpine",
-		"slug": "alpine",
 		"fullName": "BWT Alpine F1 Team",
+		"slug": "alpine",
 		"color": "2293D1",
 		"worldChampionships": 0,
-		"firstTeamEntry": 2021,
-		"favicon": "alpine-favicon.png"
+		"yearOfStart": 1981,
+		"yearOfEnd": null,
+		"formerNames": [
+			{
+				"name": "Toleman Motorsport",
+				"slug": "toleman-motorsport",
+				"yearOfStart": 1981,
+				"yearOfEnd": 1985
+			},
+			{
+				"name": "Benetton",
+				"slug": "benetton",
+				"yearOfStart": 1986,
+				"yearOfEnd": 2001
+			},
+			{
+				"name": "Renault F1 Team",
+				"slug": "renault-2002",
+				"yearOfStart": 2002,
+				"yearOfEnd": 2011
+			},
+			{
+				"name": "Lotus",
+				"slug": "lotus",
+				"yearOfStart": 2012,
+				"yearOfEnd": 2015
+			},
+			{
+				"name": "Renault F1 Team",
+				"slug": "renault-2016",
+				"yearOfStart": 2016,
+				"yearOfEnd": 2020
+			}
+		]
 	},
 	{
 		"name": "Racing Bulls",
-		"slug": "rb",
 		"fullName": "Visa Cash App Racing Bulls F1 Team",
+		"slug": "rb",
 		"color": "1434CB",
 		"worldChampionships": 0,
-		"firstTeamEntry": 2024,
-		"favicon": "rb-favicon.png"
+		"yearOfStart": 1985,
+		"yearOfEnd": null,
+		"formerNames": [
+			{
+				"name": "Minardi F1 Team",
+				"slug": "minardi",
+				"yearOfStart": 1985,
+				"yearOfEnd": 2005
+			},
+			{
+				"name": "Toro Rosso",
+				"slug": "toro-rosso",
+				"yearOfStart": 2006,
+				"yearOfEnd": 2019
+			},
+			{
+				"name": "Alpha Tauri",
+				"slug": "alpha-tauri",
+				"yearOfStart": 2020,
+				"yearOfEnd": 2023
+			}
+		]
 	},
 	{
 		"name": "Aston Martin",
-		"slug": "aston-martin",
 		"fullName": "Aston Martin Aramco F1 Team",
+		"slug": "aston-martin",
 		"color": "358C75",
 		"worldChampionships": 0,
-		"firstTeamEntry": 2021,
-		"favicon": "aston-martin-favicon.png"
+		"yearOfStart": 1991,
+		"yearOfEnd": null,
+		"formerNames": [
+			{
+				"name": "Jordan Grand Prix",
+				"slug": "jordan-grand-prix",
+				"yearOfStart": 1991,
+				"yearOfEnd": 2005
+			},
+			{
+				"name": "Midland F1 Racing",
+				"slug": "midland-f1-racing",
+				"yearOfStart": 2006,
+				"yearOfEnd": 2006
+			},
+			{
+				"name": "Spyker F1 Team",
+				"slug": "spyker-f1-team",
+				"yearOfStart": 2007,
+				"yearOfEnd": 2007
+			},
+			{
+				"name": "Force India",
+				"slug": "force-india",
+				"yearOfStart": 2008,
+				"yearOfEnd": 2018
+			},
+			{
+				"name": "Racing Point",
+				"slug": "racing-point",
+				"yearOfStart": 2019,
+				"yearOfEnd": 2020
+			}
+		]
 	},
 	{
 		"name": "Williams",
-		"slug": "williams",
 		"fullName": "Atlassian Williams Racing",
+		"slug": "williams",
 		"color": "37BEDD",
 		"worldChampionships": 9,
-		"firstTeamEntry": 1978,
-		"favicon": "williams-favicon.png"
+		"yearOfStart": 1978,
+		"yearOfEnd": null,
+		"formerNames": []
 	},
 	{
 		"name": "Kick Sauber",
-		"slug": "sauber",
 		"fullName": "Stake F1 Team Kick Sauber",
+		"slug": "kick-sauber",
 		"color": "0000FF",
 		"worldChampionships": 0,
-		"firstTeamEntry": 1993,
-		"favicon": "kick-sauber-favicon.png"
+		"yearOfStart": 1993,
+		"yearOfEnd": null,
+		"formerNames": [
+			{
+				"name": "Sauber",
+				"slug": "sauber-1993",
+				"yearOfStart": 1993,
+				"yearOfEnd": 2005
+			},
+			{
+				"name": "BMW Sauber",
+				"slug": "bmw-sauber",
+				"yearOfStart": 2006,
+				"yearOfEnd": 2009
+			},
+			{
+				"name": "Sauber",
+				"slug": "sauber-2010",
+				"yearOfStart": 2010,
+				"yearOfEnd": 2018
+			},
+			{
+				"name": "Alfa Romeo Racing",
+				"slug": "alfa-romeo",
+				"yearOfStart": 2019,
+				"yearOfEnd": 2023
+			}
+		]
 	},
 	{
 		"name": "Haas",
-		"slug": "haas",
 		"fullName": "MoneyGram Haas F1 Team",
+		"slug": "haas",
 		"color": "B6BABD",
 		"worldChampionships": 0,
-		"firstTeamEntry": 2016,
-		"favicon": "haas-favicon.png"
-	},
-	{
-		"name": "Renault",
-		"slug": "renault",
-		"fullName": "Renault F1 Team",
-		"color": "FFF500",
-		"worldChampionships": 2,
-		"firstTeamEntry": 1977,
-		"favicon": "renault-favicon.png"
-	},
-	{
-		"name": "Alpha Tauri",
-		"slug": "alpha-tauri",
-		"fullName": "Scuderia Alpha Tauri",
-		"color": "5E8FAA",
-		"worldChampionships": 0,
-		"firstTeamEntry": 2020,
-		"favicon": "alpha-tauri-favicon.png"
-	},
-	{
-		"name": "Toro Rosso",
-		"slug": "toro-rosso",
-		"fullName": "Scuderia Toro Rosso",
-		"color": "2B4562",
-		"worldChampionships": 0,
-		"firstTeamEntry": 2006,
-		"favicon": "toro-rosso-favicon.png"
-	},
-	{
-		"name": "Racing Point",
-		"slug": "racing-point",
-		"fullName": "BWT Racing Point F1 Team",
-		"color": "F596C8",
-		"worldChampionships": 0,
-		"firstTeamEntry": 2018,
-		"favicon": "racing-point-favicon.png"
-	},
-	{
-		"name": "Force India",
-		"slug": "force-india",
-		"fullName": "Sahara Force India F1 Team",
-		"color": "FF80C7",
-		"worldChampionships": 0,
-		"firstTeamEntry": 2008,
-		"favicon": "force-india-favicon.png"
+		"yearOfStart": 2016,
+		"yearOfEnd": null,
+		"formerNames": []
 	},
 	{
 		"name": "Manor",
-		"slug": "manor",
 		"fullName": "Manor Racing MRT",
+		"slug": "manor",
 		"color": "00D2BE",
 		"worldChampionships": 0,
-		"firstTeamEntry": 2016,
-		"favicon": "manor-favicon.png"
+		"yearOfStart": 2010,
+		"yearOfEnd": 2016,
+		"formerNames": [
+			{
+				"name": "Virgin Racing",
+				"slug": "virgin-racing",
+				"yearOfStart": 2010,
+				"yearOfEnd": 2011
+			},
+			{
+				"name": "Marussia F1 Team",
+				"slug": "marussia-f1-team",
+				"yearOfStart": 2012,
+				"yearOfEnd": 2014
+			}
+		]
+	},
+	{
+		"name": "Caterham",
+		"fullName": "Caterham F1 Team",
+		"slug": "caterham",
+		"color": "A2D600",
+		"worldChampionships": 0,
+		"yearOfStart": 2010,
+		"yearOfEnd": 2014,
+		"formerNames": [
+			{
+				"name": "Lotus Racing",
+				"slug": "lotus-racing",
+				"yearOfStart": 2010,
+				"yearOfEnd": 2011
+			}
+		]
 	},
 	{
 		"name": "HRT",
-		"slug": "hrt",
 		"fullName": "Hispania Racing F1 Team",
+		"slug": "hrt",
 		"color": "E60000",
 		"worldChampionships": 0,
-		"firstTeamEntry": 2010,
-		"favicon": "hrt-favicon.png"
-	},
-	{
-		"name": "Minardi",
-		"slug": "minardi",
-		"fullName": "Minardi F1 Team",
-		"color": "FF0000",
-		"worldChampionships": 0,
-		"firstTeamEntry": 1985,
-		"favicon": "minardi-favicon.png"
-	},
-	{
-		"name": "Lotus",
-		"slug": "lotus",
-		"fullName": "Lotus F1 Team",
-		"color": "BC9E5D",
-		"worldChampionships": 0,
-		"firstTeamEntry": 2012,
-		"favicon": "lotus-favicon.png"
+		"yearOfStart": 2010,
+		"yearOfEnd": 2012,
+		"formerNames": []
 	}
 ]

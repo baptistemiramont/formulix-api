@@ -13,6 +13,7 @@ services:
             - ${API_PORT}:${API_PORT}
         environment:
             API_PORT: ${API_PORT}
+            API_URL: ${API_URL}
             DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
             DB_NAME: ${DB_NAME}
             DB_USER: ${DB_USER}
@@ -47,17 +48,3 @@ services:
             interval: 10s
             timeout: 5s
             retries: 5
-
-    formulix_adminer:
-        container_name: formulix_adminer
-        build:
-            context: .
-            dockerfile: docker/adminer/adminer.dockerfile
-        ports:
-            - ${ADMINER_PORT}:8080
-        depends_on:
-            - formulix_db
-        networks:
-            - formulix
-        profiles:
-            - dev

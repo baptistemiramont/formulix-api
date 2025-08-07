@@ -3,6 +3,7 @@ const cors = require("cors");
 const path = require("path");
 const rateLimit = require("express-rate-limit");
 const { router } = require("./routers/index.js");
+const { RESOURCES_PATH } = require("./utils/constants.js");
 
 const app = express();
 
@@ -36,7 +37,7 @@ if (process.env.NODE_ENV === "production") {
 	app.use(limiter);
 }
 
-app.use("/api/v1", router)
+app.use(RESOURCES_PATH.ENDPOINTS_ROOT, router)
 	.use("/assets/images", express.static(path.join(__dirname, "assets/images")));
 
 module.exports = { app };

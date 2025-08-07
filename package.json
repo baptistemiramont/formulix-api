@@ -1,5 +1,6 @@
 {
 	"name": "formulix_api",
+	"type": "commonjs",
 	"description": "A Formula 1 API",
 	"private": true,
 	"version": "1.0.0",
@@ -19,7 +20,6 @@
 	"main": "app/index.js",
 	"scripts": {
 		"up": "docker compose up --build -d",
-		"up.dev": "docker compose --profile dev up --build -d",
 		"down": "docker compose down -v",
 		"dev": "NODE_ENV=development node --watch index.js",
 		"prod": "NODE_ENV=production node index.js",

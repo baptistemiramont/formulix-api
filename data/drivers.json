@@ -3,7 +3,6 @@
 		"firstName": "Lewis",
 		"lastName": "Hamilton",
 		"slug": "lewis-hamilton",
-		"avatar": "lewis-hamilton.png",
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 7,
 		"podiums": 202,
@@ -19,7 +18,6 @@
 		"firstName": "George",
 		"lastName": "Russell",
 		"slug": "george-russell",
-		"avatar": "george-russell.png",
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 0,
 		"podiums": 20,
@@ -34,7 +32,6 @@
 		"firstName": "Max",
 		"lastName": "Verstappen",
 		"slug": "max-verstappen",
-		"avatar": "max-verstappen.png",
 		"country": "Netherlands",
 		"worldChampionshipsTitle": 4,
 		"podiums": 117,
@@ -49,7 +46,6 @@
 		"firstName": "Sergio",
 		"lastName": "Perez",
 		"slug": "sergio-perez",
-		"avatar": "sergio-perez.png",
 		"country": "Mexico",
 		"worldChampionshipsTitle": 0,
 		"podiums": 39,
@@ -60,14 +56,13 @@
 			"racing-point",
 			"force-india",
 			"mclaren",
-			"sauber"
+			"sauber-2010"
 		]
 	},
 	{
 		"firstName": "Charles",
 		"lastName": "Leclerc",
 		"slug": "charles-leclerc",
-		"avatar": "charles-leclerc.png",
 		"country": "Monaco",
 		"worldChampionshipsTitle": 0,
 		"podiums": 48,
@@ -75,14 +70,13 @@
 		"activeTeam": "ferrari",
 		"teams": [
 			"ferrari",
-			"sauber"
+			"sauber-2010"
 		]
 	},
 	{
 		"firstName": "Carlos",
 		"lastName": "Sainz",
 		"slug": "carlos-sainz",
-		"avatar": "carlos-sainz.png",
 		"country": "Spain",
 		"worldChampionshipsTitle": 0,
 		"podiums": 27,
@@ -92,7 +86,7 @@
 			"williams",
 			"ferrari",
 			"mclaren",
-			"renault",
+			"renault-2016",
 			"toro-rosso"
 		]
 	},
@@ -100,7 +94,6 @@
 		"firstName": "Oscar",
 		"lastName": "Piastri",
 		"slug": "oscar-piastri",
-		"avatar": "oscar-piastri.png",
 		"country": "Australia",
 		"worldChampionshipsTitle": 0,
 		"podiums": 21,
@@ -114,7 +107,6 @@
 		"firstName": "Lando",
 		"lastName": "Norris",
 		"slug": "lando-norris",
-		"avatar": "lando-norris.png",
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 0,
 		"podiums": 37,
@@ -128,7 +120,6 @@
 		"firstName": "Pierre",
 		"lastName": "Gasly",
 		"slug": "pierre-gasly",
-		"avatar": "pierre-gasly.png",
 		"country": "France",
 		"worldChampionshipsTitle": 0,
 		"podiums": 5,
@@ -145,7 +136,6 @@
 		"firstName": "Esteban",
 		"lastName": "Ocon",
 		"slug": "esteban-ocon",
-		"avatar": "esteban-ocon.png",
 		"country": "France",
 		"worldChampionshipsTitle": 0,
 		"podiums": 4,
@@ -154,7 +144,7 @@
 		"teams": [
 			"haas",
 			"alpine",
-			"renault",
+			"renault-2016",
 			"racing-point",
 			"force-india",
 			"manor"
@@ -164,7 +154,6 @@
 		"firstName": "Yuki",
 		"lastName": "Tsunoda",
 		"slug": "yuki-tsunoda",
-		"avatar": "yuki-tsunoda.png",
 		"country": "Japan",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
@@ -180,7 +169,6 @@
 		"firstName": "Daniel",
 		"lastName": "Ricciardo",
 		"slug": "daniel-ricciardo",
-		"avatar": "daniel-ricciardo.png",
 		"country": "Australia",
 		"worldChampionshipsTitle": 0,
 		"podiums": 32,
@@ -190,7 +178,7 @@
 			"rb",
 			"alpha-tauri",
 			"mclaren",
-			"renault",
+			"renault-2016",
 			"red-bull",
 			"toro-rosso",
 			"hrt"
@@ -200,7 +188,6 @@
 		"firstName": "Fernando",
 		"lastName": "Alonso",
 		"slug": "fernando-alonso",
-		"avatar": "fernando-alonso.png",
 		"country": "Spain",
 		"worldChampionshipsTitle": 2,
 		"podiums": 106,
@@ -211,7 +198,7 @@
 			"alpine",
 			"ferrari",
 			"mclaren",
-			"renault",
+			"renault-2002",
 			"minardi"
 		]
 	},
@@ -219,7 +206,6 @@
 		"firstName": "Lance",
 		"lastName": "Stroll",
 		"slug": "lance-stroll",
-		"avatar": "lance-stroll.png",
 		"country": "Canada",
 		"worldChampionshipsTitle": 0,
 		"podiums": 3,
@@ -235,7 +221,6 @@
 		"firstName": "Alexander",
 		"lastName": "Albon",
 		"slug": "alexander-albon",
-		"avatar": "alexander-albon.png",
 		"country": "Thailand",
 		"worldChampionshipsTitle": 0,
 		"podiums": 2,
@@ -251,7 +236,6 @@
 		"firstName": "Logan",
 		"lastName": "Sargeant",
 		"slug": "logan-sargeant",
-		"avatar": "logan-sargeant.png",
 		"country": "United States of America",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
@@ -265,14 +249,14 @@
 		"firstName": "Valtteri",
 		"lastName": "Bottas",
 		"slug": "valtteri-bottas",
-		"avatar": "valtteri-bottas.png",
 		"country": "Finland",
 		"worldChampionshipsTitle": 0,
 		"podiums": 67,
 		"grandPrixParticipation": 240,
 		"activeTeam": null,
 		"teams": [
-			"sauber",
+			"kick-sauber",
+			"alfa-romeo",
 			"mercedes",
 			"williams"
 		]
@@ -281,21 +265,19 @@
 		"firstName": "Zhou",
 		"lastName": "Guanyu",
 		"slug": "zhou-guanyu",
-		"avatar": "zhou-guanyu.png",
 		"country": "China",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 68,
 		"activeTeam": null,
 		"teams": [
-			"sauber"
+			"kick-sauber"
 		]
 	},
 	{
 		"firstName": "Kevin",
 		"lastName": "Magnussen",
 		"slug": "kevin-magnussen",
-		"avatar": "kevin-magnussen.png",
 		"country": "Denmark",
 		"worldChampionshipsTitle": 0,
 		"podiums": 1,
@@ -303,7 +285,7 @@
 		"activeTeam": null,
 		"teams": [
 			"haas",
-			"renault",
+			"renault-2016",
 			"mclaren"
 		]
 	},
@@ -311,17 +293,16 @@
 		"firstName": "Nico",
 		"lastName": "Hulkenberg",
 		"slug": "nico-hulkenberg",
-		"avatar": "nico-hulkenberg.png",
 		"country": "Germany",
 		"worldChampionshipsTitle": 0,
 		"podiums": 1,
 		"grandPrixParticipation": 240,
-		"activeTeam": "sauber",
+		"activeTeam": "kick-sauber",
 		"teams": [
-			"sauber",
+			"kick-sauber",
 			"haas",
 			"racing-point",
-			"renault",
+			"renault-2016",
 			"force-india",
 			"williams"
 		]
@@ -330,7 +311,6 @@
 		"firstName": "Oliver",
 		"lastName": "Bearman",
 		"slug": "oliver-bearman",
-		"avatar": "oliver-bearman.png",
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
@@ -345,7 +325,6 @@
 		"firstName": "Franco",
 		"lastName": "Colapinto",
 		"slug": "franco-colapinto",
-		"avatar": "franco-colapinto.png",
 		"country": "Argentina",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
@@ -360,7 +339,6 @@
 		"firstName": "Liam",
 		"lastName": "Lawson",
 		"slug": "liam-lawson",
-		"avatar": "liam-lawson.png",
 		"country": "New Zealand",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
@@ -376,7 +354,6 @@
 		"firstName": "Nyck",
 		"lastName": "De Vries",
 		"slug": "nyck-de-vries",
-		"avatar": "nyck-de-vries.png",
 		"country": "Netherlands",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
@@ -391,7 +368,6 @@
 		"firstName": "Sebastian",
 		"lastName": "Vettel",
 		"slug": "sebastian-vettel",
-		"avatar": "sebastian-vettel.png",
 		"country": "Germany",
 		"worldChampionshipsTitle": 4,
 		"podiums": 122,
@@ -402,14 +378,13 @@
 			"ferrari",
 			"red-bull",
 			"toro-rosso",
-			"sauber"
+			"bmw-sauber"
 		]
 	},
 	{
 		"firstName": "Mick",
 		"lastName": "Schumacher",
 		"slug": "mick-schumacher",
-		"avatar": "mick-schumacher.png",
 		"country": "Germany",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
@@ -423,7 +398,6 @@
 		"firstName": "Nicolas",
 		"lastName": "Latifi",
 		"slug": "nicolas-latifi",
-		"avatar": "nicolas-latifi.png",
 		"country": "Canada",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
@@ -437,7 +411,6 @@
 		"firstName": "Nikita",
 		"lastName": "Mazepin",
 		"slug": "nikita-mazepin",
-		"avatar": "nikita-mazepin.png",
 		"country": "Russia",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
@@ -451,21 +424,19 @@
 		"firstName": "Antonio",
 		"lastName": "Giovinazzi",
 		"slug": "antonio-giovinazzi",
-		"avatar": "antonio-giovinazzi.png",
 		"country": "Italy",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 62,
 		"activeTeam": null,
 		"teams": [
-			"sauber"
+			"alfa-romeo"
 		]
 	},
 	{
 		"firstName": "Robert",
 		"lastName": "Kubica",
 		"slug": "robert-kubica",
-		"avatar": "robert-kubica.png",
 		"country": "Poland",
 		"worldChampionshipsTitle": 0,
 		"podiums": 12,
@@ -473,15 +444,14 @@
 		"activeTeam": null,
 		"teams": [
 			"williams",
-			"renault",
-			"sauber"
+			"renault-2002",
+			"bmw-sauber"
 		]
 	},
 	{
 		"firstName": "Kimi",
 		"lastName": "Raikkonen",
 		"slug": "kimi-raikkonen",
-		"avatar": "kimi-raikkonen.png",
 		"country": "Finland",
 		"worldChampionshipsTitle": 1,
 		"podiums": 103,
@@ -491,14 +461,13 @@
 			"lotus",
 			"ferrari",
 			"mclaren",
-			"sauber"
+			"alfa-romeo"
 		]
 	},
 	{
 		"firstName": "Daniil",
 		"lastName": "Kvyat",
 		"slug": "daniil-kvyat",
-		"avatar": "daniil-kvyat.png",
 		"country": "Russia",
 		"worldChampionshipsTitle": 0,
 		"podiums": 3,
@@ -514,21 +483,19 @@
 		"firstName": "Gabriel",
 		"lastName": "Bortoleto",
 		"slug": "gabriel-bortoleto",
-		"avatar": "gabriel-bortoleto.png",
 		"country": "Brazil",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 13,
-		"activeTeam": "sauber",
+		"activeTeam": "kick-sauber",
 		"teams": [
-			"sauber"
+			"kick-sauber"
 		]
 	},
 	{
 		"firstName": "Isack",
 		"lastName": "Hadjar",
 		"slug": "isack-hadjar",
-		"avatar": "isack-hadjar.png",
 		"country": "France",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
@@ -542,7 +509,6 @@
 		"firstName": "Jack",
 		"lastName": "Doohan",
 		"slug": "jack-doohan",
-		"avatar": "jack-doohan.png",
 		"country": "Australia",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
@@ -556,7 +522,6 @@
 		"firstName": "Kimi",
 		"lastName": "Antonelli",
 		"slug": "kimi-antonelli",
-		"avatar": "kimi-antonelli.png",
 		"country": "Italy",
 		"worldChampionshipsTitle": 0,
 		"podiums": 1,
@@ -564,6 +529,21 @@
 		"activeTeam": "mercedes",
 		"teams": [
 			"mercedes"
+		]
+	},
+	{
+		"firstName": "Romain",
+		"lastName": "Grosjean",
+		"slug": "romain-grosjean",
+		"country": "France",
+		"worldChampionshipsTitle": 0,
+		"podiums": 6,
+		"grandPrixParticipation": 179,
+		"activeTeam": null,
+		"teams": [
+			"haas",
+			"lotus",
+			"renault-2002"
 		]
 	}
 ]

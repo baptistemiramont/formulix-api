@@ -1,18 +1,22 @@
 const { Model } = require("sequelize");
+const { RESOURCES_PATH } = require("../utils/constants.js");
 
 module.exports = (sequelize, DataTypes) => {
 	class Driver extends Model {
 		static associate(models) {
-			this.belongsToMany(models.Team, {
-				through: models.Driver_Team,
-				foreignKey: "driverId",
+			this.belongsTo(models.Team, {
+				foreignKey: "currentTeamId",
+			});
+			this.belongsToMany(models.TeamDetail, {
+				through: models.DriverTeamDetail,
+				foreignKey: "driverId"
 			});
 		}
 
 		toJSON() {
 			return {
 				...this.get(),
-				avatar: `/assets/images/drivers/${this.avatar}`,
+				avatar: `${process.env.API_URL}${RESOURCES_PATH.DRIVERS_ASSETS}/${this.avatar}`,
 				createdAt: undefined,
 				updatedAt: undefined
 			};
@@ -20,6 +24,13 @@ module.exports = (sequelize, DataTypes) => {
 	}
 
 	Driver.init({
+		currentTeamId: {
+			type: DataTypes.INTEGER.UNSIGNED,
+			references: {
+				model: "Team",
+				key: "id"
+			},
+		},
 		firstName: {
 			type: DataTypes.STRING,
 			validate: {
