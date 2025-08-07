@@ -36,7 +36,8 @@ const TeamController = {
 				data: sortedTeams
 			});
 		} catch (error) {
-			return res.status(500).json({ message: error });
+			console.error(error);
+			return res.status(500).json({ message: error.message });
 		}
 	},
 	async getTeam(req, res) {
@@ -116,7 +117,8 @@ const TeamController = {
 				data: teamWithDetails
 			});
 		} catch (error) {
-			return res.status(500).json({ message: error });
+			console.error(error);
+			return res.status(500).json({ message: error.message });
 		}
 	}
 };
