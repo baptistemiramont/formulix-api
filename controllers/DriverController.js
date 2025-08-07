@@ -1,4 +1,4 @@
-const { sequelize, Driver, Team } = require("../models/index.js");
+const { sequelize, Driver, DriverTeamDetail, Team, TeamDetail } = require("../models/index.js");
 
 const DriverController = {
 	async getDrivers(req, res) {
@@ -56,64 +56,68 @@ const DriverController = {
 	},
 	async getDriver(req, res) {
 		try {
-			let driver = await Driver.findOne({
-				where: { slug: req.params.slug },
-				include: {
-					model: Team,
-					attributes: ["id", "slug", "name", "favicon"],
-					through: { attributes: ["isActive"], where: {} }
-				}
-			});
+			const { slug: querySlug } = req.params;
 
-			console.log(driver);
+			if (!querySlug) {
+				return res.status(400).json({ message: "Driver slug is required" });
+			}
+
+			const driver = await Driver.findOne({
+				where: { slug: querySlug },
+				include: [
+					{
+						model: TeamDetail,
+						attributes: ["id", "name", "slug", "logo"],
+						through: {
+							model: DriverTeamDetail,
+							attributes: []
+						}
+					},
+					{
+						model: Team,
+						attributes: ["slug"],
+					}
+				]
+			});
 
 			if (driver === null) {
 				return res.status(404).json({ message: "No driver found" });
 			}
 
-			const {
-				id,
-				firstName,
-				lastName,
-				slug,
-				avatar,
-				country,
-				worldChampionshipsTitle,
-				podiums,
-				grandPrixParticipation,
-				Teams
-			} = driver.toJSON();
+			const driverJson = driver.toJSON();
+			const currentTeamJson = driverJson.Team && driverJson.Team.toJSON();
+			const currentTeamSlug = currentTeamJson ? currentTeamJson.slug : null;
 
-			driver = {
-				id,
-				firstName,
-				lastName,
-				slug,
-				avatar,
-				country,
-				worldChampionshipsTitle,
-				podiums,
-				grandPrixParticipation,
-				teams: Teams.map((team) => {
-					const { isActive } = team.Driver_Team;
+			const driverWithTeams = {
+				id: driverJson.id,
+				firstName: driverJson.firstName,
+				lastName: driverJson.lastName,
+				slug: driverJson.slug,
+				avatar: driverJson.avatar,
+				country: driverJson.country,
+				worldChampionshipsTitle: driverJson.worldChampionshipsTitle,
+				podiums: driverJson.podiums,
+				grandPrixParticipation: driverJson.grandPrixParticipation,
+				teams: driverJson.TeamDetails.map((teamDetail) => {
+					const { id, name, slug, logo } = teamDetail.toJSON();
 
 					return {
-						id: team.id,
-						name: team.name,
-						slug: team.slug,
-						favicon: `/assets/images/teams/${team.favicon}`,
-						isCurrentTeam: isActive
+						id: id,
+						isCurrentTeam: currentTeamSlug === slug,
+						name: name,
+						slug: slug,
+						logo: logo
 					};
-				}
-				)
+				}),
 			};
 
 			return res.status(200).json({
 				message: "ok",
-				data: driver
+				data: driverWithTeams
 			});
 		} catch (error) {
-			return res.status(500).json({ message: error });
+			console.error(error);
+			return res.status(500).json({ message: error.message });
 		}
 	},
 	async createDriver(req, res) {
