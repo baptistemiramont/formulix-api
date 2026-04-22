@@ -38,6 +38,6 @@
 		"express": "^4.22.1",
 		"express-rate-limit": "^7.4.1",
 		"mysql2": "^3.9.8",
-		"sequelize": "^6.35.0"
+		"sequelize": "^6.37.8"
 	}
 }
