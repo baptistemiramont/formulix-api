@@ -297,8 +297,9 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 1,
 		"grandPrixParticipation": 240,
-		"activeTeam": "kick-sauber",
+		"activeTeam": "audi",
 		"teams": [
+			"audi",
 			"kick-sauber",
 			"haas",
 			"racing-point",
@@ -487,8 +488,9 @@
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
 		"grandPrixParticipation": 13,
-		"activeTeam": "kick-sauber",
+		"activeTeam": "audi",
 		"teams": [
+			"audi",
 			"kick-sauber"
 		]
 	},
