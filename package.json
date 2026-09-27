@@ -39,5 +39,10 @@
 		"express-rate-limit": "^7.4.1",
 		"mysql2": "^3.23.1",
 		"sequelize": "^6.37.8"
+	},
+	"overrides": {
+		"sequelize": {
+			"uuid": "^11.1.1"
+		}
 	}
 }
