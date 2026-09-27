@@ -5,8 +5,8 @@
 		"slug": "lewis-hamilton",
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 7,
-		"podiums": 202,
-		"grandPrixParticipation": 369,
+		"podiums": 207,
+		"grandPrixParticipation": 395,
 		"activeTeam": "ferrari",
 		"teams": [
 			"ferrari",
@@ -20,8 +20,8 @@
 		"slug": "george-russell",
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 0,
-		"podiums": 20,
-		"grandPrixParticipation": 141,
+		"podiums": 32,
+		"grandPrixParticipation": 167,
 		"activeTeam": "mercedes",
 		"teams": [
 			"mercedes",
@@ -34,8 +34,8 @@
 		"slug": "max-verstappen",
 		"country": "Netherlands",
 		"worldChampionshipsTitle": 4,
-		"podiums": 117,
-		"grandPrixParticipation": 222,
+		"podiums": 134,
+		"grandPrixParticipation": 248,
 		"activeTeam": "red-bull",
 		"teams": [
 			"red-bull",
@@ -49,9 +49,10 @@
 		"country": "Mexico",
 		"worldChampionshipsTitle": 0,
 		"podiums": 39,
-		"grandPrixParticipation": 281,
-		"activeTeam": null,
+		"grandPrixParticipation": 296,
+		"activeTeam": "cadillac",
 		"teams": [
+			"cadillac",
 			"red-bull",
 			"racing-point",
 			"force-india",
@@ -65,8 +66,8 @@
 		"slug": "charles-leclerc",
 		"country": "Monaco",
 		"worldChampionshipsTitle": 0,
-		"podiums": 48,
-		"grandPrixParticipation": 160,
+		"podiums": 54,
+		"grandPrixParticipation": 186,
 		"activeTeam": "ferrari",
 		"teams": [
 			"ferrari",
@@ -79,8 +80,8 @@
 		"slug": "carlos-sainz",
 		"country": "Spain",
 		"worldChampionshipsTitle": 0,
-		"podiums": 27,
-		"grandPrixParticipation": 219,
+		"podiums": 29,
+		"grandPrixParticipation": 244,
 		"activeTeam": "williams",
 		"teams": [
 			"williams",
@@ -96,8 +97,8 @@
 		"slug": "oscar-piastri",
 		"country": "Australia",
 		"worldChampionshipsTitle": 0,
-		"podiums": 21,
-		"grandPrixParticipation": 59,
+		"podiums": 28,
+		"grandPrixParticipation": 83,
 		"activeTeam": "mclaren",
 		"teams": [
 			"mclaren"
@@ -108,9 +109,9 @@
 		"lastName": "Norris",
 		"slug": "lando-norris",
 		"country": "United Kingdom",
-		"worldChampionshipsTitle": 0,
-		"podiums": 37,
-		"grandPrixParticipation": 141,
+		"worldChampionshipsTitle": 1,
+		"podiums": 49,
+		"grandPrixParticipation": 166,
 		"activeTeam": "mclaren",
 		"teams": [
 			"mclaren"
@@ -123,7 +124,7 @@
 		"country": "France",
 		"worldChampionshipsTitle": 0,
 		"podiums": 5,
-		"grandPrixParticipation": 166,
+		"grandPrixParticipation": 192,
 		"activeTeam": "alpine",
 		"teams": [
 			"alpine",
@@ -139,7 +140,7 @@
 		"country": "France",
 		"worldChampionshipsTitle": 0,
 		"podiums": 4,
-		"grandPrixParticipation": 169,
+		"grandPrixParticipation": 195,
 		"activeTeam": "haas",
 		"teams": [
 			"haas",
@@ -157,8 +158,8 @@
 		"country": "Japan",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 100,
-		"activeTeam": "red-bull",
+		"grandPrixParticipation": 114,
+		"activeTeam": null,
 		"teams": [
 			"red-bull",
 			"rb",
@@ -191,7 +192,7 @@
 		"country": "Spain",
 		"worldChampionshipsTitle": 2,
 		"podiums": 106,
-		"grandPrixParticipation": 416,
+		"grandPrixParticipation": 442,
 		"activeTeam": "aston-martin",
 		"teams": [
 			"aston-martin",
@@ -209,7 +210,7 @@
 		"country": "Canada",
 		"worldChampionshipsTitle": 0,
 		"podiums": 3,
-		"grandPrixParticipation": 179,
+		"grandPrixParticipation": 204,
 		"activeTeam": "aston-martin",
 		"teams": [
 			"aston-martin",
@@ -224,7 +225,7 @@
 		"country": "Thailand",
 		"worldChampionshipsTitle": 0,
 		"podiums": 2,
-		"grandPrixParticipation": 117,
+		"grandPrixParticipation": 142,
 		"activeTeam": "williams",
 		"teams": [
 			"williams",
@@ -252,9 +253,10 @@
 		"country": "Finland",
 		"worldChampionshipsTitle": 0,
 		"podiums": 67,
-		"grandPrixParticipation": 240,
-		"activeTeam": null,
+		"grandPrixParticipation": 261,
+		"activeTeam": "cadillac",
 		"teams": [
+			"cadillac",
 			"kick-sauber",
 			"alfa-romeo",
 			"mercedes",
@@ -296,9 +298,10 @@
 		"country": "Germany",
 		"worldChampionshipsTitle": 0,
 		"podiums": 1,
-		"grandPrixParticipation": 240,
-		"activeTeam": "kick-sauber",
+		"grandPrixParticipation": 264,
+		"activeTeam": "audi",
 		"teams": [
+			"audi",
 			"kick-sauber",
 			"haas",
 			"racing-point",
@@ -314,7 +317,7 @@
 		"country": "United Kingdom",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 16,
+		"grandPrixParticipation": 42,
 		"activeTeam": "haas",
 		"teams": [
 			"haas",
@@ -328,7 +331,7 @@
 		"country": "Argentina",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 16,
+		"grandPrixParticipation": 41,
 		"activeTeam": "alpine",
 		"teams": [
 			"alpine",
@@ -342,7 +345,7 @@
 		"country": "New Zealand",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 24,
+		"grandPrixParticipation": 50,
 		"activeTeam": "rb",
 		"teams": [
 			"rb",
@@ -486,9 +489,10 @@
 		"country": "Brazil",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 13,
-		"activeTeam": "kick-sauber",
+		"grandPrixParticipation": 38,
+		"activeTeam": "audi",
 		"teams": [
+			"audi",
 			"kick-sauber"
 		]
 	},
@@ -498,10 +502,11 @@
 		"slug": "isack-hadjar",
 		"country": "France",
 		"worldChampionshipsTitle": 0,
-		"podiums": 0,
-		"grandPrixParticipation": 12,
-		"activeTeam": "rb",
+		"podiums": 3,
+		"grandPrixParticipation": 35,
+		"activeTeam": "red-bull",
 		"teams": [
+			"red-bull",
 			"rb"
 		]
 	},
@@ -524,8 +529,8 @@
 		"slug": "kimi-antonelli",
 		"country": "Italy",
 		"worldChampionshipsTitle": 0,
-		"podiums": 1,
-		"grandPrixParticipation": 13,
+		"podiums": 15,
+		"grandPrixParticipation": 39,
 		"activeTeam": "mercedes",
 		"teams": [
 			"mercedes"
@@ -544,6 +549,19 @@
 			"haas",
 			"lotus",
 			"renault-2002"
+		]
+	},
+	{
+		"firstName": "Arvid",
+		"lastName": "Lindblad",
+		"slug": "arvid-lindblad",
+		"country": "United Kingdom",
+		"worldChampionshipsTitle": 0,
+		"podiums": 0,
+		"grandPrixParticipation": 14,
+		"activeTeam": "rb",
+		"teams": [
+			"rb"
 		]
 	}
 ]
