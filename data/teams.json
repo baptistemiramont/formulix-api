@@ -1,9 +1,9 @@
 [
 	{
 		"name": "Mercedes",
-		"fullName": "Mercedes-AMG Petronas F1 Team",
+		"fullName": "Mercedes-AMG PETRONAS Formula One Team",
 		"slug": "mercedes",
-		"color": "6CD3BF",
+		"color": "27F4D2",
 		"worldChampionships": 8,
 		"yearOfStart": 1970,
 		"yearOfEnd": null,
@@ -61,7 +61,7 @@
 		"name": "Ferrari",
 		"fullName": "Scuderia Ferrari HP",
 		"slug": "ferrari",
-		"color": "F91536",
+		"color": "E8002D",
 		"worldChampionships": 16,
 		"yearOfStart": 1950,
 		"yearOfEnd": null,
@@ -69,19 +69,19 @@
 	},
 	{
 		"name": "McLaren",
-		"fullName": "McLaren F1 Team",
+		"fullName": "McLaren Mastercard F1 Team",
 		"slug": "mclaren",
-		"color": "F58020",
-		"worldChampionships": 9,
+		"color": "FF8000",
+		"worldChampionships": 10,
 		"yearOfStart": 1966,
 		"yearOfEnd": null,
 		"formerNames": []
 	},
 	{
 		"name": "Alpine",
-		"fullName": "BWT Alpine F1 Team",
+		"fullName": "BWT Alpine Formula One Team",
 		"slug": "alpine",
-		"color": "2293D1",
+		"color": "00A1E8",
 		"worldChampionships": 0,
 		"yearOfStart": 1981,
 		"yearOfEnd": null,
@@ -120,9 +120,9 @@
 	},
 	{
 		"name": "Racing Bulls",
-		"fullName": "Visa Cash App Racing Bulls F1 Team",
+		"fullName": "Visa Cash App Racing Bulls Formula One Team",
 		"slug": "rb",
-		"color": "1434CB",
+		"color": "6692FF",
 		"worldChampionships": 0,
 		"yearOfStart": 1985,
 		"yearOfEnd": null,
@@ -149,9 +149,9 @@
 	},
 	{
 		"name": "Aston Martin",
-		"fullName": "Aston Martin Aramco F1 Team",
+		"fullName": "Aston Martin Aramco Formula One Team",
 		"slug": "aston-martin",
-		"color": "358C75",
+		"color": "229971",
 		"worldChampionships": 0,
 		"yearOfStart": 1991,
 		"yearOfEnd": null,
@@ -190,19 +190,19 @@
 	},
 	{
 		"name": "Williams",
-		"fullName": "Atlassian Williams Racing",
+		"fullName": "Atlassian Williams F1 Team",
 		"slug": "williams",
-		"color": "37BEDD",
+		"color": "1868DB",
 		"worldChampionships": 9,
 		"yearOfStart": 1978,
 		"yearOfEnd": null,
 		"formerNames": []
 	},
 	{
-		"name": "Kick Sauber",
-		"fullName": "Stake F1 Team Kick Sauber",
-		"slug": "kick-sauber",
-		"color": "0000FF",
+		"name": "Audi",
+		"fullName": "Audi Revolut F1 Team",
+		"slug": "audi",
+		"color": "FF2D00",
 		"worldChampionships": 0,
 		"yearOfStart": 1993,
 		"yearOfEnd": null,
@@ -230,16 +230,32 @@
 				"slug": "alfa-romeo",
 				"yearOfStart": 2019,
 				"yearOfEnd": 2023
+			},
+			{
+				"name": "Kick Sauber",
+				"slug": "kick-sauber",
+				"yearOfStart": 2024,
+				"yearOfEnd": 2025
 			}
 		]
 	},
 	{
 		"name": "Haas",
-		"fullName": "MoneyGram Haas F1 Team",
+		"fullName": "TGR Haas F1 Team",
 		"slug": "haas",
-		"color": "B6BABD",
+		"color": "DEE1E2",
 		"worldChampionships": 0,
 		"yearOfStart": 2016,
+		"yearOfEnd": null,
+		"formerNames": []
+	},
+	{
+		"name": "Cadillac",
+		"fullName": "Cadillac Formula 1 Team",
+		"slug": "cadillac",
+		"color": "AAAAAD",
+		"worldChampionships": 0,
+		"yearOfStart": 2026,
 		"yearOfEnd": null,
 		"formerNames": []
 	},
