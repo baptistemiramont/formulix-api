@@ -7,6 +7,9 @@ const { RESOURCES_PATH } = require("./utils/constants.js");
 
 const app = express();
 
+// nginx is the only proxy in front of the API: the visitor is the address it appends to X-Forwarded-For
+app.set("trust proxy", 1);
+
 const allowedOrigins = ["https://formulix.baptistemiramont.fr"];
 
 const corsOptions = {
