@@ -30,7 +30,8 @@
 		"lint": "eslint --ext .js .",
 		"test": "node --test",
 		"refresh-figures": "node scripts/refresh-figures.js",
-		"refresh-circuits": "node scripts/refresh-circuits.js"
+		"refresh-circuits": "node scripts/refresh-circuits.js",
+		"refresh-standings": "node scripts/refresh-standings.js"
 	},
 	"devDependencies": {
 		"eslint": "^8.56.0",

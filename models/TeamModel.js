@@ -10,6 +10,10 @@ module.exports = (sequelize, DataTypes) => {
 			this.hasMany(models.TeamDetail, {
 				foreignKey: "teamId",
 			});
+			this.hasMany(models.Standing, {
+				foreignKey: "teamId",
+				as: "standings"
+			});
 		}
 
 		toJSON() {
