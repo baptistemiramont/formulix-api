@@ -35,11 +35,13 @@ const limiter = rateLimit({
 
 app.use(cors(corsOptions));
 
+// Before the limiter: a page loads dozens of images, they must not use up the visitor's quota
+app.use("/assets/images", express.static(path.join(__dirname, "assets/images")));
+
 if (process.env.NODE_ENV === "production") {
 	app.use(limiter);
 }
 
-app.use(RESOURCES_PATH.ENDPOINTS_ROOT, router)
-	.use("/assets/images", express.static(path.join(__dirname, "assets/images")));
+app.use(RESOURCES_PATH.ENDPOINTS_ROOT, router);
 
 module.exports = { app };
