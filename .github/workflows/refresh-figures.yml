@@ -44,3 +44,11 @@ jobs:
           API_URL: http://localhost:3999
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
         run: npm run refresh-circuits
+
+      # Standings do not depend on the circuits: refresh them even when an earlier step failed
+      - name: Refresh constructors' standings from race results
+        if: ${{ !cancelled() }}
+        env:
+          API_URL: http://localhost:3999
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: npm run refresh-standings
