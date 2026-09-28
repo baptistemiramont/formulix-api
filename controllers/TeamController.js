@@ -1,6 +1,6 @@
 const { Driver, DriverTeamDetail, Standing, TeamDetail, Team, sequelize } = require("../models/index.js");
 const { formatDriverAvatar } = require("../utils/functions.js");
-const { isConstructorsTitle, isValidTeamStandings } = require("../utils/standings.js");
+const { countConstructorsTitles, isConstructorsTitle, isValidTeamStandings } = require("../utils/standings.js");
 
 const TeamController = {
 	async getTeams(req, res) {
@@ -159,17 +159,29 @@ const TeamController = {
 				...standing,
 				teamId: knownTeamsBySlug.get(slug).id
 			})));
+			const titles = [];
 			const before = await Standing.count();
 
 			await sequelize.transaction(async (transaction) => {
 				await Standing.destroy({ where: {}, transaction });
 				await Standing.bulkCreate(rows, { transaction });
+
+				for (const { slug, standings } of trackedTeams) {
+					const team = knownTeamsBySlug.get(slug);
+					const worldChampionships = countConstructorsTitles(standings);
+
+					if (team.worldChampionships === worldChampionships) continue;
+
+					titles.push({ slug, worldChampionships: [team.worldChampionships, worldChampionships] });
+					await team.update({ worldChampionships }, { transaction });
+				}
 			});
 
 			return res.status(200).json({
 				message: "ok",
 				data: {
 					standings: [before, rows.length],
+					titles,
 					unknown
 				}
 			});
