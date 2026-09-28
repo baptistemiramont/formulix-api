@@ -1,4 +1,4 @@
-name: Driver figures refresh
+name: Race results refresh
 on:
   schedule:
     - cron: "0 12 * * 1"
@@ -36,3 +36,11 @@ jobs:
           API_URL: http://localhost:3999
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
         run: npm run refresh-figures
+
+      # Circuits do not depend on the drivers' figures: refresh them even when figures failed
+      - name: Refresh circuits from race results
+        if: ${{ !cancelled() }}
+        env:
+          API_URL: http://localhost:3999
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: npm run refresh-circuits

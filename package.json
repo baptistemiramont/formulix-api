@@ -29,7 +29,8 @@
 		"unseed": "docker exec formulix_api npx sequelize-cli db:seed:undo:all",
 		"lint": "eslint --ext .js .",
 		"test": "node --test",
-		"refresh-figures": "node scripts/refresh-figures.js"
+		"refresh-figures": "node scripts/refresh-figures.js",
+		"refresh-circuits": "node scripts/refresh-circuits.js"
 	},
 	"devDependencies": {
 		"eslint": "^8.56.0",

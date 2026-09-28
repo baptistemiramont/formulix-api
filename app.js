@@ -30,8 +30,7 @@ const limiter = rateLimit({
 	legacyHeaders: false,
 });
 
-app.use(express.json())
-	.use(cors(corsOptions));
+app.use(cors(corsOptions));
 
 if (process.env.NODE_ENV === "production") {
 	app.use(limiter);

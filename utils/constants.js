@@ -2,7 +2,10 @@ const TABLE_NAMES = {
 	TEAMS: "Teams",
 	TEAM_DETAILS: "TeamDetails",
 	DRIVERS: "Drivers",
-	DRIVER_TEAM_DETAILS: "DriverTeamDetails"
+	DRIVER_TEAM_DETAILS: "DriverTeamDetails",
+	CIRCUITS: "Circuits",
+	GRANDS_PRIX: "GrandsPrix",
+	GRAND_PRIX_WINNERS: "GrandPrixWinners"
 };
 
 const RESOURCES_PATH = {
@@ -19,4 +22,7 @@ const JOLPICA = {
 	MAX_ATTEMPTS: 5
 };
 
-module.exports = { TABLE_NAMES, RESOURCES_PATH, JOLPICA };
+// The circuits refresh sends every Grand Prix at once, beyond the 100kb body parsers accept by default
+const ADMIN_BODY_LIMIT = "1mb";
+
+module.exports = { TABLE_NAMES, RESOURCES_PATH, JOLPICA, ADMIN_BODY_LIMIT };

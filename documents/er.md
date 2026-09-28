@@ -44,8 +44,41 @@ erDiagram
         int teamDetailId PK, FK
     }
 
+    CIRCUIT {
+        int id PK
+        string slug
+        string name
+        string locality
+        string country
+        string countryCode
+        bool isActive
+    }
+
+    GRAND_PRIX {
+        int id PK
+        int circuitId FK
+        int season
+        int round
+        string name
+        string poleJolpicaId
+        string poleName
+        string poleSlug
+    }
+
+    GRAND_PRIX_WINNER {
+        int id PK
+        int grandPrixId FK
+        string driverJolpicaId
+        string driverName
+        string driverSlug
+        string teamName
+        string teamSlug
+    }
+
     DRIVER ||--|| TEAM : ""
     DRIVER ||--o{ DRIVER_TEAM_DETAIL : ""
     TEAM_DETAIL ||--o{ DRIVER_TEAM_DETAIL : ""
     TEAM ||--o{ TEAM_DETAIL : ""
+    CIRCUIT ||--o{ GRAND_PRIX : ""
+    GRAND_PRIX ||--|{ GRAND_PRIX_WINNER : ""
 ```
