@@ -7,6 +7,9 @@ const { RESOURCES_PATH } = require("./utils/constants.js");
 
 const app = express();
 
+// nginx is the only proxy in front of the API: the visitor is the address it appends to X-Forwarded-For
+app.set("trust proxy", 1);
+
 const allowedOrigins = ["https://formulix.baptistemiramont.fr"];
 
 const corsOptions = {
@@ -32,11 +35,13 @@ const limiter = rateLimit({
 
 app.use(cors(corsOptions));
 
+// Before the limiter: a page loads dozens of images, they must not use up the visitor's quota
+app.use("/assets/images", express.static(path.join(__dirname, "assets/images")));
+
 if (process.env.NODE_ENV === "production") {
 	app.use(limiter);
 }
 
-app.use(RESOURCES_PATH.ENDPOINTS_ROOT, router)
-	.use("/assets/images", express.static(path.join(__dirname, "assets/images")));
+app.use(RESOURCES_PATH.ENDPOINTS_ROOT, router);
 
 module.exports = { app };
