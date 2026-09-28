@@ -18,11 +18,21 @@ jobs:
         with:
           node-version: 20
 
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.SERVER_SSH_KEY }}
+
+      # nginx only lets requests from baptistemiramont.fr through: reach the API from the server itself
+      - name: Open a tunnel to the API
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+        run: |
+          API_PORT=$(ssh -o StrictHostKeyChecking=accept-new "ubuntu@$SERVER_IP" "grep '^API_PORT=' ~/formulix-api/.env | cut -d= -f2-" | tr -d "\"' \r")
+          ssh -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -f -N -L "3999:127.0.0.1:$API_PORT" "ubuntu@$SERVER_IP"
+
       - name: Refresh driver figures from race results
         env:
-          ENV_VARS: ${{ vars.ENV_VARS }}
+          API_URL: http://localhost:3999
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
-        run: |
-          API_URL=$(printf '%s\n' "$ENV_VARS" | grep '^API_URL=' | cut -d= -f2- | tr -d "\"' \r")
-          export API_URL
-          npm run refresh-figures
+        run: npm run refresh-figures
