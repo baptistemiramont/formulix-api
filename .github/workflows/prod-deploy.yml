@@ -4,6 +4,11 @@ on:
     branches:
       - main
 
+# A deployment restarts the database: the next one waits instead of cutting it off mid-run
+concurrency:
+  group: production
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
