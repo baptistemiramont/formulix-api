@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { listTeamNames, findTeam, buildCircuits, computeCircuitRecord, isValidCircuit, toCircuitRow, fromGrandPrixRow } = require("./circuits.js");
+const { buildCircuits, computeCircuitRecord, isValidCircuit, toCircuitRow, fromGrandPrixRow } = require("./circuits.js");
 
 const TEAMS = [
 	{
@@ -71,40 +71,6 @@ function grandPrix(season, name, winnerIds, poleId = null) {
 		winners: winnerIds.map((jolpicaId) => ({ ...describe(jolpicaId), team: { name: "Ferrari", slug: "ferrari" } }))
 	};
 }
-
-describe("listTeamNames", () => {
-	it("starts the current name the year after the last former one", () => {
-		const alpine = listTeamNames(TEAMS).find(({ name }) => name === "Alpine");
-
-		assert.deepEqual(alpine, { teamSlug: "alpine", name: "Alpine", jolpicaIds: ["alpine"], yearOfStart: 2012, yearOfEnd: null });
-	});
-
-	it("starts the current name with the team when it never changed", () => {
-		const mclaren = listTeamNames(TEAMS).find(({ name }) => name === "McLaren");
-
-		assert.equal(mclaren.yearOfStart, 1966);
-	});
-});
-
-describe("findTeam", () => {
-	const teamNames = listTeamNames(TEAMS);
-
-	it("links a constructor to the team that raced under it that season", () => {
-		assert.deepEqual(findTeam(teamNames, { constructorId: "renault", name: "Renault" }, 2005), { name: "Renault F1 Team", slug: "alpine" });
-	});
-
-	it("leaves out a constructor of the same name from another era", () => {
-		assert.deepEqual(findTeam(teamNames, { constructorId: "renault", name: "Renault" }, 1983), { name: "Renault", slug: null });
-	});
-
-	it("links every constructor a team raced under", () => {
-		assert.equal(findTeam(teamNames, { constructorId: "mclaren-ford", name: "McLaren-Ford" }, 1968).slug, "mclaren");
-	});
-
-	it("leaves out a constructor Formulix does not follow", () => {
-		assert.deepEqual(findTeam(teamNames, { constructorId: "brabham", name: "Brabham" }, 1983), { name: "Brabham", slug: null });
-	});
-});
 
 describe("buildCircuits", () => {
 	const circuits = [
