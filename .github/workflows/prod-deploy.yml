@@ -59,7 +59,7 @@ jobs:
             npm run seed
           EOF
 
-  # The seed brings the figures and circuits back to data/drivers.json and data/circuits.json: bring them up to date again
+  # The seed brings the figures, circuits and standings back to their snapshots in data/: bring them up to date again
   refresh-figures:
     needs: deploy
     uses: ./.github/workflows/refresh-figures.yml

@@ -24,6 +24,14 @@ _Avoid_: Fastest qualifier
 An entry on the grid followed through its successive names and owners, such as Tyrrell, BAR, Honda, Brawn then Mercedes.
 _Avoid_: Constructor
 
+**Constructors' title**:
+A constructors' championship won by a Team, whichever of its names it raced under that season, counted only once its season is over.
+_Avoid_: World championship, World title
+
+**Constructors' standing**:
+A Team's place in the constructors' championship of a season, from 1958 on, final once the season is over. A Team excluded from the championship, or without a point in the seasons that left such teams unranked, is unclassified: below the last one ranked.
+_Avoid_: Ranking, rank
+
 ### Figures
 
 **Figures**:
@@ -45,6 +53,7 @@ _Avoid_: Championship (alone, it also means the season)
 
 - A **Driver** has one set of **Figures**, covering all the teams they raced for
 - A **World title** belongs to exactly one season; the current season's leader has none yet
+- A **Team** counts every **Constructors' title** won under any of its names: Tyrrell's 1971 and Brawn's 2009 are Mercedes' too
 - A **Circuit** hosts Grands Prix, under one name or several (Imola hosted the Italian, San Marino and Emilia Romagna Grands Prix)
 - A Grand Prix has one winner, or several when drivers shared the winning car in the 1950s, and one **Pole position**, unknown when drivers shared the car first on the grid
 
@@ -60,3 +69,4 @@ _Avoid_: Championship (alone, it also means the season)
 - "GP participation" was used for **GP starts** while some sources count entries: resolved, only **GP starts** are counted.
 - "Pole" means the fastest qualifier for some sources and the driver starting first for others, who differ after a grid penalty: resolved, a **Pole position** is taken from the starting grid.
 - "Constructor", as race results use it, splits a **Team** at each change of name and gathers unrelated teams under one name (Team Lotus and the Enstone Lotus): resolved, a Grand Prix win goes to the **Team** that raced under that name that season, and to none when Formulix does not follow it.
+- A team's "world championships" counted only the titles won under its current name: resolved, a **Team** counts every **Constructors' title** won under any of its names, and a **World title** is only ever a driver's.
