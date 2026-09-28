@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { buildStandings, isConstructorsTitle, isValidTeamStandings } = require("./standings.js");
+const { buildStandings, isConstructorsTitle, countConstructorsTitles, isValidTeamStandings } = require("./standings.js");
 
 const TEAMS = [
 	{
@@ -105,6 +105,16 @@ describe("isConstructorsTitle", () => {
 	it("leaves out any other place", () => {
 		assert.equal(isConstructorsTitle(teamStanding(1968, 2)), false);
 		assert.equal(isConstructorsTitle(teamStanding(2007, null)), false);
+	});
+});
+
+describe("countConstructorsTitles", () => {
+	it("counts the titles won under every name", () => {
+		assert.equal(countConstructorsTitles([teamStanding(1971, 1), teamStanding(2009, 1), teamStanding(2014, 1), teamStanding(2026, 1, false)]), 3);
+	});
+
+	it("counts none without any standing", () => {
+		assert.equal(countConstructorsTitles([]), 0);
 	});
 });
 

@@ -79,6 +79,15 @@ function isConstructorsTitle({ position, isFinal }) {
 }
 
 /**
+ * Counts a team's constructors' titles, whichever of its names it raced under
+ * @param {object[]} standings - The team's standings
+ * @returns {number} The number of constructors' titles
+ */
+function countConstructorsTitles(standings) {
+	return standings.filter(isConstructorsTitle).length;
+}
+
+/**
  * Checks a standing as sent for a standings refresh
  * @param {object} standing - The standing
  * @returns {boolean} Whether the season, position, points, wins and flags are well formed
@@ -107,5 +116,6 @@ module.exports = {
 	FIRST_SEASON,
 	buildStandings,
 	isConstructorsTitle,
+	countConstructorsTitles,
 	isValidTeamStandings
 };

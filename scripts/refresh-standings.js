@@ -27,7 +27,7 @@ function writeSnapshot(builtTeams) {
 /**
  * Sends the standings to the API, which replaces the ones it holds
  * @param {object[]} builtTeams - The teams, as buildStandings returns them
- * @returns {Promise<{ standings: number[], unknown: string[] }>} The counts before and after
+ * @returns {Promise<{ standings: number[], titles: object[], unknown: string[] }>} The counts before and after, and the titles that changed
  */
 async function sendStandings(builtTeams) {
 	const { API_URL, REFRESH_TOKEN } = process.env;
@@ -100,7 +100,11 @@ async function main() {
 		return;
 	}
 
-	const { standings: [before, after], unknown } = await sendStandings(builtTeams);
+	const { standings: [before, after], titles, unknown } = await sendStandings(builtTeams);
+
+	for (const { slug, worldChampionships: [titlesBefore, titlesAfter] } of titles) {
+		console.log(`✏️  ${slug}: constructors' titles ${titlesBefore} → ${titlesAfter}`);
+	}
 
 	if (unknown.length) console.log(`⚠️  Unknown to the API: ${unknown.join(", ")}`);
 
