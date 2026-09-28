@@ -75,10 +75,22 @@ erDiagram
         string teamSlug
     }
 
+    STANDING {
+        int id PK
+        int teamId FK
+        int season
+        int position
+        float points
+        int wins
+        bool isExcluded
+        bool isFinal
+    }
+
     DRIVER ||--|| TEAM : ""
     DRIVER ||--o{ DRIVER_TEAM_DETAIL : ""
     TEAM_DETAIL ||--o{ DRIVER_TEAM_DETAIL : ""
     TEAM ||--o{ TEAM_DETAIL : ""
+    TEAM ||--o{ STANDING : ""
     CIRCUIT ||--o{ GRAND_PRIX : ""
     GRAND_PRIX ||--|{ GRAND_PRIX_WINNER : ""
 ```
