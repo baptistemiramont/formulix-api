@@ -1,8 +1,28 @@
 # Formulix
 
-Formula 1 drivers and teams, from the current grid back through their history, served to the Formulix app.
+Formula 1 drivers, teams and circuits, from the current grid back through their history, served to the Formulix app.
 
 ## Language
+
+### Circuits
+
+**Circuit**:
+The venue a Grand Prix is raced at, whatever layout it used over the years.
+_Avoid_: Track, venue
+
+**Active circuit**:
+A circuit on the calendar of the latest season, raced there yet or not.
+_Avoid_: Current circuit
+
+**Pole position**:
+Starting a Grand Prix first on the grid, whoever set the fastest qualifying time.
+_Avoid_: Fastest qualifier
+
+### Teams
+
+**Team**:
+An entry on the grid followed through its successive names and owners, such as Tyrrell, BAR, Honda, Brawn then Mercedes.
+_Avoid_: Constructor
 
 ### Figures
 
@@ -25,12 +45,18 @@ _Avoid_: Championship (alone, it also means the season)
 
 - A **Driver** has one set of **Figures**, covering all the teams they raced for
 - A **World title** belongs to exactly one season; the current season's leader has none yet
+- A **Circuit** hosts Grands Prix, under one name or several (Imola hosted the Italian, San Marino and Emilia Romagna Grands Prix)
+- A Grand Prix has one winner, or several when drivers shared the winning car in the 1950s, and one **Pole position**, unknown when drivers shared the car first on the grid
 
 ## Example dialogue
 
 > **Dev:** "Hadjar crashed on the formation lap in Australia: is it a **GP start**?"
 > **Domain expert:** "Formula1.com says no, but race results record it as a retirement, and we count from race results, so it is one."
+> **Dev:** "A new circuit is on the latest calendar but has not held its Grand Prix yet: is it an **Active circuit**?"
+> **Domain expert:** "Yes, being on the latest calendar is enough; it simply has no Grand Prix to its name yet."
 
 ## Flagged ambiguities
 
 - "GP participation" was used for **GP starts** while some sources count entries: resolved, only **GP starts** are counted.
+- "Pole" means the fastest qualifier for some sources and the driver starting first for others, who differ after a grid penalty: resolved, a **Pole position** is taken from the starting grid.
+- "Constructor", as race results use it, splits a **Team** at each change of name and gathers unrelated teams under one name (Team Lotus and the Enstone Lotus): resolved, a Grand Prix win goes to the **Team** that raced under that name that season, and to none when Formulix does not follow it.
