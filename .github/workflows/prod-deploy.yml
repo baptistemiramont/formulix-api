@@ -4,16 +4,21 @@ on:
     branches:
       - main
 
+# A deployment restarts the database: the next one waits instead of cutting it off mid-run
+concurrency:
+  group: production
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: Setup SSH
-        uses: webfactory/ssh-agent@v0.5.3
+        uses: webfactory/ssh-agent@v0.10.0
         with:
           ssh-private-key: ${{ secrets.SERVER_SSH_KEY }}
 
@@ -27,12 +32,23 @@ jobs:
       - name: Rsync files to remote server
         run: rsync -rtgovh --delete --progress --chmod=a-w -e "ssh -o StrictHostKeyChecking=no" --exclude='.insomnia' --exclude='documents' --exclude='README.md' --exclude='.github' ./ ubuntu@${{ secrets.SERVER_IP }}:~/formulix-api/
 
+      # Sent through SSH standard input: the values never show in the script nor in the logs
+      - name: Write the server environment
+        env:
+          ENV_VARS: ${{ secrets.ENV_VARS }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          if [ -z "$ENV_VARS" ]; then
+            echo "::error::The ENV_VARS secret is missing"
+            exit 1
+          fi
+          { printf '%s\n' "$ENV_VARS"; printf 'REFRESH_TOKEN=%s\n' "$REFRESH_TOKEN"; } \
+            | ssh -o StrictHostKeyChecking=no ubuntu@${{ secrets.SERVER_IP }} "umask 077 && cat > ~/formulix-api/.env"
+
       - name: Deploy
         run: |
           ssh -o StrictHostKeyChecking=no -t ubuntu@${{ secrets.SERVER_IP }} << 'EOF'
             cd ~/formulix-api
-            echo "${{ vars.ENV_VARS }}" > .env
-            echo "REFRESH_TOKEN=${{ secrets.REFRESH_TOKEN }}" >> .env
             export NVM_DIR=~/.nvm
             source ~/.nvm/nvm.sh
             npm install
