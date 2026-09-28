@@ -1,0 +1,28 @@
+name: Driver figures refresh
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Refresh driver figures from race results
+        env:
+          ENV_VARS: ${{ vars.ENV_VARS }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          API_URL=$(printf '%s\n' "$ENV_VARS" | grep '^API_URL=' | cut -d= -f2- | tr -d "\"' \r")
+          export API_URL
+          npm run refresh-figures

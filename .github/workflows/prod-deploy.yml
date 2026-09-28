@@ -32,6 +32,7 @@ jobs:
           ssh -o StrictHostKeyChecking=no -t ubuntu@${{ secrets.SERVER_IP }} << 'EOF'
             cd ~/formulix-api
             echo "${{ vars.ENV_VARS }}" > .env
+            echo "REFRESH_TOKEN=${{ secrets.REFRESH_TOKEN }}" >> .env
             export NVM_DIR=~/.nvm
             source ~/.nvm/nvm.sh
             npm install
@@ -41,3 +42,9 @@ jobs:
             npm run migrate
             npm run seed
           EOF
+
+  # The seed brings the figures back to data/drivers.json: bring them up to date again
+  refresh-figures:
+    needs: deploy
+    uses: ./.github/workflows/refresh-figures.yml
+    secrets: inherit
