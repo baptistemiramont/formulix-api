@@ -58,4 +58,13 @@ describe("rate limit", () => {
 		// nginx appends the real address: a visitor can only add entries before it
 		assert.equal(await request("/api/v1/drivers", "198.51.100.7, 203.0.113.3"), 429);
 	});
+
+	it("does not count images", async () => {
+		for (let i = 0; i < LIMIT; i++) {
+			await request("/assets/images/drivers/lando-norris.png", "203.0.113.4");
+		}
+
+		assert.equal(await request("/assets/images/drivers/lando-norris.png", "203.0.113.4"), 200);
+		assert.notEqual(await request("/api/v1/drivers", "203.0.113.4"), 429);
+	});
 });
