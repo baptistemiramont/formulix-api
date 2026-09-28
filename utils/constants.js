@@ -11,4 +11,12 @@ const RESOURCES_PATH = {
 	DRIVERS_ASSETS: "/assets/images/drivers"
 };
 
-module.exports = { TABLE_NAMES, RESOURCES_PATH };
+const JOLPICA = {
+	API_URL: "https://api.jolpi.ca/ergast/f1",
+	PAGE_SIZE: 100,
+	// Jolpica documents 4 requests per second and 500 per hour, but throttles long bursts sooner (429 and Retry-After)
+	MIN_DELAY_MS: 350,
+	MAX_ATTEMPTS: 5
+};
+
+module.exports = { TABLE_NAMES, RESOURCES_PATH, JOLPICA };
