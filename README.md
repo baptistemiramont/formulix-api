@@ -5,6 +5,7 @@
 - [Project Setup](#project-setup)
 - [Troubleshoot](#troubleshoot)
 - [Driver figures refresh](#driver-figures-refresh)
+- [Circuits refresh](#circuits-refresh)
 - Documents
   - [Entity Relationship Diagram](./documents/er.md)
 
@@ -58,7 +59,7 @@
 
 ## Driver figures refresh
 
-Podiums, GP starts and world titles are recomputed from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) race results and written to the database through `PUT /api/v1/admin/figures`, protected by the `REFRESH_TOKEN` bearer token. The `Driver figures refresh` workflow runs it every Monday, after each production deployment, and on demand.
+Podiums, GP starts and world titles are recomputed from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) race results and written to the database through `PUT /api/v1/admin/figures`, protected by the `REFRESH_TOKEN` bearer token. The `Race results refresh` workflow runs it every Monday, after each production deployment, and on demand.
 
 - The `REFRESH_TOKEN` repository secret must be set: the deployment writes it into the server `.env` and the workflow sends it.
 - The workflow reads the API URL from `API_URL` in the `ENV_VARS` variable.
@@ -67,4 +68,22 @@ Podiums, GP starts and world titles are recomputed from [Jolpica-F1](https://git
 
   ```sh
   API_URL=http://localhost:3000 REFRESH_TOKEN=... npm run refresh-figures
+  ```
+
+## Circuits refresh
+
+Circuits, the Grands Prix they hosted, their winners and pole positions are rebuilt from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and replace the ones in the database through `PUT /api/v1/admin/circuits`, protected by the same `REFRESH_TOKEN`. The `Race results refresh` workflow runs it right after the driver figures.
+
+- A circuit is active when it is on the calendar of the latest season Jolpica knows.
+- A winner links to their driver once `jolpicaId` is set in `data/drivers.json`, and their team once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`, over the seasons it raced under that name.
+- The seeders load `data/circuits.json`, a snapshot the workflow brings up to date after each deployment. To take a new one:
+
+  ```sh
+  npm run refresh-circuits -- --snapshot
+  ```
+
+- To run the refresh by hand:
+
+  ```sh
+  API_URL=http://localhost:3000 REFRESH_TOKEN=... npm run refresh-circuits
   ```
