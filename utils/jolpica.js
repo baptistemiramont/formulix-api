@@ -114,7 +114,62 @@ async function fetchChampions(seasons) {
 	return champions;
 }
 
+/**
+ * Fetches race results matching a filter, page after page
+ * A page holds a set number of results, not of races: a race cut between two pages is put back together
+ * @param {string} path - The results path, e.g. "/results/1/" for every winner
+ * @returns {Promise<object[]>} The races, each with its matching results
+ */
+async function fetchRaceResults(path) {
+	const races = new Map();
+
+	for (let offset = 0; ; offset += JOLPICA.PAGE_SIZE) {
+		const { total, RaceTable } = await request(path, { limit: JOLPICA.PAGE_SIZE, offset });
+
+		for (const race of RaceTable.Races) {
+			const key = `${race.season}-${race.round}`;
+
+			if (races.has(key)) races.get(key).Results.push(...race.Results);
+			else races.set(key, race);
+		}
+
+		if (offset + JOLPICA.PAGE_SIZE >= Number(total)) return [...races.values()];
+	}
+}
+
+/**
+ * Fetches the circuits of every season, or of the given one
+ * @param {string} [season] - The season, e.g. "2026"
+ * @returns {Promise<object[]>} The circuits
+ */
+async function fetchCircuits(season) {
+	const path = season ? `/${season}/circuits/` : "/circuits/";
+	const circuits = [];
+
+	for (let offset = 0; ; offset += JOLPICA.PAGE_SIZE) {
+		const { total, CircuitTable } = await request(path, { limit: JOLPICA.PAGE_SIZE, offset });
+
+		circuits.push(...CircuitTable.Circuits);
+
+		if (offset + JOLPICA.PAGE_SIZE >= Number(total)) return circuits;
+	}
+}
+
+/**
+ * Fetches the latest season Jolpica knows, whether it has started or not
+ * @returns {Promise<string>} The season, e.g. "2026"
+ */
+async function fetchLatestSeason() {
+	const { total } = await request("/seasons/", { limit: 1 });
+	const { SeasonTable } = await request("/seasons/", { limit: 1, offset: Number(total) - 1 });
+
+	return SeasonTable.Seasons[0].season;
+}
+
 module.exports = {
 	fetchDriverRaces,
-	fetchChampions
+	fetchChampions,
+	fetchRaceResults,
+	fetchCircuits,
+	fetchLatestSeason
 };

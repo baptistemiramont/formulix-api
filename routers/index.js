@@ -1,6 +1,7 @@
 const express = require("express");
 const { driverRouter } = require("./DriverRouter.js");
 const { teamRouter } = require("./TeamRouter.js");
+const { circuitRouter } = require("./CircuitRouter.js");
 const { adminRouter } = require("./AdminRouter.js");
 const { checkToken } = require("../middlewares/index.js");
 
@@ -11,5 +12,6 @@ router.use("/admin", adminRouter);
 router.use(checkToken);
 router.use("/drivers", driverRouter);
 router.use("/teams", teamRouter);
+router.use("/circuits", circuitRouter);
 
 module.exports = { router };
