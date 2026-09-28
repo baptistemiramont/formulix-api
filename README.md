@@ -62,7 +62,7 @@
 Podiums, GP starts and world titles are recomputed from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) race results and written to the database through `PUT /api/v1/admin/figures`, protected by the `REFRESH_TOKEN` bearer token. The `Race results refresh` workflow runs it every Monday, after each production deployment, and on demand.
 
 - The `REFRESH_TOKEN` repository secret must be set: the deployment writes it into the server `.env` and the workflow sends it.
-- The workflow reads the API URL from `API_URL` in the `ENV_VARS` variable.
+- nginx only lets requests from baptistemiramont.fr through, so the workflow reaches the API through an SSH tunnel to the server, with the `SERVER_IP` and `SERVER_SSH_KEY` secrets of the deployment.
 - A driver is refreshed once `jolpicaId` is set in `data/drivers.json`.
 - To run it by hand:
 
