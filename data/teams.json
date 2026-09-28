@@ -18,19 +18,19 @@
 				"name": "British American Racing",
 				"slug": "british-american-racing",
 				"yearOfStart": 1999,
-				"yearOfEnd": 2006
+				"yearOfEnd": 2005
 			},
 			{
 				"name": "Honda F1 Team",
 				"slug": "honda-f1-team",
-				"yearOfStart": 2007,
+				"yearOfStart": 2006,
 				"yearOfEnd": 2008
 			},
 			{
 				"name": "Brawn GP",
 				"slug": "brawn-gp",
 				"yearOfStart": 2009,
-				"yearOfEnd": 2010
+				"yearOfEnd": 2009
 			}
 		]
 	},
