@@ -1,0 +1,120 @@
+const { JOLPICA } = require("./constants.js");
+
+let nextRequestAt = 0;
+let pauses = 0;
+
+/**
+ * Waits for the given duration
+ * @param {number} ms - The duration in milliseconds
+ * @returns {Promise<void>}
+ */
+function wait(ms) {
+	return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/**
+ * Waits for the next free slot within the Jolpica rate limit
+ * Requests start one slot apart but run concurrently, so a slow answer does not hold the next ones
+ * @returns {Promise<void>}
+ */
+async function waitForSlot() {
+	for (;;) {
+		const startAt = Math.max(Date.now(), nextRequestAt);
+		const pausesBefore = pauses;
+
+		nextRequestAt = startAt + JOLPICA.MIN_DELAY_MS;
+		await wait(startAt - Date.now());
+
+		// Jolpica throttled another request meanwhile: queue again after the pause
+		if (pauses === pausesBefore) return;
+	}
+}
+
+/**
+ * Holds every request, sent or queued, until Jolpica accepts them again
+ * @param {Response} response - The 429 response
+ */
+function pauseRequests(response) {
+	pauses++;
+	nextRequestAt = Date.now() + Number(response.headers.get("retry-after") || 5) * 1000 + JOLPICA.MIN_DELAY_MS;
+}
+
+/**
+ * Requests the Jolpica API within its rate limit
+ * @param {string} path - The path after the API root, e.g. "/2026/races/"
+ * @param {object} params - The query parameters
+ * @returns {Promise<object>} The MRData content of the response
+ */
+async function request(path, params = {}) {
+	const url = `${JOLPICA.API_URL}${path}?${new URLSearchParams({ format: "json", ...params })}`;
+
+	for (let attempt = 1; attempt <= JOLPICA.MAX_ATTEMPTS; attempt++) {
+		await waitForSlot();
+
+		const response = await fetch(url);
+
+		if (response.status === 429 && attempt < JOLPICA.MAX_ATTEMPTS) {
+			pauseRequests(response);
+			await response.body?.cancel();
+			continue;
+		}
+
+		if (!response.ok) {
+			throw new Error(`Jolpica answered ${response.status} to ${path}`);
+		}
+
+		const { MRData } = await response.json();
+
+		return MRData;
+	}
+}
+
+/**
+ * Fetches every race result of a driver, page after page
+ * @param {string} jolpicaId - The driver's Jolpica id
+ * @returns {Promise<object[]>} The driver's races, each with the driver's result only
+ */
+async function fetchDriverRaces(jolpicaId) {
+	const races = [];
+
+	for (let offset = 0; ; offset += JOLPICA.PAGE_SIZE) {
+		const { total, RaceTable } = await request(`/drivers/${jolpicaId}/results/`, { limit: JOLPICA.PAGE_SIZE, offset });
+
+		races.push(...RaceTable.Races);
+
+		if (offset + JOLPICA.PAGE_SIZE >= Number(total)) return races;
+	}
+}
+
+/**
+ * Fetches the champion of each finished season among the given ones
+ * @param {string[]} seasons - The seasons, e.g. ["2025", "2026"]
+ * @returns {Promise<Map<string, string>>} The Jolpica id of the champion of each finished season
+ */
+async function fetchChampions(seasons) {
+	const champions = new Map();
+	const latestSeason = seasons.reduce((latest, season) => Number(season) > Number(latest) ? season : latest);
+
+	await Promise.all(seasons.map(async (season) => {
+		const { StandingsTable } = await request(`/${season}/driverstandings/1/`);
+		const [standings] = StandingsTable.StandingsLists;
+
+		if (!standings) return;
+
+		// Only the latest season can still be running: its leader is not a champion yet
+		if (season === latestSeason) {
+			const { total: racesCount } = await request(`/${season}/races/`, { limit: 1 });
+
+			if (Number(standings.round) < Number(racesCount)) return;
+		}
+
+		champions.set(season, standings.DriverStandings[0].Driver.driverId);
+	}));
+
+	return champions;
+}
+
+module.exports = {
+	fetchDriverRaces,
+	fetchChampions
+};

@@ -27,7 +27,9 @@
 		"unmigrate": "docker exec formulix_api npx sequelize-cli db:migrate:undo:all",
 		"seed": "docker exec formulix_api npx sequelize-cli db:seed:all",
 		"unseed": "docker exec formulix_api npx sequelize-cli db:seed:undo:all",
-		"lint": "eslint --ext .js ."
+		"lint": "eslint --ext .js .",
+		"test": "node --test",
+		"refresh-figures": "node scripts/refresh-figures.js"
 	},
 	"devDependencies": {
 		"eslint": "^8.56.0",

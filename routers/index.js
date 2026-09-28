@@ -1,10 +1,13 @@
 const express = require("express");
 const { driverRouter } = require("./DriverRouter.js");
 const { teamRouter } = require("./TeamRouter.js");
+const { adminRouter } = require("./AdminRouter.js");
 const { checkToken } = require("../middlewares/index.js");
 
 const router = express.Router();
 
+// Protected by its own token, not by the API key the app ships
+router.use("/admin", adminRouter);
 router.use(checkToken);
 router.use("/drivers", driverRouter);
 router.use("/teams", teamRouter);
