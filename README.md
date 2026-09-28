@@ -6,6 +6,7 @@
 - [Troubleshoot](#troubleshoot)
 - [Driver figures refresh](#driver-figures-refresh)
 - [Circuits refresh](#circuits-refresh)
+- [Constructors' standings refresh](#constructors-standings-refresh)
 - Documents
   - [Entity Relationship Diagram](./documents/er.md)
 
@@ -86,4 +87,21 @@ Circuits, the Grands Prix they hosted, their winners and pole positions are rebu
 
   ```sh
   API_URL=http://localhost:3000 REFRESH_TOKEN=... npm run refresh-circuits
+  ```
+
+## Constructors' standings refresh
+
+Each team's place in the constructors' championship, season by season since 1958, is rebuilt from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and replaces the standings in the database through `PUT /api/v1/admin/standings`, protected by the same `REFRESH_TOKEN`. Each team's constructors' titles are recounted from them, whichever of its names it won them under. The `Race results refresh` workflow runs it right after the circuits.
+
+- A standing links to its team once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`, over the seasons it raced under that name. The refresh lists the seasons a team raced without a standing.
+- The seeders load `data/standings.json`, a snapshot the workflow brings up to date after each deployment, and count the teams' titles from it. To take a new one:
+
+  ```sh
+  npm run refresh-standings -- --snapshot
+  ```
+
+- To run the refresh by hand:
+
+  ```sh
+  API_URL=http://localhost:3000 REFRESH_TOKEN=... npm run refresh-standings
   ```

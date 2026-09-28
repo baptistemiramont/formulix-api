@@ -7,7 +7,6 @@
 			"mercedes"
 		],
 		"color": "27F4D2",
-		"worldChampionships": 8,
 		"yearOfStart": 1970,
 		"yearOfEnd": null,
 		"formerNames": [
@@ -57,7 +56,6 @@
 			"red_bull"
 		],
 		"color": "3671C6",
-		"worldChampionships": 6,
 		"yearOfStart": 1997,
 		"yearOfEnd": null,
 		"formerNames": [
@@ -89,7 +87,6 @@
 			"ferrari"
 		],
 		"color": "E8002D",
-		"worldChampionships": 16,
 		"yearOfStart": 1950,
 		"yearOfEnd": null,
 		"formerNames": []
@@ -106,7 +103,6 @@
 			"mclaren-alfa_romeo"
 		],
 		"color": "FF8000",
-		"worldChampionships": 10,
 		"yearOfStart": 1966,
 		"yearOfEnd": null,
 		"formerNames": []
@@ -119,7 +115,6 @@
 			"alpine"
 		],
 		"color": "00A1E8",
-		"worldChampionships": 0,
 		"yearOfStart": 1981,
 		"yearOfEnd": null,
 		"formerNames": [
@@ -178,7 +173,6 @@
 			"rb"
 		],
 		"color": "6692FF",
-		"worldChampionships": 0,
 		"yearOfStart": 1985,
 		"yearOfEnd": null,
 		"formerNames": [
@@ -219,7 +213,6 @@
 			"aston_martin"
 		],
 		"color": "229971",
-		"worldChampionships": 0,
 		"yearOfStart": 1991,
 		"yearOfEnd": null,
 		"formerNames": [
@@ -279,7 +272,6 @@
 			"williams"
 		],
 		"color": "1868DB",
-		"worldChampionships": 9,
 		"yearOfStart": 1978,
 		"yearOfEnd": null,
 		"formerNames": []
@@ -292,7 +284,6 @@
 			"audi"
 		],
 		"color": "FF2D00",
-		"worldChampionships": 0,
 		"yearOfStart": 1993,
 		"yearOfEnd": null,
 		"formerNames": [
@@ -351,7 +342,6 @@
 			"haas"
 		],
 		"color": "DEE1E2",
-		"worldChampionships": 0,
 		"yearOfStart": 2016,
 		"yearOfEnd": null,
 		"formerNames": []
@@ -364,7 +354,6 @@
 			"cadillac"
 		],
 		"color": "AAAAAD",
-		"worldChampionships": 0,
 		"yearOfStart": 2026,
 		"yearOfEnd": null,
 		"formerNames": []
@@ -377,7 +366,6 @@
 			"manor"
 		],
 		"color": "00D2BE",
-		"worldChampionships": 0,
 		"yearOfStart": 2010,
 		"yearOfEnd": 2016,
 		"formerNames": [
@@ -409,7 +397,6 @@
 			"caterham"
 		],
 		"color": "A2D600",
-		"worldChampionships": 0,
 		"yearOfStart": 2010,
 		"yearOfEnd": 2014,
 		"formerNames": [
@@ -432,7 +419,6 @@
 			"hrt"
 		],
 		"color": "E60000",
-		"worldChampionships": 0,
 		"yearOfStart": 2010,
 		"yearOfEnd": 2012,
 		"formerNames": []

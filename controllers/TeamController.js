@@ -1,5 +1,6 @@
-const { Driver, DriverTeamDetail, TeamDetail, Team } = require("../models/index.js");
+const { Driver, DriverTeamDetail, Standing, TeamDetail, Team, sequelize } = require("../models/index.js");
 const { formatDriverAvatar } = require("../utils/functions.js");
+const { countConstructorsTitles, isConstructorsTitle, isValidTeamStandings } = require("../utils/standings.js");
 
 const TeamController = {
 	async getTeams(req, res) {
@@ -61,6 +62,13 @@ const TeamController = {
 					{
 						model: Driver,
 						attributes: ["slug"],
+					},
+					{
+						model: Standing,
+						as: "standings",
+						// Its own query: joined, every standing would repeat for each driver of each name
+						separate: true,
+						order: [["season", "ASC"]]
 					}
 				]
 			});
@@ -69,7 +77,7 @@ const TeamController = {
 				return res.status(404).json({ message: "No team found" });
 			}
 
-			const { id, isActive, name, fullName, slug, logo, color, worldChampionships, yearOfStart, yearOfEnd, TeamDetails, Drivers } = team.toJSON();
+			const { id, isActive, name, fullName, slug, logo, color, worldChampionships, yearOfStart, yearOfEnd, TeamDetails, Drivers, standings } = team.toJSON();
 
 			const currentDrivers = Drivers.map(({ slug }) => slug);
 			const mappedDrivers = new Map();
@@ -111,10 +119,71 @@ const TeamController = {
 				avatar: formatDriverAvatar(driver.avatar),
 			}));
 
+			teamWithDetails.standings = standings.map(({ season, position, points, wins, isExcluded, isFinal }) => ({
+				season,
+				position,
+				points,
+				wins,
+				isExcluded,
+				isFinal,
+				isTitle: isConstructorsTitle({ position, isFinal })
+			}));
 
 			return res.status(200).json({
 				message: "ok",
 				data: teamWithDetails
+			});
+		} catch (error) {
+			console.error(error);
+			return res.status(500).json({ message: error.message });
+		}
+	},
+	async replaceStandings(req, res) {
+		try {
+			const { teams } = req.body || {};
+
+			// Without any standing, the refresh failed: a season always ranks some team
+			if (!Array.isArray(teams) || !teams.every(isValidTeamStandings) || !teams.some(({ standings }) => standings.length)) {
+				return res.status(400).json({
+					message: "Teams must be a list of { slug, standings }, with at least one standing"
+				});
+			}
+
+			const knownTeams = await Team.findAll({
+				where: { slug: teams.map(({ slug }) => slug) }
+			});
+			const knownTeamsBySlug = new Map(knownTeams.map((team) => [team.slug, team]));
+			const unknown = teams.filter(({ slug }) => !knownTeamsBySlug.has(slug)).map(({ slug }) => slug);
+			const trackedTeams = teams.filter(({ slug }) => knownTeamsBySlug.has(slug));
+			const rows = trackedTeams.flatMap(({ slug, standings }) => standings.map((standing) => ({
+				...standing,
+				teamId: knownTeamsBySlug.get(slug).id
+			})));
+			const titles = [];
+			const before = await Standing.count();
+
+			await sequelize.transaction(async (transaction) => {
+				await Standing.destroy({ where: {}, transaction });
+				await Standing.bulkCreate(rows, { transaction });
+
+				for (const { slug, standings } of trackedTeams) {
+					const team = knownTeamsBySlug.get(slug);
+					const worldChampionships = countConstructorsTitles(standings);
+
+					if (team.worldChampionships === worldChampionships) continue;
+
+					titles.push({ slug, worldChampionships: [team.worldChampionships, worldChampionships] });
+					await team.update({ worldChampionships }, { transaction });
+				}
+			});
+
+			return res.status(200).json({
+				message: "ok",
+				data: {
+					standings: [before, rows.length],
+					titles,
+					unknown
+				}
 			});
 		} catch (error) {
 			console.error(error);

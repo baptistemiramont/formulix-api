@@ -87,6 +87,17 @@ async function fetchDriverRaces(jolpicaId) {
 }
 
 /**
+ * Counts the races on a season's calendar, raced or not
+ * @param {string} season - The season, e.g. "2026"
+ * @returns {Promise<number>} The number of races
+ */
+async function fetchRacesCount(season) {
+	const { total } = await request(`/${season}/races/`, { limit: 1 });
+
+	return Number(total);
+}
+
+/**
  * Fetches the champion of each finished season among the given ones
  * @param {string[]} seasons - The seasons, e.g. ["2025", "2026"]
  * @returns {Promise<Map<string, string>>} The Jolpica id of the champion of each finished season
@@ -102,11 +113,7 @@ async function fetchChampions(seasons) {
 		if (!standings) return;
 
 		// Only the latest season can still be running: its leader is not a champion yet
-		if (season === latestSeason) {
-			const { total: racesCount } = await request(`/${season}/races/`, { limit: 1 });
-
-			if (Number(standings.round) < Number(racesCount)) return;
-		}
+		if (season === latestSeason && Number(standings.round) < await fetchRacesCount(season)) return;
 
 		champions.set(season, standings.DriverStandings[0].Driver.driverId);
 	}));
@@ -135,6 +142,23 @@ async function fetchRaceResults(path) {
 
 		if (offset + JOLPICA.PAGE_SIZE >= Number(total)) return [...races.values()];
 	}
+}
+
+/**
+ * Fetches the constructors' standings of a season, as they stand after its latest round
+ * @param {string} season - The season, e.g. "2026"
+ * @returns {Promise<object|null>} The standings with the round they stand after, or null for a season without any
+ */
+async function fetchConstructorStandings(season) {
+	const { total, StandingsTable } = await request(`/${season}/constructorstandings/`, { limit: JOLPICA.PAGE_SIZE });
+	const [standings] = StandingsTable.StandingsLists;
+
+	// A season never had that many constructors: a cut list would rank some teams out of it
+	if (Number(total) > JOLPICA.PAGE_SIZE) {
+		throw new Error(`Jolpica answered ${total} constructors' standings for ${season}`);
+	}
+
+	return standings ?? null;
 }
 
 /**
@@ -168,7 +192,9 @@ async function fetchLatestSeason() {
 
 module.exports = {
 	fetchDriverRaces,
+	fetchRacesCount,
 	fetchChampions,
+	fetchConstructorStandings,
 	fetchRaceResults,
 	fetchCircuits,
 	fetchLatestSeason
