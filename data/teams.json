@@ -3,6 +3,9 @@
 		"name": "Mercedes",
 		"fullName": "Mercedes-AMG PETRONAS Formula One Team",
 		"slug": "mercedes",
+		"jolpicaIds": [
+			"mercedes"
+		],
 		"color": "27F4D2",
 		"worldChampionships": 8,
 		"yearOfStart": 1970,
@@ -11,24 +14,36 @@
 			{
 				"name": "Tyrrell Racing",
 				"slug": "tyrrell-racing",
+				"jolpicaIds": [
+					"tyrrell"
+				],
 				"yearOfStart": 1970,
 				"yearOfEnd": 1998
 			},
 			{
 				"name": "British American Racing",
 				"slug": "british-american-racing",
+				"jolpicaIds": [
+					"bar"
+				],
 				"yearOfStart": 1999,
 				"yearOfEnd": 2005
 			},
 			{
 				"name": "Honda F1 Team",
 				"slug": "honda-f1-team",
+				"jolpicaIds": [
+					"honda"
+				],
 				"yearOfStart": 2006,
 				"yearOfEnd": 2008
 			},
 			{
 				"name": "Brawn GP",
 				"slug": "brawn-gp",
+				"jolpicaIds": [
+					"brawn"
+				],
 				"yearOfStart": 2009,
 				"yearOfEnd": 2009
 			}
@@ -38,6 +53,9 @@
 		"name": "Red Bull Racing",
 		"fullName": "Oracle Red Bull Racing",
 		"slug": "red-bull",
+		"jolpicaIds": [
+			"red_bull"
+		],
 		"color": "3671C6",
 		"worldChampionships": 6,
 		"yearOfStart": 1997,
@@ -46,12 +64,18 @@
 			{
 				"name": "Stewart Grand Prix",
 				"slug": "stewart-grand-prix",
+				"jolpicaIds": [
+					"stewart"
+				],
 				"yearOfStart": 1997,
 				"yearOfEnd": 1999
 			},
 			{
 				"name": "Jaguar Racing",
 				"slug": "jaguar-racing",
+				"jolpicaIds": [
+					"jaguar"
+				],
 				"yearOfStart": 2000,
 				"yearOfEnd": 2004
 			}
@@ -61,6 +85,9 @@
 		"name": "Ferrari",
 		"fullName": "Scuderia Ferrari HP",
 		"slug": "ferrari",
+		"jolpicaIds": [
+			"ferrari"
+		],
 		"color": "E8002D",
 		"worldChampionships": 16,
 		"yearOfStart": 1950,
@@ -71,6 +98,13 @@
 		"name": "McLaren",
 		"fullName": "McLaren Mastercard F1 Team",
 		"slug": "mclaren",
+		"jolpicaIds": [
+			"mclaren",
+			"mclaren-ford",
+			"mclaren-brm",
+			"mclaren-seren",
+			"mclaren-alfa_romeo"
+		],
 		"color": "FF8000",
 		"worldChampionships": 10,
 		"yearOfStart": 1966,
@@ -81,6 +115,9 @@
 		"name": "Alpine",
 		"fullName": "BWT Alpine Formula One Team",
 		"slug": "alpine",
+		"jolpicaIds": [
+			"alpine"
+		],
 		"color": "00A1E8",
 		"worldChampionships": 0,
 		"yearOfStart": 1981,
@@ -89,30 +126,45 @@
 			{
 				"name": "Toleman Motorsport",
 				"slug": "toleman-motorsport",
+				"jolpicaIds": [
+					"toleman"
+				],
 				"yearOfStart": 1981,
 				"yearOfEnd": 1985
 			},
 			{
 				"name": "Benetton",
 				"slug": "benetton",
+				"jolpicaIds": [
+					"benetton"
+				],
 				"yearOfStart": 1986,
 				"yearOfEnd": 2001
 			},
 			{
 				"name": "Renault F1 Team",
 				"slug": "renault-2002",
+				"jolpicaIds": [
+					"renault"
+				],
 				"yearOfStart": 2002,
 				"yearOfEnd": 2011
 			},
 			{
 				"name": "Lotus",
 				"slug": "lotus",
+				"jolpicaIds": [
+					"lotus_f1"
+				],
 				"yearOfStart": 2012,
 				"yearOfEnd": 2015
 			},
 			{
 				"name": "Renault F1 Team",
 				"slug": "renault-2016",
+				"jolpicaIds": [
+					"renault"
+				],
 				"yearOfStart": 2016,
 				"yearOfEnd": 2020
 			}
@@ -122,6 +174,9 @@
 		"name": "Racing Bulls",
 		"fullName": "Visa Cash App Racing Bulls Formula One Team",
 		"slug": "rb",
+		"jolpicaIds": [
+			"rb"
+		],
 		"color": "6692FF",
 		"worldChampionships": 0,
 		"yearOfStart": 1985,
@@ -130,18 +185,27 @@
 			{
 				"name": "Minardi F1 Team",
 				"slug": "minardi",
+				"jolpicaIds": [
+					"minardi"
+				],
 				"yearOfStart": 1985,
 				"yearOfEnd": 2005
 			},
 			{
 				"name": "Toro Rosso",
 				"slug": "toro-rosso",
+				"jolpicaIds": [
+					"toro_rosso"
+				],
 				"yearOfStart": 2006,
 				"yearOfEnd": 2019
 			},
 			{
 				"name": "Alpha Tauri",
 				"slug": "alpha-tauri",
+				"jolpicaIds": [
+					"alphatauri"
+				],
 				"yearOfStart": 2020,
 				"yearOfEnd": 2023
 			}
@@ -151,6 +215,9 @@
 		"name": "Aston Martin",
 		"fullName": "Aston Martin Aramco Formula One Team",
 		"slug": "aston-martin",
+		"jolpicaIds": [
+			"aston_martin"
+		],
 		"color": "229971",
 		"worldChampionships": 0,
 		"yearOfStart": 1991,
@@ -159,30 +226,46 @@
 			{
 				"name": "Jordan Grand Prix",
 				"slug": "jordan-grand-prix",
+				"jolpicaIds": [
+					"jordan"
+				],
 				"yearOfStart": 1991,
 				"yearOfEnd": 2005
 			},
 			{
 				"name": "Midland F1 Racing",
 				"slug": "midland-f1-racing",
+				"jolpicaIds": [
+					"mf1",
+					"spyker_mf1"
+				],
 				"yearOfStart": 2006,
 				"yearOfEnd": 2006
 			},
 			{
 				"name": "Spyker F1 Team",
 				"slug": "spyker-f1-team",
+				"jolpicaIds": [
+					"spyker"
+				],
 				"yearOfStart": 2007,
 				"yearOfEnd": 2007
 			},
 			{
 				"name": "Force India",
 				"slug": "force-india",
+				"jolpicaIds": [
+					"force_india"
+				],
 				"yearOfStart": 2008,
 				"yearOfEnd": 2018
 			},
 			{
 				"name": "Racing Point",
 				"slug": "racing-point",
+				"jolpicaIds": [
+					"racing_point"
+				],
 				"yearOfStart": 2019,
 				"yearOfEnd": 2020
 			}
@@ -192,6 +275,9 @@
 		"name": "Williams",
 		"fullName": "Atlassian Williams F1 Team",
 		"slug": "williams",
+		"jolpicaIds": [
+			"williams"
+		],
 		"color": "1868DB",
 		"worldChampionships": 9,
 		"yearOfStart": 1978,
@@ -202,6 +288,9 @@
 		"name": "Audi",
 		"fullName": "Audi Revolut F1 Team",
 		"slug": "audi",
+		"jolpicaIds": [
+			"audi"
+		],
 		"color": "FF2D00",
 		"worldChampionships": 0,
 		"yearOfStart": 1993,
@@ -210,30 +299,45 @@
 			{
 				"name": "Sauber",
 				"slug": "sauber-1993",
+				"jolpicaIds": [
+					"sauber"
+				],
 				"yearOfStart": 1993,
 				"yearOfEnd": 2005
 			},
 			{
 				"name": "BMW Sauber",
 				"slug": "bmw-sauber",
+				"jolpicaIds": [
+					"bmw_sauber"
+				],
 				"yearOfStart": 2006,
 				"yearOfEnd": 2009
 			},
 			{
 				"name": "Sauber",
 				"slug": "sauber-2010",
+				"jolpicaIds": [
+					"sauber"
+				],
 				"yearOfStart": 2010,
 				"yearOfEnd": 2018
 			},
 			{
 				"name": "Alfa Romeo Racing",
 				"slug": "alfa-romeo",
+				"jolpicaIds": [
+					"alfa"
+				],
 				"yearOfStart": 2019,
 				"yearOfEnd": 2023
 			},
 			{
 				"name": "Kick Sauber",
 				"slug": "kick-sauber",
+				"jolpicaIds": [
+					"sauber"
+				],
 				"yearOfStart": 2024,
 				"yearOfEnd": 2025
 			}
@@ -243,6 +347,9 @@
 		"name": "Haas",
 		"fullName": "TGR Haas F1 Team",
 		"slug": "haas",
+		"jolpicaIds": [
+			"haas"
+		],
 		"color": "DEE1E2",
 		"worldChampionships": 0,
 		"yearOfStart": 2016,
@@ -253,6 +360,9 @@
 		"name": "Cadillac",
 		"fullName": "Cadillac Formula 1 Team",
 		"slug": "cadillac",
+		"jolpicaIds": [
+			"cadillac"
+		],
 		"color": "AAAAAD",
 		"worldChampionships": 0,
 		"yearOfStart": 2026,
@@ -263,6 +373,9 @@
 		"name": "Manor",
 		"fullName": "Manor Racing MRT",
 		"slug": "manor",
+		"jolpicaIds": [
+			"manor"
+		],
 		"color": "00D2BE",
 		"worldChampionships": 0,
 		"yearOfStart": 2010,
@@ -271,12 +384,18 @@
 			{
 				"name": "Virgin Racing",
 				"slug": "virgin-racing",
+				"jolpicaIds": [
+					"virgin"
+				],
 				"yearOfStart": 2010,
 				"yearOfEnd": 2011
 			},
 			{
 				"name": "Marussia F1 Team",
 				"slug": "marussia-f1-team",
+				"jolpicaIds": [
+					"marussia"
+				],
 				"yearOfStart": 2012,
 				"yearOfEnd": 2014
 			}
@@ -286,6 +405,9 @@
 		"name": "Caterham",
 		"fullName": "Caterham F1 Team",
 		"slug": "caterham",
+		"jolpicaIds": [
+			"caterham"
+		],
 		"color": "A2D600",
 		"worldChampionships": 0,
 		"yearOfStart": 2010,
@@ -294,6 +416,9 @@
 			{
 				"name": "Lotus Racing",
 				"slug": "lotus-racing",
+				"jolpicaIds": [
+					"lotus_racing"
+				],
 				"yearOfStart": 2010,
 				"yearOfEnd": 2011
 			}
@@ -303,6 +428,9 @@
 		"name": "HRT",
 		"fullName": "Hispania Racing F1 Team",
 		"slug": "hrt",
+		"jolpicaIds": [
+			"hrt"
+		],
 		"color": "E60000",
 		"worldChampionships": 0,
 		"yearOfStart": 2010,
