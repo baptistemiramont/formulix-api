@@ -35,7 +35,7 @@ server {
     gzip_min_length 1024;
     gzip_vary on;
 
-    # Security: Block direct access and only allow requests from your domain
+    # Discourages naive scraping: the client sets both headers, so this is no access control (README, Security)
     # Check if the request is coming from your domain or subdomains
     set $allowed_referer 0;
     if ($http_referer ~* "^https?://([a-zA-Z0-9-]+\.)*baptistemiramont\.fr") {
