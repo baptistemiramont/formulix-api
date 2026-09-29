@@ -6,7 +6,8 @@ const TABLE_NAMES = {
 	CIRCUITS: "Circuits",
 	GRANDS_PRIX: "GrandsPrix",
 	GRAND_PRIX_WINNERS: "GrandPrixWinners",
-	STANDINGS: "Standings"
+	STANDINGS: "Standings",
+	SUBSCRIPTIONS: "Subscriptions"
 };
 
 const RESOURCES_PATH = {
@@ -26,4 +27,22 @@ const JOLPICA = {
 // The circuits refresh sends every Grand Prix at once, beyond the 100kb body parsers accept by default
 const ADMIN_BODY_LIMIT = "1mb";
 
-module.exports = { TABLE_NAMES, RESOURCES_PATH, JOLPICA, ADMIN_BODY_LIMIT };
+const REMINDERS = {
+	// A Reminder reaches each device three days before the race day, at 10 am in its time zone
+	DAYS_BEFORE: 3,
+	LOCAL_HOUR: 10,
+	// Often enough to reach every time zone soon after 10 am, the ones offset by half an hour too
+	CHECK_INTERVAL_MS: 5 * 60 * 1000,
+	// The calendar only changes when a Grand Prix is moved: read again from Jolpica a few times a day
+	CALENDAR_MAX_AGE_MS: 6 * 60 * 60 * 1000,
+	// The push services of Chrome, Chromium (jmt17.google.com), Safari, Firefox and Edge, the only hosts the API sends to
+	PUSH_SERVICES: ["fcm.googleapis.com", "google.com", "push.apple.com", "push.services.mozilla.com", "notify.windows.com"],
+	// A unique index holds 3072 bytes, four per utf8mb4 character
+	ENDPOINT_MAX_LENGTH: 760,
+	// Push services ask the sender for a way to reach them
+	VAPID_SUBJECT: "https://formulix.baptistemiramont.fr",
+	// A push subscription weighs a few hundred bytes
+	BODY_LIMIT: "4kb"
+};
+
+module.exports = { TABLE_NAMES, RESOURCES_PATH, JOLPICA, ADMIN_BODY_LIMIT, REMINDERS };

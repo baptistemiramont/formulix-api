@@ -86,6 +86,16 @@ erDiagram
         bool isFinal
     }
 
+    SUBSCRIPTION {
+        int id PK
+        string endpoint
+        string p256dh
+        string auth
+        string timeZone
+        int remindedSeason
+        int remindedRound
+    }
+
     DRIVER ||--|| TEAM : ""
     DRIVER ||--o{ DRIVER_TEAM_DETAIL : ""
     TEAM_DETAIL ||--o{ DRIVER_TEAM_DETAIL : ""

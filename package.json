@@ -43,7 +43,8 @@
 		"express": "^4.22.1",
 		"express-rate-limit": "^7.4.1",
 		"mysql2": "^3.23.1",
-		"sequelize": "^6.37.8"
+		"sequelize": "^6.37.8",
+		"web-push": "^3.6.7"
 	},
 	"overrides": {
 		"sequelize": {
