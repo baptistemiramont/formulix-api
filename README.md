@@ -21,12 +21,12 @@
    cp .env.example .env
    ```
 
-1. Set the environment variables in the `.env` file
+1. Set the environment variables in the `.env` file: `API_START_COMMAND=npm run dev` starts the API for development, left empty it starts for production
 
 1. Launch the Docker containers with the following command :
 
    ```sh
-   npm run up.dev
+   npm run up
    ```
 
 1. Run database migrations :

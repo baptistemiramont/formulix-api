@@ -2,8 +2,7 @@ const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert/strict");
 const express = require("express");
 
-// The rate limit only applies in production, and the models need a dialect to load
-process.env.NODE_ENV = "production";
+// NODE_ENV stays unset, as a server started without it: every safeguard must hold. The models need a dialect to load
 process.env.DB_DIALECT = "mysql";
 process.env.API_KEY = "test-api-key";
 process.env.VAPID_PUBLIC_KEY = "test-vapid-public-key";
