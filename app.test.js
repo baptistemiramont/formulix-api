@@ -83,6 +83,22 @@ describe("rate limit", () => {
 	});
 });
 
+describe("API key", () => {
+	it("lets the app's key through", async () => {
+		const response = await requestWithKey("/api/v1/reminders/key");
+
+		assert.equal(response.status, 200);
+		assert.equal((await response.json()).data.publicKey, "test-vapid-public-key");
+	});
+
+	it("turns down another key", async () => {
+		const response = await fetch(`${baseUrl}/api/v1/reminders/key`, { headers: { apikey: "test-api-kez" } });
+
+		assert.equal(response.status, 401);
+		assert.deepEqual(await response.json(), { message: "Invalid API key" });
+	});
+});
+
 describe("errors", () => {
 	it("answers an unknown route in JSON", async () => {
 		const response = await requestWithKey("/api/v1/unknown");
