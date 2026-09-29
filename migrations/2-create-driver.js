@@ -72,6 +72,22 @@ module.exports = {
 					min: 0
 				},
 			},
+			raceNumber: {
+				type: Sequelize.INTEGER.UNSIGNED,
+				allowNull: true,
+			},
+			code: {
+				type: Sequelize.STRING(3),
+				allowNull: true,
+			},
+			dateOfBirth: {
+				type: Sequelize.DATEONLY,
+				allowNull: true,
+			},
+			wikipediaUrl: {
+				type: Sequelize.STRING,
+				allowNull: true,
+			},
 			createdAt: {
 				type: Sequelize.DATE,
 				allowNull: false,

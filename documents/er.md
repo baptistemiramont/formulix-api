@@ -14,6 +14,10 @@ erDiagram
         int worldChampionshipsTitle
         int podiums
         int grandPrixParticipation
+        int raceNumber
+        string code
+        date dateOfBirth
+        string wikipediaUrl
     }
 
     TEAM {

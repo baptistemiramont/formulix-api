@@ -113,6 +113,10 @@ const DriverController = {
 				worldChampionshipsTitle: driverJson.worldChampionshipsTitle,
 				podiums: driverJson.podiums,
 				grandPrixParticipation: driverJson.grandPrixParticipation,
+				raceNumber: driverJson.raceNumber,
+				code: driverJson.code,
+				dateOfBirth: driverJson.dateOfBirth,
+				wikipediaUrl: driverJson.wikipediaUrl,
 				teams: driverJson.TeamDetails.map((teamDetail) => {
 					const { id, name, slug, logo, Team } = teamDetail.toJSON();
 

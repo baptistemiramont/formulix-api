@@ -1,14 +1,18 @@
 const { Driver, sequelize } = require("../models/index.js");
 const { FIGURE_FIELDS, isValidDriverFigures } = require("../utils/figures.js");
+const { IDENTITY_FIELDS, isValidDriverIdentity } = require("../utils/identity.js");
+
+// The refresh brings a driver's identity along with their figures
+const REFRESHED_FIELDS = [...FIGURE_FIELDS, ...IDENTITY_FIELDS];
 
 const FigureController = {
 	async updateFigures(req, res) {
 		try {
 			const { figures } = req.body || {};
 
-			if (!Array.isArray(figures) || !figures.every(isValidDriverFigures)) {
+			if (!Array.isArray(figures) || !figures.every((entry) => isValidDriverFigures(entry) && isValidDriverIdentity(entry))) {
 				return res.status(400).json({
-					message: "Figures must be a list of { slug, podiums, grandPrixParticipation, worldChampionshipsTitle }"
+					message: "Figures must be a list of { slug, podiums, grandPrixParticipation, worldChampionshipsTitle, raceNumber, code, dateOfBirth, wikipediaUrl }"
 				});
 			}
 
@@ -30,7 +34,7 @@ const FigureController = {
 						continue;
 					}
 
-					const changes = FIGURE_FIELDS.filter((field) => driver[field] !== entry[field]);
+					const changes = REFRESHED_FIELDS.filter((field) => driver[field] !== entry[field]);
 
 					if (!changes.length) {
 						unchanged.push(entry.slug);
@@ -43,7 +47,7 @@ const FigureController = {
 					});
 
 					await driver.update(
-						Object.fromEntries(FIGURE_FIELDS.map((field) => [field, entry[field]])),
+						Object.fromEntries(REFRESHED_FIELDS.map((field) => [field, entry[field]])),
 						{ transaction }
 					);
 				}
