@@ -30,7 +30,7 @@ jobs:
           server-ip: ${{ secrets.SERVER_IP }}
           server-host-key: ${{ secrets.SERVER_HOST_KEY }}
 
-      # nginx only lets requests from baptistemiramont.fr through: reach the API from the server itself
+      # nginx does not serve the admin routes: reach the API from the server itself
       - name: Open a tunnel to the API
         run: |
           API_PORT=$(ssh server "grep '^API_PORT=' ~/formulix-api/.env | cut -d= -f2-" | tr -d "\"' \r")
