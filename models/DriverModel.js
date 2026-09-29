@@ -11,6 +11,10 @@ module.exports = (sequelize, DataTypes) => {
 				through: models.DriverTeamDetail,
 				foreignKey: "driverId"
 			});
+			this.hasMany(models.DriverStanding, {
+				foreignKey: "driverId",
+				as: "standings"
+			});
 		}
 
 		toJSON() {

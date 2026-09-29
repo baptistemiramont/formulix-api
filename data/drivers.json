@@ -169,7 +169,7 @@
 		"country": "Japan",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 114,
+		"grandPrixParticipation": 115,
 		"activeTeam": null,
 		"teams": [
 			"red-bull",
@@ -205,7 +205,7 @@
 		"country": "Spain",
 		"worldChampionshipsTitle": 2,
 		"podiums": 106,
-		"grandPrixParticipation": 442,
+		"grandPrixParticipation": 441,
 		"activeTeam": "aston-martin",
 		"teams": [
 			"aston-martin",
@@ -256,7 +256,7 @@
 		"country": "United States of America",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 35,
+		"grandPrixParticipation": 36,
 		"activeTeam": null,
 		"teams": [
 			"williams"
@@ -399,7 +399,7 @@
 		"country": "Germany",
 		"worldChampionshipsTitle": 4,
 		"podiums": 122,
-		"grandPrixParticipation": 300,
+		"grandPrixParticipation": 299,
 		"activeTeam": null,
 		"teams": [
 			"aston-martin",
@@ -417,7 +417,7 @@
 		"country": "Germany",
 		"worldChampionshipsTitle": 0,
 		"podiums": 0,
-		"grandPrixParticipation": 34,
+		"grandPrixParticipation": 43,
 		"activeTeam": null,
 		"teams": [
 			"haas"
@@ -489,7 +489,7 @@
 		"country": "Finland",
 		"worldChampionshipsTitle": 1,
 		"podiums": 103,
-		"grandPrixParticipation": 353,
+		"grandPrixParticipation": 351,
 		"activeTeam": null,
 		"teams": [
 			"lotus",
@@ -506,7 +506,7 @@
 		"country": "Russia",
 		"worldChampionshipsTitle": 0,
 		"podiums": 3,
-		"grandPrixParticipation": 112,
+		"grandPrixParticipation": 110,
 		"activeTeam": null,
 		"teams": [
 			"alpha-tauri",
@@ -537,7 +537,7 @@
 		"country": "France",
 		"worldChampionshipsTitle": 0,
 		"podiums": 3,
-		"grandPrixParticipation": 35,
+		"grandPrixParticipation": 36,
 		"activeTeam": "red-bull",
 		"teams": [
 			"red-bull",
@@ -579,7 +579,7 @@
 		"jolpicaId": "grosjean",
 		"country": "France",
 		"worldChampionshipsTitle": 0,
-		"podiums": 6,
+		"podiums": 10,
 		"grandPrixParticipation": 179,
 		"activeTeam": null,
 		"teams": [

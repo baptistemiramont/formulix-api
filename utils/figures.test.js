@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { countGrandPrixStarts, countPodiums, countWorldTitles, computeDriverFigures, isValidDriverFigures } = require("./figures.js");
+const { countGrandPrixStarts, countPodiums, computeDriverFigures, isValidDriverFigures } = require("./figures.js");
 
 /**
  * Builds a race as Jolpica returns it for a single driver
@@ -40,24 +40,16 @@ describe("countPodiums", () => {
 	});
 });
 
-describe("countWorldTitles", () => {
-	const champions = new Map([["2008", "hamilton"], ["2009", "button"], ["2014", "hamilton"]]);
-
-	it("counts the seasons won by the driver", () => {
-		assert.equal(countWorldTitles("hamilton", champions), 2);
-	});
-
-	it("gives no title to a driver who never won", () => {
-		assert.equal(countWorldTitles("alonso", champions), 0);
-	});
-});
-
 describe("computeDriverFigures", () => {
 	it("gathers podiums, GP starts and world titles", () => {
 		const races = [race("1"), race("3"), race("W", "0"), race("R", "0")];
-		const champions = new Map([["2021", "max_verstappen"]]);
+		const standings = [
+			{ season: 2021, position: 1, isFinal: true },
+			{ season: 2022, position: 2, isFinal: true },
+			{ season: 2026, position: 1, isFinal: false }
+		];
 
-		assert.deepEqual(computeDriverFigures("max_verstappen", races, champions), {
+		assert.deepEqual(computeDriverFigures(races, standings), {
 			podiums: 2,
 			grandPrixParticipation: 3,
 			worldChampionshipsTitle: 1

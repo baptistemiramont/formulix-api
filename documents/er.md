@@ -86,11 +86,24 @@ erDiagram
         bool isFinal
     }
 
+    DRIVER_STANDING {
+        int id PK
+        int driverId FK
+        int season
+        int position
+        float points
+        int wins
+        bool isExcluded
+        bool isFinal
+        json teams
+    }
+
     DRIVER ||--|| TEAM : ""
     DRIVER ||--o{ DRIVER_TEAM_DETAIL : ""
     TEAM_DETAIL ||--o{ DRIVER_TEAM_DETAIL : ""
     TEAM ||--o{ TEAM_DETAIL : ""
     TEAM ||--o{ STANDING : ""
+    DRIVER ||--o{ DRIVER_STANDING : ""
     CIRCUIT ||--o{ GRAND_PRIX : ""
     GRAND_PRIX ||--|{ GRAND_PRIX_WINNER : ""
 ```
