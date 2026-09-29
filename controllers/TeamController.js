@@ -1,4 +1,5 @@
 const { Driver, DriverTeamDetail, Standing, TeamDetail, Team, sequelize } = require("../models/index.js");
+const { CACHE } = require("../utils/constants.js");
 const { formatDriverAvatar } = require("../utils/functions.js");
 const { countTitles, isTitle, isValidTeamStandings } = require("../utils/standings.js");
 
@@ -32,7 +33,7 @@ const TeamController = {
 				return 0;
 			});
 
-			return res.status(200).json({
+			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
 				data: sortedTeams
 			});
@@ -128,7 +129,7 @@ const TeamController = {
 				isTitle: isTitle({ position, isFinal })
 			}));
 
-			return res.status(200).json({
+			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
 				data: teamWithDetails
 			});

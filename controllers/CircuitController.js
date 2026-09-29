@@ -1,4 +1,5 @@
 const { Circuit, GrandPrix, GrandPrixWinner, sequelize } = require("../models/index.js");
+const { CACHE } = require("../utils/constants.js");
 const { computeCircuitRecord, isValidCircuit, toCircuitRow, fromGrandPrixRow } = require("../utils/circuits.js");
 
 /**
@@ -49,7 +50,7 @@ const CircuitController = {
 				return a.name.localeCompare(b.name);
 			});
 
-			return res.status(200).json({
+			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
 				data: sortedCircuits
 			});
@@ -88,7 +89,7 @@ const CircuitController = {
 			const grandsPrix = grandPrixRows.map(fromGrandPrixRow);
 			const { mostWins, mostPoles, ...record } = computeCircuitRecord(grandsPrix);
 
-			return res.status(200).json({
+			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
 				data: {
 					id,

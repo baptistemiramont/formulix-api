@@ -28,6 +28,13 @@ const JOLPICA = {
 // The circuits refresh sends every Grand Prix at once, beyond the 100kb body parsers accept by default
 const ADMIN_BODY_LIMIT = "1mb";
 
+const CACHE = {
+	// An image keeps its file name when it changes: a day is how long a new one may take to show
+	IMAGES_MAX_AGE: "1d",
+	// Drivers, teams and circuits only change with the weekly refresh or a deployment
+	REFERENCE_DATA: "private, max-age=300"
+};
+
 const REMINDERS = {
 	// A Reminder reaches each device three days before the race day, at 10 am in its time zone
 	DAYS_BEFORE: 3,
@@ -46,4 +53,4 @@ const REMINDERS = {
 	BODY_LIMIT: "4kb"
 };
 
-module.exports = { TABLE_NAMES, RESOURCES_PATH, JOLPICA, ADMIN_BODY_LIMIT, REMINDERS };
+module.exports = { TABLE_NAMES, RESOURCES_PATH, JOLPICA, ADMIN_BODY_LIMIT, CACHE, REMINDERS };
