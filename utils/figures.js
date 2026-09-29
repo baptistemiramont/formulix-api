@@ -1,3 +1,5 @@
+const { countTitles } = require("./standings.js");
+
 const FIGURE_FIELDS = ["podiums", "grandPrixParticipation", "worldChampionshipsTitle"];
 
 const PODIUM_POSITIONS = ["1", "2", "3"];
@@ -35,27 +37,16 @@ function countPodiums(races) {
 }
 
 /**
- * Counts the drivers' championships won by the driver
- * @param {string} jolpicaId - The driver's Jolpica id
- * @param {Map<string, string>} champions - The Jolpica id of the champion of each finished season
- * @returns {number} The number of world titles
- */
-function countWorldTitles(jolpicaId, champions) {
-	return [...champions.values()].filter((champion) => champion === jolpicaId).length;
-}
-
-/**
- * Computes a driver's figures from their race results
- * @param {string} jolpicaId - The driver's Jolpica id
+ * Computes a driver's figures from their race results and drivers' standings
  * @param {object[]} races - The driver's races, as Jolpica returns them
- * @param {Map<string, string>} champions - The Jolpica id of the champion of each finished season
+ * @param {object[]} standings - The driver's standings, as buildDriverStandings returns them
  * @returns {{ podiums: number, grandPrixParticipation: number, worldChampionshipsTitle: number }} The driver's figures
  */
-function computeDriverFigures(jolpicaId, races, champions) {
+function computeDriverFigures(races, standings) {
 	return {
 		podiums: countPodiums(races),
 		grandPrixParticipation: countGrandPrixStarts(races),
-		worldChampionshipsTitle: countWorldTitles(jolpicaId, champions)
+		worldChampionshipsTitle: countTitles(standings)
 	};
 }
 
@@ -73,7 +64,6 @@ module.exports = {
 	FIGURE_FIELDS,
 	countGrandPrixStarts,
 	countPodiums,
-	countWorldTitles,
 	computeDriverFigures,
 	isValidDriverFigures
 };

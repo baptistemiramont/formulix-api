@@ -98,30 +98,6 @@ async function fetchRacesCount(season) {
 }
 
 /**
- * Fetches the champion of each finished season among the given ones
- * @param {string[]} seasons - The seasons, e.g. ["2025", "2026"]
- * @returns {Promise<Map<string, string>>} The Jolpica id of the champion of each finished season
- */
-async function fetchChampions(seasons) {
-	const champions = new Map();
-	const latestSeason = seasons.reduce((latest, season) => Number(season) > Number(latest) ? season : latest);
-
-	await Promise.all(seasons.map(async (season) => {
-		const { StandingsTable } = await request(`/${season}/driverstandings/1/`);
-		const [standings] = StandingsTable.StandingsLists;
-
-		if (!standings) return;
-
-		// Only the latest season can still be running: its leader is not a champion yet
-		if (season === latestSeason && Number(standings.round) < await fetchRacesCount(season)) return;
-
-		champions.set(season, standings.DriverStandings[0].Driver.driverId);
-	}));
-
-	return champions;
-}
-
-/**
  * Fetches race results matching a filter, page after page
  * A page holds a set number of results, not of races: a race cut between two pages is put back together
  * @param {string} path - The results path, e.g. "/results/1/" for every winner
@@ -156,6 +132,23 @@ async function fetchConstructorStandings(season) {
 	// A season never had that many constructors: a cut list would rank some teams out of it
 	if (Number(total) > JOLPICA.PAGE_SIZE) {
 		throw new Error(`Jolpica answered ${total} constructors' standings for ${season}`);
+	}
+
+	return standings ?? null;
+}
+
+/**
+ * Fetches the drivers' standings of a season, as they stand after its latest round
+ * @param {string} season - The season, e.g. "2026"
+ * @returns {Promise<object|null>} The standings with the round they stand after, or null for a season without any
+ */
+async function fetchDriverStandings(season) {
+	const { total, StandingsTable } = await request(`/${season}/driverstandings/`, { limit: JOLPICA.PAGE_SIZE });
+	const [standings] = StandingsTable.StandingsLists;
+
+	// A season never had that many drivers: a cut list would leave some drivers out of it
+	if (Number(total) > JOLPICA.PAGE_SIZE) {
+		throw new Error(`Jolpica answered ${total} drivers' standings for ${season}`);
 	}
 
 	return standings ?? null;
@@ -204,8 +197,8 @@ async function fetchRaces(season) {
 module.exports = {
 	fetchDriverRaces,
 	fetchRacesCount,
-	fetchChampions,
 	fetchConstructorStandings,
+	fetchDriverStandings,
 	fetchRaceResults,
 	fetchCircuits,
 	fetchLatestSeason,

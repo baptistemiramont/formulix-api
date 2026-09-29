@@ -1,6 +1,6 @@
 const { Driver, DriverTeamDetail, Standing, TeamDetail, Team, sequelize } = require("../models/index.js");
 const { formatDriverAvatar } = require("../utils/functions.js");
-const { countConstructorsTitles, isConstructorsTitle, isValidTeamStandings } = require("../utils/standings.js");
+const { countTitles, isTitle, isValidTeamStandings } = require("../utils/standings.js");
 
 const TeamController = {
 	async getTeams(req, res) {
@@ -126,7 +126,7 @@ const TeamController = {
 				wins,
 				isExcluded,
 				isFinal,
-				isTitle: isConstructorsTitle({ position, isFinal })
+				isTitle: isTitle({ position, isFinal })
 			}));
 
 			return res.status(200).json({
@@ -168,7 +168,7 @@ const TeamController = {
 
 				for (const { slug, standings } of trackedTeams) {
 					const team = knownTeamsBySlug.get(slug);
-					const worldChampionships = countConstructorsTitles(standings);
+					const worldChampionships = countTitles(standings);
 
 					if (team.worldChampionships === worldChampionships) continue;
 

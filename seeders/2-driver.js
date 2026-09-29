@@ -30,7 +30,11 @@ module.exports = {
 				country: driver.country,
 				worldChampionshipsTitle: driver.worldChampionshipsTitle,
 				podiums: driver.podiums,
-				grandPrixParticipation: driver.grandPrixParticipation
+				grandPrixParticipation: driver.grandPrixParticipation,
+				raceNumber: driver.raceNumber ?? null,
+				code: driver.code ?? null,
+				dateOfBirth: driver.dateOfBirth ?? null,
+				wikipediaUrl: driver.wikipediaUrl ?? null
 			});
 		}
 
