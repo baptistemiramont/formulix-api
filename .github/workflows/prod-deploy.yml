@@ -13,7 +13,12 @@ permissions:
   contents: read
 
 jobs:
+  # Only code that passes its checks reaches the server
+  checks:
+    uses: ./.github/workflows/checks.yml
+
   deploy:
+    needs: checks
     runs-on: ubuntu-latest
 
     steps:
