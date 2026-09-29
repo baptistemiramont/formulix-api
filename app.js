@@ -3,6 +3,7 @@ const cors = require("cors");
 const path = require("path");
 const rateLimit = require("express-rate-limit");
 const { router } = require("./routers/index.js");
+const { handleNotFound, handleError } = require("./middlewares/index.js");
 const { RESOURCES_PATH } = require("./utils/constants.js");
 
 const app = express();
@@ -12,20 +13,6 @@ app.set("trust proxy", 1);
 
 const allowedOrigins = ["https://formulix.baptistemiramont.fr"];
 
-const corsOptions = {
-	origin: (origin, callback) => {
-		if (process.env.NODE_ENV === "production") {
-			if (!origin) return callback(null, true);
-
-			if (allowedOrigins.indexOf(origin) === -1) {
-				return callback(new Error("The CORS policy for this site does not allow access from the specified Origin."), false);
-			}
-		}
-
-		return callback(null, true);
-	},
-};
-
 const limiter = rateLimit({
 	windowMs: 15 * 60 * 1000,
 	limit: 200,
@@ -33,7 +20,8 @@ const limiter = rateLimit({
 	legacyHeaders: false,
 });
 
-app.use(cors(corsOptions));
+// Another origin gets no CORS header: the browser keeps the answer from it
+app.use(cors({ origin: process.env.NODE_ENV !== "production" || allowedOrigins }));
 
 // Before the limiter: a page loads dozens of images, they must not use up the visitor's quota
 app.use("/assets/images", express.static(path.join(__dirname, "assets/images")));
@@ -43,5 +31,8 @@ if (process.env.NODE_ENV === "production") {
 }
 
 app.use(RESOURCES_PATH.ENDPOINTS_ROOT, router);
+
+app.use(handleNotFound);
+app.use(handleError);
 
 module.exports = { app };

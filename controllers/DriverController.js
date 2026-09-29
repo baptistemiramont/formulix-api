@@ -2,7 +2,7 @@ const { Driver, DriverStanding, DriverTeamDetail, Team, TeamDetail, sequelize } 
 const { isTitle, isValidDriverStandings } = require("../utils/standings.js");
 
 const DriverController = {
-	async getDrivers(req, res) {
+	async getDrivers(req, res, next) {
 		try {
 			const drivers = await Driver.findAll({
 				include: [
@@ -52,11 +52,10 @@ const DriverController = {
 				data: driversWithTeam
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
-	async getDriver(req, res) {
+	async getDriver(req, res, next) {
 		try {
 			const { slug: querySlug } = req.params;
 
@@ -146,11 +145,10 @@ const DriverController = {
 				data: driverWithTeams
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
-	async replaceStandings(req, res) {
+	async replaceStandings(req, res, next) {
 		try {
 			const { drivers } = req.body || {};
 
@@ -184,8 +182,7 @@ const DriverController = {
 				}
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
 };
