@@ -8,7 +8,8 @@ services:
     formulix_api:
         image: node:20
         container_name: formulix_api
-        command: ${API_START_COMMAND:-npm run dev}
+        # Production unless the .env says otherwise: every safeguard holds by default
+        command: ${API_START_COMMAND:-npm run prod}
         ports:
             - ${API_PORT}:${API_PORT}
         environment:

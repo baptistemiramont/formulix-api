@@ -9,6 +9,9 @@ const { RESOURCES_PATH } = require("./utils/constants.js");
 
 const app = express();
 
+// Every safeguard holds unless the API is explicitly started for development
+const isDevelopment = process.env.NODE_ENV === "development";
+
 // nginx is the only proxy in front of the API: the visitor is the address it appends to X-Forwarded-For
 app.set("trust proxy", 1);
 
@@ -27,12 +30,12 @@ app.use(helmet({
 }));
 
 // Another origin gets no CORS header: the browser keeps the answer from it
-app.use(cors({ origin: process.env.NODE_ENV !== "production" || allowedOrigins }));
+app.use(cors({ origin: isDevelopment || allowedOrigins }));
 
 // Before the limiter: a page loads dozens of images, they must not use up the visitor's quota
 app.use("/assets/images", express.static(path.join(__dirname, "assets/images")));
 
-if (process.env.NODE_ENV === "production") {
+if (!isDevelopment) {
 	app.use(limiter);
 }
 
