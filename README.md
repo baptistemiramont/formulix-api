@@ -4,11 +4,14 @@
 
 - [Project Setup](#project-setup)
 - [Troubleshoot](#troubleshoot)
+- [Database](#database)
 - [Driver figures refresh](#driver-figures-refresh)
 - [Circuits refresh](#circuits-refresh)
 - [Constructors' standings refresh](#constructors-standings-refresh)
+- [Grand Prix reminders](#grand-prix-reminders)
 - Documents
   - [Entity Relationship Diagram](./documents/er.md)
+  - [ADR 0001: Persistent database](./documents/adr/0001-persistent-database.md)
 
 ## Project Setup
 
@@ -58,6 +61,13 @@
   npm run down
   ```
 
+## Database
+
+The database outlives deployments ([ADR 0001](./documents/adr/0001-persistent-database.md)): a deployment stops the containers without removing their volume, runs the pending migrations, then seeds the derived data again (teams, drivers, circuits, standings), which the refreshes bring up to date. The reminder subscriptions stay.
+
+- A schema change comes as a new migration: a migration that has run in production is never edited again.
+- Migrations run in the order of their file names compared as text: a `10-…` would run before `2-…` on an empty database.
+
 ## Driver figures refresh
 
 Podiums, GP starts and world titles are recomputed from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) race results and written to the database through `PUT /api/v1/admin/figures`, protected by the `REFRESH_TOKEN` bearer token. The `Race results refresh` workflow runs it every Monday, after each production deployment, and on demand.
@@ -105,3 +115,17 @@ Each team's place in the constructors' championship, season by season since 1958
   ```sh
   API_URL=http://localhost:3000 REFRESH_TOKEN=... npm run refresh-standings
   ```
+
+## Grand Prix reminders
+
+A device that subscribed from the app gets a push notification three days before each race day, at 10 am in its time zone, giving the race start in that time zone. The API reads the calendar from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and checks every five minutes which reminders are due; the app writes their text.
+
+- With the API key, `GET /api/v1/reminders/key` gives the VAPID public key, `PUT /api/v1/reminders/subscription` saves a device's push subscription with its time zone, and `DELETE /api/v1/reminders/subscription` removes it.
+- The API only sends to the push services of Chrome, Chromium, Safari, Firefox and Edge.
+- The `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` repository secrets must be set: the deployment writes them into the server `.env`. Without them, no reminder is sent. To generate a pair:
+
+  ```sh
+  npx web-push generate-vapid-keys
+  ```
+
+- New keys break every subscription: each device has to subscribe again from the app.
