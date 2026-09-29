@@ -2,15 +2,19 @@ const crypto = require("crypto");
 const { STATUS_CODES } = require("http");
 
 function checkToken(request, response, next) {
+	const apiKey = process.env.API_KEY;
+
+	if (!apiKey) {
+		return response.status(503).json({ message: "API key is not configured" });
+	}
+
 	const { apikey: userApiKey } = request.headers;
 
 	if (!userApiKey) {
 		return response.status(401).json({ message: "API key is required" });
 	}
 
-	const apiKey = process.env.API_KEY;
-
-	if (userApiKey !== apiKey) {
+	if (!isSameSecret(userApiKey, apiKey)) {
 		return response.status(401).json({ message: "Invalid API key" });
 	}
 
