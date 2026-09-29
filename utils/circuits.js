@@ -49,6 +49,15 @@ const COUNTRY_NAMES = {
 const WINNER_POSITION = "1";
 
 /**
+ * Turns a circuit's Jolpica id into its Formulix slug
+ * @param {string} circuitId - The Jolpica id, e.g. "red_bull_ring"
+ * @returns {string} The slug, e.g. "red-bull-ring"
+ */
+function toCircuitSlug(circuitId) {
+	return circuitId.replaceAll("_", "-");
+}
+
+/**
  * Describes a driver of a race result
  * @param {object} driver - The driver, as Jolpica returns it
  * @param {Map<string, string>} driverSlugs - The Formulix slug of each driver, by Jolpica id
@@ -105,7 +114,7 @@ function buildCircuits({ circuits, activeCircuitIds, winnerRaces, poleRaces, dri
 	}
 
 	return circuits.map(({ circuitId, circuitName, Location }) => ({
-		slug: circuitId.replaceAll("_", "-"),
+		slug: toCircuitSlug(circuitId),
 		name: circuitName,
 		locality: Location.locality,
 		country: COUNTRY_NAMES[Location.country] ?? Location.country,
@@ -237,6 +246,7 @@ function fromGrandPrixRow({ season, round, name, poleJolpicaId, poleName, poleSl
 }
 
 module.exports = {
+	toCircuitSlug,
 	buildCircuits,
 	computeCircuitRecord,
 	isValidCircuit,

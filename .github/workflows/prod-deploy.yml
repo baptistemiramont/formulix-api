@@ -37,14 +37,24 @@ jobs:
         env:
           ENV_VARS: ${{ secrets.ENV_VARS }}
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
         run: |
           if [ -z "$ENV_VARS" ]; then
             echo "::error::The ENV_VARS secret is missing"
             exit 1
           fi
-          { printf '%s\n' "$ENV_VARS"; printf 'REFRESH_TOKEN=%s\n' "$REFRESH_TOKEN"; } \
-            | ssh -o StrictHostKeyChecking=no ubuntu@${{ secrets.SERVER_IP }} "umask 077 && cat > ~/formulix-api/.env"
+          if [ -z "$VAPID_PUBLIC_KEY" ] || [ -z "$VAPID_PRIVATE_KEY" ]; then
+            echo "::warning::The VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY secrets are missing: no Grand Prix reminder will be sent"
+          fi
+          {
+            printf '%s\n' "$ENV_VARS"
+            printf 'REFRESH_TOKEN=%s\n' "$REFRESH_TOKEN"
+            printf 'VAPID_PUBLIC_KEY=%s\n' "$VAPID_PUBLIC_KEY"
+            printf 'VAPID_PRIVATE_KEY=%s\n' "$VAPID_PRIVATE_KEY"
+          } | ssh -o StrictHostKeyChecking=no ubuntu@${{ secrets.SERVER_IP }} "umask 077 && cat > ~/formulix-api/.env"
 
+      # The database outlives deployments (documents/adr/0001-persistent-database.md): only the derived data is seeded again
       - name: Deploy
         run: |
           ssh -o StrictHostKeyChecking=no -t ubuntu@${{ secrets.SERVER_IP }} << 'EOF'
@@ -52,10 +62,11 @@ jobs:
             export NVM_DIR=~/.nvm
             source ~/.nvm/nvm.sh
             npm install
-            npm run down
+            npm run stop
             npm run up
             sleep 30
             npm run migrate
+            npm run unseed
             npm run seed
           EOF
 

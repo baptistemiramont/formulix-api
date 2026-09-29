@@ -190,6 +190,17 @@ async function fetchLatestSeason() {
 	return SeasonTable.Seasons[0].season;
 }
 
+/**
+ * Fetches a season's calendar, raced or not
+ * @param {string|number} season - The season, e.g. "2026"
+ * @returns {Promise<object[]>} The races, each with its date and, once Jolpica knows it, its start time
+ */
+async function fetchRaces(season) {
+	const { RaceTable } = await request(`/${season}/races/`, { limit: JOLPICA.PAGE_SIZE });
+
+	return RaceTable.Races;
+}
+
 module.exports = {
 	fetchDriverRaces,
 	fetchRacesCount,
@@ -197,5 +208,6 @@ module.exports = {
 	fetchConstructorStandings,
 	fetchRaceResults,
 	fetchCircuits,
-	fetchLatestSeason
+	fetchLatestSeason,
+	fetchRaces
 };
