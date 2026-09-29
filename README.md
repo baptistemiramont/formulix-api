@@ -4,11 +4,13 @@
 
 - [Project Setup](#project-setup)
 - [Troubleshoot](#troubleshoot)
+- [Database](#database)
 - [Driver figures refresh](#driver-figures-refresh)
 - [Circuits refresh](#circuits-refresh)
 - [Constructors' standings refresh](#constructors-standings-refresh)
 - Documents
   - [Entity Relationship Diagram](./documents/er.md)
+  - [ADR 0001: Persistent database](./documents/adr/0001-persistent-database.md)
 
 ## Project Setup
 
@@ -57,6 +59,13 @@
   ```sh
   npm run down
   ```
+
+## Database
+
+The database outlives deployments ([ADR 0001](./documents/adr/0001-persistent-database.md)): a deployment stops the containers without removing their volume, runs the pending migrations, then seeds the derived data again (teams, drivers, circuits, standings), which the refreshes bring up to date. The reminder subscriptions stay.
+
+- A schema change comes as a new migration: a migration that has run in production is never edited again.
+- Migrations run in the order of their file names compared as text: a `10-…` would run before `2-…` on an empty database.
 
 ## Driver figures refresh
 

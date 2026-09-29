@@ -45,6 +45,7 @@ jobs:
           { printf '%s\n' "$ENV_VARS"; printf 'REFRESH_TOKEN=%s\n' "$REFRESH_TOKEN"; } \
             | ssh -o StrictHostKeyChecking=no ubuntu@${{ secrets.SERVER_IP }} "umask 077 && cat > ~/formulix-api/.env"
 
+      # The database outlives deployments (documents/adr/0001-persistent-database.md): only the derived data is seeded again
       - name: Deploy
         run: |
           ssh -o StrictHostKeyChecking=no -t ubuntu@${{ secrets.SERVER_IP }} << 'EOF'
@@ -52,10 +53,11 @@ jobs:
             export NVM_DIR=~/.nvm
             source ~/.nvm/nvm.sh
             npm install
-            npm run down
+            npm run stop
             npm run up
             sleep 30
             npm run migrate
+            npm run unseed
             npm run seed
           EOF
 

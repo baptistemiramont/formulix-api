@@ -21,6 +21,7 @@
 	"scripts": {
 		"up": "docker compose up --build -d",
 		"down": "docker compose down -v",
+		"stop": "docker compose down",
 		"dev": "NODE_ENV=development node --watch index.js",
 		"prod": "NODE_ENV=production node index.js",
 		"migrate": "docker exec formulix_api npx sequelize-cli db:migrate",
