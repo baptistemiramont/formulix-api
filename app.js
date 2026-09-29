@@ -5,7 +5,7 @@ const path = require("path");
 const rateLimit = require("express-rate-limit");
 const { router } = require("./routers/index.js");
 const { handleNotFound, handleError } = require("./middlewares/index.js");
-const { RESOURCES_PATH } = require("./utils/constants.js");
+const { RESOURCES_PATH, CACHE } = require("./utils/constants.js");
 
 const app = express();
 
@@ -33,7 +33,7 @@ app.use(helmet({
 app.use(cors({ origin: isDevelopment || allowedOrigins }));
 
 // Before the limiter: a page loads dozens of images, they must not use up the visitor's quota
-app.use("/assets/images", express.static(path.join(__dirname, "assets/images")));
+app.use("/assets/images", express.static(path.join(__dirname, "assets/images"), { maxAge: CACHE.IMAGES_MAX_AGE }));
 
 if (!isDevelopment) {
 	app.use(limiter);

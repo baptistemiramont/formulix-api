@@ -179,4 +179,10 @@ describe("headers", () => {
 
 		assert.equal(response.headers.get("cross-origin-resource-policy"), "same-site");
 	});
+
+	it("lets browsers keep the images for a day", async () => {
+		const response = await fetch(`${baseUrl}/assets/images/teams/ferrari.png`);
+
+		assert.equal(response.headers.get("cache-control"), "public, max-age=86400");
+	});
 });

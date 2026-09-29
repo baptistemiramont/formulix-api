@@ -1,4 +1,5 @@
 const { Driver, DriverStanding, DriverTeamDetail, Team, TeamDetail, sequelize } = require("../models/index.js");
+const { CACHE } = require("../utils/constants.js");
 const { isTitle, isValidDriverStandings } = require("../utils/standings.js");
 
 const DriverController = {
@@ -47,7 +48,7 @@ const DriverController = {
 				return 0;
 			});
 
-			return res.status(200).json({
+			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
 				data: driversWithTeam
 			});
@@ -140,7 +141,7 @@ const DriverController = {
 				})),
 			};
 
-			return res.status(200).json({
+			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
 				data: driverWithTeams
 			});
