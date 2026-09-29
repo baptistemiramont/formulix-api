@@ -13,7 +13,9 @@ updates:
 
   # Keeps the actions pinned to a commit up to date
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /
+      - /.github/actions/ssh-server
     schedule:
       interval: weekly
     groups:
