@@ -19,7 +19,7 @@
 	"homepage": "https://github.com/baptistemiramont/formula-one#readme",
 	"main": "app/index.js",
 	"scripts": {
-		"up": "docker compose up --build -d",
+		"up": "docker compose up --build -d --wait",
 		"down": "docker compose down -v",
 		"stop": "docker compose down",
 		"dev": "NODE_ENV=development node --watch index.js",
