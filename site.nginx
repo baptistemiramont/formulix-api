@@ -25,6 +25,9 @@ server {
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_prefer_server_ciphers on;
 
+    # nginx's version stays out of the answers and error pages
+    server_tokens off;
+
     # Security: Block direct access and only allow requests from your domain
     # Check if the request is coming from your domain or subdomains
     set $allowed_referer 0;
@@ -45,13 +48,8 @@ server {
         return 403 "Access denied - requests must originate from baptistemiramont.fr";
     }
 
-    # Proxy to the backend service
+    # Proxy to the backend service, which sets its own security headers
     location / {
-        # Additional security headers
-        add_header X-Frame-Options "SAMEORIGIN" always;
-        add_header X-Content-Type-Options "nosniff" always;
-        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-
         proxy_pass http://localhost:3000;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;

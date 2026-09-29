@@ -160,3 +160,24 @@ describe("CORS", () => {
 		assert.equal(response.headers.get("access-control-allow-origin"), null);
 	});
 });
+
+describe("headers", () => {
+	it("does not tell the server's framework", async () => {
+		const response = await requestWithKey("/api/v1/reminders/key");
+
+		assert.equal(response.headers.get("x-powered-by"), null);
+	});
+
+	it("sets the security headers", async () => {
+		const response = await requestWithKey("/api/v1/reminders/key");
+
+		assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+		assert.match(response.headers.get("strict-transport-security"), /max-age=\d+/);
+	});
+
+	it("lets the app show the images, on the same site", async () => {
+		const response = await fetch(`${baseUrl}/assets/images/teams/ferrari.png`);
+
+		assert.equal(response.headers.get("cross-origin-resource-policy"), "same-site");
+	});
+});
