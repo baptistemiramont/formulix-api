@@ -6,7 +6,7 @@ volumes:
 
 services:
     formulix_api:
-        image: node:20
+        image: node:24
         container_name: formulix_api
         # Production unless the .env says otherwise: every safeguard holds by default
         command: ${API_START_COMMAND:-npm run prod}
@@ -35,7 +35,8 @@ services:
 
     formulix_db:
         container_name: formulix_db
-        image: mysql:latest
+        # The LTS, pinned: a newer image would upgrade the live data directory (documents/adr/0001-persistent-database.md)
+        image: mysql:9.7
         ports:
             - ${DB_PORT}:3306
         environment:
