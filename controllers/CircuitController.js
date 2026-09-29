@@ -11,7 +11,7 @@ function withoutJolpicaId({ name, slug }) {
 }
 
 const CircuitController = {
-	async getCircuits(req, res) {
+	async getCircuits(req, res, next) {
 		try {
 			const circuits = await Circuit.findAll({
 				include: [
@@ -54,11 +54,10 @@ const CircuitController = {
 				data: sortedCircuits
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
-	async getCircuit(req, res) {
+	async getCircuit(req, res, next) {
 		try {
 			const circuit = await Circuit.findOne({
 				where: { slug: req.params.slug },
@@ -113,11 +112,10 @@ const CircuitController = {
 				}
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
-	async replaceCircuits(req, res) {
+	async replaceCircuits(req, res, next) {
 		try {
 			const { circuits } = req.body || {};
 
@@ -162,8 +160,7 @@ const CircuitController = {
 				}
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
 };

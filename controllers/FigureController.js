@@ -6,7 +6,7 @@ const { IDENTITY_FIELDS, isValidDriverIdentity } = require("../utils/identity.js
 const REFRESHED_FIELDS = [...FIGURE_FIELDS, ...IDENTITY_FIELDS];
 
 const FigureController = {
-	async updateFigures(req, res) {
+	async updateFigures(req, res, next) {
 		try {
 			const { figures } = req.body || {};
 
@@ -58,8 +58,7 @@ const FigureController = {
 				data: { updated, unchanged, unknown }
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
 };

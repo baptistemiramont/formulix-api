@@ -3,7 +3,7 @@ const { formatDriverAvatar } = require("../utils/functions.js");
 const { countTitles, isTitle, isValidTeamStandings } = require("../utils/standings.js");
 
 const TeamController = {
-	async getTeams(req, res) {
+	async getTeams(req, res, next) {
 		try {
 			const teams = await Team.findAll();
 
@@ -37,11 +37,10 @@ const TeamController = {
 				data: sortedTeams
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
-	async getTeam(req, res) {
+	async getTeam(req, res, next) {
 		try {
 			const team = await Team.findOne({
 				where: { slug: req.params.slug },
@@ -134,11 +133,10 @@ const TeamController = {
 				data: teamWithDetails
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
-	async replaceStandings(req, res) {
+	async replaceStandings(req, res, next) {
 		try {
 			const { teams } = req.body || {};
 
@@ -186,8 +184,7 @@ const TeamController = {
 				}
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	}
 };
