@@ -1,4 +1,4 @@
-// Recomputes the drivers' figures and drivers' standings from Jolpica race results and standings, and sends them to the API
+// Recomputes the drivers' figures, identity and drivers' standings from Jolpica race results and standings, and sends them to the API
 // Usage: API_URL=https://... REFRESH_TOKEN=... node scripts/refresh-figures.js
 // With --snapshot, writes them to data/drivers.json and data/driver-standings.json instead, which the seeders load
 const fs = require("fs");
@@ -7,6 +7,7 @@ const drivers = require("../data/drivers.json");
 const teams = require("../data/teams.json");
 const { fetchDriverRaces, fetchDriverStandings, fetchRacesCount } = require("../utils/jolpica.js");
 const { computeDriverFigures } = require("../utils/figures.js");
+const { readDriverIdentity } = require("../utils/identity.js");
 const { buildDriverStandings } = require("../utils/standings.js");
 const { RESOURCES_PATH } = require("../utils/constants.js");
 
@@ -14,8 +15,8 @@ const DRIVERS_PATH = path.join(__dirname, "../data/drivers.json");
 const SNAPSHOT_PATH = path.join(__dirname, "../data/driver-standings.json");
 
 /**
- * Writes the figures into data/drivers.json, and the standings to their snapshot, one season per line
- * @param {object[]} figures - The figures of each driver, with their slug
+ * Writes the figures and identity into data/drivers.json, and the standings to their snapshot, one season per line
+ * @param {object[]} figures - The figures and identity of each driver, with their slug
  * @param {object[]} builtDrivers - The drivers, as buildDriverStandings returns them
  */
 function writeSnapshot(figures, builtDrivers) {
@@ -96,7 +97,8 @@ async function main() {
 
 	const figures = driversWithRaces.map(({ slug }) => ({
 		slug,
-		...computeDriverFigures(racesByDriver.get(slug), standingsBySlug.get(slug))
+		...computeDriverFigures(racesByDriver.get(slug), standingsBySlug.get(slug)),
+		...readDriverIdentity(racesByDriver.get(slug))
 	}));
 
 	const withoutRaces = trackedDrivers.filter((driver) => !driversWithRaces.includes(driver)).map(({ slug }) => slug);

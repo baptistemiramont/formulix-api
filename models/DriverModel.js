@@ -87,6 +87,23 @@ module.exports = (sequelize, DataTypes) => {
 				isInt: true,
 				min: 0
 			},
+		},
+		// The number the driver races under today, 1 when the world champion takes it
+		raceNumber: {
+			type: DataTypes.INTEGER.UNSIGNED,
+			allowNull: true,
+		},
+		code: {
+			type: DataTypes.STRING(3),
+			allowNull: true,
+		},
+		dateOfBirth: {
+			type: DataTypes.DATEONLY,
+			allowNull: true,
+		},
+		wikipediaUrl: {
+			type: DataTypes.STRING,
+			allowNull: true,
 		}
 	}, {
 		sequelize,
