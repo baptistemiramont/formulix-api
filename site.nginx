@@ -55,6 +55,11 @@ server {
         return 403 "Access denied - requests must originate from baptistemiramont.fr";
     }
 
+    # Only the refreshes call the admin routes, through an SSH tunnel straight to the API: never served from here, whatever the case
+    location ~* ^/api/v1/admin(/|$) {
+        return 404;
+    }
+
     # Proxy to the backend service, which sets its own security headers
     # 127.0.0.1 rather than localhost: the API only listens on IPv4 loopback
     location / {
