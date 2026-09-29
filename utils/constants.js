@@ -6,7 +6,8 @@ const TABLE_NAMES = {
 	CIRCUITS: "Circuits",
 	GRANDS_PRIX: "GrandsPrix",
 	GRAND_PRIX_WINNERS: "GrandPrixWinners",
-	STANDINGS: "Standings"
+	STANDINGS: "Standings",
+	DRIVER_STANDINGS: "DriverStandings"
 };
 
 const RESOURCES_PATH = {

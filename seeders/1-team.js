@@ -3,7 +3,7 @@
 const teams = require("../data/teams.json");
 const standings = require("../data/standings.json");
 const { TABLE_NAMES } = require("../utils/constants.js");
-const { countConstructorsTitles } = require("../utils/standings.js");
+const { countTitles } = require("../utils/standings.js");
 
 /** @type {import('sequelize-cli').Migration} */
 
@@ -16,7 +16,7 @@ module.exports = {
 			name: team.name,
 			fullName: team.fullName,
 			slug: team.slug,
-			worldChampionships: countConstructorsTitles(standingsBySlug.get(team.slug) ?? []),
+			worldChampionships: countTitles(standingsBySlug.get(team.slug) ?? []),
 			logo: `${team.slug}.png`,
 			color: team.color,
 			yearOfStart: team.yearOfStart,
