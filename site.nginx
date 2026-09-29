@@ -28,6 +28,13 @@ server {
     # nginx's version stays out of the answers and error pages
     server_tokens off;
 
+    # Proxied answers are sent as the API writes them unless gzip_proxied says otherwise
+    gzip on;
+    gzip_proxied any;
+    gzip_types application/json;
+    gzip_min_length 1024;
+    gzip_vary on;
+
     # Security: Block direct access and only allow requests from your domain
     # Check if the request is coming from your domain or subdomains
     set $allowed_referer 0;
