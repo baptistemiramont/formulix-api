@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { buildStandings, isConstructorsTitle, countConstructorsTitles, isValidTeamStandings } = require("./standings.js");
+const { buildStandings, buildDriverStandings, isTitle, countTitles, isValidTeamStandings, isValidDriverStandings } = require("./standings.js");
 
 const TEAMS = [
 	{
@@ -42,6 +42,25 @@ const TEAMS = [
  */
 function standing(constructorId, positionText, points = "0", wins = "0") {
 	return { positionText, points, wins, Constructor: { constructorId, name: constructorId } };
+}
+
+/**
+ * Builds a driver standing as Jolpica returns it
+ * @param {string} driverId - The driver's Jolpica id
+ * @param {string} positionText - The position, "D" when disqualified from the championship
+ * @param {string[]} constructorIds - The constructors the driver raced for, in the order Jolpica lists them
+ * @param {string} points - The points
+ * @param {string} wins - The wins
+ * @returns {object} The driver standing
+ */
+function driverStanding(driverId, positionText, constructorIds, points = "0", wins = "0") {
+	return {
+		positionText,
+		points,
+		wins,
+		Driver: { driverId },
+		Constructors: constructorIds.map((constructorId) => ({ constructorId, name: constructorId }))
+	};
 }
 
 /**
@@ -93,28 +112,84 @@ describe("buildStandings", () => {
 	});
 });
 
-describe("isConstructorsTitle", () => {
-	it("counts the first place of a finished season", () => {
-		assert.equal(isConstructorsTitle(teamStanding(2009, 1)), true);
+describe("buildDriverStandings", () => {
+	const teams = [
+		...TEAMS,
+		{
+			name: "Racing Bulls",
+			slug: "rb",
+			jolpicaIds: ["rb"],
+			yearOfStart: 2006,
+			yearOfEnd: null,
+			formerNames: [{ name: "Toro Rosso", slug: "toro-rosso", jolpicaIds: ["toro_rosso"], yearOfStart: 2006, yearOfEnd: 2019 }]
+		},
+		{ name: "Red Bull Racing", slug: "red-bull", jolpicaIds: ["red_bull"], yearOfStart: 2005, yearOfEnd: null, formerNames: [] }
+	];
+	const drivers = [
+		{ slug: "lewis-hamilton", jolpicaId: "hamilton" },
+		{ slug: "pierre-gasly", jolpicaId: "gasly" }
+	];
+	const standingsLists = [
+		{ season: "2026", DriverStandings: [driverStanding("hamilton", "3", ["ferrari"], "180", "1")] },
+		{ season: "2008", DriverStandings: [driverStanding("hamilton", "1", ["mclaren"], "98", "5")] },
+		{ season: "2019", DriverStandings: [driverStanding("gasly", "7", ["red_bull", "toro_rosso"], "95")] }
+	];
+	const [hamilton, gasly] = buildDriverStandings({ standingsLists, drivers, teams, runningSeason: 2026 });
+
+	it("reads each driver's standings, in season order", () => {
+		assert.deepEqual(hamilton.standings.map(({ season, position, isFinal }) => [season, position, isFinal]), [[2008, 1, true], [2026, 3, false]]);
 	});
 
-	it("leaves out the leader of the running season", () => {
-		assert.equal(isConstructorsTitle(teamStanding(2026, 1, false)), false);
+	it("names the team of each season, without slug when Formulix does not follow it", () => {
+		assert.deepEqual(hamilton.standings.map(({ teams }) => teams), [[{ name: "McLaren", slug: "mclaren" }], [{ name: "ferrari", slug: null }]]);
 	});
 
-	it("leaves out any other place", () => {
-		assert.equal(isConstructorsTitle(teamStanding(1968, 2)), false);
-		assert.equal(isConstructorsTitle(teamStanding(2007, null)), false);
+	it("keeps the teams of a season in the order the driver raced for them", () => {
+		assert.deepEqual(gasly.standings[0], {
+			season: 2019,
+			position: 7,
+			points: 95,
+			wins: 0,
+			isExcluded: false,
+			isFinal: true,
+			teams: [{ name: "Red Bull Racing", slug: "red-bull" }, { name: "Toro Rosso", slug: "rb" }]
+		});
+	});
+
+	it("leaves out a season the driver did not race", () => {
+		assert.deepEqual(gasly.standings.map(({ season }) => season), [2019]);
+	});
+
+	it("leaves a driver disqualified from the championship unclassified", () => {
+		const lists = [{ season: "1997", DriverStandings: [driverStanding("hamilton", "D", ["mclaren"], "78", "5")] }];
+		const [driver] = buildDriverStandings({ standingsLists: lists, drivers: drivers.slice(0, 1), teams, runningSeason: null });
+
+		assert.deepEqual(driver.standings.map(({ position, isExcluded }) => [position, isExcluded]), [[null, true]]);
 	});
 });
 
-describe("countConstructorsTitles", () => {
+describe("isTitle", () => {
+	it("counts the first place of a finished season", () => {
+		assert.equal(isTitle(teamStanding(2009, 1)), true);
+	});
+
+	it("leaves out the leader of the running season", () => {
+		assert.equal(isTitle(teamStanding(2026, 1, false)), false);
+	});
+
+	it("leaves out any other place", () => {
+		assert.equal(isTitle(teamStanding(1968, 2)), false);
+		assert.equal(isTitle(teamStanding(2007, null)), false);
+	});
+});
+
+describe("countTitles", () => {
 	it("counts the titles won under every name", () => {
-		assert.equal(countConstructorsTitles([teamStanding(1971, 1), teamStanding(2009, 1), teamStanding(2014, 1), teamStanding(2026, 1, false)]), 3);
+		assert.equal(countTitles([teamStanding(1971, 1), teamStanding(2009, 1), teamStanding(2014, 1), teamStanding(2026, 1, false)]), 3);
 	});
 
 	it("counts none without any standing", () => {
-		assert.equal(countConstructorsTitles([]), 0);
+		assert.equal(countTitles([]), 0);
 	});
 });
 
@@ -143,5 +218,26 @@ describe("isValidTeamStandings", () => {
 
 	it("rejects two standings for the same season", () => {
 		assert.equal(isValidTeamStandings({ slug: "mercedes", standings: [teamStanding(1971, 1), teamStanding(1971, 2)] }), false);
+	});
+});
+
+describe("isValidDriverStandings", () => {
+	const driverStandingRow = { ...teamStanding(2019, 7), teams: [{ name: "Red Bull Racing", slug: "red-bull" }, { name: "Toro Rosso", slug: "rb" }] };
+
+	it("accepts standings as buildDriverStandings returns them", () => {
+		assert.equal(isValidDriverStandings({ slug: "pierre-gasly", standings: [driverStandingRow] }), true);
+	});
+
+	it("accepts a team Formulix does not follow", () => {
+		assert.equal(isValidDriverStandings({ slug: "pierre-gasly", standings: [{ ...driverStandingRow, teams: [{ name: "Brabham", slug: null }] }] }), true);
+	});
+
+	it("rejects a season without a team", () => {
+		assert.equal(isValidDriverStandings({ slug: "pierre-gasly", standings: [{ ...driverStandingRow, teams: [] }] }), false);
+		assert.equal(isValidDriverStandings({ slug: "pierre-gasly", standings: [{ ...driverStandingRow, teams: [{ name: "", slug: null }] }] }), false);
+	});
+
+	it("rejects a season sent twice", () => {
+		assert.equal(isValidDriverStandings({ slug: "pierre-gasly", standings: [driverStandingRow, driverStandingRow] }), false);
 	});
 });

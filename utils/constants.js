@@ -7,6 +7,7 @@ const TABLE_NAMES = {
 	GRANDS_PRIX: "GrandsPrix",
 	GRAND_PRIX_WINNERS: "GrandPrixWinners",
 	STANDINGS: "Standings",
+	DRIVER_STANDINGS: "DriverStandings",
 	SUBSCRIPTIONS: "Subscriptions"
 };
 

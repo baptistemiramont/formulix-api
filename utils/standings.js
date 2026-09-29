@@ -70,21 +70,50 @@ function buildStandings({ standingsLists, teams, runningSeason }) {
 }
 
 /**
- * Tells whether a standing is a constructors' title: first once its season is over
- * @param {{ position: number|null, isFinal: boolean }} standing - The standing
- * @returns {boolean} Whether the team won the constructors' championship that season
+ * Builds each driver's drivers' standings, season by season, from Jolpica data
+ * A season goes with the team the driver ended it with, the teams listed in the order the driver raced for them
+ * @param {object} sources - The data to build from
+ * @param {object[]} sources.standingsLists - The standings of each season, as Jolpica returns them
+ * @param {object[]} sources.drivers - The drivers, as data/drivers.json holds them, each with a jolpicaId
+ * @param {object[]} sources.teams - The teams, as data/teams.json holds them
+ * @param {number|null} sources.runningSeason - The season still running, whose standings are not final yet
+ * @returns {{ slug: string, standings: object[] }[]} Every driver, with their standings in season order
  */
-function isConstructorsTitle({ position, isFinal }) {
+function buildDriverStandings({ standingsLists, drivers, teams, runningSeason }) {
+	const teamNames = listTeamNames(teams);
+
+	return drivers.map(({ slug, jolpicaId }) => ({
+		slug,
+		standings: standingsLists.flatMap(({ season, DriverStandings }) => {
+			const driverStanding = DriverStandings.find(({ Driver }) => Driver.driverId === jolpicaId);
+			const seasonNumber = Number(season);
+
+			if (!driverStanding) return [];
+
+			return [{
+				...toStanding(driverStanding, seasonNumber, seasonNumber !== runningSeason),
+				teams: driverStanding.Constructors.map((constructor) => findTeam(teamNames, constructor, seasonNumber))
+			}];
+		}).sort((a, b) => a.season - b.season)
+	}));
+}
+
+/**
+ * Tells whether a standing is a title, a constructors' or a world one: first once its season is over
+ * @param {{ position: number|null, isFinal: boolean }} standing - The standing
+ * @returns {boolean} Whether the championship was won that season
+ */
+function isTitle({ position, isFinal }) {
 	return position === 1 && isFinal;
 }
 
 /**
- * Counts a team's constructors' titles, whichever of its names it raced under
- * @param {object[]} standings - The team's standings
- * @returns {number} The number of constructors' titles
+ * Counts the titles among standings: a team's constructors' titles, whichever of its names it raced under, or a driver's world titles
+ * @param {object[]} standings - The team's or the driver's standings
+ * @returns {number} The number of titles
  */
-function countConstructorsTitles(standings) {
-	return standings.filter(isConstructorsTitle).length;
+function countTitles(standings) {
+	return standings.filter(isTitle).length;
 }
 
 /**
@@ -102,6 +131,31 @@ function isValidStanding(standing) {
 }
 
 /**
+ * Checks a team a driver raced for in a season, as sent for a drivers' standings refresh
+ * @param {object} team - The team
+ * @returns {boolean} Whether the name is set and the slug is a string, or null when Formulix does not follow the team
+ */
+function isValidStandingTeam(team) {
+	return typeof team?.name === "string" && team.name !== "" &&
+		(team.slug === null || (typeof team.slug === "string" && team.slug !== ""));
+}
+
+/**
+ * Checks a driver's standings as sent for a drivers' standings refresh
+ * @param {object} driver - The driver's slug, with their standings
+ * @returns {boolean} Whether the slug is set and every standing is well formed with its teams, one per season
+ */
+function isValidDriverStandings(driver) {
+	return typeof driver?.slug === "string" && driver.slug !== "" &&
+		Array.isArray(driver.standings) &&
+		driver.standings.every((standing) => {
+			return isValidStanding(standing) &&
+				Array.isArray(standing.teams) && standing.teams.length > 0 && standing.teams.every(isValidStandingTeam);
+		}) &&
+		new Set(driver.standings.map(({ season }) => season)).size === driver.standings.length;
+}
+
+/**
  * Checks a team's standings as sent for a standings refresh
  * @param {object} team - The team's slug, with its standings
  * @returns {boolean} Whether the slug is set and every standing is well formed, one per season
@@ -115,7 +169,9 @@ function isValidTeamStandings(team) {
 module.exports = {
 	FIRST_SEASON,
 	buildStandings,
-	isConstructorsTitle,
-	countConstructorsTitles,
-	isValidTeamStandings
+	buildDriverStandings,
+	isTitle,
+	countTitles,
+	isValidTeamStandings,
+	isValidDriverStandings
 };
