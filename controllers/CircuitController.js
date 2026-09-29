@@ -14,14 +14,23 @@ function withoutJolpicaId({ name, slug }) {
 const CircuitController = {
 	async getCircuits(req, res, next) {
 		try {
+			// The database counts the Grands Prix of each circuit: a row per circuit comes back, not one per Grand Prix
 			const circuits = await Circuit.findAll({
+				attributes: {
+					include: [
+						[sequelize.fn("COUNT", sequelize.col("grandsPrix.id")), "grandsPrixCount"],
+						[sequelize.fn("MIN", sequelize.col("grandsPrix.season")), "firstSeason"],
+						[sequelize.fn("MAX", sequelize.col("grandsPrix.season")), "lastSeason"]
+					]
+				},
 				include: [
 					{
 						model: GrandPrix,
 						as: "grandsPrix",
-						attributes: ["season"]
+						attributes: []
 					}
-				]
+				],
+				group: ["Circuit.id"]
 			});
 
 			if (!circuits.length) {
@@ -29,8 +38,7 @@ const CircuitController = {
 			}
 
 			const sortedCircuits = circuits.map((circuit) => {
-				const { id, isActive, name, slug, locality, country, countryCode, grandsPrix } = circuit.toJSON();
-				const seasons = grandsPrix.map(({ season }) => season);
+				const { id, isActive, name, slug, locality, country, countryCode, grandsPrixCount, firstSeason, lastSeason } = circuit.toJSON();
 
 				return {
 					id,
@@ -40,9 +48,9 @@ const CircuitController = {
 					locality,
 					country,
 					countryCode,
-					grandsPrixCount: seasons.length,
-					firstSeason: seasons.length ? Math.min(...seasons) : null,
-					lastSeason: seasons.length ? Math.max(...seasons) : null
+					grandsPrixCount,
+					firstSeason,
+					lastSeason
 				};
 			}).sort((a, b) => {
 				if (a.isActive && !b.isActive) return -1;
