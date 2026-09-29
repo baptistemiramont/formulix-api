@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const helmet = require("helmet");
 const path = require("path");
 const rateLimit = require("express-rate-limit");
 const { router } = require("./routers/index.js");
@@ -19,6 +20,11 @@ const limiter = rateLimit({
 	standardHeaders: true,
 	legacyHeaders: false,
 });
+
+app.use(helmet({
+	// The app shows the drivers' and teams' images from its own origin, on the same site as the API
+	crossOriginResourcePolicy: { policy: "same-site" }
+}));
 
 // Another origin gets no CORS header: the browser keeps the answer from it
 app.use(cors({ origin: process.env.NODE_ENV !== "production" || allowedOrigins }));
