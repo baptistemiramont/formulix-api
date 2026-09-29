@@ -23,18 +23,18 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      - name: Setup SSH
-        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+      - name: Reach the server
+        uses: ./.github/actions/ssh-server
         with:
           ssh-private-key: ${{ secrets.SERVER_SSH_KEY }}
+          server-ip: ${{ secrets.SERVER_IP }}
+          server-host-key: ${{ secrets.SERVER_HOST_KEY }}
 
       # nginx only lets requests from baptistemiramont.fr through: reach the API from the server itself
       - name: Open a tunnel to the API
-        env:
-          SERVER_IP: ${{ secrets.SERVER_IP }}
         run: |
-          API_PORT=$(ssh -o StrictHostKeyChecking=accept-new "ubuntu@$SERVER_IP" "grep '^API_PORT=' ~/formulix-api/.env | cut -d= -f2-" | tr -d "\"' \r")
-          ssh -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -f -N -L "3999:127.0.0.1:$API_PORT" "ubuntu@$SERVER_IP"
+          API_PORT=$(ssh server "grep '^API_PORT=' ~/formulix-api/.env | cut -d= -f2-" | tr -d "\"' \r")
+          ssh -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -f -N -L "3999:127.0.0.1:$API_PORT" server
 
       - name: Refresh driver figures and standings from race results
         env:
