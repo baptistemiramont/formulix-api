@@ -10,6 +10,9 @@ services:
         container_name: formulix_api
         # Production unless the .env says otherwise: every safeguard holds by default
         command: ${API_START_COMMAND:-npm run prod}
+        # The image's unprivileged user, and an init process that passes the stop signal on to Node
+        user: node
+        init: true
         ports:
             # Only nginx, on the same host, reaches the API: a port Docker publishes on every address gets past the firewall
             - 127.0.0.1:${API_PORT}:${API_PORT}
