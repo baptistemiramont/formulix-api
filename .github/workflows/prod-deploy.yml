@@ -55,6 +55,7 @@ jobs:
           } | ssh -o StrictHostKeyChecking=no ubuntu@${{ secrets.SERVER_IP }} "umask 077 && cat > ~/formulix-api/.env"
 
       # The database outlives deployments (documents/adr/0001-persistent-database.md): only the derived data is seeded again
+      # The containers start once the database answers, the migrations can follow right away
       - name: Deploy
         run: |
           ssh -o StrictHostKeyChecking=no -t ubuntu@${{ secrets.SERVER_IP }} << 'EOF'
@@ -64,7 +65,6 @@ jobs:
             npm install
             npm run stop
             npm run up
-            sleep 30
             npm run migrate
             npm run unseed
             npm run seed

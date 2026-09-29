@@ -33,7 +33,8 @@ services:
         volumes:
             - .:/app
         depends_on:
-            - formulix_db
+            formulix_db:
+                condition: service_healthy
         networks:
             - formulix
 
@@ -57,3 +58,5 @@ services:
             interval: 10s
             timeout: 5s
             retries: 5
+            # Upgrading the data directory to a new version delays the first answer
+            start_period: 60s
