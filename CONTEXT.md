@@ -49,10 +49,20 @@ A Grand Prix race finish in the top three; sprint races do not count.
 A drivers' championship won, counted only once its season is over.
 _Avoid_: Championship (alone, it also means the season)
 
+**Drivers' standing**:
+A driver's place in the drivers' championship of a season, final once the season is over. A driver disqualified from the championship, or without a point in the seasons that left such drivers unranked, is unclassified: below the last one ranked.
+_Avoid_: Ranking, rank
+
+**Race number**:
+The number a driver races under today, which the world champion may swap for 1; a retired driver keeps the last one they raced under.
+_Avoid_: Permanent number (it changes with a title or a driver's choice)
+
 ## Relationships
 
 - A **Driver** has one set of **Figures**, covering all the teams they raced for
 - A **World title** belongs to exactly one season; the current season's leader has none yet
+- A **World title** is a final **Drivers' standing** in first place
+- A **Drivers' standing** goes with the **Team** the driver ended the season with: Gasly's 2019 is Toro Rosso's, though he started it at Red Bull
 - A **Team** counts every **Constructors' title** won under any of its names: Tyrrell's 1971 and Brawn's 2009 are Mercedes' too
 - A **Circuit** hosts Grands Prix, under one name or several (Imola hosted the Italian, San Marino and Emilia Romagna Grands Prix)
 - A Grand Prix has one winner, or several when drivers shared the winning car in the 1950s, and one **Pole position**, unknown when drivers shared the car first on the grid
