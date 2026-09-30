@@ -9,28 +9,38 @@ concurrency:
   group: production
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
+  # Only code that passes its checks reaches the server
+  checks:
+    uses: ./.github/workflows/checks.yml
+
   deploy:
+    needs: checks
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The token would otherwise sit in .git/config
+          persist-credentials: false
 
-      - name: Setup SSH
-        uses: webfactory/ssh-agent@v0.10.0
+      - name: Reach the server
+        uses: ./.github/actions/ssh-server
         with:
           ssh-private-key: ${{ secrets.SERVER_SSH_KEY }}
+          server-ip: ${{ secrets.SERVER_IP }}
+          server-host-key: ${{ secrets.SERVER_HOST_KEY }}
 
-      - name: Add GitHub to known hosts and create remote directory
-        run: |
-          ssh -o StrictHostKeyChecking=no -t ubuntu@${{ secrets.SERVER_IP }} << 'EOF'
-            ssh-keyscan github.com >> ~/.ssh/known_hosts
-            mkdir -p ~/formulix-api
-          EOF
+      - name: Create remote directory
+        run: ssh server "mkdir -p ~/formulix-api"
 
+      # What only serves the repository stays off the server, and goes if an earlier deployment left it there
       - name: Rsync files to remote server
-        run: rsync -rtgovh --delete --progress --chmod=a-w -e "ssh -o StrictHostKeyChecking=no" --exclude='.insomnia' --exclude='documents' --exclude='README.md' --exclude='.github' ./ ubuntu@${{ secrets.SERVER_IP }}:~/formulix-api/
+        run: rsync -rtgovh --delete --delete-excluded --progress --chmod=a-w --exclude='.git' --exclude='.insomnia' --exclude='documents' --exclude='README.md' --exclude='.github' ./ server:~/formulix-api/
 
       # Sent through SSH standard input: the values never show in the script nor in the logs
       - name: Write the server environment
@@ -52,19 +62,19 @@ jobs:
             printf 'REFRESH_TOKEN=%s\n' "$REFRESH_TOKEN"
             printf 'VAPID_PUBLIC_KEY=%s\n' "$VAPID_PUBLIC_KEY"
             printf 'VAPID_PRIVATE_KEY=%s\n' "$VAPID_PRIVATE_KEY"
-          } | ssh -o StrictHostKeyChecking=no ubuntu@${{ secrets.SERVER_IP }} "umask 077 && cat > ~/formulix-api/.env"
+          } | ssh server "umask 077 && cat > ~/formulix-api/.env"
 
       # The database outlives deployments (documents/adr/0001-persistent-database.md): only the derived data is seeded again
+      # The containers start once the database answers, the migrations can follow right away
       - name: Deploy
         run: |
-          ssh -o StrictHostKeyChecking=no -t ubuntu@${{ secrets.SERVER_IP }} << 'EOF'
+          ssh server << 'EOF'
             cd ~/formulix-api
             export NVM_DIR=~/.nvm
             source ~/.nvm/nvm.sh
-            npm install
+            npm ci --omit=dev
             npm run stop
             npm run up
-            sleep 30
             npm run migrate
             npm run unseed
             npm run seed

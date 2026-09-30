@@ -25,7 +25,17 @@ server {
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_prefer_server_ciphers on;
 
-    # Security: Block direct access and only allow requests from your domain
+    # nginx's version stays out of the answers and error pages
+    server_tokens off;
+
+    # Proxied answers are sent as the API writes them unless gzip_proxied says otherwise
+    gzip on;
+    gzip_proxied any;
+    gzip_types application/json;
+    gzip_min_length 1024;
+    gzip_vary on;
+
+    # Discourages naive scraping: the client sets both headers, so this is no access control (README, Security)
     # Check if the request is coming from your domain or subdomains
     set $allowed_referer 0;
     if ($http_referer ~* "^https?://([a-zA-Z0-9-]+\.)*baptistemiramont\.fr") {
@@ -45,14 +55,15 @@ server {
         return 403 "Access denied - requests must originate from baptistemiramont.fr";
     }
 
-    # Proxy to the backend service
-    location / {
-        # Additional security headers
-        add_header X-Frame-Options "SAMEORIGIN" always;
-        add_header X-Content-Type-Options "nosniff" always;
-        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    # Only the refreshes call the admin routes, through an SSH tunnel straight to the API: never served from here, whatever the case
+    location ~* ^/api/v1/admin(/|$) {
+        return 404;
+    }
 
-        proxy_pass http://localhost:3000;
+    # Proxy to the backend service, which sets its own security headers
+    # 127.0.0.1 rather than localhost: the API only listens on IPv4 loopback
+    location / {
+        proxy_pass http://127.0.0.1:3000;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;

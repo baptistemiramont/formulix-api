@@ -1,9 +1,10 @@
 const { Driver, DriverTeamDetail, Standing, TeamDetail, Team, sequelize } = require("../models/index.js");
+const { CACHE } = require("../utils/constants.js");
 const { formatDriverAvatar } = require("../utils/functions.js");
 const { countTitles, isTitle, isValidTeamStandings } = require("../utils/standings.js");
 
 const TeamController = {
-	async getTeams(req, res) {
+	async getTeams(req, res, next) {
 		try {
 			const teams = await Team.findAll();
 
@@ -32,16 +33,15 @@ const TeamController = {
 				return 0;
 			});
 
-			return res.status(200).json({
+			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
 				data: sortedTeams
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
-	async getTeam(req, res) {
+	async getTeam(req, res, next) {
 		try {
 			const team = await Team.findOne({
 				where: { slug: req.params.slug },
@@ -129,16 +129,15 @@ const TeamController = {
 				isTitle: isTitle({ position, isFinal })
 			}));
 
-			return res.status(200).json({
+			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
 				data: teamWithDetails
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
-	async replaceStandings(req, res) {
+	async replaceStandings(req, res, next) {
 		try {
 			const { teams } = req.body || {};
 
@@ -186,8 +185,7 @@ const TeamController = {
 				}
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	}
 };
