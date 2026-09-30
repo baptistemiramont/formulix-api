@@ -40,7 +40,7 @@
 	"dependencies": {
 		"cors": "^2.8.6",
 		"express": "^4.22.1",
-		"express-rate-limit": "^7.4.1",
+		"express-rate-limit": "^8.7.0",
 		"helmet": "^8.3.0",
 		"mysql2": "^3.24.4",
 		"sequelize": "^6.37.8",
