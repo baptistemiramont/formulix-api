@@ -54,7 +54,8 @@ services:
         networks:
             - formulix
         healthcheck:
-            test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+            # Over TCP: a new data directory is first set up by a server that only listens on its socket
+            test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
             interval: 10s
             timeout: 5s
             retries: 5
