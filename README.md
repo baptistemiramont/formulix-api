@@ -9,6 +9,7 @@
 - [Circuits refresh](#circuits-refresh)
 - [Constructors' standings refresh](#constructors-standings-refresh)
 - [Grand Prix reminders](#grand-prix-reminders)
+- [Security](#security)
 - Documents
   - [Entity Relationship Diagram](./documents/er.md)
   - [ADR 0001: Persistent database](./documents/adr/0001-persistent-database.md)
@@ -21,12 +22,12 @@
    cp .env.example .env
    ```
 
-1. Set the environment variables in the `.env` file
+1. Set the environment variables in the `.env` file: `API_START_COMMAND=npm run dev` starts the API for development, left empty it starts for production
 
-1. Launch the Docker containers with the following command :
+1. Launch the Docker containers with the following command, which returns once the database answers :
 
    ```sh
-   npm run up.dev
+   npm run up
    ```
 
 1. Run database migrations :
@@ -73,7 +74,7 @@ The database outlives deployments ([ADR 0001](./documents/adr/0001-persistent-da
 Podiums, GP starts, world titles and each driver's place in the drivers' championship, season by season, are recomputed from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) race results and standings, along with the driver's race number, code, date of birth and Wikipedia link. They are written to the database through `PUT /api/v1/admin/figures` and `PUT /api/v1/admin/driver-standings`, protected by the `REFRESH_TOKEN` bearer token. The `Race results refresh` workflow runs it every Monday, after each production deployment, and on demand.
 
 - The `REFRESH_TOKEN` repository secret must be set: the deployment writes it into the server `.env` and the workflow sends it.
-- nginx only lets requests from baptistemiramont.fr through, so the workflow reaches the API through an SSH tunnel to the server, with the `SERVER_IP` and `SERVER_SSH_KEY` secrets of the deployment.
+- nginx does not serve the admin routes, so the workflow reaches the API through an SSH tunnel to the server, with the `SERVER_IP`, `SERVER_SSH_KEY` and `SERVER_HOST_KEY` secrets of the deployment.
 - A driver is refreshed once `jolpicaId` is set in `data/drivers.json`. A season goes with the team the driver ended it with, once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`; the refresh lists the seasons raced for a team Formulix does not follow.
 - The seeders load the figures and identity from `data/drivers.json`, and the standings from `data/driver-standings.json`, snapshots the workflow brings up to date after each deployment. To take new ones:
 
@@ -135,3 +136,18 @@ A device that subscribed from the app gets a push notification three days before
   ```
 
 - New keys break every subscription: each device has to subscribe again from the app.
+
+## Security
+
+What guards the API, layer by layer, and what each layer is worth:
+
+- **API key**: the app sends it with each request, so it ships in the app's public bundle. It is no secret: it only tells the app's requests from casual ones.
+- **nginx filter**: `site.nginx` turns down requests without a baptistemiramont.fr referer or with a command-line user agent. The client sets both headers: this discourages naive scraping and guards nothing.
+- **Rate limit**: 200 requests per 15 minutes for each visitor, told apart by the address nginx appends to `X-Forwarded-For`; images do not count. This is what bounds a client's load. It applies unless `NODE_ENV` is `development`, as does the CORS policy that only lets `https://formulix.baptistemiramont.fr` read the answers.
+- **Refreshes**: the admin routes answer only the `REFRESH_TOKEN` bearer token, compared in constant time, and nginx does not serve them: the workflow reaches them through an SSH tunnel.
+- **Reminders**: the API only sends to the push services it knows, so a subscription cannot make it call any other host.
+- **Errors**: a server failure answers `Internal Server Error`, its details stay in the logs.
+- **Headers**: helmet sets the security headers; `Cross-Origin-Resource-Policy: same-site` lets the app show the images.
+- **Containers**: the API and MySQL only listen on the server's loopback, behind nginx, and the API runs as the image's unprivileged `node` user.
+- **Delivery**: lint, tests and an audit of the production dependencies run on each pull request and before each deployment. The workflows get a read-only token and use actions pinned to a commit, which Dependabot keeps up to date. `.git` and the development dependencies stay off the server.
+- **Server identity**: the workflows check the server's host key against the `SERVER_HOST_KEY` repository secret, the line `cat /etc/ssh/ssh_host_ed25519_key.pub` prints on the server. Without it, they trust the key the server presents and warn about it.

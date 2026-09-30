@@ -1,30 +1,21 @@
 const express = require("express");
 const cors = require("cors");
+const helmet = require("helmet");
 const path = require("path");
 const rateLimit = require("express-rate-limit");
 const { router } = require("./routers/index.js");
-const { RESOURCES_PATH } = require("./utils/constants.js");
+const { handleNotFound, handleError } = require("./middlewares/index.js");
+const { RESOURCES_PATH, CACHE } = require("./utils/constants.js");
 
 const app = express();
+
+// Every safeguard holds unless the API is explicitly started for development
+const isDevelopment = process.env.NODE_ENV === "development";
 
 // nginx is the only proxy in front of the API: the visitor is the address it appends to X-Forwarded-For
 app.set("trust proxy", 1);
 
 const allowedOrigins = ["https://formulix.baptistemiramont.fr"];
-
-const corsOptions = {
-	origin: (origin, callback) => {
-		if (process.env.NODE_ENV === "production") {
-			if (!origin) return callback(null, true);
-
-			if (allowedOrigins.indexOf(origin) === -1) {
-				return callback(new Error("The CORS policy for this site does not allow access from the specified Origin."), false);
-			}
-		}
-
-		return callback(null, true);
-	},
-};
 
 const limiter = rateLimit({
 	windowMs: 15 * 60 * 1000,
@@ -33,15 +24,24 @@ const limiter = rateLimit({
 	legacyHeaders: false,
 });
 
-app.use(cors(corsOptions));
+app.use(helmet({
+	// The app shows the drivers' and teams' images from its own origin, on the same site as the API
+	crossOriginResourcePolicy: { policy: "same-site" }
+}));
+
+// Another origin gets no CORS header: the browser keeps the answer from it
+app.use(cors({ origin: isDevelopment || allowedOrigins }));
 
 // Before the limiter: a page loads dozens of images, they must not use up the visitor's quota
-app.use("/assets/images", express.static(path.join(__dirname, "assets/images")));
+app.use("/assets/images", express.static(path.join(__dirname, "assets/images"), { maxAge: CACHE.IMAGES_MAX_AGE }));
 
-if (process.env.NODE_ENV === "production") {
+if (!isDevelopment) {
 	app.use(limiter);
 }
 
 app.use(RESOURCES_PATH.ENDPOINTS_ROOT, router);
+
+app.use(handleNotFound);
+app.use(handleError);
 
 module.exports = { app };

@@ -14,7 +14,7 @@ const ReminderController = {
 			data: { publicKey }
 		});
 	},
-	async saveSubscription(req, res) {
+	async saveSubscription(req, res, next) {
 		try {
 			const { endpoint, keys, timeZone } = req.body || {};
 
@@ -29,11 +29,10 @@ const ReminderController = {
 
 			return res.status(200).json({ message: "ok" });
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
-	async deleteSubscription(req, res) {
+	async deleteSubscription(req, res, next) {
 		try {
 			const { endpoint } = req.body || {};
 
@@ -46,8 +45,7 @@ const ReminderController = {
 
 			return res.status(200).json({ message: "ok" });
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
 };

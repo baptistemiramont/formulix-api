@@ -1,8 +1,9 @@
 const { Driver, DriverStanding, DriverTeamDetail, Team, TeamDetail, sequelize } = require("../models/index.js");
+const { CACHE } = require("../utils/constants.js");
 const { isTitle, isValidDriverStandings } = require("../utils/standings.js");
 
 const DriverController = {
-	async getDrivers(req, res) {
+	async getDrivers(req, res, next) {
 		try {
 			const drivers = await Driver.findAll({
 				include: [
@@ -47,16 +48,15 @@ const DriverController = {
 				return 0;
 			});
 
-			return res.status(200).json({
+			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
 				data: driversWithTeam
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
-	async getDriver(req, res) {
+	async getDriver(req, res, next) {
 		try {
 			const { slug: querySlug } = req.params;
 
@@ -141,16 +141,15 @@ const DriverController = {
 				})),
 			};
 
-			return res.status(200).json({
+			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
 				data: driverWithTeams
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
-	async replaceStandings(req, res) {
+	async replaceStandings(req, res, next) {
 		try {
 			const { drivers } = req.body || {};
 
@@ -184,8 +183,7 @@ const DriverController = {
 				}
 			});
 		} catch (error) {
-			console.error(error);
-			return res.status(500).json({ message: error.message });
+			return next(error);
 		}
 	},
 };

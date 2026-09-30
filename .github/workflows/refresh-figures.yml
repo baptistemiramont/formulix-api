@@ -5,31 +5,36 @@ on:
   workflow_dispatch:
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js environment
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: 20
+          node-version-file: .nvmrc
 
-      - name: Setup SSH
-        uses: webfactory/ssh-agent@v0.10.0
+      - name: Reach the server
+        uses: ./.github/actions/ssh-server
         with:
           ssh-private-key: ${{ secrets.SERVER_SSH_KEY }}
+          server-ip: ${{ secrets.SERVER_IP }}
+          server-host-key: ${{ secrets.SERVER_HOST_KEY }}
 
-      # nginx only lets requests from baptistemiramont.fr through: reach the API from the server itself
+      # nginx does not serve the admin routes: reach the API from the server itself
       - name: Open a tunnel to the API
-        env:
-          SERVER_IP: ${{ secrets.SERVER_IP }}
         run: |
-          API_PORT=$(ssh -o StrictHostKeyChecking=accept-new "ubuntu@$SERVER_IP" "grep '^API_PORT=' ~/formulix-api/.env | cut -d= -f2-" | tr -d "\"' \r")
-          ssh -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -f -N -L "3999:127.0.0.1:$API_PORT" "ubuntu@$SERVER_IP"
+          API_PORT=$(ssh server "grep '^API_PORT=' ~/formulix-api/.env | cut -d= -f2-" | tr -d "\"' \r")
+          ssh -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -f -N -L "3999:127.0.0.1:$API_PORT" server
 
       - name: Refresh driver figures and standings from race results
         env:

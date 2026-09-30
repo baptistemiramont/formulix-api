@@ -1,23 +1,24 @@
 const crypto = require("crypto");
+const { STATUS_CODES } = require("http");
 
-async function checkToken(request, response, next) {
-	try {
-		const { apikey: userApiKey } = request.headers;
+function checkToken(request, response, next) {
+	const apiKey = process.env.API_KEY;
 
-		if (!userApiKey) {
-			return response.status(401).json({ message: "API key is required" });
-		}
-
-		const apiKey = process.env.API_KEY;
-
-		if (userApiKey !== apiKey) {
-			return response.status(401).json({ message: "Invalid API key" });
-		}
-
-		next();
-	} catch (error) {
-		response.status(500).json({ message: error.message });
+	if (!apiKey) {
+		return response.status(503).json({ message: "API key is not configured" });
 	}
+
+	const { apikey: userApiKey } = request.headers;
+
+	if (!userApiKey) {
+		return response.status(401).json({ message: "API key is required" });
+	}
+
+	if (!isSameSecret(userApiKey, apiKey)) {
+		return response.status(401).json({ message: "Invalid API key" });
+	}
+
+	next();
 }
 
 /**
@@ -32,24 +33,42 @@ function isSameSecret(given, expected) {
 	return crypto.timingSafeEqual(hash(given), hash(expected));
 }
 
-async function checkRefreshToken(request, response, next) {
-	try {
-		const refreshToken = process.env.REFRESH_TOKEN;
+function checkRefreshToken(request, response, next) {
+	const refreshToken = process.env.REFRESH_TOKEN;
 
-		if (!refreshToken) {
-			return response.status(503).json({ message: "Figures refresh is not configured" });
-		}
-
-		const [scheme, userToken] = (request.headers.authorization || "").split(" ");
-
-		if (scheme !== "Bearer" || !userToken || !isSameSecret(userToken, refreshToken)) {
-			return response.status(401).json({ message: "Invalid refresh token" });
-		}
-
-		next();
-	} catch (error) {
-		response.status(500).json({ message: error.message });
+	if (!refreshToken) {
+		return response.status(503).json({ message: "Figures refresh is not configured" });
 	}
+
+	const [scheme, userToken] = (request.headers.authorization || "").split(" ");
+
+	if (scheme !== "Bearer" || !userToken || !isSameSecret(userToken, refreshToken)) {
+		return response.status(401).json({ message: "Invalid refresh token" });
+	}
+
+	next();
 }
 
-module.exports = { checkToken, checkRefreshToken };
+/**
+ * Answers a request no route matched
+ */
+function handleNotFound(request, response) {
+	response.status(404).json({ message: STATUS_CODES[404] });
+}
+
+/**
+ * Answers an error passed on by a route or a middleware
+ * A client error, such as a malformed body, says what went wrong; a server failure only shows its details in the logs
+ * @param {Error & { status?: number, expose?: boolean }} error - The error, with the status and exposure a middleware set
+ */
+function handleError(error, request, response, next) {
+	if (response.headersSent) return next(error);
+
+	const status = error.status >= 400 && error.status < 500 ? error.status : 500;
+
+	if (status === 500) console.error(error);
+
+	response.status(status).json({ message: status < 500 && error.expose ? error.message : STATUS_CODES[status] });
+}
+
+module.exports = { checkToken, checkRefreshToken, handleNotFound, handleError };

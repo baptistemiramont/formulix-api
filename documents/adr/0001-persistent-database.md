@@ -8,6 +8,7 @@ Until the Grand Prix reminders, every deployment wiped the database (`docker com
 - Migrations now pile up, and sequelize-cli runs them in the order of their file names compared as text: past `9-…`, a plain number would run before `2-…` on an empty database.
 - Seeded rows get new ids at each deployment: nothing may keep the id of a derived row across deployments, slugs are what lasts.
 - `mysql:latest` would upgrade a live data directory whenever the server pulls a newer image: the MySQL version is worth pinning to the one the server runs.
+- The server ran 9.1, an Innovation release no longer patched: the version is pinned to the 9.7 LTS instead, which upgrades the data directory in place at its first start and cannot go back, so a dump of the database comes first.
 
 ## Considered options
 

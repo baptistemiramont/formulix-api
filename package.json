@@ -19,7 +19,7 @@
 	"homepage": "https://github.com/baptistemiramont/formula-one#readme",
 	"main": "app/index.js",
 	"scripts": {
-		"up": "docker compose up --build -d",
+		"up": "docker compose up --build -d --wait",
 		"down": "docker compose down -v",
 		"stop": "docker compose down",
 		"dev": "NODE_ENV=development node --watch index.js",
@@ -35,15 +35,16 @@
 		"refresh-standings": "node scripts/refresh-standings.js"
 	},
 	"devDependencies": {
-		"eslint": "^8.56.0",
-		"sequelize-cli": "^6.6.2"
+		"eslint": "^8.56.0"
 	},
 	"dependencies": {
 		"cors": "^2.8.5",
 		"express": "^4.22.1",
 		"express-rate-limit": "^7.4.1",
+		"helmet": "^8.3.0",
 		"mysql2": "^3.23.1",
 		"sequelize": "^6.37.8",
+		"sequelize-cli": "^6.6.5",
 		"web-push": "^3.6.7"
 	},
 	"overrides": {
