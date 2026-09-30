@@ -35,7 +35,7 @@
 		"refresh-standings": "node scripts/refresh-standings.js"
 	},
 	"devDependencies": {
-		"eslint": "^8.56.0"
+		"eslint": "^10.11.0"
 	},
 	"dependencies": {
 		"cors": "^2.8.5",
