@@ -5,6 +5,7 @@
 - [Project Setup](#project-setup)
 - [Troubleshoot](#troubleshoot)
 - [Database](#database)
+- [Lists](#lists)
 - [Teams](#teams)
 - [Drivers refresh](#drivers-refresh)
 - [Circuits refresh](#circuits-refresh)
@@ -69,6 +70,20 @@ The database outlives deployments ([ADR 0001](./documents/adr/0001-persistent-da
 
 - A schema change comes as a new migration: a migration that has run in production is never edited again.
 - Migrations run in the order of their file names compared as text: a `10-…` would run before `2-…` on an empty database.
+
+## Lists
+
+With the API key, `GET /api/v1/drivers`, `/teams` and `/circuits` give each list in the order the app shows it. A query narrows it, the parameters adding up:
+
+| List | Parameters |
+| --- | --- |
+| Drivers | `search` (first and last names), `team` (a current team's slug, `none` for the drivers without one), `nationality`, `champion=true` |
+| Teams | `search` (name and full name), `status` (`active` or `inactive`), `titled=true` |
+| Circuits | `search` (name, locality and country), `status` (`active` or `inactive`), `country` |
+
+- A search ignores case and accents, and finds a word from its start: `ham` finds Hamilton, not Graham Hill.
+- With `page`, from 1, the answer holds 24 items, and a `meta` with the total, the page count and the options of the drivers' team and nationality and of the circuits' country, each counted under the other parameters. A page past the end gives the last one.
+- An unknown value, or a parameter given twice, is turned down with a 400.
 
 ## Teams
 

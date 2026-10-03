@@ -48,6 +48,10 @@ _Avoid_: Entrant
 The Team a driver raced for at the latest Grand Prix; a driver who did not race it has none.
 _Avoid_: Active team
 
+**Nationality**:
+The country a driver races for, as race results give it: Albon's is Thailand, though he was born in London.
+_Avoid_: Country (alone, it is where a Circuit stands)
+
 ### Figures
 
 **Figures**:
@@ -124,5 +128,6 @@ _Avoid_: Subscriber, registration, opt-in
 - "Constructor", as race results use it, splits a **Team** at each change of name and gathers unrelated teams under one name (Team Lotus and the Enstone Lotus): resolved, a Grand Prix win goes to the **Team** that raced under that name that season, whatever engine its chassis carried.
 - Race results list as drivers some who never started a Grand Prix, from those who failed to qualify to those who only drove in practice: resolved, a **Driver** has at least one **GP start**.
 - "Active team" named a driver's team today, while a team is active as long as it is on the grid: resolved, a driver has a **Current team**, and only a **Team** is active or not.
+- "Country" named both where a **Circuit** stands and the country a driver races for: resolved, a driver has a **Nationality**, and only a **Circuit** has a country.
 - A team's "world championships" counted only the titles won under its current name: resolved, a **Team** counts every **Constructors' title** won under any of its names, and a **World title** is only ever a driver's.
 - "Three days before the Grand Prix" meant either 72 hours before the **Race start** or three days before the race day: resolved, a **Reminder** comes three days before the race day, at 10 am in the device's time zone, so that it never falls in the night.
