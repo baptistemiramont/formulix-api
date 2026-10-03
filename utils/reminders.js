@@ -1,3 +1,4 @@
+const { readRaceStart } = require("./calendar.js");
 const { toCircuitSlug } = require("./circuits.js");
 const { REMINDERS } = require("./constants.js");
 
@@ -12,16 +13,15 @@ const TIME_ZONE_MAX_LENGTH = 64;
  */
 function buildCalendar(races) {
 	return races
-		// Jolpica leaves the time out until it is known: no Reminder can give it yet
-		.filter(({ time }) => time)
-		.map(({ season, round, raceName, date, time, Circuit }) => ({
-			season: Number(season),
-			round: Number(round),
-			name: raceName,
-			circuitSlug: toCircuitSlug(Circuit.circuitId),
-			startsAt: new Date(`${date}T${time}`)
+		.map((race) => ({
+			season: Number(race.season),
+			round: Number(race.round),
+			name: race.raceName,
+			circuitSlug: toCircuitSlug(race.Circuit.circuitId),
+			startsAt: readRaceStart(race)
 		}))
-		.filter(({ startsAt }) => !Number.isNaN(startsAt.getTime()))
+		// Jolpica leaves the time out until it is known: no Reminder can give it yet
+		.filter(({ startsAt }) => startsAt)
 		.sort((a, b) => a.startsAt - b.startsAt);
 }
 
