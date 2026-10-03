@@ -6,8 +6,8 @@ const PORTRAITS_PATH = path.join(__dirname, "../data/portraits.json");
 // The photos sit apart from the cutouts, which a driver's slug names alone
 const PHOTOS_FOLDER = "photos";
 
-// Free licences whose only condition is the Photo credit, such as "CC BY-SA 2.0 de" or "Public domain"
-const ACCEPTED_LICENSE = /^(Public domain|CC0( 1\.0)?|CC BY(-SA)? \d\.\d( [a-z]{2})?)$/i;
+// Free licences asking no more than the Photo credit, such as "CC BY-SA 2.0 de", "FAL" (the Free Art License) or "Public domain"
+const ACCEPTED_LICENSE = /^(Public domain|Copyrighted free use|CC0( 1\.0)?|CC BY(-SA)? \d\.\d( [a-z]{2})?|FAL|Attribution)$/i;
 
 /**
  * Reads data/portraits.json: the photos taken, by driver slug, and the files turned down
@@ -37,15 +37,30 @@ function toPhotoCredit(metadata, source) {
 
 /**
  * Turns a metadata field, often HTML linking to a user page, into plain text
+ * A licence template some authors carry along, laid out as a table, is left out
  * @param {string} [html] - The field's value
  * @returns {string} Its text, on a single line
  */
 function toPlainText(html = "") {
 	return html
+		.split(/<table/i)[0]
 		.replace(/<[^>]*>/g, " ")
 		.replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#0?39;/g, "'").replace(/&nbsp;/g, " ")
 		.replace(/\s+/g, " ")
 		.trim();
+}
+
+/**
+ * Names the image of a Wikidata item, as page images name files: its preferred one, otherwise its first
+ * @param {object} [claims] - The item's claims, as Wikidata gives them
+ * @returns {string|null} The file name, underscores for spaces, or null for an item without an image
+ */
+function findWikidataImage(claims = {}) {
+	const images = (claims.P18 ?? []).filter(({ rank }) => rank !== "deprecated");
+	const image = images.find(({ rank }) => rank === "preferred") ?? images[0];
+	const file = image?.mainsnak?.datavalue?.value;
+
+	return file ? file.replaceAll(" ", "_") : null;
 }
 
 /**
@@ -80,6 +95,7 @@ module.exports = {
 	PHOTOS_FOLDER,
 	readPortraits,
 	toPhotoCredit,
+	findWikidataImage,
 	findPhoto,
 	findAvatarCredit
 };

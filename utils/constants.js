@@ -33,11 +33,13 @@ const JOLPICA = {
 
 const WIKIPEDIA = {
 	API_URL: "https://en.wikipedia.org/w/api.php",
+	// Where a driver's page leads with no free photo of them, their Wikidata item may have one
+	WIKIDATA_API_URL: "https://www.wikidata.org/w/api.php",
 	// Wikimedia asks every client to say who it is and how to reach its author
 	USER_AGENT: "FormulixPortraits/1.0 (https://github.com/baptistemiramont/formulix-api)",
 	// As wide as the cutouts, about twice what a card shows
 	PHOTO_WIDTH: 440,
-	// The most titles a query takes
+	// The most titles, or Wikidata items, a query takes
 	BATCH_SIZE: 50
 };
 
