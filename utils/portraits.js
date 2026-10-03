@@ -6,8 +6,8 @@ const PORTRAITS_PATH = path.join(__dirname, "../data/portraits.json");
 // The photos sit apart from the cutouts, which a driver's slug names alone
 const PHOTOS_FOLDER = "photos";
 
-// Free licences whose only condition is the Photo credit, such as "CC BY-SA 2.0 de" or "Public domain"
-const ACCEPTED_LICENSE = /^(Public domain|CC0( 1\.0)?|CC BY(-SA)? \d\.\d( [a-z]{2})?)$/i;
+// Free licences asking no more than the Photo credit, such as "CC BY-SA 2.0 de", "FAL" (the Free Art License) or "Public domain"
+const ACCEPTED_LICENSE = /^(Public domain|Copyrighted free use|CC0( 1\.0)?|CC BY(-SA)? \d\.\d( [a-z]{2})?|FAL|Attribution)$/i;
 
 /**
  * Reads data/portraits.json: the photos taken, by driver slug, and the files turned down

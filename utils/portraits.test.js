@@ -36,9 +36,15 @@ describe("toPhotoCredit", () => {
 		assert.equal(toPhotoCredit(metadata({ LicenseShortName: "CC0", Credit: "Nationaal Archief" }), SOURCE).author, "Nationaal Archief");
 	});
 
+	it("takes the other free licences asking no more than a credit", () => {
+		for (const license of ["FAL", "Attribution", "Copyrighted free use"]) {
+			assert.equal(toPhotoCredit(metadata({ LicenseShortName: license }), SOURCE)?.license, license);
+		}
+	});
+
 	it("turns down a licence asking for more than a credit", () => {
-		assert.equal(toPhotoCredit(metadata({ LicenseShortName: "FAL" }), SOURCE), null);
 		assert.equal(toPhotoCredit(metadata({ LicenseShortName: "GFDL" }), SOURCE), null);
+		assert.equal(toPhotoCredit(metadata({ LicenseShortName: "CC BY-NC 2.0" }), SOURCE), null);
 		assert.equal(toPhotoCredit(metadata({}), SOURCE), null);
 	});
 });
