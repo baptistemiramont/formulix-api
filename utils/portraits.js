@@ -20,6 +20,17 @@ function readPortraits() {
 const { photos: PHOTOS } = readPortraits();
 
 /**
+ * Writes data/portraits.json, one photo or rejected file per line to keep the file readable
+ * @param {{ photos: object, rejected: string[] }} portraits - The photos taken, by driver slug, and the files turned down
+ */
+function writePortraits({ photos, rejected }) {
+	const photoLines = Object.keys(photos).sort().map((slug) => `\t\t${JSON.stringify(slug)}: ${JSON.stringify(photos[slug])}`);
+	const rejectedLines = [...new Set(rejected)].sort().map((file) => `\t\t${JSON.stringify(file)}`);
+
+	fs.writeFileSync(PORTRAITS_PATH, `{\n\t"photos": {${photoLines.length ? `\n${photoLines.join(",\n")}\n\t` : ""}},\n\t"rejected": [${rejectedLines.length ? `\n${rejectedLines.join(",\n")}\n\t` : ""}]\n}\n`);
+}
+
+/**
  * Turns the metadata Wikimedia gives about a file into its Photo credit
  * @param {object} metadata - The file's extmetadata, each field as { value }
  * @param {string} source - The address of the file's page
@@ -94,6 +105,7 @@ module.exports = {
 	PORTRAITS_PATH,
 	PHOTOS_FOLDER,
 	readPortraits,
+	writePortraits,
 	toPhotoCredit,
 	findWikidataImage,
 	findPhoto,

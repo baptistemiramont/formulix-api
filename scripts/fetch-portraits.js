@@ -1,12 +1,13 @@
 // Takes the free photo leading the Wikipedia page of each driver of data/drivers.json without a Portrait yet, otherwise the one of their Wikidata item
 // Usage: node scripts/fetch-portraits.js
-// Writes each photo to assets/images/drivers/photos and its Photo credit to data/portraits.json, which the API reads
+// Writes each photo in WebP to assets/images/drivers/photos and its Photo credit to data/portraits.json, which the API reads
 // With --reject slug…, turns these drivers' photos down: their files go to the rejected list, which later runs pass over
 const fs = require("fs");
 const path = require("path");
 const drivers = require("../data/drivers.json");
 const { WIKIPEDIA } = require("../utils/constants.js");
-const { PORTRAITS_PATH, PHOTOS_FOLDER, readPortraits, toPhotoCredit, findWikidataImage } = require("../utils/portraits.js");
+const { PHOTOS_FOLDER, readPortraits, writePortraits, toPhotoCredit, findWikidataImage } = require("../utils/portraits.js");
+const { toWebp } = require("../utils/webp.js");
 
 const DRIVERS_IMAGES_PATH = path.join(__dirname, "../assets/images/drivers");
 const PHOTOS_PATH = path.join(DRIVERS_IMAGES_PATH, PHOTOS_FOLDER);
@@ -151,8 +152,8 @@ async function fetchFileInfos(files) {
 }
 
 /**
- * Downloads a file
- * @param {string} url - The file's address
+ * Downloads a photo and writes it in WebP
+ * @param {string} url - The photo's address
  * @param {string} target - Where to write it
  */
 async function download(url, target) {
@@ -162,19 +163,8 @@ async function download(url, target) {
 		throw new Error(`Wikimedia answered ${response.status} to ${url}`);
 	}
 
-	fs.writeFileSync(target, Buffer.from(await response.arrayBuffer()));
+	fs.writeFileSync(target, await toWebp(Buffer.from(await response.arrayBuffer())));
 	await wait(100);
-}
-
-/**
- * Writes data/portraits.json, one photo or rejected file per line to keep the file readable
- * @param {{ photos: object, rejected: string[] }} portraits - The photos taken, by driver slug, and the files turned down
- */
-function writePortraits({ photos, rejected }) {
-	const photoLines = Object.keys(photos).sort().map((slug) => `\t\t${JSON.stringify(slug)}: ${JSON.stringify(photos[slug])}`);
-	const rejectedLines = [...new Set(rejected)].sort().map((file) => `\t\t${JSON.stringify(file)}`);
-
-	fs.writeFileSync(PORTRAITS_PATH, `{\n\t"photos": {${photoLines.length ? `\n${photoLines.join(",\n")}\n\t` : ""}},\n\t"rejected": [${rejectedLines.length ? `\n${rejectedLines.join(",\n")}\n\t` : ""}]\n}\n`);
 }
 
 /**
@@ -242,10 +232,9 @@ async function main() {
 			continue;
 		}
 
-		const url = photo.info.thumburl ?? photo.info.url;
-		const image = `${slug}${path.extname(new URL(url).pathname).toLowerCase()}`;
+		const image = `${slug}.webp`;
 
-		await download(url, path.join(PHOTOS_PATH, image));
+		await download(photo.info.thumburl ?? photo.info.url, path.join(PHOTOS_PATH, image));
 		portraits.photos[slug] = { image, ...photo.credit };
 		taken++;
 	}
