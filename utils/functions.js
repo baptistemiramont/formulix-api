@@ -23,6 +23,9 @@ function formatTeamLogo(logo) {
 	return `${process.env.API_URL}${RESOURCES_PATH.TEAMS_ASSETS}/${logo}`;
 }
 
+// The format the images are served in, then the one an image dropped by hand may still come in, before its conversion
+const IMAGE_EXTENSIONS = [".webp", ".png"];
+
 /**
  * Names the image of a driver or of a team's name, the default one when the assets hold none for it
  * @param {string} folder - The images folder, "drivers" or "teams"
@@ -30,9 +33,9 @@ function formatTeamLogo(logo) {
  * @returns {string} The image filename
  */
 function findImage(folder, slug) {
-	const image = `${slug}.png`;
+	const image = IMAGE_EXTENSIONS.map((extension) => `${slug}${extension}`).find((name) => fs.existsSync(path.join(IMAGES_PATH, folder, name)));
 
-	return fs.existsSync(path.join(IMAGES_PATH, folder, image)) ? image : DEFAULT_IMAGES[folder];
+	return image ?? DEFAULT_IMAGES[folder];
 }
 
 /**
