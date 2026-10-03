@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { buildStandings, buildDriverStandings, isTitle, countTitles, isValidTeamStandings, isValidDriverStandings } = require("./standings.js");
+const { buildStandings, buildDriverStandings, compareStandings, isTitle, countTitles, isValidTeamStandings, isValidDriverStandings } = require("./standings.js");
 
 const TEAMS = [
 	{
@@ -165,6 +165,23 @@ describe("buildDriverStandings", () => {
 		const [driver] = buildDriverStandings({ standingsLists: lists, drivers: drivers.slice(0, 1), teams, runningSeason: null });
 
 		assert.deepEqual(driver.standings.map(({ position, isExcluded }) => [position, isExcluded]), [[null, true]]);
+	});
+});
+
+describe("compareStandings", () => {
+	const ranked = (position, points) => ({ position, points });
+
+	it("orders the standings by position", () => {
+		assert.deepEqual([ranked(3, 199), ranked(1, 302), ranked(2, 236)].sort(compareStandings), [ranked(1, 302), ranked(2, 236), ranked(3, 199)]);
+	});
+
+	it("puts the unclassified ones below the last one ranked, whatever their points", () => {
+		// Schumacher kept his 78 points of 1997 once disqualified from the championship
+		assert.deepEqual([ranked(null, 78), ranked(22, 0)].sort(compareStandings), [ranked(22, 0), ranked(null, 78)]);
+	});
+
+	it("orders the unclassified ones by points", () => {
+		assert.deepEqual([ranked(null, 0), ranked(null, 78)].sort(compareStandings), [ranked(null, 78), ranked(null, 0)]);
 	});
 });
 
