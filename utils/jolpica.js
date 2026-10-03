@@ -138,20 +138,25 @@ async function fetchConstructorStandings(season) {
 }
 
 /**
- * Fetches the drivers' standings of a season, as they stand after its latest round
+ * Fetches the drivers' standings of a season, as they stand after its latest round, page after page
+ * The Indianapolis 500 brought more than a page of drivers to some seasons of the 1950s
  * @param {string} season - The season, e.g. "2026"
  * @returns {Promise<object|null>} The standings with the round they stand after, or null for a season without any
  */
 async function fetchDriverStandings(season) {
-	const { total, StandingsTable } = await request(`/${season}/driverstandings/`, { limit: JOLPICA.PAGE_SIZE });
-	const [standings] = StandingsTable.StandingsLists;
+	let standings = null;
 
-	// A season never had that many drivers: a cut list would leave some drivers out of it
-	if (Number(total) > JOLPICA.PAGE_SIZE) {
-		throw new Error(`Jolpica answered ${total} drivers' standings for ${season}`);
+	for (let offset = 0; ; offset += JOLPICA.PAGE_SIZE) {
+		const { total, StandingsTable } = await request(`/${season}/driverstandings/`, { limit: JOLPICA.PAGE_SIZE, offset });
+		const [page] = StandingsTable.StandingsLists;
+
+		if (!page) return standings;
+
+		if (standings) standings.DriverStandings.push(...page.DriverStandings);
+		else standings = page;
+
+		if (offset + JOLPICA.PAGE_SIZE >= Number(total)) return standings;
 	}
-
-	return standings ?? null;
 }
 
 /**
