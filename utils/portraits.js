@@ -37,11 +37,13 @@ function toPhotoCredit(metadata, source) {
 
 /**
  * Turns a metadata field, often HTML linking to a user page, into plain text
+ * A licence template some authors carry along, laid out as a table, is left out
  * @param {string} [html] - The field's value
  * @returns {string} Its text, on a single line
  */
 function toPlainText(html = "") {
 	return html
+		.split(/<table/i)[0]
 		.replace(/<[^>]*>/g, " ")
 		.replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#0?39;/g, "'").replace(/&nbsp;/g, " ")
 		.replace(/\s+/g, " ")

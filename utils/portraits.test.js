@@ -32,6 +32,12 @@ describe("toPhotoCredit", () => {
 		assert.deepEqual(toPhotoCredit(metadata({ LicenseShortName: "Public domain" }), SOURCE), { author: null, license: "Public domain", licenseUrl: null, source: SOURCE });
 	});
 
+	it("leaves out the licence template an author carries along", () => {
+		const artist = "<p>ARCHIVES PROPRIÉTÉ DE HENRI CHEMIN\n</p>\n<table class=\"layouttemplate licensetpl\"><tr><td>The copyright holder of this work allows anyone to use it for any purpose</td></tr></table>";
+
+		assert.equal(toPhotoCredit(metadata({ LicenseShortName: "Copyrighted free use", Artist: artist }), SOURCE).author, "ARCHIVES PROPRIÉTÉ DE HENRI CHEMIN");
+	});
+
 	it("falls back on the credit line when the author is missing", () => {
 		assert.equal(toPhotoCredit(metadata({ LicenseShortName: "CC0", Credit: "Nationaal Archief" }), SOURCE).author, "Nationaal Archief");
 	});
