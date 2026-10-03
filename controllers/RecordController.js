@@ -2,6 +2,7 @@ const { Op, col, fn } = require("sequelize");
 const { Circuit, Driver, GrandPrix, GrandPrixWinner, Team } = require("../models/index.js");
 const { CACHE } = require("../utils/constants.js");
 const { formatDriverAvatar, formatTeamLogo } = require("../utils/functions.js");
+const { findAvatarCredit } = require("../utils/portraits.js");
 const { findRecord } = require("../utils/records.js");
 
 /**
@@ -27,7 +28,13 @@ function describeRecord(record, describe) {
 	return record && { count: record.count, holders: record.holders.map(describe) };
 }
 
-const describeDriver = ({ firstName, lastName, slug, avatar }) => ({ firstName, lastName, slug, avatar: formatDriverAvatar(avatar) });
+const describeDriver = ({ firstName, lastName, slug, avatar }) => ({
+	firstName,
+	lastName,
+	slug,
+	avatar: formatDriverAvatar(avatar),
+	avatarCredit: findAvatarCredit(avatar)
+});
 const describeTeam = ({ name, slug, logo, color }) => ({ name, slug, logo: formatTeamLogo(logo), color });
 const describeCircuit = ({ name, slug, locality, country, countryCode }) => ({ name, slug, locality, country, countryCode });
 
