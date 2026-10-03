@@ -5,6 +5,7 @@
 - [Project Setup](#project-setup)
 - [Troubleshoot](#troubleshoot)
 - [Database](#database)
+- [Teams](#teams)
 - [Driver figures refresh](#driver-figures-refresh)
 - [Circuits refresh](#circuits-refresh)
 - [Constructors' standings refresh](#constructors-standings-refresh)
@@ -69,6 +70,13 @@ The database outlives deployments ([ADR 0001](./documents/adr/0001-persistent-da
 - A schema change comes as a new migration: a migration that has run in production is never edited again.
 - Migrations run in the order of their file names compared as text: a `10-…` would run before `2-…` on an empty database.
 
+## Teams
+
+`data/teams.json` holds every team that started a Grand Prix since 1950, written by hand: each with its successive names, the Jolpica constructors it raced as under each of them, and its colour. Race results name a constructor after its chassis and engine: every engine of a chassis goes to the same team, Lotus-Climax and Lotus-Ford to Team Lotus.
+
+- A constructor no team lists shows in the warnings of the refreshes below, such as the first season of a new team: it takes a new entry in `data/teams.json`.
+- A team, or one of its names, shows its logo once `assets/images/teams/<slug>.png` exists, a default one until then.
+
 ## Driver figures refresh
 
 Podiums, GP starts, world titles and each driver's place in the drivers' championship, season by season, are recomputed from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) race results and standings, along with the driver's race number, code, date of birth and Wikipedia link. They are written to the database through `PUT /api/v1/admin/figures` and `PUT /api/v1/admin/driver-standings`, protected by the `REFRESH_TOKEN` bearer token. The `Race results refresh` workflow runs it every Monday, after each production deployment, and on demand.
@@ -110,7 +118,7 @@ Circuits, the Grands Prix they hosted, their winners and pole positions are rebu
 
 Each team's place in the constructors' championship, season by season since 1958, is rebuilt from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and replaces the standings in the database through `PUT /api/v1/admin/standings`, protected by the same `REFRESH_TOKEN`. Each team's constructors' titles are recounted from them, whichever of its names it won them under. The `Race results refresh` workflow runs it right after the circuits.
 
-- A standing links to its team once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`, over the seasons it raced under that name. The refresh lists the seasons a team raced without a standing.
+- A standing links to its team once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`, over the seasons it raced under that name. The refresh lists the seasons a team still on the grid raced without a standing.
 - The seeders load `data/standings.json`, a snapshot the workflow brings up to date after each deployment, and count the teams' titles from it. To take a new one:
 
   ```sh
