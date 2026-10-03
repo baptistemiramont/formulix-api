@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { listTeamNames, findTeamName, findTeam } = require("./teams.js");
+const { listTeamNames, findTeamName, findTeam, findSeasonName, findSeasonColor } = require("./teams.js");
 
 const TEAMS = [
 	{
@@ -68,5 +68,49 @@ describe("findTeam", () => {
 
 	it("leaves out a constructor Formulix does not follow", () => {
 		assert.deepEqual(findTeam(teamNames, { constructorId: "brabham", name: "Brabham" }, 1983), { name: "Brabham", slug: null });
+	});
+});
+
+describe("findSeasonName", () => {
+	const teamDetails = [
+		{ name: "Tyrrell Racing", slug: "tyrrell-racing", yearOfStart: 1970, yearOfEnd: 1998 },
+		{ name: "Brawn GP", slug: "brawn-gp", yearOfStart: 2009, yearOfEnd: 2009 },
+		{ name: "Mercedes", slug: "mercedes", yearOfStart: 2010, yearOfEnd: null }
+	];
+
+	it("finds the name the team raced under that season", () => {
+		assert.equal(findSeasonName(teamDetails, 1971).name, "Tyrrell Racing");
+		assert.equal(findSeasonName(teamDetails, 2009).name, "Brawn GP");
+	});
+
+	it("keeps the current name open to the seasons to come", () => {
+		assert.equal(findSeasonName(teamDetails, 2026).name, "Mercedes");
+	});
+
+	it("finds none for a season the team raced under none of them", () => {
+		assert.equal(findSeasonName(teamDetails, 2003), undefined);
+	});
+});
+
+describe("findSeasonColor", () => {
+	const mercedes = {
+		slug: "mercedes",
+		color: "27F4D2",
+		TeamDetails: [
+			{ name: "Tyrrell Racing", slug: "tyrrell-racing", yearOfStart: 1970, yearOfEnd: 1998 },
+			{ name: "Mercedes", slug: "mercedes", yearOfStart: 2010, yearOfEnd: null }
+		]
+	};
+
+	it("gives the team's colour under its current name", () => {
+		assert.equal(findSeasonColor(mercedes, 2026), "27F4D2");
+	});
+
+	it("gives none under a former name, whose colour Formulix does not know", () => {
+		assert.equal(findSeasonColor(mercedes, 1971), null);
+	});
+
+	it("keeps the team's colour when no name spans the season", () => {
+		assert.equal(findSeasonColor(mercedes, 2003), "27F4D2");
 	});
 });
