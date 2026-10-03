@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { toPhotoCredit, findPhoto, findAvatarCredit } = require("./portraits.js");
+const { toPhotoCredit, findWikidataImage, findPhoto, findAvatarCredit } = require("./portraits.js");
 
 const SOURCE = "https://commons.wikimedia.org/wiki/File:Jim_Clark_in_1963_(cropped).JPG";
 
@@ -52,6 +52,32 @@ describe("toPhotoCredit", () => {
 		assert.equal(toPhotoCredit(metadata({ LicenseShortName: "GFDL" }), SOURCE), null);
 		assert.equal(toPhotoCredit(metadata({ LicenseShortName: "CC BY-NC 2.0" }), SOURCE), null);
 		assert.equal(toPhotoCredit(metadata({}), SOURCE), null);
+	});
+});
+
+describe("findWikidataImage", () => {
+	/**
+	 * Builds an image claim as Wikidata gives it
+	 * @param {string} file - The file name
+	 * @param {string} rank - The claim's rank
+	 * @returns {object} The claim
+	 */
+	function image(file, rank = "normal") {
+		return { rank, mainsnak: { datavalue: { value: file } } };
+	}
+
+	it("names the image as page images do, underscores for spaces", () => {
+		assert.equal(findWikidataImage({ P18: [image("Yves Giraud-Cabantous in 1930.jpg")] }), "Yves_Giraud-Cabantous_in_1930.jpg");
+	});
+
+	it("prefers the image ranked first, and passes over a deprecated one", () => {
+		assert.equal(findWikidataImage({ P18: [image("Car.jpg"), image("Portrait.jpg", "preferred")] }), "Portrait.jpg");
+		assert.equal(findWikidataImage({ P18: [image("Old.jpg", "deprecated"), image("New.jpg")] }), "New.jpg");
+	});
+
+	it("finds none for an item without an image", () => {
+		assert.equal(findWikidataImage({}), null);
+		assert.equal(findWikidataImage(undefined), null);
 	});
 });
 

@@ -51,6 +51,19 @@ function toPlainText(html = "") {
 }
 
 /**
+ * Names the image of a Wikidata item, as page images name files: its preferred one, otherwise its first
+ * @param {object} [claims] - The item's claims, as Wikidata gives them
+ * @returns {string|null} The file name, underscores for spaces, or null for an item without an image
+ */
+function findWikidataImage(claims = {}) {
+	const images = (claims.P18 ?? []).filter(({ rank }) => rank !== "deprecated");
+	const image = images.find(({ rank }) => rank === "preferred") ?? images[0];
+	const file = image?.mainsnak?.datavalue?.value;
+
+	return file ? file.replaceAll(" ", "_") : null;
+}
+
+/**
  * Names the photo a driver's Portrait shows, when Formulix took one for them
  * @param {string} slug - The driver's slug
  * @param {object} [photos] - The photos taken, by driver slug, from data/portraits.json
@@ -82,6 +95,7 @@ module.exports = {
 	PHOTOS_FOLDER,
 	readPortraits,
 	toPhotoCredit,
+	findWikidataImage,
 	findPhoto,
 	findAvatarCredit
 };
