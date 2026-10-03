@@ -422,5 +422,1714 @@
 		"yearOfStart": 2010,
 		"yearOfEnd": 2012,
 		"formerNames": []
+	},
+	{
+		"name": "Adams",
+		"fullName": "Adams",
+		"slug": "adams",
+		"jolpicaIds": [
+			"adams"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1950,
+		"formerNames": []
+	},
+	{
+		"name": "Alfa Romeo",
+		"fullName": "Alfa Romeo",
+		"slug": "alfa-romeo-1950",
+		"jolpicaIds": [
+			"alfa"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1965,
+		"formerNames": []
+	},
+	{
+		"name": "Alta",
+		"fullName": "Alta",
+		"slug": "alta",
+		"jolpicaIds": [
+			"alta"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1952,
+		"formerNames": []
+	},
+	{
+		"name": "Cooper",
+		"fullName": "Cooper",
+		"slug": "cooper",
+		"jolpicaIds": [
+			"cooper",
+			"cooper-alfa_romeo",
+			"cooper-ats",
+			"cooper-borgward",
+			"cooper-brm",
+			"cooper-castellotti",
+			"cooper-climax",
+			"cooper-ferrari",
+			"cooper-maserati",
+			"cooper-osca"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1969,
+		"formerNames": []
+	},
+	{
+		"name": "Deidt",
+		"fullName": "Deidt",
+		"slug": "deidt",
+		"jolpicaIds": [
+			"deidt"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1952,
+		"formerNames": []
+	},
+	{
+		"name": "ERA",
+		"fullName": "ERA",
+		"slug": "era",
+		"jolpicaIds": [
+			"era"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1952,
+		"formerNames": []
+	},
+	{
+		"name": "Ewing",
+		"fullName": "Ewing",
+		"slug": "ewing",
+		"jolpicaIds": [
+			"ewing"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1960,
+		"formerNames": []
+	},
+	{
+		"name": "Kurtis Kraft",
+		"fullName": "Kurtis Kraft",
+		"slug": "kurtis-kraft",
+		"jolpicaIds": [
+			"kurtis_kraft"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1960,
+		"formerNames": []
+	},
+	{
+		"name": "Langley",
+		"fullName": "Langley",
+		"slug": "langley",
+		"jolpicaIds": [
+			"langley"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1950,
+		"formerNames": []
+	},
+	{
+		"name": "Lesovsky",
+		"fullName": "Lesovsky",
+		"slug": "lesovsky",
+		"jolpicaIds": [
+			"lesovsky"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1960,
+		"formerNames": []
+	},
+	{
+		"name": "Marchese",
+		"fullName": "Marchese",
+		"slug": "marchese",
+		"jolpicaIds": [
+			"marchese"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1951,
+		"formerNames": []
+	},
+	{
+		"name": "Maserati",
+		"fullName": "Maserati",
+		"slug": "maserati",
+		"jolpicaIds": [
+			"maserati"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1960,
+		"formerNames": []
+	},
+	{
+		"name": "Milano",
+		"fullName": "Milano",
+		"slug": "milano",
+		"jolpicaIds": [
+			"milano"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1950,
+		"formerNames": []
+	},
+	{
+		"name": "Moore",
+		"fullName": "Moore",
+		"slug": "moore",
+		"jolpicaIds": [
+			"moore"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1959,
+		"formerNames": []
+	},
+	{
+		"name": "Nichels",
+		"fullName": "Nichels",
+		"slug": "nichels",
+		"jolpicaIds": [
+			"nichels"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1954,
+		"formerNames": []
+	},
+	{
+		"name": "Olson",
+		"fullName": "Olson",
+		"slug": "olson",
+		"jolpicaIds": [
+			"olson"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1950,
+		"formerNames": []
+	},
+	{
+		"name": "Rae",
+		"fullName": "Rae",
+		"slug": "rae",
+		"jolpicaIds": [
+			"rae"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1950,
+		"formerNames": []
+	},
+	{
+		"name": "Simca",
+		"fullName": "Simca",
+		"slug": "simca",
+		"jolpicaIds": [
+			"simca"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1953,
+		"formerNames": []
+	},
+	{
+		"name": "Snowberger",
+		"fullName": "Snowberger",
+		"slug": "snowberger",
+		"jolpicaIds": [
+			"snowberger"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1950,
+		"formerNames": []
+	},
+	{
+		"name": "Stevens",
+		"fullName": "Stevens",
+		"slug": "stevens",
+		"jolpicaIds": [
+			"stevens"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1956,
+		"formerNames": []
+	},
+	{
+		"name": "Talbot-Lago",
+		"fullName": "Talbot-Lago",
+		"slug": "talbot-lago",
+		"jolpicaIds": [
+			"lago"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1951,
+		"formerNames": []
+	},
+	{
+		"name": "Watson",
+		"fullName": "Watson",
+		"slug": "watson",
+		"jolpicaIds": [
+			"watson"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1960,
+		"formerNames": []
+	},
+	{
+		"name": "Wetteroth",
+		"fullName": "Wetteroth",
+		"slug": "wetteroth",
+		"jolpicaIds": [
+			"wetteroth"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1950,
+		"yearOfEnd": 1950,
+		"formerNames": []
+	},
+	{
+		"name": "BRM",
+		"fullName": "BRM",
+		"slug": "brm",
+		"jolpicaIds": [
+			"brm",
+			"brm-ford"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1951,
+		"yearOfEnd": 1977,
+		"formerNames": []
+	},
+	{
+		"name": "Bromme",
+		"fullName": "Bromme",
+		"slug": "bromme",
+		"jolpicaIds": [
+			"bromme"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1951,
+		"yearOfEnd": 1954,
+		"formerNames": []
+	},
+	{
+		"name": "Hall",
+		"fullName": "Hall",
+		"slug": "hall",
+		"jolpicaIds": [
+			"hall"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1951,
+		"yearOfEnd": 1951,
+		"formerNames": []
+	},
+	{
+		"name": "HWM",
+		"fullName": "HWM",
+		"slug": "hwm",
+		"jolpicaIds": [
+			"hwm"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1951,
+		"yearOfEnd": 1954,
+		"formerNames": []
+	},
+	{
+		"name": "Kuzma",
+		"fullName": "Kuzma",
+		"slug": "kuzma",
+		"jolpicaIds": [
+			"kuzma"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1951,
+		"yearOfEnd": 1960,
+		"formerNames": []
+	},
+	{
+		"name": "OSCA",
+		"fullName": "OSCA",
+		"slug": "osca",
+		"jolpicaIds": [
+			"osca"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1951,
+		"yearOfEnd": 1958,
+		"formerNames": []
+	},
+	{
+		"name": "Pawl",
+		"fullName": "Pawl",
+		"slug": "pawl",
+		"jolpicaIds": [
+			"pawl"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1951,
+		"yearOfEnd": 1955,
+		"formerNames": []
+	},
+	{
+		"name": "Schroeder",
+		"fullName": "Schroeder",
+		"slug": "schroeder",
+		"jolpicaIds": [
+			"schroeder"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1951,
+		"yearOfEnd": 1955,
+		"formerNames": []
+	},
+	{
+		"name": "Sherman",
+		"fullName": "Sherman",
+		"slug": "sherman",
+		"jolpicaIds": [
+			"sherman"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1951,
+		"yearOfEnd": 1952,
+		"formerNames": []
+	},
+	{
+		"name": "Trevis",
+		"fullName": "Trevis",
+		"slug": "trevis",
+		"jolpicaIds": [
+			"trevis"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1951,
+		"yearOfEnd": 1960,
+		"formerNames": []
+	},
+	{
+		"name": "Veritas",
+		"fullName": "Veritas",
+		"slug": "veritas",
+		"jolpicaIds": [
+			"veritas"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1951,
+		"yearOfEnd": 1953,
+		"formerNames": []
+	},
+	{
+		"name": "AFM",
+		"fullName": "AFM",
+		"slug": "afm",
+		"jolpicaIds": [
+			"afm"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1952,
+		"yearOfEnd": 1953,
+		"formerNames": []
+	},
+	{
+		"name": "Aston Butterworth",
+		"fullName": "Aston Butterworth",
+		"slug": "aston-butterworth",
+		"jolpicaIds": [
+			"butterworth"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1952,
+		"yearOfEnd": 1952,
+		"formerNames": []
+	},
+	{
+		"name": "BMW",
+		"fullName": "BMW",
+		"slug": "bmw",
+		"jolpicaIds": [
+			"bmw"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1952,
+		"yearOfEnd": 1953,
+		"formerNames": []
+	},
+	{
+		"name": "Connaught",
+		"fullName": "Connaught",
+		"slug": "connaught",
+		"jolpicaIds": [
+			"connaught"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1952,
+		"yearOfEnd": 1959,
+		"formerNames": []
+	},
+	{
+		"name": "Frazer Nash",
+		"fullName": "Frazer Nash",
+		"slug": "frazer-nash",
+		"jolpicaIds": [
+			"frazer_nash"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1952,
+		"yearOfEnd": 1952,
+		"formerNames": []
+	},
+	{
+		"name": "Gordini",
+		"fullName": "Gordini",
+		"slug": "gordini",
+		"jolpicaIds": [
+			"gordini"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1952,
+		"yearOfEnd": 1956,
+		"formerNames": []
+	},
+	{
+		"name": "Del Roy",
+		"fullName": "Del Roy",
+		"slug": "del-roy",
+		"jolpicaIds": [
+			"del_roy"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1953,
+		"yearOfEnd": 1953,
+		"formerNames": []
+	},
+	{
+		"name": "EMW",
+		"fullName": "EMW",
+		"slug": "emw",
+		"jolpicaIds": [
+			"emw"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1953,
+		"yearOfEnd": 1953,
+		"formerNames": []
+	},
+	{
+		"name": "Turner",
+		"fullName": "Turner",
+		"slug": "turner",
+		"jolpicaIds": [
+			"turner"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1953,
+		"yearOfEnd": 1953,
+		"formerNames": []
+	},
+	{
+		"name": "Klenk",
+		"fullName": "Klenk",
+		"slug": "klenk",
+		"jolpicaIds": [
+			"klenk"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1954,
+		"yearOfEnd": 1954,
+		"formerNames": []
+	},
+	{
+		"name": "Lancia",
+		"fullName": "Lancia",
+		"slug": "lancia",
+		"jolpicaIds": [
+			"lancia"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1954,
+		"yearOfEnd": 1955,
+		"formerNames": []
+	},
+	{
+		"name": "Mercedes",
+		"fullName": "Mercedes",
+		"slug": "mercedes-1954",
+		"jolpicaIds": [
+			"mercedes"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1954,
+		"yearOfEnd": 1955,
+		"formerNames": []
+	},
+	{
+		"name": "Pankratz",
+		"fullName": "Pankratz",
+		"slug": "pankratz",
+		"jolpicaIds": [
+			"pankratz"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1954,
+		"yearOfEnd": 1955,
+		"formerNames": []
+	},
+	{
+		"name": "Phillips",
+		"fullName": "Phillips",
+		"slug": "phillips",
+		"jolpicaIds": [
+			"phillips"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1954,
+		"yearOfEnd": 1960,
+		"formerNames": []
+	},
+	{
+		"name": "Vanwall",
+		"fullName": "Vanwall",
+		"slug": "vanwall",
+		"jolpicaIds": [
+			"vanwall"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1954,
+		"yearOfEnd": 1960,
+		"formerNames": []
+	},
+	{
+		"name": "Arzani-Volpini",
+		"fullName": "Arzani-Volpini",
+		"slug": "arzani-volpini",
+		"jolpicaIds": [
+			"arzani-volpini"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1955,
+		"yearOfEnd": 1955,
+		"formerNames": []
+	},
+	{
+		"name": "Epperly",
+		"fullName": "Epperly",
+		"slug": "epperly",
+		"jolpicaIds": [
+			"epperly"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1955,
+		"yearOfEnd": 1960,
+		"formerNames": []
+	},
+	{
+		"name": "Bugatti",
+		"fullName": "Bugatti",
+		"slug": "bugatti",
+		"jolpicaIds": [
+			"bugatti"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1956,
+		"yearOfEnd": 1956,
+		"formerNames": []
+	},
+	{
+		"name": "Emeryson",
+		"fullName": "Emeryson",
+		"slug": "emeryson",
+		"jolpicaIds": [
+			"emeryson"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1956,
+		"yearOfEnd": 1962,
+		"formerNames": []
+	},
+	{
+		"name": "Dunn",
+		"fullName": "Dunn",
+		"slug": "dunn",
+		"jolpicaIds": [
+			"dunn"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1957,
+		"yearOfEnd": 1959,
+		"formerNames": []
+	},
+	{
+		"name": "Porsche",
+		"fullName": "Porsche",
+		"slug": "porsche",
+		"jolpicaIds": [
+			"porsche"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1957,
+		"yearOfEnd": 1964,
+		"formerNames": []
+	},
+	{
+		"name": "Team Lotus",
+		"fullName": "Team Lotus",
+		"slug": "team-lotus",
+		"jolpicaIds": [
+			"lotus-borgward",
+			"lotus-brm",
+			"lotus-climax",
+			"lotus-ford",
+			"lotus-maserati",
+			"lotus-pw",
+			"team_lotus"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1958,
+		"yearOfEnd": 1994,
+		"formerNames": []
+	},
+	{
+		"name": "Aston Martin",
+		"fullName": "Aston Martin",
+		"slug": "aston-martin-1959",
+		"jolpicaIds": [
+			"aston_martin"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1959,
+		"yearOfEnd": 1960,
+		"formerNames": []
+	},
+	{
+		"name": "Christensen",
+		"fullName": "Christensen",
+		"slug": "christensen",
+		"jolpicaIds": [
+			"vhristensen"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1959,
+		"yearOfEnd": 1960,
+		"formerNames": []
+	},
+	{
+		"name": "Elder",
+		"fullName": "Elder",
+		"slug": "elder",
+		"jolpicaIds": [
+			"elder"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1959,
+		"yearOfEnd": 1959,
+		"formerNames": []
+	},
+	{
+		"name": "JBW",
+		"fullName": "JBW",
+		"slug": "jbw",
+		"jolpicaIds": [
+			"jbw"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1959,
+		"yearOfEnd": 1961,
+		"formerNames": []
+	},
+	{
+		"name": "Sutton",
+		"fullName": "Sutton",
+		"slug": "sutton",
+		"jolpicaIds": [
+			"sutton"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1959,
+		"yearOfEnd": 1959,
+		"formerNames": []
+	},
+	{
+		"name": "Tec-Mec",
+		"fullName": "Tec-Mec",
+		"slug": "tec-mec",
+		"jolpicaIds": [
+			"tec-mec"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1959,
+		"yearOfEnd": 1959,
+		"formerNames": []
+	},
+	{
+		"name": "Behra-Porsche",
+		"fullName": "Behra-Porsche",
+		"slug": "behra-porsche",
+		"jolpicaIds": [
+			"behra-porsche"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1960,
+		"yearOfEnd": 1960,
+		"formerNames": []
+	},
+	{
+		"name": "Meskowski",
+		"fullName": "Meskowski",
+		"slug": "meskowski",
+		"jolpicaIds": [
+			"meskowski"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1960,
+		"yearOfEnd": 1960,
+		"formerNames": []
+	},
+	{
+		"name": "Scarab",
+		"fullName": "Scarab",
+		"slug": "scarab",
+		"jolpicaIds": [
+			"scarab"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1960,
+		"yearOfEnd": 1960,
+		"formerNames": []
+	},
+	{
+		"name": "De Tomaso",
+		"fullName": "De Tomaso",
+		"slug": "de-tomaso",
+		"jolpicaIds": [
+			"de_tomaso-alfa_romeo",
+			"de_tomaso-osca",
+			"tomaso"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1961,
+		"yearOfEnd": 1970,
+		"formerNames": []
+	},
+	{
+		"name": "Ferguson",
+		"fullName": "Ferguson",
+		"slug": "ferguson",
+		"jolpicaIds": [
+			"ferguson"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1961,
+		"yearOfEnd": 1961,
+		"formerNames": []
+	},
+	{
+		"name": "Gilby",
+		"fullName": "Gilby",
+		"slug": "gilby",
+		"jolpicaIds": [
+			"gilby"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1961,
+		"yearOfEnd": 1963,
+		"formerNames": []
+	},
+	{
+		"name": "MBM",
+		"fullName": "MBM",
+		"slug": "mbm",
+		"jolpicaIds": [
+			"mbm"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1961,
+		"yearOfEnd": 1961,
+		"formerNames": []
+	},
+	{
+		"name": "Brabham",
+		"fullName": "Brabham",
+		"slug": "brabham",
+		"jolpicaIds": [
+			"brabham",
+			"brabham-alfa_romeo",
+			"brabham-brm",
+			"brabham-climax",
+			"brabham-ford",
+			"brabham-repco"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1962,
+		"yearOfEnd": 1992,
+		"formerNames": []
+	},
+	{
+		"name": "ENB",
+		"fullName": "ENB",
+		"slug": "enb",
+		"jolpicaIds": [
+			"enb"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1962,
+		"yearOfEnd": 1962,
+		"formerNames": []
+	},
+	{
+		"name": "LDS",
+		"fullName": "LDS",
+		"slug": "lds",
+		"jolpicaIds": [
+			"lds",
+			"lds-alfa_romeo",
+			"lds-climax"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1962,
+		"yearOfEnd": 1968,
+		"formerNames": []
+	},
+	{
+		"name": "Lola",
+		"fullName": "Lola",
+		"slug": "lola",
+		"jolpicaIds": [
+			"lola"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1962,
+		"yearOfEnd": 1993,
+		"formerNames": []
+	},
+	{
+		"name": "ATS",
+		"fullName": "ATS",
+		"slug": "ats-1963",
+		"jolpicaIds": [
+			"ats"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1963,
+		"yearOfEnd": 1963,
+		"formerNames": []
+	},
+	{
+		"name": "BRP",
+		"fullName": "BRP",
+		"slug": "brp",
+		"jolpicaIds": [
+			"brp"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1963,
+		"yearOfEnd": 1964,
+		"formerNames": []
+	},
+	{
+		"name": "Scirocco",
+		"fullName": "Scirocco",
+		"slug": "scirocco",
+		"jolpicaIds": [
+			"scirocco"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1963,
+		"yearOfEnd": 1964,
+		"formerNames": []
+	},
+	{
+		"name": "Stebro",
+		"fullName": "Stebro",
+		"slug": "stebro",
+		"jolpicaIds": [
+			"stebro"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1963,
+		"yearOfEnd": 1963,
+		"formerNames": []
+	},
+	{
+		"name": "Derrington",
+		"fullName": "Derrington",
+		"slug": "derrington",
+		"jolpicaIds": [
+			"derrington"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1964,
+		"yearOfEnd": 1964,
+		"formerNames": []
+	},
+	{
+		"name": "Honda",
+		"fullName": "Honda",
+		"slug": "honda",
+		"jolpicaIds": [
+			"honda"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1964,
+		"yearOfEnd": 1968,
+		"formerNames": []
+	},
+	{
+		"name": "RE",
+		"fullName": "RE",
+		"slug": "re",
+		"jolpicaIds": [
+			"re"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1965,
+		"yearOfEnd": 1965,
+		"formerNames": []
+	},
+	{
+		"name": "Eagle",
+		"fullName": "Eagle",
+		"slug": "eagle",
+		"jolpicaIds": [
+			"eagle-climax",
+			"eagle-weslake"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1966,
+		"yearOfEnd": 1969,
+		"formerNames": []
+	},
+	{
+		"name": "Shannon",
+		"fullName": "Shannon",
+		"slug": "shannon",
+		"jolpicaIds": [
+			"shannon"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1966,
+		"yearOfEnd": 1966,
+		"formerNames": []
+	},
+	{
+		"name": "Matra",
+		"fullName": "Matra",
+		"slug": "matra",
+		"jolpicaIds": [
+			"matra",
+			"matra-ford"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1967,
+		"yearOfEnd": 1972,
+		"formerNames": []
+	},
+	{
+		"name": "Protos",
+		"fullName": "Protos",
+		"slug": "protos",
+		"jolpicaIds": [
+			"protos"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1967,
+		"yearOfEnd": 1967,
+		"formerNames": []
+	},
+	{
+		"name": "Bellasi",
+		"fullName": "Bellasi",
+		"slug": "bellasi",
+		"jolpicaIds": [
+			"bellasi"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1970,
+		"yearOfEnd": 1971,
+		"formerNames": []
+	},
+	{
+		"name": "March",
+		"fullName": "March",
+		"slug": "march",
+		"jolpicaIds": [
+			"march"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1970,
+		"yearOfEnd": 1992,
+		"formerNames": [
+			{
+				"name": "March",
+				"slug": "march-1970",
+				"jolpicaIds": [
+					"march",
+					"march-alfa_romeo",
+					"march-ford"
+				],
+				"yearOfStart": 1970,
+				"yearOfEnd": 1989
+			},
+			{
+				"name": "Leyton House",
+				"slug": "leyton-house",
+				"jolpicaIds": [
+					"leyton"
+				],
+				"yearOfStart": 1990,
+				"yearOfEnd": 1991
+			}
+		]
+	},
+	{
+		"name": "Surtees",
+		"fullName": "Surtees",
+		"slug": "surtees",
+		"jolpicaIds": [
+			"surtees"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1970,
+		"yearOfEnd": 1978,
+		"formerNames": []
+	},
+	{
+		"name": "Connew",
+		"fullName": "Connew",
+		"slug": "connew",
+		"jolpicaIds": [
+			"connew"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1972,
+		"yearOfEnd": 1972,
+		"formerNames": []
+	},
+	{
+		"name": "Tecno",
+		"fullName": "Tecno",
+		"slug": "tecno",
+		"jolpicaIds": [
+			"tecno"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1972,
+		"yearOfEnd": 1973,
+		"formerNames": []
+	},
+	{
+		"name": "Wolf",
+		"fullName": "Wolf",
+		"slug": "wolf",
+		"jolpicaIds": [
+			"wolf"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1972,
+		"yearOfEnd": 1979,
+		"formerNames": [
+			{
+				"name": "Politoys",
+				"slug": "politoys",
+				"jolpicaIds": [
+					"politoys"
+				],
+				"yearOfStart": 1972,
+				"yearOfEnd": 1972
+			},
+			{
+				"name": "Iso Marlboro",
+				"slug": "iso-marlboro",
+				"jolpicaIds": [
+					"iso_marlboro"
+				],
+				"yearOfStart": 1973,
+				"yearOfEnd": 1974
+			},
+			{
+				"name": "Williams",
+				"slug": "williams-1975",
+				"jolpicaIds": [
+					"williams"
+				],
+				"yearOfStart": 1975,
+				"yearOfEnd": 1975
+			},
+			{
+				"name": "Wolf-Williams",
+				"slug": "wolf-williams",
+				"jolpicaIds": [
+					"williams",
+					"wolf"
+				],
+				"yearOfStart": 1976,
+				"yearOfEnd": 1976
+			}
+		]
+	},
+	{
+		"name": "Ensign",
+		"fullName": "Ensign",
+		"slug": "ensign",
+		"jolpicaIds": [
+			"ensign"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1973,
+		"yearOfEnd": 1982,
+		"formerNames": []
+	},
+	{
+		"name": "Shadow",
+		"fullName": "Shadow",
+		"slug": "shadow",
+		"jolpicaIds": [
+			"shadow",
+			"shadow-ford",
+			"shadow-matra"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1973,
+		"yearOfEnd": 1980,
+		"formerNames": []
+	},
+	{
+		"name": "Amon",
+		"fullName": "Amon",
+		"slug": "amon",
+		"jolpicaIds": [
+			"amon"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1974,
+		"yearOfEnd": 1974,
+		"formerNames": []
+	},
+	{
+		"name": "Hesketh",
+		"fullName": "Hesketh",
+		"slug": "hesketh",
+		"jolpicaIds": [
+			"hesketh"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1974,
+		"yearOfEnd": 1978,
+		"formerNames": []
+	},
+	{
+		"name": "Maki",
+		"fullName": "Maki",
+		"slug": "maki",
+		"jolpicaIds": [
+			"maki"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1974,
+		"yearOfEnd": 1975,
+		"formerNames": []
+	},
+	{
+		"name": "Parnelli",
+		"fullName": "Parnelli",
+		"slug": "parnelli",
+		"jolpicaIds": [
+			"parnelli"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1974,
+		"yearOfEnd": 1976,
+		"formerNames": []
+	},
+	{
+		"name": "Penske",
+		"fullName": "Penske",
+		"slug": "penske",
+		"jolpicaIds": [
+			"penske"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1974,
+		"yearOfEnd": 1977,
+		"formerNames": []
+	},
+	{
+		"name": "Token",
+		"fullName": "Token",
+		"slug": "token",
+		"jolpicaIds": [
+			"token"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1974,
+		"yearOfEnd": 1974,
+		"formerNames": []
+	},
+	{
+		"name": "Trojan",
+		"fullName": "Trojan",
+		"slug": "trojan",
+		"jolpicaIds": [
+			"trojan"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1974,
+		"yearOfEnd": 1974,
+		"formerNames": []
+	},
+	{
+		"name": "Embassy Hill",
+		"fullName": "Embassy Hill",
+		"slug": "embassy-hill",
+		"jolpicaIds": [
+			"hill"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1975,
+		"yearOfEnd": 1975,
+		"formerNames": []
+	},
+	{
+		"name": "Fittipaldi",
+		"fullName": "Fittipaldi",
+		"slug": "fittipaldi",
+		"jolpicaIds": [
+			"fittipaldi"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1975,
+		"yearOfEnd": 1982,
+		"formerNames": []
+	},
+	{
+		"name": "Lyncar",
+		"fullName": "Lyncar",
+		"slug": "lyncar",
+		"jolpicaIds": [
+			"lyncar"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1975,
+		"yearOfEnd": 1975,
+		"formerNames": []
+	},
+	{
+		"name": "Boro",
+		"fullName": "Boro",
+		"slug": "boro",
+		"jolpicaIds": [
+			"boro"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1976,
+		"yearOfEnd": 1977,
+		"formerNames": []
+	},
+	{
+		"name": "Kojima",
+		"fullName": "Kojima",
+		"slug": "kojima",
+		"jolpicaIds": [
+			"kojima"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1976,
+		"yearOfEnd": 1977,
+		"formerNames": []
+	},
+	{
+		"name": "Prost",
+		"fullName": "Prost",
+		"slug": "prost",
+		"jolpicaIds": [
+			"prost"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1976,
+		"yearOfEnd": 2001,
+		"formerNames": [
+			{
+				"name": "Ligier",
+				"slug": "ligier",
+				"jolpicaIds": [
+					"ligier"
+				],
+				"yearOfStart": 1976,
+				"yearOfEnd": 1996
+			}
+		]
+	},
+	{
+		"name": "LEC",
+		"fullName": "LEC",
+		"slug": "lec",
+		"jolpicaIds": [
+			"lec"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1977,
+		"yearOfEnd": 1977,
+		"formerNames": []
+	},
+	{
+		"name": "Renault",
+		"fullName": "Renault",
+		"slug": "renault",
+		"jolpicaIds": [
+			"renault"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1977,
+		"yearOfEnd": 1985,
+		"formerNames": []
+	},
+	{
+		"name": "Arrows",
+		"fullName": "Arrows",
+		"slug": "arrows",
+		"jolpicaIds": [
+			"arrows"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1978,
+		"yearOfEnd": 2002,
+		"formerNames": [
+			{
+				"name": "Arrows",
+				"slug": "arrows-1978",
+				"jolpicaIds": [
+					"arrows"
+				],
+				"yearOfStart": 1978,
+				"yearOfEnd": 1990
+			},
+			{
+				"name": "Footwork",
+				"slug": "footwork",
+				"jolpicaIds": [
+					"footwork"
+				],
+				"yearOfStart": 1991,
+				"yearOfEnd": 1996
+			}
+		]
+	},
+	{
+		"name": "ATS",
+		"fullName": "ATS",
+		"slug": "ats-1978",
+		"jolpicaIds": [
+			"ats"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1978,
+		"yearOfEnd": 1984,
+		"formerNames": []
+	},
+	{
+		"name": "Martini",
+		"fullName": "Martini",
+		"slug": "martini",
+		"jolpicaIds": [
+			"martini"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1978,
+		"yearOfEnd": 1978,
+		"formerNames": []
+	},
+	{
+		"name": "Merzario",
+		"fullName": "Merzario",
+		"slug": "merzario",
+		"jolpicaIds": [
+			"merzario"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1978,
+		"yearOfEnd": 1979,
+		"formerNames": []
+	},
+	{
+		"name": "Theodore",
+		"fullName": "Theodore",
+		"slug": "theodore",
+		"jolpicaIds": [
+			"theodore"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1978,
+		"yearOfEnd": 1983,
+		"formerNames": []
+	},
+	{
+		"name": "Alfa Romeo",
+		"fullName": "Alfa Romeo",
+		"slug": "alfa-romeo-1979",
+		"jolpicaIds": [
+			"alfa"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1979,
+		"yearOfEnd": 1985,
+		"formerNames": []
+	},
+	{
+		"name": "Rebaque",
+		"fullName": "Rebaque",
+		"slug": "rebaque",
+		"jolpicaIds": [
+			"rebaque"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1979,
+		"yearOfEnd": 1979,
+		"formerNames": []
+	},
+	{
+		"name": "Fondmetal",
+		"fullName": "Fondmetal",
+		"slug": "fondmetal",
+		"jolpicaIds": [
+			"fondmetal"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1980,
+		"yearOfEnd": 1992,
+		"formerNames": [
+			{
+				"name": "Osella",
+				"slug": "osella",
+				"jolpicaIds": [
+					"osella"
+				],
+				"yearOfStart": 1980,
+				"yearOfEnd": 1990
+			}
+		]
+	},
+	{
+		"name": "RAM",
+		"fullName": "RAM",
+		"slug": "ram",
+		"jolpicaIds": [
+			"ram"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1983,
+		"yearOfEnd": 1985,
+		"formerNames": []
+	},
+	{
+		"name": "Spirit",
+		"fullName": "Spirit",
+		"slug": "spirit",
+		"jolpicaIds": [
+			"spirit"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1983,
+		"yearOfEnd": 1985,
+		"formerNames": []
+	},
+	{
+		"name": "Zakspeed",
+		"fullName": "Zakspeed",
+		"slug": "zakspeed",
+		"jolpicaIds": [
+			"zakspeed"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1985,
+		"yearOfEnd": 1989,
+		"formerNames": []
+	},
+	{
+		"name": "AGS",
+		"fullName": "AGS",
+		"slug": "ags",
+		"jolpicaIds": [
+			"ags"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1986,
+		"yearOfEnd": 1991,
+		"formerNames": []
+	},
+	{
+		"name": "Andrea Moda",
+		"fullName": "Andrea Moda",
+		"slug": "andrea-moda",
+		"jolpicaIds": [
+			"moda"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1987,
+		"yearOfEnd": 1992,
+		"formerNames": [
+			{
+				"name": "Coloni",
+				"slug": "coloni",
+				"jolpicaIds": [
+					"coloni"
+				],
+				"yearOfStart": 1987,
+				"yearOfEnd": 1991
+			}
+		]
+	},
+	{
+		"name": "Larrousse",
+		"fullName": "Larrousse",
+		"slug": "larrousse",
+		"jolpicaIds": [
+			"larrousse"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1987,
+		"yearOfEnd": 1994,
+		"formerNames": []
+	},
+	{
+		"name": "Dallara",
+		"fullName": "Dallara",
+		"slug": "dallara",
+		"jolpicaIds": [
+			"dallara"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1988,
+		"yearOfEnd": 1992,
+		"formerNames": []
+	},
+	{
+		"name": "Euro Brun",
+		"fullName": "Euro Brun",
+		"slug": "euro-brun",
+		"jolpicaIds": [
+			"eurobrun"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1988,
+		"yearOfEnd": 1990,
+		"formerNames": []
+	},
+	{
+		"name": "Rial",
+		"fullName": "Rial",
+		"slug": "rial",
+		"jolpicaIds": [
+			"rial"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1988,
+		"yearOfEnd": 1989,
+		"formerNames": []
+	},
+	{
+		"name": "Onyx",
+		"fullName": "Onyx",
+		"slug": "onyx",
+		"jolpicaIds": [
+			"onyx"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1989,
+		"yearOfEnd": 1990,
+		"formerNames": []
+	},
+	{
+		"name": "Lambo",
+		"fullName": "Lambo",
+		"slug": "lambo",
+		"jolpicaIds": [
+			"lambo"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1991,
+		"yearOfEnd": 1991,
+		"formerNames": []
+	},
+	{
+		"name": "Pacific",
+		"fullName": "Pacific",
+		"slug": "pacific",
+		"jolpicaIds": [
+			"pacific"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1994,
+		"yearOfEnd": 1995,
+		"formerNames": []
+	},
+	{
+		"name": "Simtek",
+		"fullName": "Simtek",
+		"slug": "simtek",
+		"jolpicaIds": [
+			"simtek"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1994,
+		"yearOfEnd": 1995,
+		"formerNames": []
+	},
+	{
+		"name": "Forti",
+		"fullName": "Forti",
+		"slug": "forti",
+		"jolpicaIds": [
+			"forti"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 1995,
+		"yearOfEnd": 1996,
+		"formerNames": []
+	},
+	{
+		"name": "Toyota",
+		"fullName": "Toyota",
+		"slug": "toyota",
+		"jolpicaIds": [
+			"toyota"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 2002,
+		"yearOfEnd": 2009,
+		"formerNames": []
+	},
+	{
+		"name": "Super Aguri",
+		"fullName": "Super Aguri",
+		"slug": "super-aguri",
+		"jolpicaIds": [
+			"super_aguri"
+		],
+		"color": "8C8C8C",
+		"yearOfStart": 2006,
+		"yearOfEnd": 2008,
+		"formerNames": []
 	}
 ]

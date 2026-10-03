@@ -87,7 +87,8 @@ async function main() {
 	const runningSeason = Number(lastList.round) < await fetchRacesCount(lastList.season) ? lastSeason : null;
 	const builtTeams = buildStandings({ standingsLists, teams, runningSeason });
 
-	for (const team of teams) {
+	// A team of the past keeps the gaps of its history, the seasons it sat out: only the grid's tell of a constructor missing from its jolpicaIds
+	for (const team of teams.filter(({ yearOfEnd }) => yearOfEnd === null)) {
 		const { standings } = builtTeams.find(({ slug }) => slug === team.slug);
 		const missing = findSeasonsWithoutStanding(team, standings, lastSeason);
 

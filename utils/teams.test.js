@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { listTeamNames, findTeam } = require("./teams.js");
+const { listTeamNames, findTeamName, findTeam } = require("./teams.js");
 
 const TEAMS = [
 	{
@@ -28,13 +28,26 @@ describe("listTeamNames", () => {
 	it("starts the current name the year after the last former one", () => {
 		const alpine = listTeamNames(TEAMS).find(({ name }) => name === "Alpine");
 
-		assert.deepEqual(alpine, { teamSlug: "alpine", name: "Alpine", jolpicaIds: ["alpine"], yearOfStart: 2012, yearOfEnd: null });
+		assert.deepEqual(alpine, { teamSlug: "alpine", name: "Alpine", slug: "alpine", jolpicaIds: ["alpine"], yearOfStart: 2012, yearOfEnd: null });
 	});
 
 	it("starts the current name with the team when it never changed", () => {
 		const mclaren = listTeamNames(TEAMS).find(({ name }) => name === "McLaren");
 
 		assert.equal(mclaren.yearOfStart, 1966);
+	});
+});
+
+describe("findTeamName", () => {
+	const teamNames = listTeamNames(TEAMS);
+
+	it("tells which of its names a team raced under that season", () => {
+		assert.equal(findTeamName(teamNames, { constructorId: "benetton", name: "Benetton" }, 1995).slug, "benetton");
+		assert.equal(findTeamName(teamNames, { constructorId: "alpine", name: "Alpine F1 Team" }, 2024).slug, "alpine");
+	});
+
+	it("finds no name for a constructor Formulix does not follow", () => {
+		assert.equal(findTeamName(teamNames, { constructorId: "brabham", name: "Brabham" }, 1983), null);
 	});
 });
 

@@ -22,7 +22,9 @@ module.exports = (sequelize, DataTypes) => {
 		}
 	}, {
 		sequelize,
-		modelName: "DriverTeamDetail"
+		modelName: "DriverTeamDetail",
+		// The table holds the pairs only, without timestamps
+		timestamps: false
 	});
 
 	return DriverTeamDetail;

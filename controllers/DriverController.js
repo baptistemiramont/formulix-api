@@ -1,18 +1,56 @@
 const { Driver, DriverStanding, DriverTeamDetail, Team, TeamDetail, sequelize } = require("../models/index.js");
 const { CACHE } = require("../utils/constants.js");
+const { REFRESHED_FIELDS, isValidDriver } = require("../utils/drivers.js");
+const { findDriverAvatar } = require("../utils/functions.js");
 const { isTitle, isValidDriverStandings } = require("../utils/standings.js");
+
+/**
+ * Finds each driver's latest drivers' standing
+ * @returns {Promise<Map<number, { season: number, position: number|null }>>} The latest standing of each driver, by driver id
+ */
+async function findLatestStandings() {
+	const standings = await DriverStanding.findAll({ attributes: ["driverId", "season", "position"], raw: true });
+	const latestStandings = new Map();
+
+	for (const standing of standings) {
+		if ((latestStandings.get(standing.driverId)?.season ?? 0) < standing.season) latestStandings.set(standing.driverId, standing);
+	}
+
+	return latestStandings;
+}
+
+/**
+ * Orders the drivers: the current grid team by team, then from the latest season raced to the oldest, the best ranked first
+ * @param {Map<number, object>} latestStandings - Each driver's latest standing, from findLatestStandings
+ * @returns {(a: object, b: object) => number} The comparison of two drivers, each with their Current team
+ */
+function compareDrivers(latestStandings) {
+	return (a, b) => {
+		if (a.currentTeam && b.currentTeam && a.currentTeam.slug !== b.currentTeam.slug) return a.currentTeam.slug < b.currentTeam.slug ? -1 : 1;
+		if (Boolean(a.currentTeam) !== Boolean(b.currentTeam)) return a.currentTeam ? -1 : 1;
+
+		const [standingA, standingB] = [latestStandings.get(a.id), latestStandings.get(b.id)];
+		const seasonOrder = (standingB?.season ?? 0) - (standingA?.season ?? 0);
+		const positionOrder = (standingA?.position ?? Infinity) - (standingB?.position ?? Infinity);
+
+		return seasonOrder || positionOrder || a.lastName.localeCompare(b.lastName) || a.firstName.localeCompare(b.firstName);
+	};
+}
 
 const DriverController = {
 	async getDrivers(req, res, next) {
 		try {
-			const drivers = await Driver.findAll({
-				include: [
-					{
-						model: Team,
-						attributes: ["name", "slug"]
-					}
-				]
-			});
+			const [drivers, latestStandings] = await Promise.all([
+				Driver.findAll({
+					include: [
+						{
+							model: Team,
+							attributes: ["name", "slug"]
+						}
+					]
+				}),
+				findLatestStandings()
+			]);
 
 			if (!drivers.length) {
 				return res.status(404).json({ message: "No driver found" });
@@ -36,17 +74,7 @@ const DriverController = {
 						slug: driverJson.Team.slug
 					} : null
 				};
-			}).sort((a, b) => {
-				if (a.currentTeam === null && b.currentTeam !== null) return 1;
-				if (a.currentTeam !== null && b.currentTeam === null) return -1;
-
-				if (a.currentTeam && b.currentTeam) {
-					if (a.currentTeam.slug < b.currentTeam.slug) return -1;
-					if (a.currentTeam.slug > b.currentTeam.slug) return 1;
-				}
-
-				return 0;
-			});
+			}).sort(compareDrivers(latestStandings));
 
 			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
@@ -144,6 +172,96 @@ const DriverController = {
 			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
 				data: driverWithTeams
+			});
+		} catch (error) {
+			return next(error);
+		}
+	},
+	async replaceDrivers(req, res, next) {
+		try {
+			const { drivers } = req.body || {};
+
+			// Without any driver, the refresh failed: Formulix never forgets the drivers it holds
+			if (!Array.isArray(drivers) || !drivers.length || !drivers.every(isValidDriver) ||
+				new Set(drivers.map(({ slug }) => slug)).size !== drivers.length) {
+				return res.status(400).json({
+					message: "Drivers must be a list of { slug, firstName, lastName, country, currentTeam, teams, podiums, grandPrixParticipation, worldChampionshipsTitle, raceNumber, code, dateOfBirth, wikipediaUrl }, one per slug"
+				});
+			}
+
+			const [knownDrivers, teams, teamDetails] = await Promise.all([
+				Driver.findAll({ include: [{ model: Team, attributes: ["slug"] }] }),
+				Team.findAll({ attributes: ["id", "slug"] }),
+				TeamDetail.findAll({ attributes: ["id", "slug"] })
+			]);
+			const knownDriversBySlug = new Map(knownDrivers.map((driver) => [driver.slug, driver]));
+			const teamIds = new Map(teams.map(({ id, slug }) => [slug, id]));
+			const teamDetailIds = new Map(teamDetails.map(({ id, slug }) => [slug, id]));
+			const unknownTeams = new Set();
+			const created = [];
+			const updated = [];
+			const unchanged = [];
+			const teamsBefore = await DriverTeamDetail.count();
+			let teamsAfter = 0;
+
+			await sequelize.transaction(async (transaction) => {
+				for (const entry of drivers) {
+					if (entry.currentTeam && !teamIds.has(entry.currentTeam)) unknownTeams.add(entry.currentTeam);
+
+					const fields = {
+						...Object.fromEntries(REFRESHED_FIELDS.map((field) => [field, entry[field]])),
+						avatar: findDriverAvatar(entry.slug),
+						currentTeamId: teamIds.get(entry.currentTeam) ?? null
+					};
+					const driver = knownDriversBySlug.get(entry.slug);
+
+					if (!driver) {
+						created.push(entry.slug);
+						knownDriversBySlug.set(entry.slug, await Driver.create({ slug: entry.slug, ...fields }, { transaction }));
+						continue;
+					}
+
+					const changes = [...REFRESHED_FIELDS, "avatar"].filter((field) => driver[field] !== fields[field]).map((field) => [field, [driver[field], fields[field]]]);
+
+					if (driver.currentTeamId !== fields.currentTeamId) {
+						changes.push(["currentTeam", [driver.Team?.slug ?? null, teamIds.has(entry.currentTeam) ? entry.currentTeam : null]]);
+					}
+
+					if (!changes.length) {
+						unchanged.push(entry.slug);
+						continue;
+					}
+
+					updated.push({ slug: entry.slug, changes: Object.fromEntries(changes) });
+					await driver.update(fields, { transaction });
+				}
+
+				const rows = drivers.flatMap(({ slug, teams: teamSlugs }) => teamSlugs.flatMap((teamSlug) => {
+					if (!teamDetailIds.has(teamSlug)) {
+						unknownTeams.add(teamSlug);
+						return [];
+					}
+
+					return [{ driverId: knownDriversBySlug.get(slug).id, teamDetailId: teamDetailIds.get(teamSlug) }];
+				}));
+
+				// A driver Formulix holds without the refresh sending them keeps their teams
+				const sentIds = drivers.map(({ slug }) => knownDriversBySlug.get(slug).id);
+
+				await DriverTeamDetail.destroy({ where: { driverId: sentIds }, transaction });
+				await DriverTeamDetail.bulkCreate(rows, { transaction });
+				teamsAfter = await DriverTeamDetail.count({ transaction });
+			});
+
+			return res.status(200).json({
+				message: "ok",
+				data: {
+					created,
+					updated,
+					unchanged: unchanged.length,
+					teams: [teamsBefore, teamsAfter],
+					unknownTeams: [...unknownTeams]
+				}
 			});
 		} catch (error) {
 			return next(error);

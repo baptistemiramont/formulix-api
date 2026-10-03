@@ -32,6 +32,16 @@ _Avoid_: World championship, World title
 A Team's place in the constructors' championship of a season, from 1958 on, final once the season is over. A Team excluded from the championship, or without a point in the seasons that left such teams unranked, is unclassified: below the last one ranked.
 _Avoid_: Ranking, rank
 
+### Drivers
+
+**Driver**:
+Anyone with at least one GP start in the world championship since 1950, the Indianapolis 500 of 1950 to 1960 included.
+_Avoid_: Entrant
+
+**Current team**:
+The Team a driver raced for at the latest Grand Prix; a driver who did not race it has none.
+_Avoid_: Active team
+
 ### Figures
 
 **Figures**:
@@ -77,7 +87,9 @@ _Avoid_: Subscriber, registration, opt-in
 - A **World title** belongs to exactly one season; the current season's leader has none yet
 - A **World title** is a final **Drivers' standing** in first place
 - A **Drivers' standing** goes with the **Team** the driver ended the season with: Gasly's 2019 is Toro Rosso's, though he started it at Red Bull
+- A driver changes **Current team** only by racing for another one: a winter transfer shows at the first Grand Prix of the new season
 - A **Team** counts every **Constructors' title** won under any of its names: Tyrrell's 1971 and Brawn's 2009 are Mercedes' too
+- A **Team** started at least one Grand Prix, and keeps every engine its chassis raced with: Lotus-Climax, Lotus-BRM and Lotus-Ford are all Team Lotus
 - A **Circuit** hosts Grands Prix, under one name or several (Imola hosted the Italian, San Marino and Emilia Romagna Grands Prix)
 - A Grand Prix has one winner, or several when drivers shared the winning car in the 1950s, and one **Pole position**, unknown when drivers shared the car first on the grid
 - A **Subscription** receives one **Reminder** per Grand Prix, at 10 am in its device's time zone, three days before the race day as that time zone sees it: on Thursday for a race on Sunday
@@ -91,11 +103,17 @@ _Avoid_: Subscriber, registration, opt-in
 > **Domain expert:** "Yes, being on the latest calendar is enough; it simply has no Grand Prix to its name yet."
 > **Dev:** "The Las Vegas Grand Prix starts on Saturday at 8 pm there, on Sunday at 5 am in Paris: when does a device in Paris get its **Reminder**?"
 > **Domain expert:** "On Thursday at 10 am, Paris time, its race day being Sunday; a device in Las Vegas gets it on Wednesday at 10 am, its race day being Saturday."
+> **Dev:** "Hamilton signed for Ferrari over the winter: is Ferrari his **Current team** in January?"
+> **Domain expert:** "Not yet: until he races for Ferrari, his **Current team** is Mercedes, the one he raced for at the latest Grand Prix."
+> **Dev:** "Bearman stood in for Sainz in Saudi Arabia: whose driver is he the week after?"
+> **Domain expert:** "Ferrari's, until the next Grand Prix; Sainz, who missed the latest one, has no **Current team** meanwhile."
 
 ## Flagged ambiguities
 
 - "GP participation" was used for **GP starts** while some sources count entries: resolved, only **GP starts** are counted.
 - "Pole" means the fastest qualifier for some sources and the driver starting first for others, who differ after a grid penalty: resolved, a **Pole position** is taken from the starting grid.
-- "Constructor", as race results use it, splits a **Team** at each change of name and gathers unrelated teams under one name (Team Lotus and the Enstone Lotus): resolved, a Grand Prix win goes to the **Team** that raced under that name that season, and to none when Formulix does not follow it.
+- "Constructor", as race results use it, splits a **Team** at each change of name and gathers unrelated teams under one name (Team Lotus and the Enstone Lotus): resolved, a Grand Prix win goes to the **Team** that raced under that name that season, whatever engine its chassis carried.
+- Race results list as drivers some who never started a Grand Prix, from those who failed to qualify to those who only drove in practice: resolved, a **Driver** has at least one **GP start**.
+- "Active team" named a driver's team today, while a team is active as long as it is on the grid: resolved, a driver has a **Current team**, and only a **Team** is active or not.
 - A team's "world championships" counted only the titles won under its current name: resolved, a **Team** counts every **Constructors' title** won under any of its names, and a **World title** is only ever a driver's.
 - "Three days before the Grand Prix" meant either 72 hours before the **Race start** or three days before the race day: resolved, a **Reminder** comes three days before the race day, at 10 am in the device's time zone, so that it never falls in the night.
