@@ -8,6 +8,7 @@
 - [Lists](#lists)
 - [Next Grand Prix](#next-grand-prix)
 - [Records](#records)
+- [Images](#images)
 - [Teams](#teams)
 - [Drivers refresh](#drivers-refresh)
 - [Portraits](#portraits)
@@ -103,12 +104,24 @@ With the API key, `GET /api/v1/records` gives the totals since 1950, the drivers
 - A record lists everyone tied on it: Schumacher and Hamilton share the most World titles.
 - A winning car shared in the 1950s gives each of its drivers a Grand Prix win.
 
+## Images
+
+The API serves its images, the drivers' cutouts and photos and the teams' logos, in WebP, at most 440 px wide: a cutout weighs about 22 KB, against 237 KB in PNG, and a photo about 36 KB, against 82 KB in JPEG.
+
+- An image dropped by hand, such as a new driver's cutout in `assets/images/drivers/<slug>.png`, shows as it is until its conversion, which replaces it with a WebP of the same name:
+
+  ```sh
+  npm run convert-images
+  ```
+
+- The conversion takes [sharp](https://sharp.pixelplumbing.com), a development dependency: the server, installed without them, never converts.
+
 ## Teams
 
 `data/teams.json` holds every team that started a Grand Prix since 1950, written by hand: each with its successive names, the Jolpica constructors it raced as under each of them, and its colour. Race results name a constructor after its chassis and engine: every engine of a chassis goes to the same team, Lotus-Climax and Lotus-Ford to Team Lotus.
 
 - A constructor no team lists shows in the warnings of the refreshes below, such as the first season of a new team: it takes a new entry in `data/teams.json`.
-- A team, or one of its names, shows its logo once `assets/images/teams/<slug>.png` exists, a default one until then.
+- A team, or one of its names, shows its logo once `assets/images/teams/<slug>.webp` exists, a default one until then ([Images](#images)).
 
 ## Drivers refresh
 
@@ -134,9 +147,9 @@ Every driver with a GP start since 1950 is rebuilt from [Jolpica-F1](https://git
 
 ## Portraits
 
-A driver shows their cutout, `assets/images/drivers/<slug>.png`, otherwise the free photo leading their Wikipedia page, otherwise the one their Wikidata item gives, otherwise a default silhouette. A photo comes with its credit, its author and licence, which the API sends along with the driver's image wherever it serves one (`avatarCredit`, `null` for a cutout or the silhouette) and the app shows under the photo on the driver's page.
+A driver shows their cutout, `assets/images/drivers/<slug>.webp`, otherwise the free photo leading their Wikipedia page, otherwise the one their Wikidata item gives, otherwise a default silhouette. A photo comes with its credit, its author and licence, which the API sends along with the driver's image wherever it serves one (`avatarCredit`, `null` for a cutout or the silhouette) and the app shows under the photo on the driver's page.
 
-- The photos are taken by hand, as the snapshots are, for the drivers without a cutout or a photo yet: the script writes them to `assets/images/drivers/photos` and their credits to `data/portraits.json`.
+- The photos are taken by hand, as the snapshots are, for the drivers without a cutout or a photo yet: the script writes them in WebP to `assets/images/drivers/photos` and their credits to `data/portraits.json`.
 
   ```sh
   npm run fetch-portraits

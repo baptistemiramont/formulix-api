@@ -5,7 +5,7 @@ const { toPhotoCredit, findWikidataImage, findPhoto, findAvatarCredit } = requir
 const SOURCE = "https://commons.wikimedia.org/wiki/File:Jim_Clark_in_1963_(cropped).JPG";
 
 const PHOTOS = {
-	"jim-clark": { image: "jim-clark.jpg", author: "Joop van Bilsen / Anefo", license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", source: SOURCE }
+	"jim-clark": { image: "jim-clark.webp", author: "Joop van Bilsen / Anefo", license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", source: SOURCE }
 };
 
 /**
@@ -83,7 +83,7 @@ describe("findWikidataImage", () => {
 
 describe("findPhoto", () => {
 	it("names the photo taken for a driver, in its own folder", () => {
-		assert.equal(findPhoto("jim-clark", PHOTOS), "photos/jim-clark.jpg");
+		assert.equal(findPhoto("jim-clark", PHOTOS), "photos/jim-clark.webp");
 	});
 
 	it("finds none for a driver without a photo", () => {
@@ -93,7 +93,7 @@ describe("findPhoto", () => {
 
 describe("findAvatarCredit", () => {
 	it("credits the photo a driver shows", () => {
-		assert.deepEqual(findAvatarCredit("photos/jim-clark.jpg", PHOTOS), {
+		assert.deepEqual(findAvatarCredit("photos/jim-clark.webp", PHOTOS), {
 			author: "Joop van Bilsen / Anefo",
 			license: "CC0",
 			licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -102,7 +102,7 @@ describe("findAvatarCredit", () => {
 	});
 
 	it("credits nothing for a cutout or the silhouette", () => {
-		assert.equal(findAvatarCredit("lewis-hamilton.png", PHOTOS), null);
-		assert.equal(findAvatarCredit("default-driver-avatar.png", PHOTOS), null);
+		assert.equal(findAvatarCredit("lewis-hamilton.webp", PHOTOS), null);
+		assert.equal(findAvatarCredit("default-driver-avatar.webp", PHOTOS), null);
 	});
 });

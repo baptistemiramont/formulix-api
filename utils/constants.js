@@ -19,8 +19,8 @@ const RESOURCES_PATH = {
 
 // What a driver without a photo, or a team without a logo, shows instead, by images folder
 const DEFAULT_IMAGES = {
-	drivers: "default-driver-avatar.png",
-	teams: "default-team-logo.png"
+	drivers: "default-driver-avatar.webp",
+	teams: "default-team-logo.webp"
 };
 
 // The images are served in WebP: a tenth of a cutout's PNG, half of a photo's JPEG, at the same size

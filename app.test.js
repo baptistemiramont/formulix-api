@@ -74,10 +74,10 @@ describe("rate limit", () => {
 
 	it("does not count images", async () => {
 		for (let i = 0; i < LIMIT; i++) {
-			await request("/assets/images/drivers/lando-norris.png", "203.0.113.4");
+			await request("/assets/images/drivers/lando-norris.webp", "203.0.113.4");
 		}
 
-		assert.equal(await request("/assets/images/drivers/lando-norris.png", "203.0.113.4"), 200);
+		assert.equal(await request("/assets/images/drivers/lando-norris.webp", "203.0.113.4"), 200);
 		assert.notEqual(await request("/api/v1/drivers", "203.0.113.4"), 429);
 	});
 });
@@ -175,13 +175,13 @@ describe("headers", () => {
 	});
 
 	it("lets the app show the images, on the same site", async () => {
-		const response = await fetch(`${baseUrl}/assets/images/teams/ferrari.png`);
+		const response = await fetch(`${baseUrl}/assets/images/teams/ferrari.webp`);
 
 		assert.equal(response.headers.get("cross-origin-resource-policy"), "same-site");
 	});
 
 	it("lets browsers keep the images for a day", async () => {
-		const response = await fetch(`${baseUrl}/assets/images/teams/ferrari.png`);
+		const response = await fetch(`${baseUrl}/assets/images/teams/ferrari.webp`);
 
 		assert.equal(response.headers.get("cache-control"), "public, max-age=86400");
 	});
