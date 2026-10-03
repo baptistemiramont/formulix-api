@@ -57,7 +57,7 @@ The country a driver races for, as race results give it: Albon's is Thailand, th
 _Avoid_: Country (alone, it is where a Circuit stands)
 
 **Portrait**:
-A driver's picture: the cutout their team publishes, otherwise the free photo leading their Wikipedia page; without either, a silhouette.
+A driver's picture: the cutout their team publishes, otherwise the free photo leading their Wikipedia page, otherwise the one Wikidata gives for them; without any, a silhouette.
 _Avoid_: Avatar, photo (alone, a Portrait may be a cutout)
 
 **Photo credit**:
