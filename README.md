@@ -142,7 +142,7 @@ A driver shows their cutout, `assets/images/drivers/<slug>.png`, otherwise the f
   npm run fetch-portraits
   ```
 
-- Only a photo in the public domain, or under CC0, CC BY or CC BY-SA, is taken: those only ask for the credit. The script lists the drivers whose photo asks for more.
+- Only a photo in the public domain, or under CC0, CC BY, CC BY-SA, the Free Art License, "Attribution" or "Copyrighted free use", is taken: none asks for more than the credit. The script lists the drivers whose photo asks for more.
 - A photo that does not show the driver, such as a car or a helmet, is turned down after looking at it: its file goes to the `rejected` list of `data/portraits.json`, which later runs pass over.
 
   ```sh
