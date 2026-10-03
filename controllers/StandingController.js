@@ -1,6 +1,7 @@
 const { Driver, DriverStanding, Standing, Team, TeamDetail } = require("../models/index.js");
 const { CACHE } = require("../utils/constants.js");
 const { formatDriverAvatar, formatTeamLogo } = require("../utils/functions.js");
+const { findAvatarCredit } = require("../utils/portraits.js");
 const { compareStandings, isTitle } = require("../utils/standings.js");
 const { findSeasonColor, findSeasonName } = require("../utils/teams.js");
 
@@ -85,7 +86,8 @@ const StandingController = {
 						firstName: driver.firstName,
 						lastName: driver.lastName,
 						slug: driver.slug,
-						avatar: formatDriverAvatar(driver.avatar)
+						avatar: formatDriverAvatar(driver.avatar),
+						avatarCredit: findAvatarCredit(driver.avatar)
 					},
 					team: {
 						name,

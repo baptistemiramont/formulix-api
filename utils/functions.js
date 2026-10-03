@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { RESOURCES_PATH, DEFAULT_IMAGES } = require("./constants.js");
+const { findPhoto } = require("./portraits.js");
 
 const IMAGES_PATH = path.join(__dirname, "../assets/images");
 
@@ -35,12 +36,17 @@ function findImage(folder, slug) {
 }
 
 /**
- * Names a driver's avatar, the default silhouette for a driver without a photo
+ * Names the image of a driver's Portrait: their cutout, otherwise the photo taken from Wikipedia, otherwise the default silhouette
  * @param {string} slug - The driver's slug
- * @returns {string} The avatar filename
+ * @returns {string} The image's path within the drivers' images
  */
 function findDriverAvatar(slug) {
-	return findImage("drivers", slug);
+	const cutout = findImage("drivers", slug);
+	const photo = findPhoto(slug);
+
+	if (cutout !== DEFAULT_IMAGES.drivers || !photo) return cutout;
+
+	return fs.existsSync(path.join(IMAGES_PATH, "drivers", photo)) ? photo : cutout;
 }
 
 /**

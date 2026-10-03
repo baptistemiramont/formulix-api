@@ -7,8 +7,14 @@ describe("findDriverAvatar", () => {
 		assert.equal(findDriverAvatar("lewis-hamilton"), "lewis-hamilton.png");
 	});
 
-	it("gives the default silhouette to a driver without a photo", () => {
+	it("takes the photo from Wikipedia for a driver without a cutout", () => {
+		assert.equal(findDriverAvatar("jim-clark"), "photos/jim-clark.jpg");
+	});
+
+	it("gives the default silhouette to a driver without a cutout or a photo", () => {
 		assert.equal(findDriverAvatar("juan-manuel-fangio"), "default-driver-avatar.png");
+		// Their page leads with a photo of their car, turned down
+		assert.equal(findDriverAvatar("adolf-brudes"), "default-driver-avatar.png");
 	});
 });
 
