@@ -134,7 +134,7 @@ Every driver with a GP start since 1950 is rebuilt from [Jolpica-F1](https://git
 
 ## Portraits
 
-A driver shows their cutout, `assets/images/drivers/<slug>.png`, otherwise the free photo leading their Wikipedia page, otherwise a default silhouette. A photo comes with its credit, its author and licence, which the API sends along with the driver's image wherever it serves one (`avatarCredit`, `null` for a cutout or the silhouette) and the app shows under the photo on the driver's page.
+A driver shows their cutout, `assets/images/drivers/<slug>.png`, otherwise the free photo leading their Wikipedia page, otherwise the one their Wikidata item gives, otherwise a default silhouette. A photo comes with its credit, its author and licence, which the API sends along with the driver's image wherever it serves one (`avatarCredit`, `null` for a cutout or the silhouette) and the app shows under the photo on the driver's page.
 
 - The photos are taken by hand, as the snapshots are, for the drivers without a cutout or a photo yet: the script writes them to `assets/images/drivers/photos` and their credits to `data/portraits.json`.
 
@@ -142,7 +142,7 @@ A driver shows their cutout, `assets/images/drivers/<slug>.png`, otherwise the f
   npm run fetch-portraits
   ```
 
-- Only a photo in the public domain, or under CC0, CC BY or CC BY-SA, is taken: those only ask for the credit. The script lists the drivers whose photo asks for more.
+- Only a photo in the public domain, or under CC0, CC BY, CC BY-SA, the Free Art License, "Attribution" or "Copyrighted free use", is taken: none asks for more than the credit. The script lists the drivers whose photo asks for more.
 - A photo that does not show the driver, such as a car or a helmet, is turned down after looking at it: its file goes to the `rejected` list of `data/portraits.json`, which later runs pass over.
 
   ```sh
