@@ -10,6 +10,10 @@ Formula 1 drivers, teams and circuits, from the current grid back through their 
 The latest season with a Grand Prix raced: running until its last Grand Prix, then over until the next season's first one.
 _Avoid_: Ongoing season, this year
 
+**Next Grand Prix**:
+The Grand Prix whose Race start is still to come, on the latest calendar or the next season's once it is out; one whose Race start is not known yet stays the Next Grand Prix until its race day is over.
+_Avoid_: Upcoming race, current Grand Prix
+
 ### Circuits
 
 **Circuit**:
@@ -65,6 +69,10 @@ _Avoid_: Participation, entry
 **Podium**:
 A Grand Prix race finish in the top three; sprint races do not count.
 
+**Grand Prix win**:
+A Grand Prix race finished first; sprint races do not count, and a winning car shared by several drivers in the 1950s gives each of them a win.
+_Avoid_: Victory, race win
+
 **World title**:
 A drivers' championship won, counted only once its season is over.
 _Avoid_: Championship (alone, it also means the season)
@@ -76,6 +84,12 @@ _Avoid_: Ranking, rank
 **Race number**:
 The number a driver races under today, which the world champion may swap for 1; a retired driver keeps the last one they raced under.
 _Avoid_: Permanent number (it changes with a title or a driver's choice)
+
+### Records
+
+**Record**:
+The best career mark of all time: the most World titles, Grand Prix wins, Podiums or GP starts for a driver, the most Constructors' titles for a Team, the most Grands Prix hosted for a Circuit.
+_Avoid_: Best, top, leader (a leader heads a season's standings)
 
 ### Reminders
 
@@ -99,6 +113,7 @@ _Avoid_: Subscriber, registration, opt-in
 - A **Drivers' standing** goes with the **Team** the driver ended the season with: Gasly's 2019 is Toro Rosso's, though he started it at Red Bull
 - A driver changes **Current team** only by racing for another one: a winter transfer shows at the first Grand Prix of the new season
 - A **Team** counts every **Constructors' title** won under any of its names: Tyrrell's 1971 and Brawn's 2009 are Mercedes' too
+- A **Record** is held by everyone who shares it: Schumacher and Hamilton both hold the most **World titles**, seven each
 - A **Team** started at least one Grand Prix, and keeps every engine its chassis raced with: Lotus-Climax, Lotus-BRM and Lotus-Ford are all Team Lotus
 - A **Circuit** hosts Grands Prix, under one name or several (Imola hosted the Italian, San Marino and Emilia Romagna Grands Prix)
 - A Grand Prix has one winner, or several when drivers shared the winning car in the 1950s, and one **Pole position**, unknown when drivers shared the car first on the grid
@@ -119,6 +134,8 @@ _Avoid_: Subscriber, registration, opt-in
 > **Domain expert:** "Ferrari's, until the next Grand Prix; Sainz, who missed the latest one, has no **Current team** meanwhile."
 > **Dev:** "The 2027 calendar is out in December: which season is the **Current season**?"
 > **Domain expert:** "Still 2026, over and with its champions; 2027 becomes the **Current season** once its first Grand Prix is raced."
+> **Dev:** "The lights went out at Monza half an hour ago: is Monza still the **Next Grand Prix**?"
+> **Domain expert:** "No, its **Race start** has passed: the **Next Grand Prix** is the one after it, even while Monza is still being raced."
 
 ## Flagged ambiguities
 
