@@ -1,6 +1,7 @@
 const { Driver, DriverTeamDetail, Standing, TeamDetail, Team, sequelize } = require("../models/index.js");
 const { CACHE } = require("../utils/constants.js");
 const { formatDriverAvatar } = require("../utils/functions.js");
+const { findAvatarCredit } = require("../utils/portraits.js");
 const { LIST_SPECS, listItems } = require("../utils/lists.js");
 const { countTitles, isTitle, isValidTeamStandings } = require("../utils/standings.js");
 
@@ -126,6 +127,7 @@ const TeamController = {
 				lastName: driver.lastName,
 				slug: driver.slug,
 				avatar: formatDriverAvatar(driver.avatar),
+				avatarCredit: findAvatarCredit(driver.avatar)
 			}));
 
 			teamWithDetails.standings = standings.map(({ season, position, points, wins, isExcluded, isFinal }) => ({
