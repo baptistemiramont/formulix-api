@@ -56,6 +56,14 @@ _Avoid_: Active team
 The country a driver races for, as race results give it: Albon's is Thailand, though he was born in London.
 _Avoid_: Country (alone, it is where a Circuit stands)
 
+**Portrait**:
+A driver's picture: the cutout their team publishes, otherwise the free photo leading their Wikipedia page; without either, a silhouette.
+_Avoid_: Avatar, photo (alone, a Portrait may be a cutout)
+
+**Photo credit**:
+The author and licence of a free photo, which Formulix shows under the Portrait on the driver's page.
+_Avoid_: Copyright, source
+
 ### Figures
 
 **Figures**:
@@ -112,6 +120,7 @@ _Avoid_: Subscriber, registration, opt-in
 - A **World title** is a final **Drivers' standing** in first place
 - A **Drivers' standing** goes with the **Team** the driver ended the season with: Gasly's 2019 is Toro Rosso's, though he started it at Red Bull
 - A driver changes **Current team** only by racing for another one: a winter transfer shows at the first Grand Prix of the new season
+- A **Portrait** taken from Wikipedia always comes with its **Photo credit**; the thumbnails of the lists lead to the driver's page that shows it
 - A **Team** counts every **Constructors' title** won under any of its names: Tyrrell's 1971 and Brawn's 2009 are Mercedes' too
 - A **Record** is held by everyone who shares it: Schumacher and Hamilton both hold the most **World titles**, seven each
 - A **Team** started at least one Grand Prix, and keeps every engine its chassis raced with: Lotus-Climax, Lotus-BRM and Lotus-Ford are all Team Lotus
@@ -134,6 +143,8 @@ _Avoid_: Subscriber, registration, opt-in
 > **Domain expert:** "Ferrari's, until the next Grand Prix; Sainz, who missed the latest one, has no **Current team** meanwhile."
 > **Dev:** "The 2027 calendar is out in December: which season is the **Current season**?"
 > **Domain expert:** "Still 2026, over and with its champions; 2027 becomes the **Current season** once its first Grand Prix is raced."
+> **Dev:** "Prost's Wikipedia page leads with a photo of him in 2015, and another driver's with his car: are they **Portraits**?"
+> **Domain expert:** "Prost's is, whatever his age: it shows him. The car is turned down, and its driver keeps the silhouette."
 > **Dev:** "The lights went out at Monza half an hour ago: is Monza still the **Next Grand Prix**?"
 > **Domain expert:** "No, its **Race start** has passed: the **Next Grand Prix** is the one after it, even while Monza is still being raced."
 

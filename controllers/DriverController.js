@@ -2,6 +2,7 @@ const { Driver, DriverStanding, DriverTeamDetail, Team, TeamDetail, sequelize } 
 const { CACHE } = require("../utils/constants.js");
 const { REFRESHED_FIELDS, isValidDriver } = require("../utils/drivers.js");
 const { findDriverAvatar } = require("../utils/functions.js");
+const { findAvatarCredit } = require("../utils/portraits.js");
 const { LIST_SPECS, listItems } = require("../utils/lists.js");
 const { isTitle, isValidDriverStandings } = require("../utils/standings.js");
 
@@ -66,6 +67,7 @@ const DriverController = {
 					lastName: driverJson.lastName,
 					slug: driverJson.slug,
 					avatar: driverJson.avatar,
+					avatarCredit: findAvatarCredit(driver.avatar),
 					country: driverJson.country,
 					worldChampionshipsTitle: driverJson.worldChampionshipsTitle,
 					podiums: driverJson.podiums,
@@ -144,6 +146,7 @@ const DriverController = {
 				lastName: driverJson.lastName,
 				slug: driverJson.slug,
 				avatar: driverJson.avatar,
+				avatarCredit: findAvatarCredit(driver.avatar),
 				country: driverJson.country,
 				worldChampionshipsTitle: driverJson.worldChampionshipsTitle,
 				podiums: driverJson.podiums,

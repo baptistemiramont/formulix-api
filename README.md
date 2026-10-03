@@ -10,6 +10,7 @@
 - [Records](#records)
 - [Teams](#teams)
 - [Drivers refresh](#drivers-refresh)
+- [Portraits](#portraits)
 - [Circuits refresh](#circuits-refresh)
 - [Constructors' standings refresh](#constructors-standings-refresh)
 - [Grand Prix reminders](#grand-prix-reminders)
@@ -117,7 +118,7 @@ Every driver with a GP start since 1950 is rebuilt from [Jolpica-F1](https://git
 - nginx does not serve the admin routes, so the workflow reaches the API through an SSH tunnel to the server, with the `SERVER_IP`, `SERVER_SSH_KEY` and `SERVER_HOST_KEY` secrets of the deployment.
 - The refresh reads every race result at once: a few hundred requests, within the 500 an hour Jolpica allows, where a page per driver would take more than a thousand.
 - A driver keeps the name, slug and country written in `data/drivers.json`; another takes them from Jolpica, the country from their nationality as `utils/drivers.js` translates it. The refresh lists the nationalities it cannot translate.
-- A driver shows their photo once `assets/images/drivers/<slug>.png` exists, a default silhouette until then.
+- A driver shows their portrait as [Portraits](#portraits) tells, a default silhouette without one.
 - A season goes with the team the driver ended it with, once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`; the refresh lists the seasons raced for a team Formulix does not follow.
 - The seeders load the drivers from `data/drivers.json`, and the standings from `data/driver-standings.json`, snapshots the workflow brings up to date after each deployment. To take new ones:
 
@@ -129,6 +130,23 @@ Every driver with a GP start since 1950 is rebuilt from [Jolpica-F1](https://git
 
   ```sh
   API_URL=http://localhost:3000 REFRESH_TOKEN=... npm run refresh-figures
+  ```
+
+## Portraits
+
+A driver shows their cutout, `assets/images/drivers/<slug>.png`, otherwise the free photo leading their Wikipedia page, otherwise a default silhouette. A photo comes with its credit, its author and licence, which the API sends along with the driver's image wherever it serves one (`avatarCredit`, `null` for a cutout or the silhouette) and the app shows under the photo on the driver's page.
+
+- The photos are taken by hand, as the snapshots are, for the drivers without a cutout or a photo yet: the script writes them to `assets/images/drivers/photos` and their credits to `data/portraits.json`.
+
+  ```sh
+  npm run fetch-portraits
+  ```
+
+- Only a photo in the public domain, or under CC0, CC BY or CC BY-SA, is taken: those only ask for the credit. The script lists the drivers whose photo asks for more.
+- A photo that does not show the driver, such as a car or a helmet, is turned down after looking at it: its file goes to the `rejected` list of `data/portraits.json`, which later runs pass over.
+
+  ```sh
+  npm run fetch-portraits -- --reject <slug>…
   ```
 
 ## Circuits refresh
