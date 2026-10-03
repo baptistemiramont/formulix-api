@@ -134,7 +134,7 @@ Every driver with a GP start since 1950 is rebuilt from [Jolpica-F1](https://git
 
 ## Portraits
 
-A driver shows their cutout, `assets/images/drivers/<slug>.png`, otherwise the free photo leading their Wikipedia page, otherwise a default silhouette. A photo comes with its credit, its author and licence, which the API sends along with the driver's image wherever it serves one (`avatarCredit`, `null` for a cutout or the silhouette) and the app shows under the photo on the driver's page.
+A driver shows their cutout, `assets/images/drivers/<slug>.png`, otherwise the free photo leading their Wikipedia page, otherwise the one their Wikidata item gives, otherwise a default silhouette. A photo comes with its credit, its author and licence, which the API sends along with the driver's image wherever it serves one (`avatarCredit`, `null` for a cutout or the silhouette) and the app shows under the photo on the driver's page.
 
 - The photos are taken by hand, as the snapshots are, for the drivers without a cutout or a photo yet: the script writes them to `assets/images/drivers/photos` and their credits to `data/portraits.json`.
 

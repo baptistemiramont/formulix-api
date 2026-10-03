@@ -1,4 +1,4 @@
-// Takes the free photo leading the Wikipedia page of each driver of data/drivers.json without a Portrait yet
+// Takes the free photo leading the Wikipedia page of each driver of data/drivers.json without a Portrait yet, otherwise the one of their Wikidata item
 // Usage: node scripts/fetch-portraits.js
 // Writes each photo to assets/images/drivers/photos and its Photo credit to data/portraits.json, which the API reads
 // With --reject slug…, turns these drivers' photos down: their files go to the rejected list, which later runs pass over
@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 const drivers = require("../data/drivers.json");
 const { WIKIPEDIA } = require("../utils/constants.js");
-const { PORTRAITS_PATH, PHOTOS_FOLDER, readPortraits, toPhotoCredit } = require("../utils/portraits.js");
+const { PORTRAITS_PATH, PHOTOS_FOLDER, readPortraits, toPhotoCredit, findWikidataImage } = require("../utils/portraits.js");
 
 const DRIVERS_IMAGES_PATH = path.join(__dirname, "../assets/images/drivers");
 const PHOTOS_PATH = path.join(DRIVERS_IMAGES_PATH, PHOTOS_FOLDER);
@@ -64,26 +64,62 @@ function resolveTitle({ normalized = [], redirects = [] }, title) {
 }
 
 /**
- * Finds the free image leading each driver's Wikipedia page
+ * Finds the free image leading each driver's Wikipedia page, and the Wikidata item the page stands for
  * @param {object[]} candidates - The drivers, as data/drivers.json holds them
- * @returns {Promise<Map<string, string>>} The file name of each driver's image, by slug, for those whose page leads with a free one
+ * @returns {Promise<Map<string, { image?: string, item?: string }>>} The file name of each driver's image and their item's id, by slug
  */
-async function fetchPageImages(candidates) {
-	const images = new Map();
+async function fetchPages(candidates) {
+	const pagesBySlug = new Map();
 
 	for (let index = 0; index < candidates.length; index += WIKIPEDIA.BATCH_SIZE) {
 		const batch = candidates.slice(index, index + WIKIPEDIA.BATCH_SIZE).map((driver) => ({
 			...driver,
 			title: decodeURIComponent(driver.wikipediaUrl.split("/wiki/")[1]).replaceAll("_", " ")
 		}));
-		const answer = await query({ prop: "pageimages", piprop: "name", pilicense: "free", titles: batch.map(({ title }) => title).join("|") });
+		const answer = await query({
+			prop: "pageimages|pageprops",
+			piprop: "name",
+			pilicense: "free",
+			ppprop: "wikibase_item",
+			titles: batch.map(({ title }) => title).join("|")
+		});
 		const pages = new Map((answer.pages ?? []).map((page) => [page.title, page]));
 
 		for (const { slug, title } of batch) {
-			const image = pages.get(resolveTitle(answer, title))?.pageimage;
+			const page = pages.get(resolveTitle(answer, title));
 
-			if (image) images.set(slug, image);
+			pagesBySlug.set(slug, { image: page?.pageimage, item: page?.pageprops?.wikibase_item });
 		}
+	}
+
+	return pagesBySlug;
+}
+
+/**
+ * Finds the image of each Wikidata item
+ * @param {string[]} items - The items' ids, e.g. "Q1137"
+ * @returns {Promise<Map<string, string>>} The file name of each item's image, by id, for those with one
+ */
+async function fetchWikidataImages(items) {
+	const images = new Map();
+
+	for (let index = 0; index < items.length; index += WIKIPEDIA.BATCH_SIZE) {
+		const ids = items.slice(index, index + WIKIPEDIA.BATCH_SIZE).join("|");
+		const response = await fetch(`${WIKIPEDIA.WIKIDATA_API_URL}?${new URLSearchParams({ action: "wbgetentities", format: "json", props: "claims", ids })}`, {
+			headers: { "User-Agent": WIKIPEDIA.USER_AGENT }
+		});
+
+		if (!response.ok) {
+			throw new Error(`Wikidata answered ${response.status}`);
+		}
+
+		for (const [id, entity] of Object.entries((await response.json()).entities ?? {})) {
+			const image = findWikidataImage(entity.claims);
+
+			if (image) images.set(id, image);
+		}
+
+		await wait(100);
 	}
 
 	return images;
@@ -178,35 +214,47 @@ async function main() {
 		return wikipediaUrl && !portraits.photos[slug] && !fs.existsSync(path.join(DRIVERS_IMAGES_PATH, `${slug}.png`));
 	});
 	const rejected = new Set(portraits.rejected);
-	const pageImages = new Map([...await fetchPageImages(candidates)].filter(([, file]) => !rejected.has(file)));
-	const infos = await fetchFileInfos([...new Set(pageImages.values())]);
+	const pages = await fetchPages(candidates);
+	const wikidataImages = await fetchWikidataImages([...new Set([...pages.values()].map(({ item }) => item).filter(Boolean))]);
+	// The images to try for each driver, their page's first, passing over the files turned down
+	const choices = new Map(candidates.map(({ slug }) => {
+		const { image, item } = pages.get(slug) ?? {};
+
+		return [slug, [...new Set([image, wikidataImages.get(item)])].filter((file) => file && !rejected.has(file))];
+	}).filter(([, files]) => files.length));
+	const infos = await fetchFileInfos([...new Set([...choices.values()].flat())]);
 	const otherLicenses = [];
+	let taken = 0;
 
 	fs.mkdirSync(PHOTOS_PATH, { recursive: true });
 
-	for (const [slug, file] of pageImages) {
-		const info = infos.get(file);
-		const credit = info && toPhotoCredit(info.extmetadata ?? {}, info.descriptionurl);
+	for (const [slug, files] of choices) {
+		const photo = files
+			.map((file) => infos.get(file))
+			.filter(Boolean)
+			.map((info) => ({ info, credit: toPhotoCredit(info.extmetadata ?? {}, info.descriptionurl) }))
+			.find(({ credit }) => credit);
 
-		if (!credit) {
-			otherLicenses.push(`${slug} (${info?.extmetadata?.LicenseShortName?.value ?? "no licence"})`);
+		if (!photo) {
+			const licenses = files.map((file) => infos.get(file)?.extmetadata?.LicenseShortName?.value ?? "no licence");
+
+			otherLicenses.push(`${slug} (${licenses.join(", ")})`);
 			continue;
 		}
 
-		const url = info.thumburl ?? info.url;
+		const url = photo.info.thumburl ?? photo.info.url;
 		const image = `${slug}${path.extname(new URL(url).pathname).toLowerCase()}`;
 
 		await download(url, path.join(PHOTOS_PATH, image));
-		portraits.photos[slug] = { image, ...credit };
+		portraits.photos[slug] = { image, ...photo.credit };
+		taken++;
 	}
 
 	writePortraits(portraits);
 
-	const taken = pageImages.size - otherLicenses.length;
-
 	if (otherLicenses.length) console.log(`⚠️  Under a licence asking for more than a credit: ${otherLicenses.join(", ")}`);
 
-	console.log(`✅ ${taken} photo(s) taken for ${candidates.length} driver(s) without a Portrait; ${candidates.length - pageImages.size} without a free image on their page`);
+	console.log(`✅ ${taken} photo(s) taken for ${candidates.length} driver(s) without a Portrait; ${candidates.length - choices.size} without a free image on their page nor on Wikidata`);
 }
 
 main().catch((error) => {
