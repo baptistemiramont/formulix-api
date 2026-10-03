@@ -74,10 +74,10 @@ describe("rate limit", () => {
 
 	it("does not count images", async () => {
 		for (let i = 0; i < LIMIT; i++) {
-			await request("/assets/images/drivers/lando-norris.png", "203.0.113.4");
+			await request("/assets/images/drivers/lando-norris.webp", "203.0.113.4");
 		}
 
-		assert.equal(await request("/assets/images/drivers/lando-norris.png", "203.0.113.4"), 200);
+		assert.equal(await request("/assets/images/drivers/lando-norris.webp", "203.0.113.4"), 200);
 		assert.notEqual(await request("/api/v1/drivers", "203.0.113.4"), 429);
 	});
 });
@@ -175,13 +175,29 @@ describe("headers", () => {
 	});
 
 	it("lets the app show the images, on the same site", async () => {
-		const response = await fetch(`${baseUrl}/assets/images/teams/ferrari.png`);
+		const response = await fetch(`${baseUrl}/assets/images/teams/ferrari.webp`);
 
 		assert.equal(response.headers.get("cross-origin-resource-policy"), "same-site");
 	});
 
+	it("leads an image address from before WebP to the WebP that replaced it", async () => {
+		for (const image of ["drivers/lando-norris.png", "drivers/photos/jim-clark.jpg", "teams/ferrari.png"]) {
+			const response = await fetch(`${baseUrl}/assets/images/${image}`);
+
+			await response.arrayBuffer();
+			assert.equal(response.headers.get("content-type"), "image/webp", image);
+		}
+	});
+
+	it("still answers a missing image with a 404", async () => {
+		const response = await fetch(`${baseUrl}/assets/images/drivers/no-such-driver.png`);
+
+		await response.arrayBuffer();
+		assert.equal(response.status, 404);
+	});
+
 	it("lets browsers keep the images for a day", async () => {
-		const response = await fetch(`${baseUrl}/assets/images/teams/ferrari.png`);
+		const response = await fetch(`${baseUrl}/assets/images/teams/ferrari.webp`);
 
 		assert.equal(response.headers.get("cache-control"), "public, max-age=86400");
 	});

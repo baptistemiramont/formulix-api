@@ -19,8 +19,17 @@ const RESOURCES_PATH = {
 
 // What a driver without a photo, or a team without a logo, shows instead, by images folder
 const DEFAULT_IMAGES = {
-	drivers: "default-driver-avatar.png",
-	teams: "default-team-logo.png"
+	drivers: "default-driver-avatar.webp",
+	teams: "default-team-logo.webp"
+};
+
+// The images are served in WebP: a tenth of a cutout's PNG, half of a photo's JPEG, at the same size
+const IMAGES = {
+	// As wide as a cutout, about twice what a card shows
+	WIDTH: 440,
+	QUALITY: 80,
+	// The edges of a cutout blur first: their transparency keeps more detail than the picture
+	ALPHA_QUALITY: 90
 };
 
 const JOLPICA = {
@@ -37,8 +46,8 @@ const WIKIPEDIA = {
 	WIKIDATA_API_URL: "https://www.wikidata.org/w/api.php",
 	// Wikimedia asks every client to say who it is and how to reach its author
 	USER_AGENT: "FormulixPortraits/1.0 (https://github.com/baptistemiramont/formulix-api)",
-	// As wide as the cutouts, about twice what a card shows
-	PHOTO_WIDTH: 440,
+	// Wikimedia reduces the photo itself, to the width the API serves
+	PHOTO_WIDTH: IMAGES.WIDTH,
 	// The most titles, or Wikidata items, a query takes
 	BATCH_SIZE: 50
 };
@@ -83,4 +92,4 @@ const REMINDERS = {
 	BODY_LIMIT: "4kb"
 };
 
-module.exports = { TABLE_NAMES, RESOURCES_PATH, DEFAULT_IMAGES, JOLPICA, WIKIPEDIA, ADMIN_BODY_LIMIT, CACHE, LISTS, CALENDAR, REMINDERS };
+module.exports = { TABLE_NAMES, RESOURCES_PATH, DEFAULT_IMAGES, IMAGES, JOLPICA, WIKIPEDIA, ADMIN_BODY_LIMIT, CACHE, LISTS, CALENDAR, REMINDERS };
