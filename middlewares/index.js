@@ -1,4 +1,6 @@
 const crypto = require("crypto");
+const fs = require("fs");
+const path = require("path");
 const { STATUS_CODES } = require("http");
 
 function checkToken(request, response, next) {
@@ -71,4 +73,23 @@ function handleError(error, request, response, next) {
 	response.status(status).json({ message: status < 500 && error.expose ? error.message : STATUS_CODES[status] });
 }
 
-module.exports = { checkToken, checkRefreshToken, handleNotFound, handleError };
+/**
+ * Leads the address of an image since converted to WebP, such as one an app kept in its cache, to the WebP that replaced it
+ * @param {string} imagesPath - The folder the images are served from
+ * @returns {Function} The middleware, to put before the images are served
+ */
+function findConvertedImage(imagesPath) {
+	return (request, response, next) => {
+		const { dir, name, ext } = path.posix.parse(request.path);
+
+		if (/^\.(png|jpe?g|gif)$/i.test(ext) && !request.path.includes("..") && !fs.existsSync(path.join(imagesPath, request.path))) {
+			const webp = path.posix.join(dir, `${name}.webp`);
+
+			if (fs.existsSync(path.join(imagesPath, webp))) request.url = webp;
+		}
+
+		next();
+	};
+}
+
+module.exports = { checkToken, checkRefreshToken, findConvertedImage, handleNotFound, handleError };

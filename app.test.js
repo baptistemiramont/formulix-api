@@ -180,6 +180,22 @@ describe("headers", () => {
 		assert.equal(response.headers.get("cross-origin-resource-policy"), "same-site");
 	});
 
+	it("leads an image address from before WebP to the WebP that replaced it", async () => {
+		for (const image of ["drivers/lando-norris.png", "drivers/photos/jim-clark.jpg", "teams/ferrari.png"]) {
+			const response = await fetch(`${baseUrl}/assets/images/${image}`);
+
+			await response.arrayBuffer();
+			assert.equal(response.headers.get("content-type"), "image/webp", image);
+		}
+	});
+
+	it("still answers a missing image with a 404", async () => {
+		const response = await fetch(`${baseUrl}/assets/images/drivers/no-such-driver.png`);
+
+		await response.arrayBuffer();
+		assert.equal(response.status, 404);
+	});
+
 	it("lets browsers keep the images for a day", async () => {
 		const response = await fetch(`${baseUrl}/assets/images/teams/ferrari.webp`);
 

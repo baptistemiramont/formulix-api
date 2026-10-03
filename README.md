@@ -115,6 +115,7 @@ The API serves its images, the drivers' cutouts and photos and the teams' logos,
   ```
 
 - The conversion takes [sharp](https://sharp.pixelplumbing.com), a development dependency: the server, installed without them, never converts.
+- An address in PNG, JPEG or GIF, such as one a browser kept from before the conversion, leads to the WebP that replaced it.
 
 ## Teams
 

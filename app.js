@@ -4,7 +4,7 @@ const helmet = require("helmet");
 const path = require("path");
 const rateLimit = require("express-rate-limit");
 const { router } = require("./routers/index.js");
-const { handleNotFound, handleError } = require("./middlewares/index.js");
+const { findConvertedImage, handleNotFound, handleError } = require("./middlewares/index.js");
 const { RESOURCES_PATH, CACHE } = require("./utils/constants.js");
 
 const app = express();
@@ -32,8 +32,10 @@ app.use(helmet({
 // Another origin gets no CORS header: the browser keeps the answer from it
 app.use(cors({ origin: isDevelopment || allowedOrigins }));
 
+const IMAGES_PATH = path.join(__dirname, "assets/images");
+
 // Before the limiter: a page loads dozens of images, they must not use up the visitor's quota
-app.use("/assets/images", express.static(path.join(__dirname, "assets/images"), { maxAge: CACHE.IMAGES_MAX_AGE }));
+app.use("/assets/images", findConvertedImage(IMAGES_PATH), express.static(IMAGES_PATH, { maxAge: CACHE.IMAGES_MAX_AGE }));
 
 if (!isDevelopment) {
 	app.use(limiter);
