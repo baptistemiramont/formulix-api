@@ -1,0 +1,70 @@
+const { describe, it } = require("node:test");
+const assert = require("node:assert/strict");
+const { toPhotoCredit, findPhoto, findAvatarCredit } = require("./portraits.js");
+
+const SOURCE = "https://commons.wikimedia.org/wiki/File:Jim_Clark_in_1963_(cropped).JPG";
+
+const PHOTOS = {
+	"jim-clark": { image: "jim-clark.jpg", author: "Joop van Bilsen / Anefo", license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", source: SOURCE }
+};
+
+/**
+ * Builds a file's metadata as Wikimedia gives it
+ * @param {object} fields - The fields, each as its plain value
+ * @returns {object} The metadata, each field as { value }
+ */
+function metadata(fields) {
+	return Object.fromEntries(Object.entries(fields).map(([field, value]) => [field, { value }]));
+}
+
+describe("toPhotoCredit", () => {
+	it("credits the author of a photo under a free licence", () => {
+		const credit = toPhotoCredit(metadata({
+			LicenseShortName: "CC BY-SA 2.0 de",
+			LicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+			Artist: "<a href=\"//commons.wikimedia.org/wiki/User:Lothar_Spurzem\" title=\"User:Lothar Spurzem\">Lothar Spurzem</a>"
+		}), SOURCE);
+
+		assert.deepEqual(credit, { author: "Lothar Spurzem", license: "CC BY-SA 2.0 de", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en", source: SOURCE });
+	});
+
+	it("takes a public domain photo, without an author when none is known", () => {
+		assert.deepEqual(toPhotoCredit(metadata({ LicenseShortName: "Public domain" }), SOURCE), { author: null, license: "Public domain", licenseUrl: null, source: SOURCE });
+	});
+
+	it("falls back on the credit line when the author is missing", () => {
+		assert.equal(toPhotoCredit(metadata({ LicenseShortName: "CC0", Credit: "Nationaal Archief" }), SOURCE).author, "Nationaal Archief");
+	});
+
+	it("turns down a licence asking for more than a credit", () => {
+		assert.equal(toPhotoCredit(metadata({ LicenseShortName: "FAL" }), SOURCE), null);
+		assert.equal(toPhotoCredit(metadata({ LicenseShortName: "GFDL" }), SOURCE), null);
+		assert.equal(toPhotoCredit(metadata({}), SOURCE), null);
+	});
+});
+
+describe("findPhoto", () => {
+	it("names the photo taken for a driver, in its own folder", () => {
+		assert.equal(findPhoto("jim-clark", PHOTOS), "photos/jim-clark.jpg");
+	});
+
+	it("finds none for a driver without a photo", () => {
+		assert.equal(findPhoto("ayrton-senna", PHOTOS), null);
+	});
+});
+
+describe("findAvatarCredit", () => {
+	it("credits the photo a driver shows", () => {
+		assert.deepEqual(findAvatarCredit("photos/jim-clark.jpg", PHOTOS), {
+			author: "Joop van Bilsen / Anefo",
+			license: "CC0",
+			licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+			source: SOURCE
+		});
+	});
+
+	it("credits nothing for a cutout or the silhouette", () => {
+		assert.equal(findAvatarCredit("lewis-hamilton.png", PHOTOS), null);
+		assert.equal(findAvatarCredit("default-driver-avatar.png", PHOTOS), null);
+	});
+});
