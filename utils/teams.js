@@ -75,10 +75,23 @@ function findTeam(teamNames, constructor, season) {
 	return teamName ? { name: teamName.name, slug: teamName.teamSlug } : { name: constructor.name, slug: null };
 }
 
+/**
+ * Orders a team's drivers, the latest to race for it first
+ * @param {{ lastName: string, firstSeason: number|null, lastSeason: number|null }} driver - The driver, with their seasons for the team
+ * @param {{ lastName: string, firstSeason: number|null, lastSeason: number|null }} other - The other driver
+ * @returns {number} Negative when the driver comes first, positive when the other one does
+ */
+function compareTeamDrivers(driver, other) {
+	return (other.lastSeason ?? 0) - (driver.lastSeason ?? 0) ||
+		(other.firstSeason ?? 0) - (driver.firstSeason ?? 0) ||
+		driver.lastName.localeCompare(other.lastName);
+}
+
 module.exports = {
 	listTeamNames,
 	findTeamName,
 	findTeam,
 	findSeasonName,
-	findSeasonColor
+	findSeasonColor,
+	compareTeamDrivers
 };

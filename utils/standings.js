@@ -179,11 +179,36 @@ function isValidTeamStandings(team) {
 		new Set(team.standings.map(({ season }) => season)).size === team.standings.length;
 }
 
+/**
+ * Finds each driver's first and last season with a team, from their drivers' standings
+ * A season counts whenever the driver raced for the team in it, whether they ended it there or not
+ * @param {{ driverId: number, season: number, teams: { slug: string|null }[] }[]} driverStandings - The drivers' standings, each with the teams of its season
+ * @param {string} teamSlug - The team's slug
+ * @returns {Map<number, { firstSeason: number, lastSeason: number }>} The seasons of each driver who raced for the team, by driver id
+ */
+function findTeamSeasons(driverStandings, teamSlug) {
+	const teamSeasons = new Map();
+
+	for (const { driverId, season, teams } of driverStandings) {
+		if (!teams.some(({ slug }) => slug === teamSlug)) continue;
+
+		const seasons = teamSeasons.get(driverId);
+
+		teamSeasons.set(driverId, {
+			firstSeason: Math.min(seasons?.firstSeason ?? season, season),
+			lastSeason: Math.max(seasons?.lastSeason ?? season, season)
+		});
+	}
+
+	return teamSeasons;
+}
+
 module.exports = {
 	FIRST_SEASON,
 	buildStandings,
 	buildDriverStandings,
 	compareStandings,
+	findTeamSeasons,
 	isTitle,
 	countTitles,
 	isValidTeamStandings,
