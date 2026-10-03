@@ -120,6 +120,7 @@ _Avoid_: Subscriber, registration, opt-in
 - A **World title** is a final **Drivers' standing** in first place
 - A **Drivers' standing** goes with the **Team** the driver ended the season with: Gasly's 2019 is Toro Rosso's, though he started it at Red Bull
 - A driver changes **Current team** only by racing for another one: a winter transfer shows at the first Grand Prix of the new season
+- A driver still races in Formula 1 while they have a **Current team**: a **Team**'s former driver with another one races on, one without has stopped, or only missed the latest Grand Prix
 - A **Portrait** taken from Wikipedia always comes with its **Photo credit**; the thumbnails of the lists lead to the driver's page that shows it
 - A **Team** counts every **Constructors' title** won under any of its names: Tyrrell's 1971 and Brawn's 2009 are Mercedes' too
 - A **Record** is held by everyone who shares it: Schumacher and Hamilton both hold the most **World titles**, seven each

@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { buildStandings, buildDriverStandings, compareStandings, isTitle, countTitles, isValidTeamStandings, isValidDriverStandings } = require("./standings.js");
+const { buildStandings, buildDriverStandings, compareStandings, findTeamSeasons, isTitle, countTitles, isValidTeamStandings, isValidDriverStandings } = require("./standings.js");
 
 const TEAMS = [
 	{
@@ -182,6 +182,27 @@ describe("compareStandings", () => {
 
 	it("orders the unclassified ones by points", () => {
 		assert.deepEqual([ranked(null, 0), ranked(null, 78)].sort(compareStandings), [ranked(null, 78), ranked(null, 0)]);
+	});
+});
+
+describe("findTeamSeasons", () => {
+	const standings = [
+		{ driverId: 1, season: 2019, teams: [{ name: "Red Bull Racing", slug: "red-bull" }, { name: "Toro Rosso", slug: "rb" }] },
+		{ driverId: 1, season: 2020, teams: [{ name: "AlphaTauri", slug: "rb" }] },
+		{ driverId: 1, season: 2017, teams: [{ name: "Toro Rosso", slug: "rb" }] },
+		{ driverId: 2, season: 2026, teams: [{ name: "Ferrari", slug: "ferrari" }] }
+	];
+
+	it("spans a driver's seasons with the team, its former names included", () => {
+		assert.deepEqual(findTeamSeasons(standings, "rb").get(1), { firstSeason: 2017, lastSeason: 2020 });
+	});
+
+	it("counts a season the driver left the team in", () => {
+		assert.deepEqual(findTeamSeasons(standings, "red-bull").get(1), { firstSeason: 2019, lastSeason: 2019 });
+	});
+
+	it("leaves out a driver who never raced for the team", () => {
+		assert.equal(findTeamSeasons(standings, "rb").has(2), false);
 	});
 });
 

@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { listTeamNames, findTeamName, findTeam, findSeasonName, findSeasonColor } = require("./teams.js");
+const { listTeamNames, findTeamName, findTeam, findSeasonName, findSeasonColor, compareTeamDrivers } = require("./teams.js");
 
 const TEAMS = [
 	{
@@ -112,5 +112,25 @@ describe("findSeasonColor", () => {
 
 	it("keeps the team's colour when no name spans the season", () => {
 		assert.equal(findSeasonColor(mercedes, 2003), "27F4D2");
+	});
+});
+
+describe("compareTeamDrivers", () => {
+	const driver = (lastName, firstSeason, lastSeason) => ({ lastName, firstSeason, lastSeason });
+
+	it("puts the latest to race for the team first", () => {
+		assert.deepEqual([driver("Senna", 1988, 1993), driver("Norris", 2019, 2026)].sort(compareTeamDrivers).map(({ lastName }) => lastName), ["Norris", "Senna"]);
+	});
+
+	it("puts the latest arrival first among those who left the same season", () => {
+		assert.deepEqual([driver("Prost", 1984, 1989), driver("Senna", 1988, 1989)].sort(compareTeamDrivers).map(({ lastName }) => lastName), ["Senna", "Prost"]);
+	});
+
+	it("orders by name the drivers of the very same seasons", () => {
+		assert.deepEqual([driver("Hulme", 1968, 1974), driver("Clark", 1968, 1974)].sort(compareTeamDrivers).map(({ lastName }) => lastName), ["Clark", "Hulme"]);
+	});
+
+	it("puts last the drivers without a season with the team", () => {
+		assert.equal([driver("Unknown", null, null), driver("Bruce", 1966, 1970)].sort(compareTeamDrivers)[1].lastName, "Unknown");
 	});
 });

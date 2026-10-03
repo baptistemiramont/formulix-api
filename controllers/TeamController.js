@@ -1,9 +1,10 @@
-const { Driver, DriverTeamDetail, Standing, TeamDetail, Team, sequelize } = require("../models/index.js");
+const { Driver, DriverStanding, DriverTeamDetail, Standing, TeamDetail, Team, sequelize } = require("../models/index.js");
 const { CACHE } = require("../utils/constants.js");
 const { formatDriverAvatar } = require("../utils/functions.js");
 const { findAvatarCredit } = require("../utils/portraits.js");
 const { LIST_SPECS, listItems } = require("../utils/lists.js");
-const { countTitles, isTitle, isValidTeamStandings } = require("../utils/standings.js");
+const { countTitles, findTeamSeasons, isTitle, isValidTeamStandings } = require("../utils/standings.js");
+const { compareTeamDrivers } = require("../utils/teams.js");
 
 const TeamController = {
 	async getTeams(req, res, next) {
@@ -65,7 +66,14 @@ const TeamController = {
 								through: {
 									model: DriverTeamDetail,
 									attributes: []
-								}
+								},
+								// Their Current team, wherever it is: a former driver with one still races in Formula 1
+								include: [
+									{
+										model: Team,
+										attributes: ["name", "slug", "color"]
+									}
+								]
 							}
 						]
 					},
@@ -113,12 +121,19 @@ const TeamController = {
 						firstName: driver.firstName,
 						lastName: driver.lastName,
 						slug: driver.slug,
-						avatar: driver.avatar
+						avatar: driver.avatar,
+						currentTeam: driver.Team && { name: driver.Team.name, slug: driver.Team.slug, color: driver.Team.color }
 					});
 				});
 
 				return { id, name, slug, yearOfStart, yearOfEnd, logo };
 			});
+
+			const driverStandings = await DriverStanding.findAll({
+				where: { driverId: Array.from(mappedDrivers.values(), ({ id }) => id) },
+				attributes: ["driverId", "season", "teams"]
+			});
+			const teamSeasons = findTeamSeasons(driverStandings.map((standing) => standing.toJSON()), slug);
 
 			teamWithDetails.drivers = Array.from(mappedDrivers, ([, driver]) => ({
 				id: driver.id,
@@ -127,8 +142,12 @@ const TeamController = {
 				lastName: driver.lastName,
 				slug: driver.slug,
 				avatar: formatDriverAvatar(driver.avatar),
-				avatarCredit: findAvatarCredit(driver.avatar)
-			}));
+				avatarCredit: findAvatarCredit(driver.avatar),
+				currentTeam: driver.currentTeam,
+				// The seasons the driver raced for the team, under any of its names
+				firstSeason: teamSeasons.get(driver.id)?.firstSeason ?? null,
+				lastSeason: teamSeasons.get(driver.id)?.lastSeason ?? null
+			})).sort(compareTeamDrivers);
 
 			teamWithDetails.standings = standings.map(({ season, position, points, wins, isExcluded, isFinal }) => ({
 				season,
