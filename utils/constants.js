@@ -41,6 +41,13 @@ const CACHE = {
 	REFERENCE_DATA: "private, max-age=300"
 };
 
+const LISTS = {
+	// Fills whole rows on the two, three and four columns of the app
+	PAGE_SIZE: 24,
+	// Longer than any name: a longer search is not a name
+	SEARCH_MAX_LENGTH: 100
+};
+
 const REMINDERS = {
 	// A Reminder reaches each device three days before the race day, at 10 am in its time zone
 	DAYS_BEFORE: 3,
@@ -59,4 +66,4 @@ const REMINDERS = {
 	BODY_LIMIT: "4kb"
 };
 
-module.exports = { TABLE_NAMES, RESOURCES_PATH, DEFAULT_IMAGES, JOLPICA, ADMIN_BODY_LIMIT, CACHE, REMINDERS };
+module.exports = { TABLE_NAMES, RESOURCES_PATH, DEFAULT_IMAGES, JOLPICA, ADMIN_BODY_LIMIT, CACHE, LISTS, REMINDERS };

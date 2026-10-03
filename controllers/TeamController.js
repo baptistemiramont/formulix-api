@@ -1,6 +1,7 @@
 const { Driver, DriverTeamDetail, Standing, TeamDetail, Team, sequelize } = require("../models/index.js");
 const { CACHE } = require("../utils/constants.js");
 const { formatDriverAvatar } = require("../utils/functions.js");
+const { LIST_SPECS, listItems } = require("../utils/lists.js");
 const { countTitles, isTitle, isValidTeamStandings } = require("../utils/standings.js");
 
 const TeamController = {
@@ -35,9 +36,15 @@ const TeamController = {
 				return b.yearOfEnd - a.yearOfEnd || b.yearOfStart - a.yearOfStart;
 			});
 
+			const list = listItems(sortedTeams, req.query, LIST_SPECS.teams);
+
+			if (list.error) {
+				return res.status(400).json({ message: list.error });
+			}
+
 			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
-				data: sortedTeams
+				...list
 			});
 		} catch (error) {
 			return next(error);

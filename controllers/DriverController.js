@@ -2,6 +2,7 @@ const { Driver, DriverStanding, DriverTeamDetail, Team, TeamDetail, sequelize } 
 const { CACHE } = require("../utils/constants.js");
 const { REFRESHED_FIELDS, isValidDriver } = require("../utils/drivers.js");
 const { findDriverAvatar } = require("../utils/functions.js");
+const { LIST_SPECS, listItems } = require("../utils/lists.js");
 const { isTitle, isValidDriverStandings } = require("../utils/standings.js");
 
 /**
@@ -76,9 +77,15 @@ const DriverController = {
 				};
 			}).sort(compareDrivers(latestStandings));
 
+			const list = listItems(driversWithTeam, req.query, LIST_SPECS.drivers);
+
+			if (list.error) {
+				return res.status(400).json({ message: list.error });
+			}
+
 			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
-				data: driversWithTeam
+				...list
 			});
 		} catch (error) {
 			return next(error);
