@@ -6,6 +6,8 @@
 - [Troubleshoot](#troubleshoot)
 - [Database](#database)
 - [Lists](#lists)
+- [Next Grand Prix](#next-grand-prix)
+- [Records](#records)
 - [Teams](#teams)
 - [Drivers refresh](#drivers-refresh)
 - [Circuits refresh](#circuits-refresh)
@@ -84,6 +86,21 @@ With the API key, `GET /api/v1/drivers`, `/teams` and `/circuits` give each list
 - A search ignores case and accents, and finds a word from its start: `ham` finds Hamilton, not Graham Hill.
 - With `page`, from 1, the answer holds 24 items, and a `meta` with the total, the page count and the options of the drivers' team and nationality and of the circuits' country, each counted under the other parameters. A page past the end gives the last one.
 - An unknown value, or a parameter given twice, is turned down with a 400.
+
+## Next Grand Prix
+
+With the API key, `GET /api/v1/calendar/next` gives the Grand Prix whose race start is to come: its season, its round out of the season's `roundCount`, its name, its race day, its race start and its circuit. The calendar comes from [Jolpica-F1](https://github.com/jolpica/jolpica-f1), read again a few times a day and shared with the reminders.
+
+- Once the lights go out, the next Grand Prix takes its place: the answer is never kept past the race start.
+- A Grand Prix whose race start Jolpica does not give yet comes with a `null` start, and stays the next one until its race day is over.
+- Should Jolpica fail, the last calendar read stands. Without any Grand Prix to come, before the next season's calendar is out, the answer is a 404.
+
+## Records
+
+With the API key, `GET /api/v1/records` gives the totals since 1950, the drivers and those on the grid, the teams and the active ones, the circuits and the active ones, the Grands Prix and the seasons, along with the all-time records: the most World titles, Grand Prix wins, podiums and GP starts for a driver, the most constructors' titles for a team, the most Grands Prix hosted for a circuit.
+
+- A record lists everyone tied on it: Schumacher and Hamilton share the most World titles.
+- A winning car shared in the 1950s gives each of its drivers a Grand Prix win.
 
 ## Teams
 
