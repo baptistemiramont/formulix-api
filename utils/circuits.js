@@ -58,6 +58,21 @@ function toCircuitSlug(circuitId) {
 }
 
 /**
+ * Describes a circuit as Formulix names it
+ * @param {object} circuit - The circuit, as Jolpica returns it
+ * @returns {{ slug: string, name: string, locality: string, country: string, countryCode: string|null }} The circuit, its country spelled out
+ */
+function describeCircuit({ circuitId, circuitName, Location }) {
+	return {
+		slug: toCircuitSlug(circuitId),
+		name: circuitName,
+		locality: Location.locality,
+		country: COUNTRY_NAMES[Location.country] ?? Location.country,
+		countryCode: COUNTRY_CODES[Location.country] ?? null
+	};
+}
+
+/**
  * Describes a driver of a race result
  * @param {object} driver - The driver, as Jolpica returns it
  * @param {Map<string, string>} driverSlugs - The Formulix slug of each driver, by Jolpica id
@@ -113,14 +128,10 @@ function buildCircuits({ circuits, activeCircuitIds, winnerRaces, poleRaces, dri
 		grandsPrixByCircuit.set(circuitId, [...(grandsPrixByCircuit.get(circuitId) || []), grandPrix]);
 	}
 
-	return circuits.map(({ circuitId, circuitName, Location }) => ({
-		slug: toCircuitSlug(circuitId),
-		name: circuitName,
-		locality: Location.locality,
-		country: COUNTRY_NAMES[Location.country] ?? Location.country,
-		countryCode: COUNTRY_CODES[Location.country] ?? null,
-		isActive: activeCircuitIds.includes(circuitId),
-		grandsPrix: (grandsPrixByCircuit.get(circuitId) || []).sort((a, b) => a.season - b.season || a.round - b.round)
+	return circuits.map((circuit) => ({
+		...describeCircuit(circuit),
+		isActive: activeCircuitIds.includes(circuit.circuitId),
+		grandsPrix: (grandsPrixByCircuit.get(circuit.circuitId) || []).sort((a, b) => a.season - b.season || a.round - b.round)
 	}));
 }
 
@@ -247,6 +258,7 @@ function fromGrandPrixRow({ season, round, name, poleJolpicaId, poleName, poleSl
 
 module.exports = {
 	toCircuitSlug,
+	describeCircuit,
 	buildCircuits,
 	computeCircuitRecord,
 	isValidCircuit,

@@ -1,40 +1,22 @@
 const webpush = require("web-push");
 const { Subscription } = require("../models/index.js");
-const { fetchRaces } = require("../utils/jolpica.js");
+const { readRaces } = require("../utils/calendar.js");
 const { buildCalendar, findDueReminders, buildReminderPayload } = require("../utils/reminders.js");
 const { REMINDERS } = require("../utils/constants.js");
 
 // The push service no longer knows the subscription: the browser dropped it, the API drops it too
 const GONE_STATUSES = [404, 410];
 
-let calendar = null;
-let calendarReadAt = 0;
 let isChecking = false;
-
-/**
- * Reads the calendar of the current season and of the next one, which Jolpica lists once it is known
- * @returns {Promise<object[]>} The Grands Prix, as buildCalendar returns them
- */
-async function readCalendar() {
-	if (calendar && Date.now() - calendarReadAt < REMINDERS.CALENDAR_MAX_AGE_MS) return calendar;
-
-	const year = new Date().getUTCFullYear();
-	const races = await Promise.all([year, year + 1].map(fetchRaces));
-
-	calendar = buildCalendar(races.flat());
-	calendarReadAt = Date.now();
-
-	return calendar;
-}
 
 /**
  * Sends the Reminders due now, and records the Grand Prix each Subscription was reminded of
  */
 async function sendDueReminders() {
 	const now = new Date();
-	const [grandsPrix, subscriptions] = await Promise.all([readCalendar(), Subscription.findAll()]);
+	const [races, subscriptions] = await Promise.all([readRaces(), Subscription.findAll()]);
 
-	for (const { subscription, grandPrix } of findDueReminders({ calendar: grandsPrix, subscriptions, now })) {
+	for (const { subscription, grandPrix } of findDueReminders({ calendar: buildCalendar(races), subscriptions, now })) {
 		const { endpoint, p256dh, auth } = subscription;
 
 		try {
