@@ -1,0 +1,171 @@
+const { Driver, DriverStanding, Standing, Team, TeamDetail } = require("../models/index.js");
+const { CACHE } = require("../utils/constants.js");
+const { formatDriverAvatar, formatTeamLogo } = require("../utils/functions.js");
+const { compareStandings, isTitle } = require("../utils/standings.js");
+const { findSeasonColor, findSeasonName } = require("../utils/teams.js");
+
+// A season asked for is a year
+const SEASON_PATTERN = /^\d{4}$/;
+
+// A team's names, to tell which one it raced under in a season
+const TEAM_NAMES = {
+	model: TeamDetail,
+	attributes: ["name", "slug", "logo", "yearOfStart", "yearOfEnd"]
+};
+
+/**
+ * Lists the seasons with standings, the latest first
+ * @param {object} model - The standings model: Standing for the constructors, DriverStanding for the drivers
+ * @returns {Promise<number[]>} The seasons
+ */
+async function listSeasons(model) {
+	const rows = await model.findAll({ attributes: ["season"], group: ["season"], order: [["season", "DESC"]], raw: true });
+
+	return rows.map(({ season }) => season);
+}
+
+/**
+ * Finds the season a request asks for among the seasons with standings, the Current season when it asks for none
+ * @param {string|undefined} askedSeason - The season of the query string
+ * @param {number[]} seasons - The seasons with standings, the latest first
+ * @returns {number|undefined} The season, or undefined when it has no standings
+ */
+function findSeason(askedSeason, seasons) {
+	const season = askedSeason === undefined ? seasons[0] : Number(askedSeason);
+
+	return seasons.includes(season) ? season : undefined;
+}
+
+const StandingController = {
+	async getDriverStandings(req, res, next) {
+		try {
+			const { season: askedSeason } = req.query;
+
+			if (askedSeason !== undefined && !SEASON_PATTERN.test(askedSeason)) {
+				return res.status(400).json({ message: "Season must be a year" });
+			}
+
+			const seasons = await listSeasons(DriverStanding);
+			const season = findSeason(askedSeason, seasons);
+
+			if (season === undefined) {
+				return res.status(404).json({ message: "No standing found" });
+			}
+
+			const standings = (await DriverStanding.findAll({
+				where: { season },
+				include: [
+					{
+						model: Driver,
+						attributes: ["firstName", "lastName", "slug", "avatar"]
+					}
+				]
+			})).map((standing) => standing.toJSON());
+
+			// The season goes with the team the driver ended it with
+			const seasonTeams = standings.map(({ teams }) => teams.at(-1));
+			const teams = await Team.findAll({
+				where: { slug: seasonTeams.map(({ slug }) => slug).filter(Boolean) },
+				attributes: ["slug", "color"],
+				include: [TEAM_NAMES]
+			});
+			const teamsBySlug = new Map(teams.map((team) => [team.slug, team.get({ plain: true })]));
+
+			const driverStandings = standings.map(({ position, points, wins, isExcluded, isFinal, Driver: driver }, index) => {
+				const { name, slug } = seasonTeams[index];
+				const team = teamsBySlug.get(slug);
+
+				return {
+					position,
+					points,
+					wins,
+					isExcluded,
+					isTitle: isTitle({ position, isFinal }),
+					driver: {
+						firstName: driver.firstName,
+						lastName: driver.lastName,
+						slug: driver.slug,
+						avatar: formatDriverAvatar(driver.avatar)
+					},
+					team: {
+						name,
+						slug,
+						color: team ? findSeasonColor(team, season) : null
+					}
+				};
+			}).sort((a, b) => compareStandings(a, b) || a.driver.lastName.localeCompare(b.driver.lastName));
+
+			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
+				message: "ok",
+				data: {
+					season,
+					isFinal: standings.every(({ isFinal }) => isFinal),
+					seasons,
+					standings: driverStandings
+				}
+			});
+		} catch (error) {
+			return next(error);
+		}
+	},
+	async getTeamStandings(req, res, next) {
+		try {
+			const { season: askedSeason } = req.query;
+
+			if (askedSeason !== undefined && !SEASON_PATTERN.test(askedSeason)) {
+				return res.status(400).json({ message: "Season must be a year" });
+			}
+
+			const seasons = await listSeasons(Standing);
+			const season = findSeason(askedSeason, seasons);
+
+			if (season === undefined) {
+				return res.status(404).json({ message: "No standing found" });
+			}
+
+			const standings = (await Standing.findAll({
+				where: { season },
+				include: [
+					{
+						model: Team,
+						attributes: ["name", "slug", "logo", "color"],
+						include: [TEAM_NAMES]
+					}
+				]
+			})).map((standing) => standing.toJSON());
+
+			const teamStandings = standings.map(({ position, points, wins, isExcluded, isFinal, Team: team }) => {
+				// The name and logo the team raced under that season
+				const seasonName = findSeasonName(team.TeamDetails, season) ?? team;
+
+				return {
+					position,
+					points,
+					wins,
+					isExcluded,
+					isTitle: isTitle({ position, isFinal }),
+					team: {
+						name: seasonName.name,
+						slug: team.slug,
+						logo: formatTeamLogo(seasonName.logo),
+						color: findSeasonColor(team, season)
+					}
+				};
+			}).sort((a, b) => compareStandings(a, b) || a.team.name.localeCompare(b.team.name));
+
+			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
+				message: "ok",
+				data: {
+					season,
+					isFinal: standings.every(({ isFinal }) => isFinal),
+					seasons,
+					standings: teamStandings
+				}
+			});
+		} catch (error) {
+			return next(error);
+		}
+	}
+};
+
+module.exports = { StandingController };
