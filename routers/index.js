@@ -4,6 +4,7 @@ const { teamRouter } = require("./TeamRouter.js");
 const { circuitRouter } = require("./CircuitRouter.js");
 const { standingRouter } = require("./StandingRouter.js");
 const { calendarRouter } = require("./CalendarRouter.js");
+const { recordRouter } = require("./RecordRouter.js");
 const { reminderRouter } = require("./ReminderRouter.js");
 const { adminRouter } = require("./AdminRouter.js");
 const { checkToken } = require("../middlewares/index.js");
@@ -18,6 +19,7 @@ router.use("/teams", teamRouter);
 router.use("/circuits", circuitRouter);
 router.use("/standings", standingRouter);
 router.use("/calendar", calendarRouter);
+router.use("/records", recordRouter);
 router.use("/reminders", reminderRouter);
 
 module.exports = { router };
