@@ -31,8 +31,8 @@ const JOLPICA = {
 	MAX_ATTEMPTS: 5
 };
 
-// The circuits refresh sends every Grand Prix at once, beyond the 100kb body parsers accept by default
-const ADMIN_BODY_LIMIT = "1mb";
+// The refreshes send every Grand Prix, every driver or every drivers' standing at once, beyond the 100kb body parsers accept by default
+const ADMIN_BODY_LIMIT = "5mb";
 
 const CACHE = {
 	// An image keeps its file name when it changes: a day is how long a new one may take to show

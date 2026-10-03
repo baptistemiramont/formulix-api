@@ -17,14 +17,21 @@ function driverResult(race) {
 }
 
 /**
+ * Tells whether a race result is a GP start
+ * @param {object} result - The result, as Jolpica returns it
+ * @returns {boolean} Whether the driver started the Grand Prix
+ */
+function isGrandPrixStart({ positionText, laps }) {
+	return !NON_START_POSITIONS.includes(positionText) || Number(laps) > 0;
+}
+
+/**
  * Counts the Grands Prix the driver started
  * @param {object[]} races - The driver's races, as Jolpica returns them
  * @returns {number} The number of GP starts
  */
 function countGrandPrixStarts(races) {
-	return races.map(driverResult).filter(({ positionText, laps }) => {
-		return !NON_START_POSITIONS.includes(positionText) || Number(laps) > 0;
-	}).length;
+	return races.map(driverResult).filter(isGrandPrixStart).length;
 }
 
 /**
@@ -62,6 +69,7 @@ function isValidDriverFigures(entry) {
 
 module.exports = {
 	FIGURE_FIELDS,
+	isGrandPrixStart,
 	countGrandPrixStarts,
 	countPodiums,
 	computeDriverFigures,
