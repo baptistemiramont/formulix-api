@@ -6,7 +6,7 @@ const { countTitles, isTitle, isValidTeamStandings } = require("../utils/standin
 const TeamController = {
 	async getTeams(req, res, next) {
 		try {
-			const teams = await Team.findAll();
+			const teams = await Team.findAll({ order: [["id", "ASC"]] });
 
 			if (!teams.length) {
 				return res.status(404).json({ message: "No team found" });
@@ -30,7 +30,9 @@ const TeamController = {
 			}).sort((a, b) => {
 				if (a.isActive && !b.isActive) return -1;
 				if (!a.isActive && b.isActive) return 1;
-				return 0;
+				// The grid keeps its own order, the teams that left it follow, the latest first
+				if (a.isActive) return 0;
+				return b.yearOfEnd - a.yearOfEnd || b.yearOfStart - a.yearOfStart;
 			});
 
 			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({

@@ -4,17 +4,53 @@ const { REFRESHED_FIELDS, isValidDriver } = require("../utils/drivers.js");
 const { findDriverAvatar } = require("../utils/functions.js");
 const { isTitle, isValidDriverStandings } = require("../utils/standings.js");
 
+/**
+ * Finds each driver's latest drivers' standing
+ * @returns {Promise<Map<number, { season: number, position: number|null }>>} The latest standing of each driver, by driver id
+ */
+async function findLatestStandings() {
+	const standings = await DriverStanding.findAll({ attributes: ["driverId", "season", "position"], raw: true });
+	const latestStandings = new Map();
+
+	for (const standing of standings) {
+		if ((latestStandings.get(standing.driverId)?.season ?? 0) < standing.season) latestStandings.set(standing.driverId, standing);
+	}
+
+	return latestStandings;
+}
+
+/**
+ * Orders the drivers: the current grid team by team, then from the latest season raced to the oldest, the best ranked first
+ * @param {Map<number, object>} latestStandings - Each driver's latest standing, from findLatestStandings
+ * @returns {(a: object, b: object) => number} The comparison of two drivers, each with their Current team
+ */
+function compareDrivers(latestStandings) {
+	return (a, b) => {
+		if (a.currentTeam && b.currentTeam && a.currentTeam.slug !== b.currentTeam.slug) return a.currentTeam.slug < b.currentTeam.slug ? -1 : 1;
+		if (Boolean(a.currentTeam) !== Boolean(b.currentTeam)) return a.currentTeam ? -1 : 1;
+
+		const [standingA, standingB] = [latestStandings.get(a.id), latestStandings.get(b.id)];
+		const seasonOrder = (standingB?.season ?? 0) - (standingA?.season ?? 0);
+		const positionOrder = (standingA?.position ?? Infinity) - (standingB?.position ?? Infinity);
+
+		return seasonOrder || positionOrder || a.lastName.localeCompare(b.lastName) || a.firstName.localeCompare(b.firstName);
+	};
+}
+
 const DriverController = {
 	async getDrivers(req, res, next) {
 		try {
-			const drivers = await Driver.findAll({
-				include: [
-					{
-						model: Team,
-						attributes: ["name", "slug"]
-					}
-				]
-			});
+			const [drivers, latestStandings] = await Promise.all([
+				Driver.findAll({
+					include: [
+						{
+							model: Team,
+							attributes: ["name", "slug"]
+						}
+					]
+				}),
+				findLatestStandings()
+			]);
 
 			if (!drivers.length) {
 				return res.status(404).json({ message: "No driver found" });
@@ -38,17 +74,7 @@ const DriverController = {
 						slug: driverJson.Team.slug
 					} : null
 				};
-			}).sort((a, b) => {
-				if (a.currentTeam === null && b.currentTeam !== null) return 1;
-				if (a.currentTeam !== null && b.currentTeam === null) return -1;
-
-				if (a.currentTeam && b.currentTeam) {
-					if (a.currentTeam.slug < b.currentTeam.slug) return -1;
-					if (a.currentTeam.slug > b.currentTeam.slug) return 1;
-				}
-
-				return 0;
-			});
+			}).sort(compareDrivers(latestStandings));
 
 			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
