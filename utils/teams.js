@@ -19,6 +19,16 @@ function listTeamNames(teams) {
 }
 
 /**
+ * Tells whether a team raced under a name in a season
+ * @param {{ yearOfStart: number, yearOfEnd: number|null }} teamName - The name, with its seasons
+ * @param {number} season - The season
+ * @returns {boolean} Whether the season falls within the name's seasons
+ */
+function spansSeason({ yearOfStart, yearOfEnd }, season) {
+	return yearOfStart <= season && (yearOfEnd === null || season <= yearOfEnd);
+}
+
+/**
  * Finds the name a team raced under as a Jolpica constructor in a season
  * A constructor can gather unrelated teams (Renault in 1977 and in 2002): the season tells them apart
  * @param {object[]} teamNames - The names teams raced under, from listTeamNames
@@ -27,9 +37,29 @@ function listTeamNames(teams) {
  * @returns {object|null} The name, as listTeamNames returns it, or null when Formulix does not follow the constructor
  */
 function findTeamName(teamNames, constructor, season) {
-	return teamNames.find(({ jolpicaIds, yearOfStart, yearOfEnd }) => {
-		return jolpicaIds.includes(constructor.constructorId) && yearOfStart <= season && (yearOfEnd === null || season <= yearOfEnd);
-	}) ?? null;
+	return teamNames.find((teamName) => teamName.jolpicaIds.includes(constructor.constructorId) && spansSeason(teamName, season)) ?? null;
+}
+
+/**
+ * Finds the name a team raced under in a season, among its names as the database holds them
+ * @param {{ name: string, slug: string, logo: string, yearOfStart: number, yearOfEnd: number|null }[]} teamDetails - The team's names
+ * @param {number} season - The season
+ * @returns {object|undefined} The name, or undefined when none of them spans the season
+ */
+function findSeasonName(teamDetails, season) {
+	return teamDetails.find((teamDetail) => spansSeason(teamDetail, season));
+}
+
+/**
+ * Finds a team's colour in a season: Formulix only knows the one of its current name, which shares the team's slug
+ * @param {{ slug: string, color: string, TeamDetails: object[] }} team - The team, with its names
+ * @param {number} season - The season
+ * @returns {string|null} The colour, or null when the team raced under a former name
+ */
+function findSeasonColor(team, season) {
+	const teamDetail = findSeasonName(team.TeamDetails, season);
+
+	return !teamDetail || teamDetail.slug === team.slug ? team.color : null;
 }
 
 /**
@@ -48,5 +78,7 @@ function findTeam(teamNames, constructor, season) {
 module.exports = {
 	listTeamNames,
 	findTeamName,
-	findTeam
+	findTeam,
+	findSeasonName,
+	findSeasonColor
 };

@@ -35,6 +35,19 @@ function ranksAbove(standing, other) {
 }
 
 /**
+ * Orders two standings of a season as the championship ranks them, the unclassified ones last, the most points first
+ * @param {object} standing - The standing
+ * @param {object} other - The other standing
+ * @returns {number} Negative when the standing comes first, positive when the other one does, 0 when they tie
+ */
+function compareStandings(standing, other) {
+	if (ranksAbove(standing, other)) return -1;
+	if (ranksAbove(other, standing)) return 1;
+
+	return other.points - standing.points;
+}
+
+/**
  * Builds each team's constructors' standings, season by season, from Jolpica data
  * A team entering several constructors in a season (McLaren-Ford and McLaren-BRM in 1968) keeps the best ranked one
  * @param {object} sources - The data to build from
@@ -170,6 +183,7 @@ module.exports = {
 	FIRST_SEASON,
 	buildStandings,
 	buildDriverStandings,
+	compareStandings,
 	isTitle,
 	countTitles,
 	isValidTeamStandings,

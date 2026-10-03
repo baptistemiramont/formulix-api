@@ -4,6 +4,12 @@ Formula 1 drivers, teams and circuits, from the current grid back through their 
 
 ## Language
 
+### Seasons
+
+**Current season**:
+The latest season with a Grand Prix raced: running until its last Grand Prix, then over until the next season's first one.
+_Avoid_: Ongoing season, this year
+
 ### Circuits
 
 **Circuit**:
@@ -84,7 +90,7 @@ _Avoid_: Subscriber, registration, opt-in
 ## Relationships
 
 - A **Driver** has one set of **Figures**, covering all the teams they raced for
-- A **World title** belongs to exactly one season; the current season's leader has none yet
+- A **World title** belongs to exactly one season; the leader of a **Current season** still running has none yet
 - A **World title** is a final **Drivers' standing** in first place
 - A **Drivers' standing** goes with the **Team** the driver ended the season with: Gasly's 2019 is Toro Rosso's, though he started it at Red Bull
 - A driver changes **Current team** only by racing for another one: a winter transfer shows at the first Grand Prix of the new season
@@ -107,9 +113,12 @@ _Avoid_: Subscriber, registration, opt-in
 > **Domain expert:** "Not yet: until he races for Ferrari, his **Current team** is Mercedes, the one he raced for at the latest Grand Prix."
 > **Dev:** "Bearman stood in for Sainz in Saudi Arabia: whose driver is he the week after?"
 > **Domain expert:** "Ferrari's, until the next Grand Prix; Sainz, who missed the latest one, has no **Current team** meanwhile."
+> **Dev:** "The 2027 calendar is out in December: which season is the **Current season**?"
+> **Domain expert:** "Still 2026, over and with its champions; 2027 becomes the **Current season** once its first Grand Prix is raced."
 
 ## Flagged ambiguities
 
+- "Latest season" named the season with the latest calendar, which may not be raced yet, while standings stop at the latest season raced: resolved, an **Active circuit** goes by the latest calendar, and the **Current season** is the latest season with a Grand Prix raced.
 - "GP participation" was used for **GP starts** while some sources count entries: resolved, only **GP starts** are counted.
 - "Pole" means the fastest qualifier for some sources and the driver starting first for others, who differ after a grid penalty: resolved, a **Pole position** is taken from the starting grid.
 - "Constructor", as race results use it, splits a **Team** at each change of name and gathers unrelated teams under one name (Team Lotus and the Enstone Lotus): resolved, a Grand Prix win goes to the **Team** that raced under that name that season, whatever engine its chassis carried.
