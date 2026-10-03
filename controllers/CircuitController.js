@@ -1,6 +1,7 @@
 const { Circuit, GrandPrix, GrandPrixWinner, sequelize } = require("../models/index.js");
 const { CACHE } = require("../utils/constants.js");
 const { computeCircuitRecord, isValidCircuit, toCircuitRow, fromGrandPrixRow } = require("../utils/circuits.js");
+const { LIST_SPECS, listItems } = require("../utils/lists.js");
 
 /**
  * Leaves the Jolpica id out of a driver, only used to tell drivers apart
@@ -58,9 +59,15 @@ const CircuitController = {
 				return a.name.localeCompare(b.name);
 			});
 
+			const list = listItems(sortedCircuits, req.query, LIST_SPECS.circuits);
+
+			if (list.error) {
+				return res.status(400).json({ message: list.error });
+			}
+
 			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
-				data: sortedCircuits
+				...list
 			});
 		} catch (error) {
 			return next(error);
