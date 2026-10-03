@@ -17,6 +17,12 @@ const RESOURCES_PATH = {
 	DRIVERS_ASSETS: "/assets/images/drivers"
 };
 
+// What a driver without a photo, or a team without a logo, shows instead, by images folder
+const DEFAULT_IMAGES = {
+	drivers: "default-driver-avatar.png",
+	teams: "default-team-logo.png"
+};
+
 const JOLPICA = {
 	API_URL: "https://api.jolpi.ca/ergast/f1",
 	PAGE_SIZE: 100,
@@ -53,4 +59,4 @@ const REMINDERS = {
 	BODY_LIMIT: "4kb"
 };
 
-module.exports = { TABLE_NAMES, RESOURCES_PATH, JOLPICA, ADMIN_BODY_LIMIT, CACHE, REMINDERS };
+module.exports = { TABLE_NAMES, RESOURCES_PATH, DEFAULT_IMAGES, JOLPICA, ADMIN_BODY_LIMIT, CACHE, REMINDERS };
