@@ -31,6 +31,16 @@ const JOLPICA = {
 	MAX_ATTEMPTS: 5
 };
 
+const WIKIPEDIA = {
+	API_URL: "https://en.wikipedia.org/w/api.php",
+	// Wikimedia asks every client to say who it is and how to reach its author
+	USER_AGENT: "FormulixPortraits/1.0 (https://github.com/baptistemiramont/formulix-api)",
+	// As wide as the cutouts, about twice what a card shows
+	PHOTO_WIDTH: 440,
+	// The most titles a query takes
+	BATCH_SIZE: 50
+};
+
 // The refreshes send every Grand Prix, every driver or every drivers' standing at once, beyond the 100kb body parsers accept by default
 const ADMIN_BODY_LIMIT = "5mb";
 
@@ -66,4 +76,4 @@ const REMINDERS = {
 	BODY_LIMIT: "4kb"
 };
 
-module.exports = { TABLE_NAMES, RESOURCES_PATH, DEFAULT_IMAGES, JOLPICA, ADMIN_BODY_LIMIT, CACHE, LISTS, REMINDERS };
+module.exports = { TABLE_NAMES, RESOURCES_PATH, DEFAULT_IMAGES, JOLPICA, WIKIPEDIA, ADMIN_BODY_LIMIT, CACHE, LISTS, REMINDERS };
