@@ -36,7 +36,7 @@ jobs:
           API_PORT=$(ssh server "grep '^API_PORT=' ~/formulix-api/.env | cut -d= -f2-" | tr -d "\"' \r")
           ssh -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -f -N -L "3999:127.0.0.1:$API_PORT" server
 
-      - name: Refresh driver figures and standings from race results
+      - name: Refresh drivers, their figures and standings from race results
         env:
           API_URL: http://localhost:3999
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}

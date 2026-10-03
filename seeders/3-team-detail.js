@@ -2,6 +2,7 @@
 
 const teams = require("../data/teams.json");
 const { TABLE_NAMES } = require("../utils/constants.js");
+const { findTeamLogo } = require("../utils/functions.js");
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -31,7 +32,7 @@ module.exports = {
 				teamId,
 				name: team.name,
 				slug: team.slug,
-				logo: `${team.slug}.png`,
+				logo: findTeamLogo(team.slug),
 				yearOfStart: team.yearOfStart,
 				yearOfEnd: team.yearOfEnd
 			}));

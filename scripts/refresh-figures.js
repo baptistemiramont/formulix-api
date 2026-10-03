@@ -1,40 +1,41 @@
-// Recomputes the drivers' figures, identity and drivers' standings from Jolpica race results and standings, and sends them to the API
+// Rebuilds every driver from Jolpica race results and standings: identity, figures, Current team, teams and drivers' standings, and sends them to the API
 // Usage: API_URL=https://... REFRESH_TOKEN=... node scripts/refresh-figures.js
 // With --snapshot, writes them to data/drivers.json and data/driver-standings.json instead, which the seeders load
 const fs = require("fs");
 const path = require("path");
 const drivers = require("../data/drivers.json");
 const teams = require("../data/teams.json");
-const { fetchDriverRaces, fetchDriverStandings, fetchRacesCount } = require("../utils/jolpica.js");
+const { fetchDriverStandings, fetchRaceResults, fetchRacesCount } = require("../utils/jolpica.js");
+const { NATIONALITY_COUNTRIES, groupRacesByDriver, listDrivers, findCurrentTeams, listDriverTeamNames } = require("../utils/drivers.js");
 const { computeDriverFigures } = require("../utils/figures.js");
 const { readDriverIdentity } = require("../utils/identity.js");
 const { buildDriverStandings } = require("../utils/standings.js");
+const { listTeamNames } = require("../utils/teams.js");
 const { RESOURCES_PATH } = require("../utils/constants.js");
 
 const DRIVERS_PATH = path.join(__dirname, "../data/drivers.json");
 const SNAPSHOT_PATH = path.join(__dirname, "../data/driver-standings.json");
 
 /**
- * Writes the figures and identity into data/drivers.json, and the standings to their snapshot, one season per line
- * @param {object[]} figures - The figures and identity of each driver, with their slug
- * @param {object[]} builtDrivers - The drivers, as buildDriverStandings returns them
+ * Writes the drivers into data/drivers.json and their standings to their snapshot, one driver or season per line
+ * @param {object[]} builtDrivers - The drivers, with their figures, identity, Current team and teams
+ * @param {object[]} builtStandings - The drivers' standings, as buildDriverStandings returns them
  */
-function writeSnapshot(figures, builtDrivers) {
-	const figuresBySlug = new Map(figures.map(({ slug, ...fields }) => [slug, fields]));
-	const updatedDrivers = drivers.map((driver) => ({ ...driver, ...figuresBySlug.get(driver.slug) }));
-	const lines = builtDrivers.map(({ slug, standings }) => {
+function writeSnapshot(builtDrivers, builtStandings) {
+	const driverLines = builtDrivers.map((driver) => `\t${JSON.stringify(driver)}`);
+	const standingLines = builtStandings.map(({ slug, standings }) => {
 		const standingsLines = standings.map((standing) => `\t\t\t${JSON.stringify(standing)}`).join(",\n");
 
 		return `\t{\n\t\t"slug": ${JSON.stringify(slug)},\n\t\t"standings": [${standings.length ? `\n${standingsLines}\n\t\t` : ""}]\n\t}`;
 	});
 
-	fs.writeFileSync(DRIVERS_PATH, JSON.stringify(updatedDrivers, null, "\t"));
-	fs.writeFileSync(SNAPSHOT_PATH, `[\n${lines.join(",\n")}\n]\n`);
+	fs.writeFileSync(DRIVERS_PATH, `[\n${driverLines.join(",\n")}\n]\n`);
+	fs.writeFileSync(SNAPSHOT_PATH, `[\n${standingLines.join(",\n")}\n]\n`);
 }
 
 /**
  * Sends a refresh to the API
- * @param {string} route - The admin route, e.g. "/figures"
+ * @param {string} route - The admin route, e.g. "/drivers"
  * @param {object} body - The body to send
  * @returns {Promise<object>} The data the API answered
  */
@@ -59,11 +60,11 @@ async function send(route, body) {
 
 /**
  * Lists the seasons a driver raced for a team Formulix does not follow, a sign of a constructor missing from its jolpicaIds
- * @param {object[]} builtDrivers - The drivers, as buildDriverStandings returns them
+ * @param {object[]} builtStandings - The drivers' standings, as buildDriverStandings returns them
  * @returns {string[]} The driver, season and team of each
  */
-function findUnfollowedTeams(builtDrivers) {
-	return builtDrivers.flatMap(({ slug, standings }) => standings.flatMap(({ season, teams: seasonTeams }) => {
+function findUnfollowedTeams(builtStandings) {
+	return builtStandings.flatMap(({ slug, standings }) => standings.flatMap(({ season, teams: seasonTeams }) => {
 		return seasonTeams.filter((team) => team.slug === null).map(({ name }) => `${slug} ${season} (${name})`);
 	}));
 }
@@ -75,14 +76,17 @@ async function main() {
 		throw new Error("API_URL and REFRESH_TOKEN are required");
 	}
 
-	const trackedDrivers = drivers.filter(({ jolpicaId }) => jolpicaId);
-	const racesByDriver = new Map(await Promise.all(trackedDrivers.map(async ({ slug, jolpicaId }) => {
-		return [slug, await fetchDriverRaces(jolpicaId)];
-	})));
+	// Every result at once: a page per driver would take more requests than Jolpica allows in an hour
+	const races = await fetchRaceResults("/results/");
 
-	// An empty answer would wipe the figures out: better keep the current ones
-	const driversWithRaces = trackedDrivers.filter(({ slug }) => racesByDriver.get(slug).length);
-	const seasons = [...new Set([...racesByDriver.values()].flat().map((race) => race.season))].sort((a, b) => a - b);
+	// An empty answer would wipe the drivers out: better keep the current ones
+	if (!races.length) {
+		throw new Error("Jolpica answered without any race result");
+	}
+
+	const racesByDriver = groupRacesByDriver(races);
+	const listedDrivers = listDrivers({ racesByDriver, drivers });
+	const seasons = [...new Set(races.map(({ season }) => season))].sort((a, b) => a - b);
 	const standingsLists = (await Promise.all(seasons.map(fetchDriverStandings))).filter(Boolean);
 
 	if (!standingsLists.length) {
@@ -92,39 +96,64 @@ async function main() {
 	// Only the latest season can still be running: its leader is not a champion yet
 	const lastList = standingsLists.at(-1);
 	const runningSeason = Number(lastList.round) < await fetchRacesCount(lastList.season) ? Number(lastList.season) : null;
-	const builtDrivers = buildDriverStandings({ standingsLists, drivers: driversWithRaces, teams, runningSeason });
-	const standingsBySlug = new Map(builtDrivers.map(({ slug, standings }) => [slug, standings]));
+	const builtStandings = buildDriverStandings({ standingsLists, drivers: listedDrivers, teams, runningSeason });
+	const standingsBySlug = new Map(builtStandings.map(({ slug, standings }) => [slug, standings]));
+	const teamNames = listTeamNames(teams);
+	const currentTeams = findCurrentTeams(races, teamNames);
+	const builtDrivers = listedDrivers.map(({ jolpicaId, slug, firstName, lastName, country }) => {
+		const driverRaces = racesByDriver.get(jolpicaId);
+		const { podiums, grandPrixParticipation, worldChampionshipsTitle } = computeDriverFigures(driverRaces, standingsBySlug.get(slug));
 
-	const figures = driversWithRaces.map(({ slug }) => ({
-		slug,
-		...computeDriverFigures(racesByDriver.get(slug), standingsBySlug.get(slug)),
-		...readDriverIdentity(racesByDriver.get(slug))
-	}));
+		return {
+			firstName,
+			lastName,
+			slug,
+			jolpicaId,
+			country,
+			worldChampionshipsTitle,
+			podiums,
+			grandPrixParticipation,
+			currentTeam: currentTeams.get(jolpicaId) ?? null,
+			teams: listDriverTeamNames(driverRaces, teamNames),
+			...readDriverIdentity(driverRaces)
+		};
+	});
 
-	const withoutRaces = trackedDrivers.filter((driver) => !driversWithRaces.includes(driver)).map(({ slug }) => slug);
-	const unfollowedTeams = findUnfollowedTeams(builtDrivers);
+	const listedIds = new Set(listedDrivers.map(({ jolpicaId }) => jolpicaId));
+	const knownIds = new Set(drivers.map(({ jolpicaId }) => jolpicaId));
+	const withoutStart = drivers.filter(({ jolpicaId }) => !listedIds.has(jolpicaId)).map(({ slug }) => slug);
+	const withoutCountry = listedDrivers.filter(({ jolpicaId }) => !knownIds.has(jolpicaId)).flatMap(({ jolpicaId, slug }) => {
+		const { nationality } = racesByDriver.get(jolpicaId).at(-1).Results[0].Driver;
 
-	if (withoutRaces.length) console.log(`⚠️  No race found, figures kept: ${withoutRaces.join(", ")}`);
+		return NATIONALITY_COUNTRIES[nationality] ? [] : [`${slug} (${nationality})`];
+	});
+	const unfollowedTeams = findUnfollowedTeams(builtStandings);
+
+	if (withoutStart.length) console.log(`⚠️  No GP start found, driver kept as is: ${withoutStart.join(", ")}`);
+	if (withoutCountry.length) console.log(`⚠️  No country for the nationality of: ${withoutCountry.join(", ")}`);
 	if (unfollowedTeams.length) console.log(`⚠️  Raced for a team Formulix does not follow: ${unfollowedTeams.join(", ")}`);
 
 	if (isSnapshot) {
-		writeSnapshot(figures, builtDrivers);
-		console.log(`✅ ${figures.length} driver(s) written to ${path.relative(process.cwd(), DRIVERS_PATH)} and ${path.relative(process.cwd(), SNAPSHOT_PATH)}`);
+		writeSnapshot(builtDrivers, builtStandings);
+		console.log(`✅ ${builtDrivers.length} driver(s) written to ${path.relative(process.cwd(), DRIVERS_PATH)} and ${path.relative(process.cwd(), SNAPSHOT_PATH)}`);
 		return;
 	}
 
-	const figuresData = await send("/figures", { figures });
+	const driversData = await send("/drivers", { drivers: builtDrivers });
 
-	for (const { slug, changes } of figuresData.updated) {
+	for (const { slug, changes } of driversData.updated) {
 		const details = Object.entries(changes).map(([field, [before, after]]) => `${field} ${before} → ${after}`);
 		console.log(`✏️  ${slug}: ${details.join(", ")}`);
 	}
 
-	if (figuresData.unknown.length) console.log(`⚠️  Unknown to the API: ${figuresData.unknown.join(", ")}`);
+	if (driversData.created.length) console.log(`🆕 ${driversData.created.join(", ")}`);
+	if (driversData.unknownTeams.length) console.log(`⚠️  Teams unknown to the API: ${driversData.unknownTeams.join(", ")}`);
 
-	console.log(`✅ ${figuresData.updated.length} driver(s) updated, ${figuresData.unchanged.length} unchanged`);
+	const [teamsBefore, teamsAfter] = driversData.teams;
 
-	const { standings: [before, after], unknown } = await send("/driver-standings", { drivers: builtDrivers });
+	console.log(`✅ ${driversData.created.length} driver(s) created, ${driversData.updated.length} updated, ${driversData.unchanged} unchanged; ${teamsAfter} driver's team(s), before ${teamsBefore}`);
+
+	const { standings: [before, after], unknown } = await send("/driver-standings", { drivers: builtStandings });
 
 	if (unknown.length) console.log(`⚠️  Unknown to the API: ${unknown.join(", ")}`);
 
