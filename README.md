@@ -6,7 +6,7 @@
 - [Troubleshoot](#troubleshoot)
 - [Database](#database)
 - [Teams](#teams)
-- [Driver figures refresh](#driver-figures-refresh)
+- [Drivers refresh](#drivers-refresh)
 - [Circuits refresh](#circuits-refresh)
 - [Constructors' standings refresh](#constructors-standings-refresh)
 - [Grand Prix reminders](#grand-prix-reminders)
@@ -77,14 +77,17 @@ The database outlives deployments ([ADR 0001](./documents/adr/0001-persistent-da
 - A constructor no team lists shows in the warnings of the refreshes below, such as the first season of a new team: it takes a new entry in `data/teams.json`.
 - A team, or one of its names, shows its logo once `assets/images/teams/<slug>.png` exists, a default one until then.
 
-## Driver figures refresh
+## Drivers refresh
 
-Podiums, GP starts, world titles and each driver's place in the drivers' championship, season by season, are recomputed from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) race results and standings, along with the driver's race number, code, date of birth and Wikipedia link. They are written to the database through `PUT /api/v1/admin/figures` and `PUT /api/v1/admin/driver-standings`, protected by the `REFRESH_TOKEN` bearer token. The `Race results refresh` workflow runs it every Monday, after each production deployment, and on demand.
+Every driver with a GP start since 1950 is rebuilt from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) race results and standings: their podiums, GP starts, world titles, place in the drivers' championship season by season, the teams they raced for and their current team, the one they raced for at the latest Grand Prix, along with their race number, code, date of birth and Wikipedia link. They are written to the database through `PUT /api/v1/admin/drivers`, which adds the drivers it does not hold yet, such as a rookie after their first Grand Prix, and `PUT /api/v1/admin/driver-standings`, both protected by the `REFRESH_TOKEN` bearer token. The `Race results refresh` workflow runs it every Monday, after each production deployment, and on demand.
 
 - The `REFRESH_TOKEN` repository secret must be set: the deployment writes it into the server `.env` and the workflow sends it.
 - nginx does not serve the admin routes, so the workflow reaches the API through an SSH tunnel to the server, with the `SERVER_IP`, `SERVER_SSH_KEY` and `SERVER_HOST_KEY` secrets of the deployment.
-- A driver is refreshed once `jolpicaId` is set in `data/drivers.json`. A season goes with the team the driver ended it with, once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`; the refresh lists the seasons raced for a team Formulix does not follow.
-- The seeders load the figures and identity from `data/drivers.json`, and the standings from `data/driver-standings.json`, snapshots the workflow brings up to date after each deployment. To take new ones:
+- The refresh reads every race result at once: a few hundred requests, within the 500 an hour Jolpica allows, where a page per driver would take more than a thousand.
+- A driver keeps the name, slug and country written in `data/drivers.json`; another takes them from Jolpica, the country from their nationality as `utils/drivers.js` translates it. The refresh lists the nationalities it cannot translate.
+- A driver shows their photo once `assets/images/drivers/<slug>.png` exists, a default silhouette until then.
+- A season goes with the team the driver ended it with, once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`; the refresh lists the seasons raced for a team Formulix does not follow.
+- The seeders load the drivers from `data/drivers.json`, and the standings from `data/driver-standings.json`, snapshots the workflow brings up to date after each deployment. To take new ones:
 
   ```sh
   npm run refresh-figures -- --snapshot
@@ -98,7 +101,7 @@ Podiums, GP starts, world titles and each driver's place in the drivers' champio
 
 ## Circuits refresh
 
-Circuits, the Grands Prix they hosted, their winners and pole positions are rebuilt from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and replace the ones in the database through `PUT /api/v1/admin/circuits`, protected by the same `REFRESH_TOKEN`. The `Race results refresh` workflow runs it right after the driver figures.
+Circuits, the Grands Prix they hosted, their winners and pole positions are rebuilt from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and replace the ones in the database through `PUT /api/v1/admin/circuits`, protected by the same `REFRESH_TOKEN`. The `Race results refresh` workflow runs it right after the drivers.
 
 - A circuit is active when it is on the calendar of the latest season Jolpica knows.
 - A winner links to their driver once `jolpicaId` is set in `data/drivers.json`, and their team once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`, over the seasons it raced under that name.
