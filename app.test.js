@@ -152,6 +152,13 @@ describe("CORS", () => {
 		assert.equal(response.headers.get("access-control-allow-origin"), "https://formulix.baptistemiramont.fr");
 	});
 
+	it("lets the app read the images, to keep them in its Offline copy", async () => {
+		const response = await fetch(`${baseUrl}/assets/images/teams/ferrari.webp`, { headers: { Origin: "https://formulix.baptistemiramont.fr" } });
+
+		await response.arrayBuffer();
+		assert.equal(response.headers.get("access-control-allow-origin"), "https://formulix.baptistemiramont.fr");
+	});
+
 	it("keeps another origin from reading them, without failing", async () => {
 		const response = await requestWithKey("/api/v1/reminders/key", { headers: { Origin: "https://example.com" } });
 
