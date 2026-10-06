@@ -113,6 +113,12 @@ _Avoid_: Alert, notification (alone)
 A device asking for Reminders; Formulix has no accounts, so a device subscribes, not a person.
 _Avoid_: Subscriber, registration, opt-in
 
+### Offline
+
+**Offline copy**:
+What a device keeps of Formulix to show it without a connection: every driver, team and circuit page, the standings of every season, the Records, the lists as they open, the teams' logos and the cutouts; a free photo only once its driver's page was seen.
+_Avoid_: Cache, snapshot (the seeders' data files), download
+
 ## Relationships
 
 - A **Driver** has one set of **Figures**, covering all the teams they raced for
@@ -129,6 +135,8 @@ _Avoid_: Subscriber, registration, opt-in
 - A Grand Prix has one winner, or several when drivers shared the winning car in the 1950s, and one **Pole position**, unknown when drivers shared the car first on the grid
 - A **Subscription** receives one **Reminder** per Grand Prix, at 10 am in its device's time zone, three days before the race day as that time zone sees it: on Thursday for a race on Sunday
 - A **Reminder** gives the **Race start** in the time zone of the device showing it
+- An **Offline copy** shows a list searched or filtered only as it was seen online; without a connection, any other search waits for one
+- An **Offline copy** shows a **Portrait** it does not hold as the silhouette
 
 ## Example dialogue
 

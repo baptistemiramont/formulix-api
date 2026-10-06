@@ -27,7 +27,7 @@ async function listSeasons(model) {
 
 /**
  * Finds the season a request asks for among the seasons with standings, the Current season when it asks for none
- * @param {string|undefined} askedSeason - The season of the query string
+ * @param {string|number|undefined} askedSeason - The season of the query string, or one the Offline copy asks for
  * @param {number[]} seasons - The seasons with standings, the latest first
  * @returns {number|undefined} The season, or undefined when it has no standings
  */
@@ -35,6 +35,118 @@ function findSeason(askedSeason, seasons) {
 	const season = askedSeason === undefined ? seasons[0] : Number(askedSeason);
 
 	return seasons.includes(season) ? season : undefined;
+}
+
+/**
+ * Finds a season's drivers' championship: every Drivers' standing, with the team the driver ended the season with
+ * @param {string|number} [askedSeason] - The season, the Current season when none is asked for
+ * @returns {Promise<object|null>} The championship and the seasons with standings, or null when the season has none
+ */
+async function findDriversChampionship(askedSeason) {
+	const seasons = await listSeasons(DriverStanding);
+	const season = findSeason(askedSeason, seasons);
+
+	if (season === undefined) return null;
+
+	const standings = (await DriverStanding.findAll({
+		where: { season },
+		include: [
+			{
+				model: Driver,
+				attributes: ["firstName", "lastName", "slug", "avatar"]
+			}
+		]
+	})).map((standing) => standing.toJSON());
+
+	// The season goes with the team the driver ended it with
+	const seasonTeams = standings.map(({ teams }) => teams.at(-1));
+	const teams = await Team.findAll({
+		where: { slug: seasonTeams.map(({ slug }) => slug).filter(Boolean) },
+		attributes: ["slug", "color"],
+		include: [TEAM_NAMES]
+	});
+	const teamsBySlug = new Map(teams.map((team) => [team.slug, team.get({ plain: true })]));
+
+	const driverStandings = standings.map(({ position, points, wins, isExcluded, isFinal, Driver: driver }, index) => {
+		const { name, slug } = seasonTeams[index];
+		const team = teamsBySlug.get(slug);
+
+		return {
+			position,
+			points,
+			wins,
+			isExcluded,
+			isTitle: isTitle({ position, isFinal }),
+			driver: {
+				firstName: driver.firstName,
+				lastName: driver.lastName,
+				slug: driver.slug,
+				avatar: formatDriverAvatar(driver.avatar),
+				avatarCredit: findAvatarCredit(driver.avatar)
+			},
+			team: {
+				name,
+				slug,
+				color: team ? findSeasonColor(team, season) : null
+			}
+		};
+	}).sort((a, b) => compareStandings(a, b) || a.driver.lastName.localeCompare(b.driver.lastName));
+
+	return {
+		season,
+		isFinal: standings.every(({ isFinal }) => isFinal),
+		seasons,
+		standings: driverStandings
+	};
+}
+
+/**
+ * Finds a season's constructors' championship: every Constructors' standing, under the name the team raced under
+ * @param {string|number} [askedSeason] - The season, the Current season when none is asked for
+ * @returns {Promise<object|null>} The championship and the seasons with standings, or null when the season has none
+ */
+async function findConstructorsChampionship(askedSeason) {
+	const seasons = await listSeasons(Standing);
+	const season = findSeason(askedSeason, seasons);
+
+	if (season === undefined) return null;
+
+	const standings = (await Standing.findAll({
+		where: { season },
+		include: [
+			{
+				model: Team,
+				attributes: ["name", "slug", "logo", "color"],
+				include: [TEAM_NAMES]
+			}
+		]
+	})).map((standing) => standing.toJSON());
+
+	const teamStandings = standings.map(({ position, points, wins, isExcluded, isFinal, Team: team }) => {
+		// The name and logo the team raced under that season
+		const seasonName = findSeasonName(team.TeamDetails, season) ?? team;
+
+		return {
+			position,
+			points,
+			wins,
+			isExcluded,
+			isTitle: isTitle({ position, isFinal }),
+			team: {
+				name: seasonName.name,
+				slug: team.slug,
+				logo: formatTeamLogo(seasonName.logo),
+				color: findSeasonColor(team, season)
+			}
+		};
+	}).sort((a, b) => compareStandings(a, b) || a.team.name.localeCompare(b.team.name));
+
+	return {
+		season,
+		isFinal: standings.every(({ isFinal }) => isFinal),
+		seasons,
+		standings: teamStandings
+	};
 }
 
 const StandingController = {
@@ -46,65 +158,15 @@ const StandingController = {
 				return res.status(400).json({ message: "Season must be a year" });
 			}
 
-			const seasons = await listSeasons(DriverStanding);
-			const season = findSeason(askedSeason, seasons);
+			const championship = await findDriversChampionship(askedSeason);
 
-			if (season === undefined) {
+			if (championship === null) {
 				return res.status(404).json({ message: "No standing found" });
 			}
 
-			const standings = (await DriverStanding.findAll({
-				where: { season },
-				include: [
-					{
-						model: Driver,
-						attributes: ["firstName", "lastName", "slug", "avatar"]
-					}
-				]
-			})).map((standing) => standing.toJSON());
-
-			// The season goes with the team the driver ended it with
-			const seasonTeams = standings.map(({ teams }) => teams.at(-1));
-			const teams = await Team.findAll({
-				where: { slug: seasonTeams.map(({ slug }) => slug).filter(Boolean) },
-				attributes: ["slug", "color"],
-				include: [TEAM_NAMES]
-			});
-			const teamsBySlug = new Map(teams.map((team) => [team.slug, team.get({ plain: true })]));
-
-			const driverStandings = standings.map(({ position, points, wins, isExcluded, isFinal, Driver: driver }, index) => {
-				const { name, slug } = seasonTeams[index];
-				const team = teamsBySlug.get(slug);
-
-				return {
-					position,
-					points,
-					wins,
-					isExcluded,
-					isTitle: isTitle({ position, isFinal }),
-					driver: {
-						firstName: driver.firstName,
-						lastName: driver.lastName,
-						slug: driver.slug,
-						avatar: formatDriverAvatar(driver.avatar),
-						avatarCredit: findAvatarCredit(driver.avatar)
-					},
-					team: {
-						name,
-						slug,
-						color: team ? findSeasonColor(team, season) : null
-					}
-				};
-			}).sort((a, b) => compareStandings(a, b) || a.driver.lastName.localeCompare(b.driver.lastName));
-
 			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
-				data: {
-					season,
-					isFinal: standings.every(({ isFinal }) => isFinal),
-					seasons,
-					standings: driverStandings
-				}
+				data: championship
 			});
 		} catch (error) {
 			return next(error);
@@ -118,51 +180,15 @@ const StandingController = {
 				return res.status(400).json({ message: "Season must be a year" });
 			}
 
-			const seasons = await listSeasons(Standing);
-			const season = findSeason(askedSeason, seasons);
+			const championship = await findConstructorsChampionship(askedSeason);
 
-			if (season === undefined) {
+			if (championship === null) {
 				return res.status(404).json({ message: "No standing found" });
 			}
 
-			const standings = (await Standing.findAll({
-				where: { season },
-				include: [
-					{
-						model: Team,
-						attributes: ["name", "slug", "logo", "color"],
-						include: [TEAM_NAMES]
-					}
-				]
-			})).map((standing) => standing.toJSON());
-
-			const teamStandings = standings.map(({ position, points, wins, isExcluded, isFinal, Team: team }) => {
-				// The name and logo the team raced under that season
-				const seasonName = findSeasonName(team.TeamDetails, season) ?? team;
-
-				return {
-					position,
-					points,
-					wins,
-					isExcluded,
-					isTitle: isTitle({ position, isFinal }),
-					team: {
-						name: seasonName.name,
-						slug: team.slug,
-						logo: formatTeamLogo(seasonName.logo),
-						color: findSeasonColor(team, season)
-					}
-				};
-			}).sort((a, b) => compareStandings(a, b) || a.team.name.localeCompare(b.team.name));
-
 			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
-				data: {
-					season,
-					isFinal: standings.every(({ isFinal }) => isFinal),
-					seasons,
-					standings: teamStandings
-				}
+				data: championship
 			});
 		} catch (error) {
 			return next(error);
@@ -170,4 +196,4 @@ const StandingController = {
 	}
 };
 
-module.exports = { StandingController };
+module.exports = { StandingController, findDriversChampionship, findConstructorsChampionship };

@@ -38,47 +38,55 @@ const describeDriver = ({ firstName, lastName, slug, avatar }) => ({
 const describeTeam = ({ name, slug, logo, color }) => ({ name, slug, logo: formatTeamLogo(logo), color });
 const describeCircuit = ({ name, slug, locality, country, countryCode }) => ({ name, slug, locality, country, countryCode });
 
+/**
+ * Finds Formula 1 since 1950 in numbers and its Records
+ * @returns {Promise<{ totals: object, records: object }>} The totals and the Records
+ */
+async function findRecords() {
+	const [drivers, teams, circuits, winsByDriver, grandsPrixByCircuit, seasons] = await Promise.all([
+		Driver.findAll({
+			attributes: ["firstName", "lastName", "slug", "avatar", "currentTeamId", "worldChampionshipsTitle", "podiums", "grandPrixParticipation"],
+			order: [["lastName", "ASC"], ["firstName", "ASC"]],
+			raw: true
+		}),
+		Team.findAll({ attributes: ["name", "slug", "logo", "color", "isActive", "worldChampionships"], order: [["name", "ASC"]], raw: true }),
+		Circuit.findAll({ attributes: ["id", "name", "slug", "locality", "country", "countryCode", "isActive"], order: [["name", "ASC"]], raw: true }),
+		countBy(GrandPrixWinner, "driverSlug", { driverSlug: { [Op.ne]: null } }),
+		countBy(GrandPrix, "circuitId"),
+		GrandPrix.count({ distinct: true, col: "season" })
+	]);
+
+	const driverRecord = (mark) => describeRecord(findRecord(drivers, mark), describeDriver);
+
+	return {
+		totals: {
+			drivers: drivers.length,
+			// The drivers with a Current team raced the latest Grand Prix
+			gridDrivers: drivers.filter(({ currentTeamId }) => currentTeamId !== null).length,
+			teams: teams.length,
+			activeTeams: teams.filter(({ isActive }) => isActive).length,
+			circuits: circuits.length,
+			activeCircuits: circuits.filter(({ isActive }) => isActive).length,
+			grandsPrix: [...grandsPrixByCircuit.values()].reduce((total, count) => total + count, 0),
+			seasons
+		},
+		records: {
+			worldTitles: driverRecord(({ worldChampionshipsTitle }) => worldChampionshipsTitle),
+			grandPrixWins: driverRecord(({ slug }) => winsByDriver.get(slug) ?? 0),
+			podiums: driverRecord(({ podiums }) => podiums),
+			grandPrixStarts: driverRecord(({ grandPrixParticipation }) => grandPrixParticipation),
+			constructorsTitles: describeRecord(findRecord(teams, ({ worldChampionships }) => worldChampionships), describeTeam),
+			grandsPrixHosted: describeRecord(findRecord(circuits, ({ id }) => grandsPrixByCircuit.get(id) ?? 0), describeCircuit)
+		}
+	};
+}
+
 const RecordController = {
 	async getRecords(req, res, next) {
 		try {
-			const [drivers, teams, circuits, winsByDriver, grandsPrixByCircuit, seasons] = await Promise.all([
-				Driver.findAll({
-					attributes: ["firstName", "lastName", "slug", "avatar", "currentTeamId", "worldChampionshipsTitle", "podiums", "grandPrixParticipation"],
-					order: [["lastName", "ASC"], ["firstName", "ASC"]],
-					raw: true
-				}),
-				Team.findAll({ attributes: ["name", "slug", "logo", "color", "isActive", "worldChampionships"], order: [["name", "ASC"]], raw: true }),
-				Circuit.findAll({ attributes: ["id", "name", "slug", "locality", "country", "countryCode", "isActive"], order: [["name", "ASC"]], raw: true }),
-				countBy(GrandPrixWinner, "driverSlug", { driverSlug: { [Op.ne]: null } }),
-				countBy(GrandPrix, "circuitId"),
-				GrandPrix.count({ distinct: true, col: "season" })
-			]);
-
-			const driverRecord = (mark) => describeRecord(findRecord(drivers, mark), describeDriver);
-
 			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
-				data: {
-					totals: {
-						drivers: drivers.length,
-						// The drivers with a Current team raced the latest Grand Prix
-						gridDrivers: drivers.filter(({ currentTeamId }) => currentTeamId !== null).length,
-						teams: teams.length,
-						activeTeams: teams.filter(({ isActive }) => isActive).length,
-						circuits: circuits.length,
-						activeCircuits: circuits.filter(({ isActive }) => isActive).length,
-						grandsPrix: [...grandsPrixByCircuit.values()].reduce((total, count) => total + count, 0),
-						seasons
-					},
-					records: {
-						worldTitles: driverRecord(({ worldChampionshipsTitle }) => worldChampionshipsTitle),
-						grandPrixWins: driverRecord(({ slug }) => winsByDriver.get(slug) ?? 0),
-						podiums: driverRecord(({ podiums }) => podiums),
-						grandPrixStarts: driverRecord(({ grandPrixParticipation }) => grandPrixParticipation),
-						constructorsTitles: describeRecord(findRecord(teams, ({ worldChampionships }) => worldChampionships), describeTeam),
-						grandsPrixHosted: describeRecord(findRecord(circuits, ({ id }) => grandsPrixByCircuit.get(id) ?? 0), describeCircuit)
-					}
-				}
+				data: await findRecords()
 			});
 		} catch (error) {
 			return next(error);
@@ -86,4 +94,4 @@ const RecordController = {
 	}
 };
 
-module.exports = { RecordController };
+module.exports = { RecordController, findRecords };
