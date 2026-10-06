@@ -39,47 +39,138 @@ function compareDrivers(latestStandings) {
 	};
 }
 
+/**
+ * Lists every driver, in the order the app shows them
+ * @returns {Promise<object[]>} The drivers, each with their Current team
+ */
+async function listDrivers() {
+	const [drivers, latestStandings] = await Promise.all([
+		Driver.findAll({
+			include: [
+				{
+					model: Team,
+					attributes: ["name", "slug"]
+				}
+			]
+		}),
+		findLatestStandings()
+	]);
+
+	return drivers.map((driver) => {
+		const driverJson = driver.toJSON();
+
+		return {
+			id: driverJson.id,
+			firstName: driverJson.firstName,
+			lastName: driverJson.lastName,
+			slug: driverJson.slug,
+			avatar: driverJson.avatar,
+			avatarCredit: findAvatarCredit(driver.avatar),
+			country: driverJson.country,
+			worldChampionshipsTitle: driverJson.worldChampionshipsTitle,
+			podiums: driverJson.podiums,
+			grandPrixParticipation: driverJson.grandPrixParticipation,
+			currentTeam: driverJson.Team ? {
+				name: driverJson.Team.name,
+				slug: driverJson.Team.slug
+			} : null
+		};
+	}).sort(compareDrivers(latestStandings));
+}
+
+/**
+ * Finds what a driver's page shows: their Figures, identity, teams and Drivers' standings
+ * @param {string} slug - The driver's slug
+ * @returns {Promise<object|null>} The driver, or null when no driver has this slug
+ */
+async function findDriver(slug) {
+	const driver = await Driver.findOne({
+		where: { slug },
+		include: [
+			{
+				model: TeamDetail,
+				attributes: ["id", "name", "slug", "logo"],
+				through: {
+					model: DriverTeamDetail,
+					attributes: []
+				},
+				include: [
+					{
+						model: Team,
+						attributes: ["slug"]
+					}
+				]
+			},
+			{
+				model: Team,
+				attributes: ["slug"],
+			},
+			{
+				model: DriverStanding,
+				as: "standings",
+				// Its own query: joined, every standing would repeat for each of the driver's teams
+				separate: true,
+				order: [["season", "ASC"]]
+			}
+		]
+	});
+
+	if (driver === null) return null;
+
+	const driverJson = driver.toJSON();
+	const currentTeamJson = driverJson.Team && driverJson.Team.toJSON();
+	const currentTeamSlug = currentTeamJson ? currentTeamJson.slug : null;
+
+	return {
+		id: driverJson.id,
+		firstName: driverJson.firstName,
+		lastName: driverJson.lastName,
+		slug: driverJson.slug,
+		avatar: driverJson.avatar,
+		avatarCredit: findAvatarCredit(driver.avatar),
+		country: driverJson.country,
+		worldChampionshipsTitle: driverJson.worldChampionshipsTitle,
+		podiums: driverJson.podiums,
+		grandPrixParticipation: driverJson.grandPrixParticipation,
+		raceNumber: driverJson.raceNumber,
+		code: driverJson.code,
+		dateOfBirth: driverJson.dateOfBirth,
+		wikipediaUrl: driverJson.wikipediaUrl,
+		teams: driverJson.TeamDetails.map((teamDetail) => {
+			const { id, name, slug, logo, Team } = teamDetail.toJSON();
+
+			return {
+				id: id,
+				isCurrentTeam: currentTeamSlug === slug,
+				name: name,
+				slug: slug,
+				originalTeamSlug: Team.slug,
+				logo: logo
+			};
+		}),
+		standings: driverJson.standings.map(({ season, position, points, wins, isExcluded, isFinal, teams }) => ({
+			season,
+			position,
+			points,
+			wins,
+			isExcluded,
+			isFinal,
+			isTitle: isTitle({ position, isFinal }),
+			teams
+		})),
+	};
+}
+
 const DriverController = {
 	async getDrivers(req, res, next) {
 		try {
-			const [drivers, latestStandings] = await Promise.all([
-				Driver.findAll({
-					include: [
-						{
-							model: Team,
-							attributes: ["name", "slug"]
-						}
-					]
-				}),
-				findLatestStandings()
-			]);
+			const drivers = await listDrivers();
 
 			if (!drivers.length) {
 				return res.status(404).json({ message: "No driver found" });
 			}
 
-			const driversWithTeam = drivers.map((driver) => {
-				const driverJson = driver.toJSON();
-
-				return {
-					id: driverJson.id,
-					firstName: driverJson.firstName,
-					lastName: driverJson.lastName,
-					slug: driverJson.slug,
-					avatar: driverJson.avatar,
-					avatarCredit: findAvatarCredit(driver.avatar),
-					country: driverJson.country,
-					worldChampionshipsTitle: driverJson.worldChampionshipsTitle,
-					podiums: driverJson.podiums,
-					grandPrixParticipation: driverJson.grandPrixParticipation,
-					currentTeam: driverJson.Team ? {
-						name: driverJson.Team.name,
-						slug: driverJson.Team.slug
-					} : null
-				};
-			}).sort(compareDrivers(latestStandings));
-
-			const list = listItems(driversWithTeam, req.query, LIST_SPECS.drivers);
+			const list = listItems(drivers, req.query, LIST_SPECS.drivers);
 
 			if (list.error) {
 				return res.status(400).json({ message: list.error });
@@ -101,87 +192,15 @@ const DriverController = {
 				return res.status(400).json({ message: "Driver slug is required" });
 			}
 
-			const driver = await Driver.findOne({
-				where: { slug: querySlug },
-				include: [
-					{
-						model: TeamDetail,
-						attributes: ["id", "name", "slug", "logo"],
-						through: {
-							model: DriverTeamDetail,
-							attributes: []
-						},
-						include: [
-							{
-								model: Team,
-								attributes: ["slug"]
-							}
-						]
-					},
-					{
-						model: Team,
-						attributes: ["slug"],
-					},
-					{
-						model: DriverStanding,
-						as: "standings",
-						// Its own query: joined, every standing would repeat for each of the driver's teams
-						separate: true,
-						order: [["season", "ASC"]]
-					}
-				]
-			});
+			const driver = await findDriver(querySlug);
 
 			if (driver === null) {
 				return res.status(404).json({ message: "No driver found" });
 			}
 
-			const driverJson = driver.toJSON();
-			const currentTeamJson = driverJson.Team && driverJson.Team.toJSON();
-			const currentTeamSlug = currentTeamJson ? currentTeamJson.slug : null;
-
-			const driverWithTeams = {
-				id: driverJson.id,
-				firstName: driverJson.firstName,
-				lastName: driverJson.lastName,
-				slug: driverJson.slug,
-				avatar: driverJson.avatar,
-				avatarCredit: findAvatarCredit(driver.avatar),
-				country: driverJson.country,
-				worldChampionshipsTitle: driverJson.worldChampionshipsTitle,
-				podiums: driverJson.podiums,
-				grandPrixParticipation: driverJson.grandPrixParticipation,
-				raceNumber: driverJson.raceNumber,
-				code: driverJson.code,
-				dateOfBirth: driverJson.dateOfBirth,
-				wikipediaUrl: driverJson.wikipediaUrl,
-				teams: driverJson.TeamDetails.map((teamDetail) => {
-					const { id, name, slug, logo, Team } = teamDetail.toJSON();
-
-					return {
-						id: id,
-						isCurrentTeam: currentTeamSlug === slug,
-						name: name,
-						slug: slug,
-						originalTeamSlug: Team.slug,
-						logo: logo
-					};
-				}),
-				standings: driverJson.standings.map(({ season, position, points, wins, isExcluded, isFinal, teams }) => ({
-					season,
-					position,
-					points,
-					wins,
-					isExcluded,
-					isFinal,
-					isTitle: isTitle({ position, isFinal }),
-					teams
-				})),
-			};
-
 			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
-				data: driverWithTeams
+				data: driver
 			});
 		} catch (error) {
 			return next(error);
@@ -316,4 +335,4 @@ const DriverController = {
 	},
 };
 
-module.exports = { DriverController };
+module.exports = { DriverController, listDrivers, findDriver };
