@@ -12,54 +12,117 @@ function withoutJolpicaId({ name, slug }) {
 	return { name, slug };
 }
 
+/**
+ * Lists every circuit, in the order the app shows them: the active ones first, then by name
+ * @returns {Promise<object[]>} The circuits, each with the count and span of the Grands Prix it hosted
+ */
+async function listCircuits() {
+	// The database counts the Grands Prix of each circuit: a row per circuit comes back, not one per Grand Prix
+	const circuits = await Circuit.findAll({
+		attributes: {
+			include: [
+				[sequelize.fn("COUNT", sequelize.col("grandsPrix.id")), "grandsPrixCount"],
+				[sequelize.fn("MIN", sequelize.col("grandsPrix.season")), "firstSeason"],
+				[sequelize.fn("MAX", sequelize.col("grandsPrix.season")), "lastSeason"]
+			]
+		},
+		include: [
+			{
+				model: GrandPrix,
+				as: "grandsPrix",
+				attributes: []
+			}
+		],
+		group: ["Circuit.id"]
+	});
+
+	return circuits.map((circuit) => {
+		const { id, isActive, name, slug, locality, country, countryCode, grandsPrixCount, firstSeason, lastSeason } = circuit.toJSON();
+
+		return {
+			id,
+			isActive,
+			name,
+			slug,
+			locality,
+			country,
+			countryCode,
+			grandsPrixCount,
+			firstSeason,
+			lastSeason
+		};
+	}).sort((a, b) => {
+		if (a.isActive && !b.isActive) return -1;
+		if (!a.isActive && b.isActive) return 1;
+		return a.name.localeCompare(b.name);
+	});
+}
+
+/**
+ * Finds what a circuit's page shows: its record and every Grand Prix it hosted
+ * @param {string} circuitSlug - The circuit's slug
+ * @returns {Promise<object|null>} The circuit, or null when no circuit has this slug
+ */
+async function findCircuit(circuitSlug) {
+	const circuit = await Circuit.findOne({
+		where: { slug: circuitSlug },
+		include: [
+			{
+				model: GrandPrix,
+				as: "grandsPrix",
+				include: [
+					{
+						model: GrandPrixWinner,
+						as: "winners"
+					}
+				]
+			}
+		],
+		order: [
+			[{ model: GrandPrix, as: "grandsPrix" }, "season", "ASC"],
+			[{ model: GrandPrix, as: "grandsPrix" }, "round", "ASC"],
+			[{ model: GrandPrix, as: "grandsPrix" }, { model: GrandPrixWinner, as: "winners" }, "id", "ASC"]
+		]
+	});
+
+	if (circuit === null) return null;
+
+	const { id, isActive, name, slug, locality, country, countryCode, grandsPrix: grandPrixRows } = circuit.toJSON();
+	const grandsPrix = grandPrixRows.map(fromGrandPrixRow);
+	const { mostWins, mostPoles, ...record } = computeCircuitRecord(grandsPrix);
+
+	return {
+		id,
+		isActive,
+		name,
+		slug,
+		locality,
+		country,
+		countryCode,
+		...record,
+		mostWins,
+		mostPoles,
+		// The latest first, as the app lists them
+		grandsPrix: grandsPrix.reverse().map(({ season, round, name, pole, winners }) => ({
+			season,
+			round,
+			name,
+			pole: pole && withoutJolpicaId(pole),
+			winners: winners.map((winner) => ({ ...withoutJolpicaId(winner), team: winner.team }))
+		}))
+	};
+}
+
 const CircuitController = {
 	async getCircuits(req, res, next) {
 		try {
-			// The database counts the Grands Prix of each circuit: a row per circuit comes back, not one per Grand Prix
-			const circuits = await Circuit.findAll({
-				attributes: {
-					include: [
-						[sequelize.fn("COUNT", sequelize.col("grandsPrix.id")), "grandsPrixCount"],
-						[sequelize.fn("MIN", sequelize.col("grandsPrix.season")), "firstSeason"],
-						[sequelize.fn("MAX", sequelize.col("grandsPrix.season")), "lastSeason"]
-					]
-				},
-				include: [
-					{
-						model: GrandPrix,
-						as: "grandsPrix",
-						attributes: []
-					}
-				],
-				group: ["Circuit.id"]
-			});
+			const circuits = await listCircuits();
 
 			if (!circuits.length) {
 				return res.status(404).json({ message: "No circuit found" });
 			}
 
-			const sortedCircuits = circuits.map((circuit) => {
-				const { id, isActive, name, slug, locality, country, countryCode, grandsPrixCount, firstSeason, lastSeason } = circuit.toJSON();
-
-				return {
-					id,
-					isActive,
-					name,
-					slug,
-					locality,
-					country,
-					countryCode,
-					grandsPrixCount,
-					firstSeason,
-					lastSeason
-				};
-			}).sort((a, b) => {
-				if (a.isActive && !b.isActive) return -1;
-				if (!a.isActive && b.isActive) return 1;
-				return a.name.localeCompare(b.name);
-			});
-
-			const list = listItems(sortedCircuits, req.query, LIST_SPECS.circuits);
+			const list = listItems(circuits, req.query, LIST_SPECS.circuits);
 
 			if (list.error) {
 				return res.status(400).json({ message: list.error });
@@ -75,57 +138,15 @@ const CircuitController = {
 	},
 	async getCircuit(req, res, next) {
 		try {
-			const circuit = await Circuit.findOne({
-				where: { slug: req.params.slug },
-				include: [
-					{
-						model: GrandPrix,
-						as: "grandsPrix",
-						include: [
-							{
-								model: GrandPrixWinner,
-								as: "winners"
-							}
-						]
-					}
-				],
-				order: [
-					[{ model: GrandPrix, as: "grandsPrix" }, "season", "ASC"],
-					[{ model: GrandPrix, as: "grandsPrix" }, "round", "ASC"],
-					[{ model: GrandPrix, as: "grandsPrix" }, { model: GrandPrixWinner, as: "winners" }, "id", "ASC"]
-				]
-			});
+			const circuit = await findCircuit(req.params.slug);
 
 			if (circuit === null) {
 				return res.status(404).json({ message: "No circuit found" });
 			}
 
-			const { id, isActive, name, slug, locality, country, countryCode, grandsPrix: grandPrixRows } = circuit.toJSON();
-			const grandsPrix = grandPrixRows.map(fromGrandPrixRow);
-			const { mostWins, mostPoles, ...record } = computeCircuitRecord(grandsPrix);
-
 			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
-				data: {
-					id,
-					isActive,
-					name,
-					slug,
-					locality,
-					country,
-					countryCode,
-					...record,
-					mostWins,
-					mostPoles,
-					// The latest first, as the app lists them
-					grandsPrix: grandsPrix.reverse().map(({ season, round, name, pole, winners }) => ({
-						season,
-						round,
-						name,
-						pole: pole && withoutJolpicaId(pole),
-						winners: winners.map((winner) => ({ ...withoutJolpicaId(winner), team: winner.team }))
-					}))
-				}
+				data: circuit
 			});
 		} catch (error) {
 			return next(error);
@@ -181,4 +202,4 @@ const CircuitController = {
 	},
 };
 
-module.exports = { CircuitController };
+module.exports = { CircuitController, listCircuits, findCircuit };
