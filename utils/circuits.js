@@ -60,7 +60,7 @@ function toCircuitSlug(circuitId) {
 /**
  * Describes a circuit as Formulix names it
  * @param {object} circuit - The circuit, as Jolpica returns it
- * @returns {{ slug: string, name: string, locality: string, country: string, countryCode: string|null }} The circuit, its country spelled out
+ * @returns {{ slug: string, name: string, locality: string, country: string, countryCode: string|null, latitude: number, longitude: number }} The circuit, its country spelled out and its position in degrees
  */
 function describeCircuit({ circuitId, circuitName, Location }) {
 	return {
@@ -68,7 +68,10 @@ function describeCircuit({ circuitId, circuitName, Location }) {
 		name: circuitName,
 		locality: Location.locality,
 		country: COUNTRY_NAMES[Location.country] ?? Location.country,
-		countryCode: COUNTRY_CODES[Location.country] ?? null
+		countryCode: COUNTRY_CODES[Location.country] ?? null,
+		// Jolpica gives them as text
+		latitude: Number(Location.lat),
+		longitude: Number(Location.long)
 	};
 }
 
@@ -199,6 +202,16 @@ function isValidGrandPrix(grandPrix) {
 }
 
 /**
+ * Checks a coordinate as sent for a circuit refresh
+ * @param {unknown} degrees - The latitude or longitude
+ * @param {number} limit - Its largest value either side of zero: 90 for a latitude, 180 for a longitude
+ * @returns {boolean} Whether it is a number of degrees on the globe
+ */
+function isValidCoordinate(degrees, limit) {
+	return typeof degrees === "number" && Math.abs(degrees) <= limit;
+}
+
+/**
  * Checks a circuit as sent for a circuit refresh
  * @param {object} circuit - The circuit, with its Grands Prix
  * @returns {boolean} Whether the circuit and every one of its Grands Prix are well formed
@@ -206,6 +219,7 @@ function isValidGrandPrix(grandPrix) {
 function isValidCircuit(circuit) {
 	return ["slug", "name", "locality", "country"].every((field) => typeof circuit?.[field] === "string" && circuit[field] !== "") &&
 		(circuit.countryCode === null || /^[a-z]{2}$/.test(circuit.countryCode)) &&
+		isValidCoordinate(circuit.latitude, 90) && isValidCoordinate(circuit.longitude, 180) &&
 		typeof circuit.isActive === "boolean" &&
 		Array.isArray(circuit.grandsPrix) && circuit.grandsPrix.every(isValidGrandPrix);
 }

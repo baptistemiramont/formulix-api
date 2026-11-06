@@ -18,7 +18,7 @@ function race(season, round, raceName, date, time) {
 		raceName,
 		date,
 		...(time && { time }),
-		Circuit: { circuitId: "red_bull_ring", circuitName: "Red Bull Ring", Location: { locality: "Spielberg", country: "Austria" } }
+		Circuit: { circuitId: "red_bull_ring", circuitName: "Red Bull Ring", Location: { lat: "47.2197", long: "14.7647", locality: "Spielberg", country: "Austria" } }
 	};
 }
 
@@ -46,7 +46,15 @@ describe("findNextGrandPrix", () => {
 			name: "Qatar Grand Prix",
 			raceDay: "2026-11-29",
 			startsAt: new Date("2026-11-29T16:00:00Z"),
-			circuit: { slug: "red-bull-ring", name: "Red Bull Ring", locality: "Spielberg", country: "Austria", countryCode: "at" }
+			circuit: {
+				slug: "red-bull-ring",
+				name: "Red Bull Ring",
+				locality: "Spielberg",
+				country: "Austria",
+				countryCode: "at",
+				latitude: 47.2197,
+				longitude: 14.7647
+			}
 		});
 	});
 

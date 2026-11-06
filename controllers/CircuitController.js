@@ -37,7 +37,7 @@ async function listCircuits() {
 	});
 
 	return circuits.map((circuit) => {
-		const { id, isActive, name, slug, locality, country, countryCode, grandsPrixCount, firstSeason, lastSeason } = circuit.toJSON();
+		const { id, isActive, name, slug, locality, country, countryCode, latitude, longitude, grandsPrixCount, firstSeason, lastSeason } = circuit.toJSON();
 
 		return {
 			id,
@@ -47,6 +47,8 @@ async function listCircuits() {
 			locality,
 			country,
 			countryCode,
+			latitude,
+			longitude,
 			grandsPrixCount,
 			firstSeason,
 			lastSeason
@@ -87,7 +89,7 @@ async function findCircuit(circuitSlug) {
 
 	if (circuit === null) return null;
 
-	const { id, isActive, name, slug, locality, country, countryCode, grandsPrix: grandPrixRows } = circuit.toJSON();
+	const { id, isActive, name, slug, locality, country, countryCode, latitude, longitude, grandsPrix: grandPrixRows } = circuit.toJSON();
 	const grandsPrix = grandPrixRows.map(fromGrandPrixRow);
 	const { mostWins, mostPoles, ...record } = computeCircuitRecord(grandsPrix);
 
@@ -99,6 +101,8 @@ async function findCircuit(circuitSlug) {
 		locality,
 		country,
 		countryCode,
+		latitude,
+		longitude,
 		...record,
 		mostWins,
 		mostPoles,
@@ -159,7 +163,7 @@ const CircuitController = {
 			// An empty list would wipe the circuits out: a failed fetch, not a season without circuits
 			if (!Array.isArray(circuits) || !circuits.length || !circuits.every(isValidCircuit)) {
 				return res.status(400).json({
-					message: "Circuits must be a non-empty list of { slug, name, locality, country, countryCode, isActive, grandsPrix }"
+					message: "Circuits must be a non-empty list of { slug, name, locality, country, countryCode, latitude, longitude, isActive, grandsPrix }"
 				});
 			}
 

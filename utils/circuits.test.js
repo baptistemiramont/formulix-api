@@ -74,10 +74,10 @@ function grandPrix(season, name, winnerIds, poleId = null) {
 
 describe("buildCircuits", () => {
 	const circuits = [
-		{ circuitId: "red_bull_ring", circuitName: "Red Bull Ring", Location: { locality: "Spielberg", country: "Austria" } },
-		{ circuitId: "aintree", circuitName: "Aintree", Location: { locality: "Liverpool", country: "UK" } },
-		{ circuitId: "madring", circuitName: "Madring", Location: { locality: "Madrid", country: "Spain" } },
-		{ circuitId: "atlantis", circuitName: "Atlantis Ring", Location: { locality: "Atlantis", country: "Atlantis" } }
+		{ circuitId: "red_bull_ring", circuitName: "Red Bull Ring", Location: { lat: "47.2197", long: "14.7647", locality: "Spielberg", country: "Austria" } },
+		{ circuitId: "aintree", circuitName: "Aintree", Location: { lat: "53.4769", long: "-2.94056", locality: "Liverpool", country: "UK" } },
+		{ circuitId: "madring", circuitName: "Madring", Location: { lat: "40.4652", long: "-3.6162", locality: "Madrid", country: "Spain" } },
+		{ circuitId: "atlantis", circuitName: "Atlantis Ring", Location: { lat: "0", long: "0", locality: "Atlantis", country: "Atlantis" } }
 	];
 	const result = (position, driverId, givenName, familyName, constructorId, constructorName) => ({
 		position,
@@ -109,7 +109,16 @@ describe("buildCircuits", () => {
 		const { grandsPrix, ...circuit } = aintree;
 
 		assert.equal(grandsPrix.length, 1);
-		assert.deepEqual(circuit, { slug: "aintree", name: "Aintree", locality: "Liverpool", country: "United Kingdom", countryCode: "gb", isActive: false });
+		assert.deepEqual(circuit, {
+			slug: "aintree",
+			name: "Aintree",
+			locality: "Liverpool",
+			country: "United Kingdom",
+			countryCode: "gb",
+			latitude: 53.4769,
+			longitude: -2.94056,
+			isActive: false
+		});
 		assert.equal(redBullRing.slug, "red-bull-ring");
 	});
 
@@ -218,6 +227,8 @@ describe("isValidCircuit", () => {
 		locality: "Monte-Carlo",
 		country: "Monaco",
 		countryCode: "mc",
+		latitude: 43.7347,
+		longitude: 7.42056,
 		isActive: true,
 		grandsPrix: [grandPrix(2024, "Monaco Grand Prix", ["leclerc"], "leclerc")]
 	};
@@ -231,6 +242,14 @@ describe("isValidCircuit", () => {
 		assert.equal(isValidCircuit({ ...circuit, slug: "" }), false);
 		assert.equal(isValidCircuit({ ...circuit, countryCode: "MCO" }), false);
 		assert.equal(isValidCircuit(null), false);
+	});
+
+	it("rejects a circuit without its position or placed off the globe", () => {
+		assert.equal(isValidCircuit({ ...circuit, latitude: undefined }), false);
+		assert.equal(isValidCircuit({ ...circuit, longitude: "7.42056" }), false);
+		assert.equal(isValidCircuit({ ...circuit, latitude: 91 }), false);
+		assert.equal(isValidCircuit({ ...circuit, longitude: -181 }), false);
+		assert.equal(isValidCircuit({ ...circuit, latitude: Number.NaN }), false);
 	});
 
 	it("rejects a Grand Prix without winner or with a malformed season", () => {

@@ -5,6 +5,8 @@
 		"locality": "Adelaide",
 		"country": "Australia",
 		"countryCode": "au",
+		"latitude": -34.9272,
+		"longitude": 138.617,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1985,"round":16,"name":"Australian Grand Prix","pole":{"jolpicaId":"senna","name":"Ayrton Senna","slug":"ayrton-senna"},"winners":[{"jolpicaId":"keke_rosberg","name":"Keke Rosberg","slug":"keke-rosberg","team":{"name":"Williams","slug":"williams"}}]},
@@ -26,6 +28,8 @@
 		"locality": "Casablanca",
 		"country": "Morocco",
 		"countryCode": "ma",
+		"latitude": 33.5786,
+		"longitude": -7.6875,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1958,"round":11,"name":"Moroccan Grand Prix","pole":{"jolpicaId":"hawthorn","name":"Mike Hawthorn","slug":"mike-hawthorn"},"winners":[{"jolpicaId":"moss","name":"Stirling Moss","slug":"stirling-moss","team":{"name":"Vanwall","slug":"vanwall"}}]}
@@ -37,6 +41,8 @@
 		"locality": "Liverpool",
 		"country": "United Kingdom",
 		"countryCode": "gb",
+		"latitude": 53.4769,
+		"longitude": -2.94056,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1955,"round":6,"name":"British Grand Prix","pole":{"jolpicaId":"moss","name":"Stirling Moss","slug":"stirling-moss"},"winners":[{"jolpicaId":"moss","name":"Stirling Moss","slug":"stirling-moss","team":{"name":"Mercedes","slug":"mercedes-1954"}}]},
@@ -52,6 +58,8 @@
 		"locality": "Melbourne",
 		"country": "Australia",
 		"countryCode": "au",
+		"latitude": -37.8497,
+		"longitude": 144.968,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":1996,"round":1,"name":"Australian Grand Prix","pole":{"jolpicaId":"villeneuve","name":"Jacques Villeneuve","slug":"jacques-villeneuve"},"winners":[{"jolpicaId":"damon_hill","name":"Damon Hill","slug":"damon-hill","team":{"name":"Williams","slug":"williams"}}]},
@@ -91,6 +99,8 @@
 		"locality": "Austin",
 		"country": "United States",
 		"countryCode": "us",
+		"latitude": 30.1328,
+		"longitude": -97.6411,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":2012,"round":19,"name":"United States Grand Prix","pole":{"jolpicaId":"vettel","name":"Sebastian Vettel","slug":"sebastian-vettel"},"winners":[{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton","team":{"name":"McLaren","slug":"mclaren"}}]},
@@ -115,6 +125,8 @@
 		"locality": "Anderstorp",
 		"country": "Sweden",
 		"countryCode": "se",
+		"latitude": 57.2653,
+		"longitude": 13.6042,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1973,"round":7,"name":"Swedish Grand Prix","pole":{"jolpicaId":"peterson","name":"Ronnie Peterson","slug":"ronnie-peterson"},"winners":[{"jolpicaId":"hulme","name":"Denny Hulme","slug":"denny-hulme","team":{"name":"McLaren","slug":"mclaren"}}]},
@@ -131,6 +143,8 @@
 		"locality": "Berlin",
 		"country": "Germany",
 		"countryCode": "de",
+		"latitude": 52.4806,
+		"longitude": 13.2514,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1959,"round":6,"name":"German Grand Prix","pole":{"jolpicaId":"brooks","name":"Tony Brooks","slug":"tony-brooks"},"winners":[{"jolpicaId":"brooks","name":"Tony Brooks","slug":"tony-brooks","team":{"name":"Ferrari","slug":"ferrari"}}]}
@@ -142,6 +156,8 @@
 		"locality": "Sakhir",
 		"country": "Bahrain",
 		"countryCode": "bh",
+		"latitude": 26.0325,
+		"longitude": 50.5106,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":2004,"round":3,"name":"Bahrain Grand Prix","pole":{"jolpicaId":"michael_schumacher","name":"Michael Schumacher","slug":"michael-schumacher"},"winners":[{"jolpicaId":"michael_schumacher","name":"Michael Schumacher","slug":"michael-schumacher","team":{"name":"Ferrari","slug":"ferrari"}}]},
@@ -174,6 +190,8 @@
 		"locality": "Baku",
 		"country": "Azerbaijan",
 		"countryCode": "az",
+		"latitude": 40.3725,
+		"longitude": 49.8533,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":2016,"round":8,"name":"European Grand Prix","pole":{"jolpicaId":"rosberg","name":"Nico Rosberg","slug":"nico-rosberg"},"winners":[{"jolpicaId":"rosberg","name":"Nico Rosberg","slug":"nico-rosberg","team":{"name":"Mercedes","slug":"mercedes"}}]},
@@ -194,6 +212,8 @@
 		"locality": "Oporto",
 		"country": "Portugal",
 		"countryCode": "pt",
+		"latitude": 41.1705,
+		"longitude": -8.67325,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1958,"round":9,"name":"Portuguese Grand Prix","pole":{"jolpicaId":"moss","name":"Stirling Moss","slug":"stirling-moss"},"winners":[{"jolpicaId":"moss","name":"Stirling Moss","slug":"stirling-moss","team":{"name":"Vanwall","slug":"vanwall"}}]},
@@ -206,6 +226,8 @@
 		"locality": "Kent",
 		"country": "United Kingdom",
 		"countryCode": "gb",
+		"latitude": 51.3569,
+		"longitude": 0.263056,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1964,"round":5,"name":"British Grand Prix","pole":{"jolpicaId":"clark","name":"Jim Clark","slug":"jim-clark"},"winners":[{"jolpicaId":"clark","name":"Jim Clark","slug":"jim-clark","team":{"name":"Team Lotus","slug":"team-lotus"}}]},
@@ -230,6 +252,8 @@
 		"locality": "Bern",
 		"country": "Switzerland",
 		"countryCode": "ch",
+		"latitude": 46.9589,
+		"longitude": 7.40194,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1950,"round":4,"name":"Swiss Grand Prix","pole":{"jolpicaId":"fangio","name":"Juan Fangio","slug":"juan-fangio"},"winners":[{"jolpicaId":"farina","name":"Nino Farina","slug":"nino-farina","team":{"name":"Alfa Romeo","slug":"alfa-romeo-1950"}}]},
@@ -245,6 +269,8 @@
 		"locality": "Uttar Pradesh",
 		"country": "India",
 		"countryCode": "in",
+		"latitude": 28.3487,
+		"longitude": 77.5331,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":2011,"round":17,"name":"Indian Grand Prix","pole":{"jolpicaId":"vettel","name":"Sebastian Vettel","slug":"sebastian-vettel"},"winners":[{"jolpicaId":"vettel","name":"Sebastian Vettel","slug":"sebastian-vettel","team":{"name":"Red Bull Racing","slug":"red-bull"}}]},
@@ -258,6 +284,8 @@
 		"locality": "Barcelona",
 		"country": "Spain",
 		"countryCode": "es",
+		"latitude": 41.57,
+		"longitude": 2.26111,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":1991,"round":14,"name":"Spanish Grand Prix","pole":{"jolpicaId":"berger","name":"Gerhard Berger","slug":"gerhard-berger"},"winners":[{"jolpicaId":"mansell","name":"Nigel Mansell","slug":"nigel-mansell","team":{"name":"Williams","slug":"williams"}}]},
@@ -304,6 +332,8 @@
 		"locality": "Clermont-Ferrand",
 		"country": "France",
 		"countryCode": "fr",
+		"latitude": 45.7472,
+		"longitude": 3.03889,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1965,"round":4,"name":"French Grand Prix","pole":{"jolpicaId":"clark","name":"Jim Clark","slug":"jim-clark"},"winners":[{"jolpicaId":"clark","name":"Jim Clark","slug":"jim-clark","team":{"name":"Team Lotus","slug":"team-lotus"}}]},
@@ -318,6 +348,8 @@
 		"locality": "Dallas",
 		"country": "United States",
 		"countryCode": "us",
+		"latitude": 32.7774,
+		"longitude": -96.7587,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1984,"round":9,"name":"Dallas Grand Prix","pole":{"jolpicaId":"mansell","name":"Nigel Mansell","slug":"nigel-mansell"},"winners":[{"jolpicaId":"keke_rosberg","name":"Keke Rosberg","slug":"keke-rosberg","team":{"name":"Williams","slug":"williams"}}]}
@@ -329,6 +361,8 @@
 		"locality": "Detroit",
 		"country": "United States",
 		"countryCode": "us",
+		"latitude": 42.3298,
+		"longitude": -83.0401,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1982,"round":7,"name":"Detroit Grand Prix","pole":{"jolpicaId":"prost","name":"Alain Prost","slug":"alain-prost"},"winners":[{"jolpicaId":"watson","name":"John Watson","slug":"john-watson","team":{"name":"McLaren","slug":"mclaren"}}]},
@@ -346,6 +380,8 @@
 		"locality": "Dijon",
 		"country": "France",
 		"countryCode": "fr",
+		"latitude": 47.3625,
+		"longitude": 4.89913,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1974,"round":9,"name":"French Grand Prix","pole":{"jolpicaId":"lauda","name":"Niki Lauda","slug":"niki-lauda"},"winners":[{"jolpicaId":"peterson","name":"Ronnie Peterson","slug":"ronnie-peterson","team":{"name":"Team Lotus","slug":"team-lotus"}}]},
@@ -362,6 +398,8 @@
 		"locality": "Castle Donington",
 		"country": "United Kingdom",
 		"countryCode": "gb",
+		"latitude": 52.8306,
+		"longitude": -1.37528,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1993,"round":3,"name":"European Grand Prix","pole":{"jolpicaId":"prost","name":"Alain Prost","slug":"alain-prost"},"winners":[{"jolpicaId":"senna","name":"Ayrton Senna","slug":"ayrton-senna","team":{"name":"McLaren","slug":"mclaren"}}]}
@@ -373,6 +411,8 @@
 		"locality": "Rouen",
 		"country": "France",
 		"countryCode": "fr",
+		"latitude": 49.3306,
+		"longitude": 1.00458,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1952,"round":4,"name":"French Grand Prix","pole":{"jolpicaId":"ascari","name":"Alberto Ascari","slug":"alberto-ascari"},"winners":[{"jolpicaId":"ascari","name":"Alberto Ascari","slug":"alberto-ascari","team":{"name":"Ferrari","slug":"ferrari"}}]},
@@ -388,6 +428,8 @@
 		"locality": "Estoril",
 		"country": "Portugal",
 		"countryCode": "pt",
+		"latitude": 38.7506,
+		"longitude": -9.39417,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1984,"round":16,"name":"Portuguese Grand Prix","pole":{"jolpicaId":"piquet","name":"Nelson Piquet","slug":"nelson-piquet"},"winners":[{"jolpicaId":"prost","name":"Alain Prost","slug":"alain-prost","team":{"name":"McLaren","slug":"mclaren"}}]},
@@ -411,6 +453,8 @@
 		"locality": "Oyama",
 		"country": "Japan",
 		"countryCode": "jp",
+		"latitude": 35.3717,
+		"longitude": 138.927,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1976,"round":16,"name":"Japanese Grand Prix","pole":{"jolpicaId":"mario_andretti","name":"Mario Andretti","slug":"mario-andretti"},"winners":[{"jolpicaId":"mario_andretti","name":"Mario Andretti","slug":"mario-andretti","team":{"name":"Team Lotus","slug":"team-lotus"}}]},
@@ -425,6 +469,8 @@
 		"locality": "Buenos Aires",
 		"country": "Argentina",
 		"countryCode": "ar",
+		"latitude": -34.6943,
+		"longitude": -58.4593,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1953,"round":1,"name":"Argentine Grand Prix","pole":{"jolpicaId":"ascari","name":"Alberto Ascari","slug":"alberto-ascari"},"winners":[{"jolpicaId":"ascari","name":"Alberto Ascari","slug":"alberto-ascari","team":{"name":"Ferrari","slug":"ferrari"}}]},
@@ -455,6 +501,8 @@
 		"locality": "Eastern Cape Province",
 		"country": "South Africa",
 		"countryCode": "za",
+		"latitude": -33.0486,
+		"longitude": 27.8736,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1962,"round":9,"name":"South African Grand Prix","pole":{"jolpicaId":"clark","name":"Jim Clark","slug":"jim-clark"},"winners":[{"jolpicaId":"hill","name":"Graham Hill","slug":"graham-hill","team":{"name":"BRM","slug":"brm"}}]},
@@ -468,6 +516,8 @@
 		"locality": "Hockenheim",
 		"country": "Germany",
 		"countryCode": "de",
+		"latitude": 49.3278,
+		"longitude": 8.56583,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1970,"round":8,"name":"German Grand Prix","pole":{"jolpicaId":"ickx","name":"Jacky Ickx","slug":"jacky-ickx"},"winners":[{"jolpicaId":"rindt","name":"Jochen Rindt","slug":"jochen-rindt","team":{"name":"Team Lotus","slug":"team-lotus"}}]},
@@ -515,6 +565,8 @@
 		"locality": "Budapest",
 		"country": "Hungary",
 		"countryCode": "hu",
+		"latitude": 47.5789,
+		"longitude": 19.2486,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":1986,"round":11,"name":"Hungarian Grand Prix","pole":{"jolpicaId":"senna","name":"Ayrton Senna","slug":"ayrton-senna"},"winners":[{"jolpicaId":"piquet","name":"Nelson Piquet","slug":"nelson-piquet","team":{"name":"Williams","slug":"williams"}}]},
@@ -566,6 +618,8 @@
 		"locality": "Imola",
 		"country": "Italy",
 		"countryCode": "it",
+		"latitude": 44.3439,
+		"longitude": 11.7167,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1980,"round":12,"name":"Italian Grand Prix","pole":{"jolpicaId":"arnoux","name":"René Arnoux","slug":"rene-arnoux"},"winners":[{"jolpicaId":"piquet","name":"Nelson Piquet","slug":"nelson-piquet","team":{"name":"Brabham","slug":"brabham"}}]},
@@ -608,6 +662,8 @@
 		"locality": "Indianapolis",
 		"country": "United States",
 		"countryCode": "us",
+		"latitude": 39.795,
+		"longitude": -86.2347,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1950,"round":3,"name":"Indianapolis 500","pole":{"jolpicaId":"faulkner","name":"Walt Faulkner","slug":"walt-faulkner"},"winners":[{"jolpicaId":"parsons","name":"Johnnie Parsons","slug":"johnnie-parsons","team":{"name":"Kurtis Kraft","slug":"kurtis-kraft"}}]},
@@ -637,6 +693,8 @@
 		"locality": "São Paulo",
 		"country": "Brazil",
 		"countryCode": "br",
+		"latitude": -23.7036,
+		"longitude": -46.6997,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":1973,"round":2,"name":"Brazilian Grand Prix","pole":{"jolpicaId":"peterson","name":"Ronnie Peterson","slug":"ronnie-peterson"},"winners":[{"jolpicaId":"emerson_fittipaldi","name":"Emerson Fittipaldi","slug":"emerson-fittipaldi","team":{"name":"Team Lotus","slug":"team-lotus"}}]},
@@ -689,6 +747,8 @@
 		"locality": "Istanbul",
 		"country": "Turkey",
 		"countryCode": "tr",
+		"latitude": 40.9517,
+		"longitude": 29.405,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":2005,"round":14,"name":"Turkish Grand Prix","pole":{"jolpicaId":"raikkonen","name":"Kimi Räikkönen","slug":"kimi-raikkonen"},"winners":[{"jolpicaId":"raikkonen","name":"Kimi Räikkönen","slug":"kimi-raikkonen","team":{"name":"McLaren","slug":"mclaren"}}]},
@@ -708,6 +768,8 @@
 		"locality": "Rio de Janeiro",
 		"country": "Brazil",
 		"countryCode": "br",
+		"latitude": -22.9756,
+		"longitude": -43.395,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1978,"round":2,"name":"Brazilian Grand Prix","pole":{"jolpicaId":"peterson","name":"Ronnie Peterson","slug":"ronnie-peterson"},"winners":[{"jolpicaId":"reutemann","name":"Carlos Reutemann","slug":"carlos-reutemann","team":{"name":"Ferrari","slug":"ferrari"}}]},
@@ -728,6 +790,8 @@
 		"locality": "Madrid",
 		"country": "Spain",
 		"countryCode": "es",
+		"latitude": 40.6171,
+		"longitude": -3.58558,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1968,"round":2,"name":"Spanish Grand Prix","pole":{"jolpicaId":"amon","name":"Chris Amon","slug":"chris-amon"},"winners":[{"jolpicaId":"hill","name":"Graham Hill","slug":"graham-hill","team":{"name":"Team Lotus","slug":"team-lotus"}}]},
@@ -747,6 +811,8 @@
 		"locality": "Jeddah",
 		"country": "Saudi Arabia",
 		"countryCode": "sa",
+		"latitude": 21.6319,
+		"longitude": 39.1044,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":2021,"round":21,"name":"Saudi Arabian Grand Prix","pole":{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton"},"winners":[{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton","team":{"name":"Mercedes","slug":"mercedes"}}]},
@@ -762,6 +828,8 @@
 		"locality": "Jerez de la Frontera",
 		"country": "Spain",
 		"countryCode": "es",
+		"latitude": 36.7083,
+		"longitude": -6.03417,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1986,"round":2,"name":"Spanish Grand Prix","pole":{"jolpicaId":"senna","name":"Ayrton Senna","slug":"ayrton-senna"},"winners":[{"jolpicaId":"senna","name":"Ayrton Senna","slug":"ayrton-senna","team":{"name":"Team Lotus","slug":"team-lotus"}}]},
@@ -779,6 +847,8 @@
 		"locality": "Midrand",
 		"country": "South Africa",
 		"countryCode": "za",
+		"latitude": -25.9894,
+		"longitude": 28.0767,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1967,"round":1,"name":"South African Grand Prix","pole":{"jolpicaId":"jack_brabham","name":"Jack Brabham","slug":"jack-brabham"},"winners":[{"jolpicaId":"rodriguez","name":"Pedro Rodríguez","slug":"pedro-rodriguez","team":{"name":"Cooper","slug":"cooper"}}]},
@@ -809,6 +879,8 @@
 		"locality": "Nevada",
 		"country": "United States",
 		"countryCode": "us",
+		"latitude": 36.1162,
+		"longitude": -115.174,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1981,"round":15,"name":"Caesars Palace Grand Prix","pole":{"jolpicaId":"reutemann","name":"Carlos Reutemann","slug":"carlos-reutemann"},"winners":[{"jolpicaId":"jones","name":"Alan Jones","slug":"alan-jones","team":{"name":"Williams","slug":"williams"}}]},
@@ -821,6 +893,8 @@
 		"locality": "Le Mans",
 		"country": "France",
 		"countryCode": "fr",
+		"latitude": 47.95,
+		"longitude": 0.224231,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1967,"round":5,"name":"French Grand Prix","pole":{"jolpicaId":"hill","name":"Graham Hill","slug":"graham-hill"},"winners":[{"jolpicaId":"jack_brabham","name":"Jack Brabham","slug":"jack-brabham","team":{"name":"Brabham","slug":"brabham"}}]}
@@ -832,6 +906,8 @@
 		"locality": "California",
 		"country": "United States",
 		"countryCode": "us",
+		"latitude": 33.7651,
+		"longitude": -118.189,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1976,"round":3,"name":"United States Grand Prix West","pole":{"jolpicaId":"regazzoni","name":"Clay Regazzoni","slug":"clay-regazzoni"},"winners":[{"jolpicaId":"regazzoni","name":"Clay Regazzoni","slug":"clay-regazzoni","team":{"name":"Ferrari","slug":"ferrari"}}]},
@@ -850,6 +926,8 @@
 		"locality": "Lusail",
 		"country": "Qatar",
 		"countryCode": "qa",
+		"latitude": 25.49,
+		"longitude": 51.4542,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":2021,"round":20,"name":"Qatar Grand Prix","pole":{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton"},"winners":[{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton","team":{"name":"Mercedes","slug":"mercedes"}}]},
@@ -864,6 +942,8 @@
 		"locality": "Madrid",
 		"country": "Spain",
 		"countryCode": "es",
+		"latitude": 40.46528,
+		"longitude": -3.61528,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":2026,"round":14,"name":"Spanish Grand Prix","pole":{"jolpicaId":"norris","name":"Lando Norris","slug":"lando-norris"},"winners":[{"jolpicaId":"antonelli","name":"Andrea Kimi Antonelli","slug":"kimi-antonelli","team":{"name":"Mercedes","slug":"mercedes"}}]}
@@ -875,6 +955,8 @@
 		"locality": "Magny Cours",
 		"country": "France",
 		"countryCode": "fr",
+		"latitude": 46.8642,
+		"longitude": 3.16361,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1991,"round":7,"name":"French Grand Prix","pole":{"jolpicaId":"patrese","name":"Riccardo Patrese","slug":"riccardo-patrese"},"winners":[{"jolpicaId":"mansell","name":"Nigel Mansell","slug":"nigel-mansell","team":{"name":"Williams","slug":"williams"}}]},
@@ -903,6 +985,8 @@
 		"locality": "Marina Bay",
 		"country": "Singapore",
 		"countryCode": "sg",
+		"latitude": 1.2914,
+		"longitude": 103.864,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":2008,"round":15,"name":"Singapore Grand Prix","pole":{"jolpicaId":"massa","name":"Felipe Massa","slug":"felipe-massa"},"winners":[{"jolpicaId":"alonso","name":"Fernando Alonso","slug":"fernando-alonso","team":{"name":"Renault F1 Team","slug":"alpine"}}]},
@@ -930,6 +1014,8 @@
 		"locality": "Miami",
 		"country": "United States",
 		"countryCode": "us",
+		"latitude": 25.9581,
+		"longitude": -80.2389,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":2022,"round":5,"name":"Miami Grand Prix","pole":{"jolpicaId":"leclerc","name":"Charles Leclerc","slug":"charles-leclerc"},"winners":[{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen","team":{"name":"Red Bull Racing","slug":"red-bull"}}]},
@@ -945,6 +1031,8 @@
 		"locality": "Monte Carlo",
 		"country": "Monaco",
 		"countryCode": "mc",
+		"latitude": 43.7347,
+		"longitude": 7.42056,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":1950,"round":2,"name":"Monaco Grand Prix","pole":{"jolpicaId":"fangio","name":"Juan Fangio","slug":"juan-fangio"},"winners":[{"jolpicaId":"fangio","name":"Juan Fangio","slug":"juan-fangio","team":{"name":"Alfa Romeo","slug":"alfa-romeo-1950"}}]},
@@ -1027,6 +1115,8 @@
 		"locality": "Lisbon",
 		"country": "Portugal",
 		"countryCode": "pt",
+		"latitude": 38.7197,
+		"longitude": -9.20306,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1959,"round":7,"name":"Portuguese Grand Prix","pole":{"jolpicaId":"moss","name":"Stirling Moss","slug":"stirling-moss"},"winners":[{"jolpicaId":"moss","name":"Stirling Moss","slug":"stirling-moss","team":{"name":"Cooper","slug":"cooper"}}]}
@@ -1038,6 +1128,8 @@
 		"locality": "Barcelona",
 		"country": "Spain",
 		"countryCode": "es",
+		"latitude": 41.3664,
+		"longitude": 2.15167,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1969,"round":2,"name":"Spanish Grand Prix","pole":{"jolpicaId":"rindt","name":"Jochen Rindt","slug":"jochen-rindt"},"winners":[{"jolpicaId":"stewart","name":"Jackie Stewart","slug":"jackie-stewart","team":{"name":"Matra","slug":"matra"}}]},
@@ -1052,6 +1144,8 @@
 		"locality": "Monza",
 		"country": "Italy",
 		"countryCode": "it",
+		"latitude": 45.6156,
+		"longitude": 9.28111,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":1950,"round":7,"name":"Italian Grand Prix","pole":{"jolpicaId":"fangio","name":"Juan Fangio","slug":"juan-fangio"},"winners":[{"jolpicaId":"farina","name":"Nino Farina","slug":"nino-farina","team":{"name":"Alfa Romeo","slug":"alfa-romeo-1950"}}]},
@@ -1138,6 +1232,8 @@
 		"locality": "Ontario",
 		"country": "Canada",
 		"countryCode": "ca",
+		"latitude": 44.0481,
+		"longitude": -78.6756,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1967,"round":8,"name":"Canadian Grand Prix","pole":{"jolpicaId":"clark","name":"Jim Clark","slug":"jim-clark"},"winners":[{"jolpicaId":"jack_brabham","name":"Jack Brabham","slug":"jack-brabham","team":{"name":"Brabham","slug":"brabham"}}]},
@@ -1156,6 +1252,8 @@
 		"locality": "Mugello",
 		"country": "Italy",
 		"countryCode": "it",
+		"latitude": 43.9975,
+		"longitude": 11.3719,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":2020,"round":9,"name":"Tuscan Grand Prix","pole":{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton"},"winners":[{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton","team":{"name":"Mercedes","slug":"mercedes"}}]}
@@ -1167,6 +1265,8 @@
 		"locality": "Brussels",
 		"country": "Belgium",
 		"countryCode": "be",
+		"latitude": 50.6211,
+		"longitude": 4.32694,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1972,"round":5,"name":"Belgian Grand Prix","pole":{"jolpicaId":"emerson_fittipaldi","name":"Emerson Fittipaldi","slug":"emerson-fittipaldi"},"winners":[{"jolpicaId":"emerson_fittipaldi","name":"Emerson Fittipaldi","slug":"emerson-fittipaldi","team":{"name":"Team Lotus","slug":"team-lotus"}}]},
@@ -1179,6 +1279,8 @@
 		"locality": "Nürburg",
 		"country": "Germany",
 		"countryCode": "de",
+		"latitude": 50.3356,
+		"longitude": 6.9475,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1951,"round":6,"name":"German Grand Prix","pole":{"jolpicaId":"ascari","name":"Alberto Ascari","slug":"alberto-ascari"},"winners":[{"jolpicaId":"ascari","name":"Alberto Ascari","slug":"alberto-ascari","team":{"name":"Ferrari","slug":"ferrari"}}]},
@@ -1230,6 +1332,8 @@
 		"locality": "Okayama",
 		"country": "Japan",
 		"countryCode": "jp",
+		"latitude": 34.915,
+		"longitude": 134.221,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1994,"round":2,"name":"Pacific Grand Prix","pole":{"jolpicaId":"senna","name":"Ayrton Senna","slug":"ayrton-senna"},"winners":[{"jolpicaId":"michael_schumacher","name":"Michael Schumacher","slug":"michael-schumacher","team":{"name":"Benetton","slug":"alpine"}}]},
@@ -1242,6 +1346,8 @@
 		"locality": "Barcelona",
 		"country": "Spain",
 		"countryCode": "es",
+		"latitude": 41.3903,
+		"longitude": 2.11667,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1951,"round":8,"name":"Spanish Grand Prix","pole":{"jolpicaId":"ascari","name":"Alberto Ascari","slug":"alberto-ascari"},"winners":[{"jolpicaId":"fangio","name":"Juan Fangio","slug":"juan-fangio","team":{"name":"Alfa Romeo","slug":"alfa-romeo-1950"}}]},
@@ -1254,6 +1360,8 @@
 		"locality": "Pescara",
 		"country": "Italy",
 		"countryCode": "it",
+		"latitude": 42.475,
+		"longitude": 14.1508,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1957,"round":7,"name":"Pescara Grand Prix","pole":{"jolpicaId":"fangio","name":"Juan Fangio","slug":"juan-fangio"},"winners":[{"jolpicaId":"moss","name":"Stirling Moss","slug":"stirling-moss","team":{"name":"Vanwall","slug":"vanwall"}}]}
@@ -1265,6 +1373,8 @@
 		"locality": "Phoenix",
 		"country": "United States",
 		"countryCode": "us",
+		"latitude": 33.4479,
+		"longitude": -112.075,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1989,"round":5,"name":"United States Grand Prix","pole":{"jolpicaId":"senna","name":"Ayrton Senna","slug":"ayrton-senna"},"winners":[{"jolpicaId":"prost","name":"Alain Prost","slug":"alain-prost","team":{"name":"McLaren","slug":"mclaren"}}]},
@@ -1278,6 +1388,8 @@
 		"locality": "Portimão",
 		"country": "Portugal",
 		"countryCode": "pt",
+		"latitude": 37.227,
+		"longitude": -8.6267,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":2020,"round":12,"name":"Portuguese Grand Prix","pole":{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton"},"winners":[{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton","team":{"name":"Mercedes","slug":"mercedes"}}]},
@@ -1290,6 +1402,8 @@
 		"locality": "Spielberg",
 		"country": "Austria",
 		"countryCode": "at",
+		"latitude": 47.2197,
+		"longitude": 14.7647,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":1970,"round":9,"name":"Austrian Grand Prix","pole":{"jolpicaId":"rindt","name":"Jochen Rindt","slug":"jochen-rindt"},"winners":[{"jolpicaId":"ickx","name":"Jacky Ickx","slug":"jacky-ickx","team":{"name":"Ferrari","slug":"ferrari"}}]},
@@ -1340,6 +1454,8 @@
 		"locality": "Reims",
 		"country": "France",
 		"countryCode": "fr",
+		"latitude": 49.2542,
+		"longitude": 3.93083,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1950,"round":6,"name":"French Grand Prix","pole":{"jolpicaId":"fangio","name":"Juan Fangio","slug":"juan-fangio"},"winners":[{"jolpicaId":"fangio","name":"Juan Fangio","slug":"juan-fangio","team":{"name":"Alfa Romeo","slug":"alfa-romeo-1950"}}]},
@@ -1361,6 +1477,8 @@
 		"locality": "Le Castellet",
 		"country": "France",
 		"countryCode": "fr",
+		"latitude": 43.2506,
+		"longitude": 5.79167,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1971,"round":5,"name":"French Grand Prix","pole":{"jolpicaId":"stewart","name":"Jackie Stewart","slug":"jackie-stewart"},"winners":[{"jolpicaId":"stewart","name":"Jackie Stewart","slug":"jackie-stewart","team":{"name":"Tyrrell Racing","slug":"mercedes"}}]},
@@ -1389,6 +1507,8 @@
 		"locality": "California",
 		"country": "United States",
 		"countryCode": "us",
+		"latitude": 33.937,
+		"longitude": -117.273,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1960,"round":10,"name":"United States Grand Prix","pole":{"jolpicaId":"moss","name":"Stirling Moss","slug":"stirling-moss"},"winners":[{"jolpicaId":"moss","name":"Stirling Moss","slug":"stirling-moss","team":{"name":"Team Lotus","slug":"team-lotus"}}]}
@@ -1400,6 +1520,8 @@
 		"locality": "Mexico City",
 		"country": "Mexico",
 		"countryCode": "mx",
+		"latitude": 19.4042,
+		"longitude": -99.0907,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":1963,"round":9,"name":"Mexican Grand Prix","pole":{"jolpicaId":"clark","name":"Jim Clark","slug":"jim-clark"},"winners":[{"jolpicaId":"clark","name":"Jim Clark","slug":"jim-clark","team":{"name":"Team Lotus","slug":"team-lotus"}}]},
@@ -1436,6 +1558,8 @@
 		"locality": "Florida",
 		"country": "United States",
 		"countryCode": "us",
+		"latitude": 27.4547,
+		"longitude": -81.3483,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1959,"round":9,"name":"United States Grand Prix","pole":{"jolpicaId":"moss","name":"Stirling Moss","slug":"stirling-moss"},"winners":[{"jolpicaId":"mclaren","name":"Bruce McLaren","slug":"bruce-mclaren","team":{"name":"Cooper","slug":"cooper"}}]}
@@ -1447,6 +1571,8 @@
 		"locality": "Kuala Lumpur",
 		"country": "Malaysia",
 		"countryCode": "my",
+		"latitude": 2.76083,
+		"longitude": 101.738,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":1999,"round":15,"name":"Malaysian Grand Prix","pole":{"jolpicaId":"michael_schumacher","name":"Michael Schumacher","slug":"michael-schumacher"},"winners":[{"jolpicaId":"irvine","name":"Eddie Irvine","slug":"eddie-irvine","team":{"name":"Ferrari","slug":"ferrari"}}]},
@@ -1477,6 +1603,8 @@
 		"locality": "Shanghai",
 		"country": "China",
 		"countryCode": "cn",
+		"latitude": 31.3389,
+		"longitude": 121.22,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":2004,"round":16,"name":"Chinese Grand Prix","pole":{"jolpicaId":"barrichello","name":"Rubens Barrichello","slug":"rubens-barrichello"},"winners":[{"jolpicaId":"barrichello","name":"Rubens Barrichello","slug":"rubens-barrichello","team":{"name":"Ferrari","slug":"ferrari"}}]},
@@ -1506,6 +1634,8 @@
 		"locality": "Silverstone",
 		"country": "United Kingdom",
 		"countryCode": "gb",
+		"latitude": 52.0786,
+		"longitude": -1.01694,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":1950,"round":1,"name":"British Grand Prix","pole":{"jolpicaId":"farina","name":"Nino Farina","slug":"nino-farina"},"winners":[{"jolpicaId":"farina","name":"Nino Farina","slug":"nino-farina","team":{"name":"Alfa Romeo","slug":"alfa-romeo-1950"}}]},
@@ -1577,6 +1707,8 @@
 		"locality": "Sochi",
 		"country": "Russia",
 		"countryCode": "ru",
+		"latitude": 43.4057,
+		"longitude": 39.9578,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":2014,"round":16,"name":"Russian Grand Prix","pole":{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton"},"winners":[{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton","team":{"name":"Mercedes","slug":"mercedes"}}]},
@@ -1595,6 +1727,8 @@
 		"locality": "Spa",
 		"country": "Belgium",
 		"countryCode": "be",
+		"latitude": 50.4372,
+		"longitude": 5.97139,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":1950,"round":5,"name":"Belgian Grand Prix","pole":{"jolpicaId":"farina","name":"Nino Farina","slug":"nino-farina"},"winners":[{"jolpicaId":"fangio","name":"Juan Fangio","slug":"juan-fangio","team":{"name":"Alfa Romeo","slug":"alfa-romeo-1950"}}]},
@@ -1664,6 +1798,8 @@
 		"locality": "Suzuka",
 		"country": "Japan",
 		"countryCode": "jp",
+		"latitude": 34.8431,
+		"longitude": 136.541,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":1987,"round":15,"name":"Japanese Grand Prix","pole":{"jolpicaId":"berger","name":"Gerhard Berger","slug":"gerhard-berger"},"winners":[{"jolpicaId":"berger","name":"Gerhard Berger","slug":"gerhard-berger","team":{"name":"Ferrari","slug":"ferrari"}}]},
@@ -1710,6 +1846,8 @@
 		"locality": "Quebec",
 		"country": "Canada",
 		"countryCode": "ca",
+		"latitude": 46.1877,
+		"longitude": -74.6099,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1968,"round":10,"name":"Canadian Grand Prix","pole":{"jolpicaId":"rindt","name":"Jochen Rindt","slug":"jochen-rindt"},"winners":[{"jolpicaId":"hulme","name":"Denny Hulme","slug":"denny-hulme","team":{"name":"McLaren","slug":"mclaren"}}]},
@@ -1722,6 +1860,8 @@
 		"locality": "Valencia",
 		"country": "Spain",
 		"countryCode": "es",
+		"latitude": 39.4589,
+		"longitude": -0.331667,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":2008,"round":12,"name":"European Grand Prix","pole":{"jolpicaId":"massa","name":"Felipe Massa","slug":"felipe-massa"},"winners":[{"jolpicaId":"massa","name":"Felipe Massa","slug":"felipe-massa","team":{"name":"Ferrari","slug":"ferrari"}}]},
@@ -1737,6 +1877,8 @@
 		"locality": "Las Vegas",
 		"country": "United States",
 		"countryCode": "us",
+		"latitude": 36.1147,
+		"longitude": -115.173,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":2023,"round":21,"name":"Las Vegas Grand Prix","pole":{"jolpicaId":"leclerc","name":"Charles Leclerc","slug":"charles-leclerc"},"winners":[{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen","team":{"name":"Red Bull Racing","slug":"red-bull"}}]},
@@ -1750,6 +1892,8 @@
 		"locality": "Montreal",
 		"country": "Canada",
 		"countryCode": "ca",
+		"latitude": 45.5,
+		"longitude": -73.5228,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":1978,"round":16,"name":"Canadian Grand Prix","pole":{"jolpicaId":"jarier","name":"Jean-Pierre Jarier","slug":"jean-pierre-jarier"},"winners":[{"jolpicaId":"gilles_villeneuve","name":"Gilles Villeneuve","slug":"gilles-villeneuve","team":{"name":"Ferrari","slug":"ferrari"}}]},
@@ -1805,6 +1949,8 @@
 		"locality": "New York State",
 		"country": "United States",
 		"countryCode": "us",
+		"latitude": 42.3369,
+		"longitude": -76.9272,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1961,"round":8,"name":"United States Grand Prix","pole":{"jolpicaId":"jack_brabham","name":"Jack Brabham","slug":"jack-brabham"},"winners":[{"jolpicaId":"ireland","name":"Innes Ireland","slug":"innes-ireland","team":{"name":"Team Lotus","slug":"team-lotus"}}]},
@@ -1835,6 +1981,8 @@
 		"locality": "Abu Dhabi",
 		"country": "United Arab Emirates",
 		"countryCode": "ae",
+		"latitude": 24.4672,
+		"longitude": 54.6031,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":2009,"round":17,"name":"Abu Dhabi Grand Prix","pole":{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton"},"winners":[{"jolpicaId":"vettel","name":"Sebastian Vettel","slug":"sebastian-vettel","team":{"name":"Red Bull Racing","slug":"red-bull"}}]},
@@ -1862,6 +2010,8 @@
 		"locality": "Yeongam County",
 		"country": "South Korea",
 		"countryCode": "kr",
+		"latitude": 34.7333,
+		"longitude": 126.417,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":2010,"round":17,"name":"Korean Grand Prix","pole":{"jolpicaId":"vettel","name":"Sebastian Vettel","slug":"sebastian-vettel"},"winners":[{"jolpicaId":"alonso","name":"Fernando Alonso","slug":"fernando-alonso","team":{"name":"Ferrari","slug":"ferrari"}}]},
@@ -1876,6 +2026,8 @@
 		"locality": "Zandvoort",
 		"country": "Netherlands",
 		"countryCode": "nl",
+		"latitude": 52.3888,
+		"longitude": 4.54092,
 		"isActive": true,
 		"grandsPrix": [
 			{"season":1952,"round":7,"name":"Dutch Grand Prix","pole":{"jolpicaId":"ascari","name":"Alberto Ascari","slug":"alberto-ascari"},"winners":[{"jolpicaId":"ascari","name":"Alberto Ascari","slug":"alberto-ascari","team":{"name":"Ferrari","slug":"ferrari"}}]},
@@ -1922,6 +2074,8 @@
 		"locality": "Styria",
 		"country": "Austria",
 		"countryCode": "at",
+		"latitude": 47.2039,
+		"longitude": 14.7478,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1964,"round":7,"name":"Austrian Grand Prix","pole":{"jolpicaId":"hill","name":"Graham Hill","slug":"graham-hill"},"winners":[{"jolpicaId":"bandini","name":"Lorenzo Bandini","slug":"lorenzo-bandini","team":{"name":"Ferrari","slug":"ferrari"}}]}
@@ -1933,6 +2087,8 @@
 		"locality": "Heusden-Zolder",
 		"country": "Belgium",
 		"countryCode": "be",
+		"latitude": 50.9894,
+		"longitude": 5.25694,
 		"isActive": false,
 		"grandsPrix": [
 			{"season":1973,"round":5,"name":"Belgian Grand Prix","pole":{"jolpicaId":"peterson","name":"Ronnie Peterson","slug":"ronnie-peterson"},"winners":[{"jolpicaId":"stewart","name":"Jackie Stewart","slug":"jackie-stewart","team":{"name":"Tyrrell Racing","slug":"mercedes"}}]},

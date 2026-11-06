@@ -183,6 +183,7 @@ A driver shows their cutout, `assets/images/drivers/<slug>.webp`, otherwise the 
 Circuits, the Grands Prix they hosted, their winners and pole positions are rebuilt from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and replace the ones in the database through `PUT /api/v1/admin/circuits`, protected by the same `REFRESH_TOKEN`. The `Race results refresh` workflow runs it right after the drivers.
 
 - A circuit is active when it is on the calendar of the latest season Jolpica knows.
+- A circuit's `latitude` and `longitude`, in degrees, are the ones Jolpica gives: the app places it on its map with them.
 - A winner links to their driver once `jolpicaId` is set in `data/drivers.json`, and their team once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`, over the seasons it raced under that name.
 - The seeders load `data/circuits.json`, a snapshot each refresh writes. To write it without sending it to the API:
 

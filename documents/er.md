@@ -55,6 +55,8 @@ erDiagram
         string locality
         string country
         string countryCode
+        double latitude
+        double longitude
         bool isActive
     }
 
