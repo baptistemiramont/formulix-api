@@ -105,7 +105,8 @@
 			{"season":2022,"round":19,"name":"United States Grand Prix","pole":{"jolpicaId":"sainz","name":"Carlos Sainz","slug":"carlos-sainz"},"winners":[{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen","team":{"name":"Red Bull Racing","slug":"red-bull"}}]},
 			{"season":2023,"round":18,"name":"United States Grand Prix","pole":{"jolpicaId":"leclerc","name":"Charles Leclerc","slug":"charles-leclerc"},"winners":[{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen","team":{"name":"Red Bull Racing","slug":"red-bull"}}]},
 			{"season":2024,"round":19,"name":"United States Grand Prix","pole":{"jolpicaId":"norris","name":"Lando Norris","slug":"lando-norris"},"winners":[{"jolpicaId":"leclerc","name":"Charles Leclerc","slug":"charles-leclerc","team":{"name":"Ferrari","slug":"ferrari"}}]},
-			{"season":2025,"round":19,"name":"United States Grand Prix","pole":{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen"},"winners":[{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen","team":{"name":"Red Bull Racing","slug":"red-bull"}}]}
+			{"season":2025,"round":19,"name":"United States Grand Prix","pole":{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen"},"winners":[{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen","team":{"name":"Red Bull Racing","slug":"red-bull"}}]},
+			{"season":2026,"round":18,"name":"United States Grand Prix","pole":{"jolpicaId":"antonelli","name":"Andrea Kimi Antonelli","slug":"kimi-antonelli"},"winners":[{"jolpicaId":"antonelli","name":"Andrea Kimi Antonelli","slug":"kimi-antonelli","team":{"name":"Mercedes","slug":"mercedes"}}]}
 		]
 	},
 	{
@@ -919,7 +920,8 @@
 			{"season":2022,"round":17,"name":"Singapore Grand Prix","pole":{"jolpicaId":"leclerc","name":"Charles Leclerc","slug":"charles-leclerc"},"winners":[{"jolpicaId":"perez","name":"Sergio Pérez","slug":"sergio-perez","team":{"name":"Red Bull Racing","slug":"red-bull"}}]},
 			{"season":2023,"round":15,"name":"Singapore Grand Prix","pole":{"jolpicaId":"sainz","name":"Carlos Sainz","slug":"carlos-sainz"},"winners":[{"jolpicaId":"sainz","name":"Carlos Sainz","slug":"carlos-sainz","team":{"name":"Ferrari","slug":"ferrari"}}]},
 			{"season":2024,"round":18,"name":"Singapore Grand Prix","pole":{"jolpicaId":"norris","name":"Lando Norris","slug":"lando-norris"},"winners":[{"jolpicaId":"norris","name":"Lando Norris","slug":"lando-norris","team":{"name":"McLaren","slug":"mclaren"}}]},
-			{"season":2025,"round":18,"name":"Singapore Grand Prix","pole":{"jolpicaId":"russell","name":"George Russell","slug":"george-russell"},"winners":[{"jolpicaId":"russell","name":"George Russell","slug":"george-russell","team":{"name":"Mercedes","slug":"mercedes"}}]}
+			{"season":2025,"round":18,"name":"Singapore Grand Prix","pole":{"jolpicaId":"russell","name":"George Russell","slug":"george-russell"},"winners":[{"jolpicaId":"russell","name":"George Russell","slug":"george-russell","team":{"name":"Mercedes","slug":"mercedes"}}]},
+			{"season":2026,"round":17,"name":"Singapore Grand Prix","pole":{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen"},"winners":[{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen","team":{"name":"Red Bull Racing","slug":"red-bull"}}]}
 		]
 	},
 	{
@@ -1424,7 +1426,8 @@
 			{"season":2022,"round":20,"name":"Mexico City Grand Prix","pole":{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen"},"winners":[{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen","team":{"name":"Red Bull Racing","slug":"red-bull"}}]},
 			{"season":2023,"round":19,"name":"Mexico City Grand Prix","pole":{"jolpicaId":"leclerc","name":"Charles Leclerc","slug":"charles-leclerc"},"winners":[{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen","team":{"name":"Red Bull Racing","slug":"red-bull"}}]},
 			{"season":2024,"round":20,"name":"Mexico City Grand Prix","pole":{"jolpicaId":"sainz","name":"Carlos Sainz","slug":"carlos-sainz"},"winners":[{"jolpicaId":"sainz","name":"Carlos Sainz","slug":"carlos-sainz","team":{"name":"Ferrari","slug":"ferrari"}}]},
-			{"season":2025,"round":20,"name":"Mexico City Grand Prix","pole":{"jolpicaId":"norris","name":"Lando Norris","slug":"lando-norris"},"winners":[{"jolpicaId":"norris","name":"Lando Norris","slug":"lando-norris","team":{"name":"McLaren","slug":"mclaren"}}]}
+			{"season":2025,"round":20,"name":"Mexico City Grand Prix","pole":{"jolpicaId":"norris","name":"Lando Norris","slug":"lando-norris"},"winners":[{"jolpicaId":"norris","name":"Lando Norris","slug":"lando-norris","team":{"name":"McLaren","slug":"mclaren"}}]},
+			{"season":2026,"round":19,"name":"Mexico City Grand Prix","pole":{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton"},"winners":[{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen","team":{"name":"Red Bull Racing","slug":"red-bull"}}]}
 		]
 	},
 	{
@@ -1464,7 +1467,8 @@
 			{"season":2014,"round":2,"name":"Malaysian Grand Prix","pole":{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton"},"winners":[{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton","team":{"name":"Mercedes","slug":"mercedes"}}]},
 			{"season":2015,"round":2,"name":"Malaysian Grand Prix","pole":{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton"},"winners":[{"jolpicaId":"vettel","name":"Sebastian Vettel","slug":"sebastian-vettel","team":{"name":"Ferrari","slug":"ferrari"}}]},
 			{"season":2016,"round":16,"name":"Malaysian Grand Prix","pole":{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton"},"winners":[{"jolpicaId":"ricciardo","name":"Daniel Ricciardo","slug":"daniel-ricciardo","team":{"name":"Red Bull Racing","slug":"red-bull"}}]},
-			{"season":2017,"round":15,"name":"Malaysian Grand Prix","pole":{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton"},"winners":[{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen","team":{"name":"Red Bull Racing","slug":"red-bull"}}]}
+			{"season":2017,"round":15,"name":"Malaysian Grand Prix","pole":{"jolpicaId":"hamilton","name":"Lewis Hamilton","slug":"lewis-hamilton"},"winners":[{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen","team":{"name":"Red Bull Racing","slug":"red-bull"}}]},
+			{"season":2026,"round":16,"name":"Bahrain Grand Prix in Malaysia","pole":{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen"},"winners":[{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen","team":{"name":"Red Bull Racing","slug":"red-bull"}}]}
 		]
 	},
 	{
