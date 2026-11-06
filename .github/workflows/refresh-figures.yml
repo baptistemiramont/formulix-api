@@ -65,3 +65,58 @@ jobs:
           API_URL: http://localhost:3999
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
         run: npm run refresh-round-standings
+
+      # Each refresh wrote what it rebuilt to data/: committed, they are what the next deployment seeds (documents/adr/0002-snapshots-committed-by-the-refresh.md)
+      - name: Keep the refreshed snapshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: snapshots
+          path: |
+            data/drivers.json
+            data/driver-standings.json
+            data/circuits.json
+            data/standings.json
+            data/driver-round-standings.json
+            data/round-standings.json
+          retention-days: 1
+
+  # Only this job may push, and it holds none of the server's secrets
+  snapshots:
+    needs: refresh
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      # The commit the refresh started from: its snapshots are the ones the refresh read
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Take the refreshed snapshots
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: snapshots
+          path: data
+
+      # Pushed with the workflow's token, the commit starts no workflow: no deployment follows it
+      - name: Commit the snapshots to main
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo "::notice::The snapshots did not change"
+            exit 0
+          fi
+          LAST_ROUND=$(node -p 'const { season, round } = require("./utils/standings.js").findLastRound(require("./data/driver-round-standings.json")); `${round} de ${season}`')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Snapshots à jour de la manche $LAST_ROUND"
+          # A commit merged meanwhile goes first; one that changed the same snapshots wins, the next refresh catches up
+          if ! git pull --rebase origin main; then
+            git rebase --abort
+            echo "::warning::main changed the same snapshots meanwhile: the next refresh commits them"
+            exit 0
+          fi
+          git push origin HEAD:main
+          echo "::notice::Snapshots committed up to round $LAST_ROUND"
