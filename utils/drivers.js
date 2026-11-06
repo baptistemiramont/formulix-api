@@ -104,6 +104,42 @@ function isStartedRace(race) {
 }
 
 /**
+ * Gives a driver data/drivers.json does not list the slug of their name, with their year of birth when it is taken
+ * @param {{ driverId: string, givenName: string, familyName: string, dateOfBirth?: string }} driver - The driver, as Jolpica returns them
+ * @param {Set<string>} takenSlugs - The slugs other drivers hold
+ * @returns {string} The slug
+ */
+function toNewDriverSlug({ driverId, givenName, familyName, dateOfBirth }, takenSlugs) {
+	const slug = toDriverSlug(`${givenName} ${familyName}`);
+
+	return takenSlugs.has(slug) ? `${slug}-${dateOfBirth?.slice(0, 4) ?? toDriverSlug(driverId)}` : slug;
+}
+
+/**
+ * Adds to the drivers data/drivers.json lists the ones it does not list yet, rookies since it was written, each with the slug the drivers' refresh gives them
+ * @param {object[]} drivers - The drivers, as data/drivers.json holds them
+ * @param {object[]} jolpicaDrivers - Drivers as Jolpica returns them, each as often as it comes
+ * @returns {{ jolpicaId: string, slug: string }[]} The drivers of data/drivers.json, then the new ones
+ */
+function addNewDrivers(drivers, jolpicaDrivers) {
+	const knownIds = new Set(drivers.map(({ jolpicaId }) => jolpicaId));
+	const takenSlugs = new Set(drivers.map(({ slug }) => slug));
+	const newDrivers = [];
+
+	for (const jolpicaDriver of jolpicaDrivers) {
+		if (knownIds.has(jolpicaDriver.driverId)) continue;
+
+		const slug = toNewDriverSlug(jolpicaDriver, takenSlugs);
+
+		knownIds.add(jolpicaDriver.driverId);
+		takenSlugs.add(slug);
+		newDrivers.push({ jolpicaId: jolpicaDriver.driverId, slug });
+	}
+
+	return [...drivers, ...newDrivers];
+}
+
+/**
  * Lists the drivers of race results with their name, slug and country: a driver has at least one GP start
  * A driver data/drivers.json lists keeps the name, slug and country written there, another takes them from Jolpica
  * A slug already taken gets the driver's year of birth
@@ -129,15 +165,14 @@ function listDrivers({ racesByDriver, drivers }) {
 			return { jolpicaId, slug, firstName, lastName, country };
 		}
 
-		const { givenName, familyName, nationality, dateOfBirth } = races.at(-1).Results[0].Driver;
-		const slug = toDriverSlug(`${givenName} ${familyName}`);
-		const freeSlug = takenSlugs.has(slug) ? `${slug}-${dateOfBirth?.slice(0, 4) ?? toDriverSlug(jolpicaId)}` : slug;
+		const { givenName, familyName, nationality } = races.at(-1).Results[0].Driver;
+		const slug = toNewDriverSlug(races.at(-1).Results[0].Driver, takenSlugs);
 
-		takenSlugs.add(freeSlug);
+		takenSlugs.add(slug);
 
 		return {
 			jolpicaId,
-			slug: freeSlug,
+			slug,
 			firstName: givenName,
 			lastName: familyName,
 			country: NATIONALITY_COUNTRIES[nationality] ?? nationality ?? null
@@ -197,8 +232,10 @@ module.exports = {
 	NATIONALITY_COUNTRIES,
 	REFRESHED_FIELDS: [...CATALOGUE_FIELDS, ...FIGURE_FIELDS, ...IDENTITY_FIELDS],
 	toDriverSlug,
+	toNewDriverSlug,
 	groupRacesByDriver,
 	listDrivers,
+	addNewDrivers,
 	findCurrentTeams,
 	listDriverTeamNames,
 	isValidDriver

@@ -2,6 +2,16 @@ const { JOLPICA } = require("./constants.js");
 
 let nextRequestAt = 0;
 let pauses = 0;
+let minDelay = JOLPICA.MIN_DELAY_MS;
+let retryAfter = JOLPICA.RETRY_AFTER_S;
+
+/**
+ * Keeps the requests to come within Jolpica's hourly limit, for a run of more requests than an hour allows
+ */
+function keepToHourlyLimit() {
+	minDelay = JOLPICA.HOURLY_DELAY_MS;
+	retryAfter = JOLPICA.HOURLY_RETRY_AFTER_S;
+}
 
 /**
  * Waits for the given duration
@@ -22,7 +32,7 @@ async function waitForSlot() {
 		const startAt = Math.max(Date.now(), nextRequestAt);
 		const pausesBefore = pauses;
 
-		nextRequestAt = startAt + JOLPICA.MIN_DELAY_MS;
+		nextRequestAt = startAt + minDelay;
 		await wait(startAt - Date.now());
 
 		// Jolpica throttled another request meanwhile: queue again after the pause
@@ -36,7 +46,7 @@ async function waitForSlot() {
  */
 function pauseRequests(response) {
 	pauses++;
-	nextRequestAt = Date.now() + Number(response.headers.get("retry-after") || 5) * 1000 + JOLPICA.MIN_DELAY_MS;
+	nextRequestAt = Date.now() + Number(response.headers.get("retry-after") || retryAfter) * 1000 + minDelay;
 }
 
 /**
@@ -121,33 +131,33 @@ async function fetchRaceResults(path) {
 }
 
 /**
- * Fetches the constructors' standings of a season, as they stand after its latest round
- * @param {string} season - The season, e.g. "2026"
- * @returns {Promise<object|null>} The standings with the round they stand after, or null for a season without any
+ * Requests constructors' standings, as they stand after one round
+ * @param {string} path - The standings path, e.g. "/2026/constructorstandings/"
+ * @returns {Promise<object|null>} The standings with their season and round, or null when there are none
  */
-async function fetchConstructorStandings(season) {
-	const { total, StandingsTable } = await request(`/${season}/constructorstandings/`, { limit: JOLPICA.PAGE_SIZE });
+async function requestConstructorStandings(path) {
+	const { total, StandingsTable } = await request(path, { limit: JOLPICA.PAGE_SIZE });
 	const [standings] = StandingsTable.StandingsLists;
 
 	// A season never had that many constructors: a cut list would rank some teams out of it
 	if (Number(total) > JOLPICA.PAGE_SIZE) {
-		throw new Error(`Jolpica answered ${total} constructors' standings for ${season}`);
+		throw new Error(`Jolpica answered ${total} constructors' standings to ${path}`);
 	}
 
 	return standings ?? null;
 }
 
 /**
- * Fetches the drivers' standings of a season, as they stand after its latest round, page after page
+ * Requests drivers' standings, as they stand after one round, page after page
  * The Indianapolis 500 brought more than a page of drivers to some seasons of the 1950s
- * @param {string} season - The season, e.g. "2026"
- * @returns {Promise<object|null>} The standings with the round they stand after, or null for a season without any
+ * @param {string} path - The standings path, e.g. "/2026/driverstandings/"
+ * @returns {Promise<object|null>} The standings with their season and round, or null when there are none
  */
-async function fetchDriverStandings(season) {
+async function requestDriverStandings(path) {
 	let standings = null;
 
 	for (let offset = 0; ; offset += JOLPICA.PAGE_SIZE) {
-		const { total, StandingsTable } = await request(`/${season}/driverstandings/`, { limit: JOLPICA.PAGE_SIZE, offset });
+		const { total, StandingsTable } = await request(path, { limit: JOLPICA.PAGE_SIZE, offset });
 		const [page] = StandingsTable.StandingsLists;
 
 		if (!page) return standings;
@@ -157,6 +167,44 @@ async function fetchDriverStandings(season) {
 
 		if (offset + JOLPICA.PAGE_SIZE >= Number(total)) return standings;
 	}
+}
+
+/**
+ * Fetches the constructors' standings of a season, as they stand after its latest round
+ * @param {string} season - The season, e.g. "2026"
+ * @returns {Promise<object|null>} The standings with the round they stand after, or null for a season without any
+ */
+function fetchConstructorStandings(season) {
+	return requestConstructorStandings(`/${season}/constructorstandings/`);
+}
+
+/**
+ * Fetches the constructors' standings of a season as they stood after one of its rounds
+ * @param {string|number} season - The season, e.g. "2026"
+ * @param {string|number} round - The round, e.g. 5
+ * @returns {Promise<object|null>} The standings with their season and round, or null for a round not raced
+ */
+function fetchConstructorStandingsAfterRound(season, round) {
+	return requestConstructorStandings(`/${season}/${round}/constructorstandings/`);
+}
+
+/**
+ * Fetches the drivers' standings of a season, as they stand after its latest round
+ * @param {string} season - The season, e.g. "2026"
+ * @returns {Promise<object|null>} The standings with the round they stand after, or null for a season without any
+ */
+function fetchDriverStandings(season) {
+	return requestDriverStandings(`/${season}/driverstandings/`);
+}
+
+/**
+ * Fetches the drivers' standings of a season as they stood after one of its rounds
+ * @param {string|number} season - The season, e.g. "2026"
+ * @param {string|number} round - The round, e.g. 5
+ * @returns {Promise<object|null>} The standings with their season and round, or null for a round not raced
+ */
+function fetchDriverStandingsAfterRound(season, round) {
+	return requestDriverStandings(`/${season}/${round}/driverstandings/`);
 }
 
 /**
@@ -200,10 +248,13 @@ async function fetchRaces(season) {
 }
 
 module.exports = {
+	keepToHourlyLimit,
 	fetchDriverRaces,
 	fetchRacesCount,
 	fetchConstructorStandings,
+	fetchConstructorStandingsAfterRound,
 	fetchDriverStandings,
+	fetchDriverStandingsAfterRound,
 	fetchRaceResults,
 	fetchCircuits,
 	fetchLatestSeason,

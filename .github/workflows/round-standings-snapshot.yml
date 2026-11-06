@@ -1,0 +1,45 @@
+name: Round standings snapshot
+# Every round since 1950 takes hours within Jolpica's hourly limit: the snapshot is taken by hand, now and then
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    # Some 2300 requests at Jolpica's hourly pace, about 5 hours: under the 6 a job may run
+    timeout-minutes: 355
+    permissions:
+      # The snapshot goes to a branch of its own, to open a pull request from
+      contents: write
+
+    steps:
+      # The token stays in .git/config for the push below
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js environment
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Take the standings after every round since 1950
+        run: npm run refresh-round-standings -- --snapshot
+
+      - name: Push the snapshot to a branch of its own
+        env:
+          BRANCH: round-standings-snapshot-${{ github.run_number }}
+        run: |
+          git add data/driver-round-standings.json data/round-standings.json
+          if git diff --cached --quiet; then
+            echo "::notice::The snapshot did not change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -m "Classements après chaque manche depuis 1950 en snapshot"
+          git push origin "$BRANCH"
+          echo "::notice::Snapshot pushed to $BRANCH: open a pull request from it"
