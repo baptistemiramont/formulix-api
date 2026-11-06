@@ -203,6 +203,18 @@ function buildDriverRoundStandings({ standingsLists, drivers }) {
 }
 
 /**
+ * Lines up a driver's or team's Standings after a round with the Rounds of their season
+ * @param {number[]} rounds - The season's rounds, in order
+ * @param {{ round: number, position: number|null, points: number }[]} standings - The driver's or team's Standings after a round in the season
+ * @returns {({ position: number|null, points: number }|null)[]} The standing after each round, null where they have none, before the first round they raced
+ */
+function alignRoundStandings(rounds, standings) {
+	const standingsByRound = new Map(standings.map(({ round, position, points }) => [round, { position, points }]));
+
+	return rounds.map((round) => standingsByRound.get(round) ?? null);
+}
+
+/**
  * Finds the last round Standings after a round are held for
  * @param {{ standings: { season: number, round: number }[] }[]} items - The drivers or teams, each with their Standings after a round
  * @returns {{ season: number, round: number }|null} The season and round, or null without any standing
@@ -329,6 +341,7 @@ module.exports = {
 	buildTeamRoundStandings,
 	buildDriverRoundStandings,
 	findLastRound,
+	alignRoundStandings,
 	compareStandings,
 	findTeamSeasons,
 	isTitle,
