@@ -112,7 +112,7 @@ With the API key, `GET /api/v1/records` gives the totals since 1950, the drivers
 
 With the API key, `GET /api/v1/offline` gives in a single answer what the app keeps to show its pages without a connection: the answers of the routes it shows them from, each by its path under `/api/v1` (`/drivers/lewis-hamilton`, `/standings/drivers?season=1988`, `/drivers?page=3`…), and the images it keeps from the start.
 
-- The answers cover every driver, team and circuit page, the drivers' and constructors' standings of the Current season, with and without its year, and of every season before it, the Records, the whole teams list, and each list page by page as it opens. A search or a filter stays out: the app keeps the ones it made online.
+- The answers cover every driver, team and circuit page, the drivers' and constructors' standings of the Current season, with and without its year, and of every season before it, the Records, the whole teams and circuits lists, and each list page by page as it opens. A search or a filter stays out: the app keeps the ones it made online.
 - Each answer is the body its route gives: the app files it under the route's address and reads it there as it would online.
 - The images are the teams' logos and the drivers' cutouts, with the default ones; the app keeps a free photo once its driver's page was seen.
 - The copy weighs about 4.5 MB, some 350 KB once nginx compresses it. Built at the first request, in a few seconds, it is kept in memory until a refresh goes through or the API restarts.

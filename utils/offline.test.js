@@ -16,6 +16,7 @@ const DRIVERS = Array.from({ length: LISTS.PAGE_SIZE + 6 }, (_, index) => ({
 	currentTeam: null
 }));
 const TEAMS = [{ slug: "ferrari", name: "Ferrari", fullName: "Scuderia Ferrari", isActive: true, worldChampionships: 16 }];
+const CIRCUITS = [{ slug: "monza", name: "Autodromo Nazionale di Monza", locality: "Monza", country: "Italy", isActive: true }];
 
 /**
  * Gives the championship of a season with standings in 2024 and 2025, the current one
@@ -52,6 +53,13 @@ describe("collectAnswers", () => {
 		const answers = await collectAnswers(SOURCES);
 
 		assert.deepEqual(answers["/teams"], { message: "ok", data: TEAMS });
+	});
+
+	it("answers the whole circuits list, which the app places on its map", async () => {
+		const answers = await collectAnswers({ ...SOURCES, listCircuits: async () => CIRCUITS });
+
+		assert.deepEqual(answers["/circuits"], { message: "ok", data: CIRCUITS });
+		assert.deepEqual(answers["/circuits?page=1"].data, CIRCUITS);
 	});
 
 	it("answers every driver, team and circuit page, as their routes do", async () => {
