@@ -136,14 +136,14 @@ async function findTeam(teamSlug) {
 		lastSeason: teamSeasons.get(driver.id)?.lastSeason ?? null
 	})).sort(compareTeamDrivers);
 
-	teamWithDetails.standings = standings.map(({ season, position, points, wins, isExcluded, isFinal }) => ({
+	teamWithDetails.standings = standings.map(({ season, position, points, wins, isExcluded, isFinal, isClinched }) => ({
 		season,
 		position,
 		points,
 		wins,
 		isExcluded,
 		isFinal,
-		isTitle: isTitle({ position, isFinal })
+		isTitle: isTitle({ position, isFinal, isClinched })
 	}));
 
 	return teamWithDetails;

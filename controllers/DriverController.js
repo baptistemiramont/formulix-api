@@ -148,14 +148,14 @@ async function findDriver(slug) {
 				logo: logo
 			};
 		}),
-		standings: driverJson.standings.map(({ season, position, points, wins, isExcluded, isFinal, teams }) => ({
+		standings: driverJson.standings.map(({ season, position, points, wins, isExcluded, isFinal, isClinched, teams }) => ({
 			season,
 			position,
 			points,
 			wins,
 			isExcluded,
 			isFinal,
-			isTitle: isTitle({ position, isFinal }),
+			isTitle: isTitle({ position, isFinal, isClinched }),
 			teams
 		})),
 	};
