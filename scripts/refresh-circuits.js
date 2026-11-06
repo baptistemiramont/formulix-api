@@ -1,6 +1,6 @@
-// Rebuilds the circuits and the Grands Prix they hosted from Jolpica, and sends them to the API
+// Rebuilds the circuits and the Grands Prix they hosted from Jolpica, writes them to data/circuits.json, which the seeders load, and sends them to the API
 // Usage: API_URL=https://... REFRESH_TOKEN=... node scripts/refresh-circuits.js
-// With --snapshot, writes them to data/circuits.json instead, which the seeders load
+// With --snapshot, only writes them
 const fs = require("fs");
 const path = require("path");
 const drivers = require("../data/drivers.json");
@@ -33,11 +33,6 @@ function writeSnapshot(circuits) {
  */
 async function sendCircuits(circuits) {
 	const { API_URL, REFRESH_TOKEN } = process.env;
-
-	if (!API_URL || !REFRESH_TOKEN) {
-		throw new Error("API_URL and REFRESH_TOKEN are required");
-	}
-
 	const response = await fetch(`${API_URL}${RESOURCES_PATH.ENDPOINTS_ROOT}/admin/circuits`, {
 		method: "PUT",
 		headers: {
@@ -57,6 +52,11 @@ async function sendCircuits(circuits) {
 
 async function main() {
 	const isSnapshot = process.argv.includes("--snapshot");
+
+	// Checked first: a refresh that cannot send would still rewrite the snapshot
+	if (!isSnapshot && (!process.env.API_URL || !process.env.REFRESH_TOKEN)) {
+		throw new Error("API_URL and REFRESH_TOKEN are required");
+	}
 	const latestSeason = await fetchLatestSeason();
 	const [circuits, activeCircuits, winnerRaces, poleRaces] = await Promise.all([
 		fetchCircuits(),
@@ -82,8 +82,10 @@ async function main() {
 
 	if (withoutCountryCode.length) console.log(`⚠️  No flag for: ${withoutCountryCode.join(", ")}`);
 
+	// Written at each refresh: a deployment seeds the snapshot, and starts from this refresh
+	writeSnapshot(builtCircuits);
+
 	if (isSnapshot) {
-		writeSnapshot(builtCircuits);
 		console.log(`✅ ${builtCircuits.length} circuit(s) written to ${path.relative(process.cwd(), SNAPSHOT_PATH)}`);
 		return;
 	}

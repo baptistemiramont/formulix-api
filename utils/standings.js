@@ -226,6 +226,25 @@ function findLastRound(items) {
 }
 
 /**
+ * Merges refreshed Standings after a round into their snapshot, the refresh replacing every round from its first one on
+ * @param {{ slug: string, standings: object[] }[]} snapshot - The drivers or teams, as their snapshot holds them
+ * @param {{ slug: string, standings: object[] }[]} refreshed - The drivers or teams, with their Standings after the refreshed rounds
+ * @param {{ season: number, round: number }} from - The first refreshed round
+ * @returns {{ slug: string, standings: object[] }[]} The snapshot's drivers or teams then the new ones, each with their standings in round order, those left without any out
+ */
+function mergeRoundStandings(snapshot, refreshed, from) {
+	const merged = new Map(snapshot.map(({ slug, standings }) => [slug, standings.filter((standing) => compareRounds(standing, from) < 0)]));
+
+	for (const { slug, standings } of refreshed) {
+		merged.set(slug, [...(merged.get(slug) ?? []), ...standings]);
+	}
+
+	return [...merged]
+		.filter(([, standings]) => standings.length)
+		.map(([slug, standings]) => ({ slug, standings: standings.sort(compareRounds) }));
+}
+
+/**
  * Checks a driver's or a team's Standings after a round as sent for a refresh
  * @param {object} item - The driver's or team's slug, with their standings
  * @returns {boolean} Whether the slug is set and every standing is well formed, one per round
@@ -341,6 +360,7 @@ module.exports = {
 	buildTeamRoundStandings,
 	buildDriverRoundStandings,
 	findLastRound,
+	mergeRoundStandings,
 	alignRoundStandings,
 	compareStandings,
 	findTeamSeasons,
