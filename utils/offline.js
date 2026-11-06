@@ -38,6 +38,8 @@ async function collectAnswers(sources) {
 	}
 
 	if (teams.length) answer("/teams", listItems(teams, {}, LIST_SPECS.teams));
+	// The circuits whole too, which the app places on its map
+	if (circuits.length) answer("/circuits", listItems(circuits, {}, LIST_SPECS.circuits));
 
 	// One after the other: the copy is built in the background, the visitors' requests go first
 	for (const { slug } of drivers) answer(`/drivers/${slug}`, { data: await sources.findDriver(slug) });
