@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { buildStandings, buildDriverStandings, buildTeamRoundStandings, buildDriverRoundStandings, findLastRound, compareStandings, findTeamSeasons, isTitle, countTitles, isValidTeamStandings, isValidDriverStandings, isValidRoundStandings } = require("./standings.js");
+const { buildStandings, buildDriverStandings, buildTeamRoundStandings, buildDriverRoundStandings, findLastRound, alignRoundStandings, compareStandings, findTeamSeasons, isTitle, countTitles, isValidTeamStandings, isValidDriverStandings, isValidRoundStandings } = require("./standings.js");
 
 const TEAMS = [
 	{
@@ -224,6 +224,14 @@ describe("findLastRound", () => {
 
 	it("answers null without any standing", () => {
 		assert.equal(findLastRound([{ slug: "cadillac", standings: [] }]), null);
+	});
+});
+
+describe("alignRoundStandings", () => {
+	it("gives a standing for each round, null before the first one raced", () => {
+		const standings = [{ round: 3, position: 12, points: 0 }, { round: 2, position: 14, points: 0 }];
+
+		assert.deepEqual(alignRoundStandings([1, 2, 3], standings), [null, { position: 14, points: 0 }, { position: 12, points: 0 }]);
 	});
 });
 
