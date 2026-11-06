@@ -1,14 +1,14 @@
-// Rebuilds every driver's and team's Standings after a round from Jolpica, and sends them to the API
+// Rebuilds every driver's and team's Standings after a round from Jolpica, writes them to data/driver-round-standings.json and data/round-standings.json, which the seeders load, and sends them to the API
 // Every round since 1950 takes hours within the Jolpica rate limit: the snapshot holds them, a refresh only fetches the rounds from its last one on
 // Usage: API_URL=https://... REFRESH_TOKEN=... node scripts/refresh-round-standings.js
-// With --snapshot, fetches every round since 1950 and writes them to data/driver-round-standings.json and data/round-standings.json instead, which the seeders load
+// With --snapshot, fetches every round since 1950 and only writes them
 const fs = require("fs");
 const path = require("path");
 const drivers = require("../data/drivers.json");
 const teams = require("../data/teams.json");
 const { addNewDrivers } = require("../utils/drivers.js");
 const { fetchConstructorStandingsAfterRound, fetchDriverStandings, fetchDriverStandingsAfterRound, fetchLatestSeason, keepToHourlyLimit } = require("../utils/jolpica.js");
-const { FIRST_SEASON, buildDriverRoundStandings, buildTeamRoundStandings, findLastRound } = require("../utils/standings.js");
+const { FIRST_SEASON, buildDriverRoundStandings, buildTeamRoundStandings, findLastRound, mergeRoundStandings } = require("../utils/standings.js");
 const { RESOURCES_PATH } = require("../utils/constants.js");
 
 const DRIVERS_SNAPSHOT_PATH = path.join(__dirname, "../data/driver-round-standings.json");
@@ -135,9 +135,11 @@ async function main() {
 	const builtDrivers = buildDriverRoundStandings({ standingsLists: driverLists, drivers: addNewDrivers(drivers, jolpicaDrivers) });
 	const builtTeams = buildTeamRoundStandings({ standingsLists: constructorLists, teams }).filter(({ standings }) => standings.length);
 
+	// A refresh adds its rounds to the snapshot: a deployment seeds them, and starts from this refresh
+	writeSnapshot(DRIVERS_SNAPSHOT_PATH, isSnapshot ? builtDrivers : mergeRoundStandings(readSnapshot(DRIVERS_SNAPSHOT_PATH), builtDrivers, lastSnapshotRound));
+	writeSnapshot(TEAMS_SNAPSHOT_PATH, isSnapshot ? builtTeams : mergeRoundStandings(readSnapshot(TEAMS_SNAPSHOT_PATH), builtTeams, lastSnapshotRound));
+
 	if (isSnapshot) {
-		writeSnapshot(DRIVERS_SNAPSHOT_PATH, builtDrivers);
-		writeSnapshot(TEAMS_SNAPSHOT_PATH, builtTeams);
 		console.log(`✅ ${driverLists.length} round(s) written to ${path.relative(process.cwd(), DRIVERS_SNAPSHOT_PATH)} and ${path.relative(process.cwd(), TEAMS_SNAPSHOT_PATH)}`);
 		return;
 	}

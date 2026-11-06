@@ -72,7 +72,9 @@
 
 ## Database
 
-The database outlives deployments ([ADR 0001](./documents/adr/0001-persistent-database.md)): a deployment stops the containers without removing their volume, runs the pending migrations, then seeds the derived data again (teams, drivers, circuits, standings), which the refreshes bring up to date. The reminder subscriptions stay.
+The database outlives deployments ([ADR 0001](./documents/adr/0001-persistent-database.md)): a deployment stops the containers without removing their volume, runs the pending migrations, then seeds the derived data again (teams, drivers, circuits, standings) from the snapshots in `data/`, which the refreshes bring up to date. The reminder subscriptions stay.
+
+- Each refresh writes the snapshots it rebuilt, and the `Race results refresh` workflow commits them to main as `github-actions[bot]` ([ADR 0002](./documents/adr/0002-snapshots-committed-by-the-refresh.md)): a deployment seeds the data of the last refresh, never older. That commit starts no deployment. A refresh run by hand writes them too: `git restore data` drops them.
 
 - A schema change comes as a new migration: a migration that has run in production is never edited again.
 - Migrations run in the order of their file names compared as text: a `10-…` would run before `2-…` on an empty database.
@@ -146,7 +148,7 @@ Every driver with a GP start since 1950 is rebuilt from [Jolpica-F1](https://git
 - A driver keeps the name, slug and country written in `data/drivers.json`; another takes them from Jolpica, the country from their nationality as `utils/drivers.js` translates it. The refresh lists the nationalities it cannot translate.
 - A driver shows their portrait as [Portraits](#portraits) tells, a default silhouette without one.
 - A season goes with the team the driver ended it with, once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`; the refresh lists the seasons raced for a team Formulix does not follow.
-- The seeders load the drivers from `data/drivers.json`, and the standings from `data/driver-standings.json`, snapshots the workflow brings up to date after each deployment. To take new ones:
+- The seeders load the drivers from `data/drivers.json`, and the standings from `data/driver-standings.json`, snapshots each refresh writes. A driver without a GP start stays in them as written. To write them without sending them to the API:
 
   ```sh
   npm run refresh-figures -- --snapshot
@@ -181,7 +183,7 @@ Circuits, the Grands Prix they hosted, their winners and pole positions are rebu
 
 - A circuit is active when it is on the calendar of the latest season Jolpica knows.
 - A winner links to their driver once `jolpicaId` is set in `data/drivers.json`, and their team once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`, over the seasons it raced under that name.
-- The seeders load `data/circuits.json`, a snapshot the workflow brings up to date after each deployment. To take a new one:
+- The seeders load `data/circuits.json`, a snapshot each refresh writes. To write it without sending it to the API:
 
   ```sh
   npm run refresh-circuits -- --snapshot
@@ -198,7 +200,7 @@ Circuits, the Grands Prix they hosted, their winners and pole positions are rebu
 Each team's place in the constructors' championship, season by season since 1958, is rebuilt from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and replaces the standings in the database through `PUT /api/v1/admin/standings`, protected by the same `REFRESH_TOKEN`. Each team's constructors' titles are recounted from them, whichever of its names it won them under. The `Race results refresh` workflow runs it right after the circuits.
 
 - A standing links to its team once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`, over the seasons it raced under that name. The refresh lists the seasons a team still on the grid raced without a standing.
-- The seeders load `data/standings.json`, a snapshot the workflow brings up to date after each deployment, and count the teams' titles from it. To take a new one:
+- The seeders load `data/standings.json`, a snapshot each refresh writes, and count the teams' titles from it. To write it without sending it to the API:
 
   ```sh
   npm run refresh-standings -- --snapshot
@@ -220,13 +222,13 @@ The drivers' and constructors' standings of `/standings/drivers` and `/standings
   npm run refresh-round-standings -- --snapshot
   ```
 
-- A refresh only fetches the rounds from the snapshot's last one on, the current season's as a rule, and sends them through `PUT /api/v1/admin/round-standings`, protected by the same `REFRESH_TOKEN`: the rounds it sends are replaced, the others kept. The `Race results refresh` workflow runs it after the constructors' standings. To run it by hand:
+- A refresh only fetches the rounds from the snapshot's last one on, the current season's as a rule, adds them to the snapshot and sends them through `PUT /api/v1/admin/round-standings`, protected by the same `REFRESH_TOKEN`: the rounds it sends are replaced, the others kept. The `Race results refresh` workflow runs it after the constructors' standings. To run it by hand:
 
   ```sh
   API_URL=http://localhost:3000 REFRESH_TOKEN=... npm run refresh-round-standings
   ```
 
-- A rookie missing from `data/drivers.json` takes the slug the drivers' refresh gives them. The seeders leave them out until the drivers' snapshot lists them, the next refresh brings them back.
+- A rookie missing from `data/drivers.json` takes the slug the drivers' refresh gives them, which writes them to it in the same run.
 
 ## Grand Prix reminders
 
