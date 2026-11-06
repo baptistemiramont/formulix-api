@@ -1,6 +1,7 @@
-// Rebuilds every driver from Jolpica race results and standings: identity, figures, Current team, teams and drivers' standings, and sends them to the API
+// Rebuilds every driver from Jolpica race results and standings: identity, figures, Current team, teams and drivers' standings
+// Writes them to data/drivers.json and data/driver-standings.json, which the seeders load, and sends them to the API
 // Usage: API_URL=https://... REFRESH_TOKEN=... node scripts/refresh-figures.js
-// With --snapshot, writes them to data/drivers.json and data/driver-standings.json instead, which the seeders load
+// With --snapshot, only writes them
 const fs = require("fs");
 const path = require("path");
 const drivers = require("../data/drivers.json");
@@ -121,7 +122,7 @@ async function main() {
 
 	const listedIds = new Set(listedDrivers.map(({ jolpicaId }) => jolpicaId));
 	const knownIds = new Set(drivers.map(({ jolpicaId }) => jolpicaId));
-	const withoutStart = drivers.filter(({ jolpicaId }) => !listedIds.has(jolpicaId)).map(({ slug }) => slug);
+	const withoutStart = drivers.filter(({ jolpicaId }) => !listedIds.has(jolpicaId));
 	const withoutCountry = listedDrivers.filter(({ jolpicaId }) => !knownIds.has(jolpicaId)).flatMap(({ jolpicaId, slug }) => {
 		const { nationality } = racesByDriver.get(jolpicaId).at(-1).Results[0].Driver;
 
@@ -129,12 +130,14 @@ async function main() {
 	});
 	const unfollowedTeams = findUnfollowedTeams(builtStandings);
 
-	if (withoutStart.length) console.log(`⚠️  No GP start found, driver kept as is: ${withoutStart.join(", ")}`);
+	if (withoutStart.length) console.log(`⚠️  No GP start found, driver kept as is: ${withoutStart.map(({ slug }) => slug).join(", ")}`);
 	if (withoutCountry.length) console.log(`⚠️  No country for the nationality of: ${withoutCountry.join(", ")}`);
 	if (unfollowedTeams.length) console.log(`⚠️  Raced for a team Formulix does not follow: ${unfollowedTeams.join(", ")}`);
 
+	// The API keeps a driver without a GP start, such as a rookie written by hand before their first Grand Prix: so does the snapshot
+	writeSnapshot([...builtDrivers, ...withoutStart], builtStandings);
+
 	if (isSnapshot) {
-		writeSnapshot(builtDrivers, builtStandings);
 		console.log(`✅ ${builtDrivers.length} driver(s) written to ${path.relative(process.cwd(), DRIVERS_PATH)} and ${path.relative(process.cwd(), SNAPSHOT_PATH)}`);
 		return;
 	}

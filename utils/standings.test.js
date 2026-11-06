@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { buildStandings, buildDriverStandings, buildTeamRoundStandings, buildDriverRoundStandings, findLastRound, alignRoundStandings, compareStandings, findTeamSeasons, isTitle, countTitles, isValidTeamStandings, isValidDriverStandings, isValidRoundStandings } = require("./standings.js");
+const { buildStandings, buildDriverStandings, buildTeamRoundStandings, buildDriverRoundStandings, findLastRound, mergeRoundStandings, alignRoundStandings, compareStandings, findTeamSeasons, isTitle, countTitles, isValidTeamStandings, isValidDriverStandings, isValidRoundStandings } = require("./standings.js");
 
 const TEAMS = [
 	{
@@ -224,6 +224,38 @@ describe("findLastRound", () => {
 
 	it("answers null without any standing", () => {
 		assert.equal(findLastRound([{ slug: "cadillac", standings: [] }]), null);
+	});
+});
+
+describe("mergeRoundStandings", () => {
+	it("keeps the snapshot's rounds before the refreshed ones and takes the refreshed ones from there", () => {
+		const snapshot = [
+			{ slug: "lewis-hamilton", standings: [{ season: 2026, round: 18, position: 3, points: 241 }, { season: 2026, round: 19, position: 4, points: 250 }] },
+			{ slug: "nino-farina", standings: [{ season: 1950, round: 7, position: 1, points: 30 }] }
+		];
+		const refreshed = [
+			{ slug: "lewis-hamilton", standings: [{ season: 2026, round: 19, position: 3, points: 259 }, { season: 2026, round: 20, position: 3, points: 274 }] },
+			{ slug: "ryo-hirakawa", standings: [{ season: 2026, round: 19, position: 21, points: 0 }] }
+		];
+
+		assert.deepEqual(mergeRoundStandings(snapshot, refreshed, { season: 2026, round: 19 }), [
+			{
+				slug: "lewis-hamilton",
+				standings: [
+					{ season: 2026, round: 18, position: 3, points: 241 },
+					{ season: 2026, round: 19, position: 3, points: 259 },
+					{ season: 2026, round: 20, position: 3, points: 274 }
+				]
+			},
+			{ slug: "nino-farina", standings: [{ season: 1950, round: 7, position: 1, points: 30 }] },
+			{ slug: "ryo-hirakawa", standings: [{ season: 2026, round: 19, position: 21, points: 0 }] }
+		]);
+	});
+
+	it("leaves out a driver or team whose only standings the refresh no longer gives", () => {
+		const snapshot = [{ slug: "ryo-hirakawa", standings: [{ season: 2026, round: 19, position: 21, points: 0 }] }];
+
+		assert.deepEqual(mergeRoundStandings(snapshot, [], { season: 2026, round: 19 }), []);
 	});
 });
 
