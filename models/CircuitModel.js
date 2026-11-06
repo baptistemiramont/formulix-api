@@ -52,6 +52,15 @@ module.exports = (sequelize, DataTypes) => {
 			type: DataTypes.STRING(2),
 			allowNull: true,
 		},
+		// In degrees, where the map places the circuit
+		latitude: {
+			type: DataTypes.DOUBLE,
+			allowNull: true,
+		},
+		longitude: {
+			type: DataTypes.DOUBLE,
+			allowNull: true,
+		},
 		isActive: {
 			type: DataTypes.BOOLEAN,
 			defaultValue: false,
