@@ -9,7 +9,9 @@ module.exports = {
 	async up(queryInterface, Sequelize) {
 		const rows = circuits.map(toCircuitRow);
 
-		await queryInterface.bulkInsert(TABLE_NAMES.CIRCUITS, rows.map(({ slug, name, locality, country, countryCode, isActive }) => ({ slug, name, locality, country, countryCode, isActive })));
+		await queryInterface.bulkInsert(TABLE_NAMES.CIRCUITS, rows.map(({ slug, name, locality, country, countryCode, latitude, longitude, isActive }) => {
+			return { slug, name, locality, country, countryCode, latitude, longitude, isActive };
+		}));
 
 		const insertedCircuits = await queryInterface.sequelize.query(
 			`SELECT id, slug
