@@ -14,6 +14,14 @@ _Avoid_: Ongoing season, this year
 The Grand Prix whose Race start is still to come, on the latest calendar or the next season's once it is out; one whose Race start is not known yet stays the Next Grand Prix until its race day is over.
 _Avoid_: Upcoming race, current Grand Prix
 
+**Round**:
+A Grand Prix by its place in its season's calendar, the first one raced being round 1; its sprint, when it has one, belongs to it.
+_Avoid_: Race (a round may hold a sprint too), event, leg
+
+**Standing after a round**:
+A Drivers' or Constructors' standing as the championship stood once a Round's points were counted, with the dropped scores and shared points of its time; the last Round's is the season's standing.
+_Avoid_: Intermediate standing, progression
+
 ### Circuits
 
 **Circuit**:
@@ -124,6 +132,8 @@ _Avoid_: Cache, snapshot (the seeders' data files), download
 - A **Driver** has one set of **Figures**, covering all the teams they raced for
 - A **World title** belongs to exactly one season; the leader of a **Current season** still running has none yet
 - A **World title** is a final **Drivers' standing** in first place
+- A driver or a **Team** has a **Standing after a round** from the first **Round** they raced in the season on: Tsunoda, brought in at round 12 of 2026, has none after the eleven before
+- A **Team** excluded from a season's championship is unclassified after every one of its **Rounds**: McLaren, excluded in 2007, never ranks that season
 - A **Drivers' standing** goes with the **Team** the driver ended the season with: Gasly's 2019 is Toro Rosso's, though he started it at Red Bull
 - A driver changes **Current team** only by racing for another one: a winter transfer shows at the first Grand Prix of the new season
 - A driver still races in Formula 1 while they have a **Current team**: a **Team**'s former driver with another one races on, one without has stopped, or only missed the latest Grand Prix
