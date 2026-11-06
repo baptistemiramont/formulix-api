@@ -93,7 +93,7 @@ async function findDriversChampionship(askedSeason) {
 	});
 	const teamsBySlug = new Map(teams.map((team) => [team.slug, team.get({ plain: true })]));
 
-	const driverStandings = standings.map(({ driverId, position, points, wins, isExcluded, isFinal, Driver: driver }, index) => {
+	const driverStandings = standings.map(({ driverId, position, points, wins, isExcluded, isFinal, isClinched, Driver: driver }, index) => {
 		const { name, slug } = seasonTeams[index];
 		const team = teamsBySlug.get(slug);
 
@@ -102,7 +102,7 @@ async function findDriversChampionship(askedSeason) {
 			points,
 			wins,
 			isExcluded,
-			isTitle: isTitle({ position, isFinal }),
+			isTitle: isTitle({ position, isFinal, isClinched }),
 			driver: {
 				firstName: driver.firstName,
 				lastName: driver.lastName,
@@ -153,7 +153,7 @@ async function findConstructorsChampionship(askedSeason) {
 		findRoundStandings(RoundStanding, "teamId", season)
 	]);
 
-	const teamStandings = standings.map(({ teamId, position, points, wins, isExcluded, isFinal, Team: team }) => {
+	const teamStandings = standings.map(({ teamId, position, points, wins, isExcluded, isFinal, isClinched, Team: team }) => {
 		// The name and logo the team raced under that season
 		const seasonName = findSeasonName(team.TeamDetails, season) ?? team;
 
@@ -162,7 +162,7 @@ async function findConstructorsChampionship(askedSeason) {
 			points,
 			wins,
 			isExcluded,
-			isTitle: isTitle({ position, isFinal }),
+			isTitle: isTitle({ position, isFinal, isClinched }),
 			team: {
 				name: seasonName.name,
 				slug: team.slug,

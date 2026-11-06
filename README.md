@@ -148,6 +148,7 @@ Every driver with a GP start since 1950 is rebuilt from [Jolpica-F1](https://git
 - A driver keeps the name, slug and country written in `data/drivers.json`; another takes them from Jolpica, the country from their nationality as `utils/drivers.js` translates it. The refresh lists the nationalities it cannot translate.
 - A driver shows their portrait as [Portraits](#portraits) tells, a default silhouette without one.
 - A season goes with the team the driver ended it with, once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`; the refresh lists the seasons raced for a team Formulix does not follow.
+- The leader of a season still running holds the World title once their lead over the second is greater than the points still at stake: 25 for each Grand Prix left and 8 for each sprint left, under today's points system (`POINTS_AT_STAKE` in `utils/constants.js`, to update when the system changes). A lead equal to them is not enough, a tie going to the most wins. The refresh logs the points at stake and the driver who has clinched the title.
 - The seeders load the drivers from `data/drivers.json`, and the standings from `data/driver-standings.json`, snapshots each refresh writes. A driver without a GP start stays in them as written. To write them without sending them to the API:
 
   ```sh
@@ -200,6 +201,7 @@ Circuits, the Grands Prix they hosted, their winners and pole positions are rebu
 Each team's place in the constructors' championship, season by season since 1958, is rebuilt from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and replaces the standings in the database through `PUT /api/v1/admin/standings`, protected by the same `REFRESH_TOKEN`. Each team's constructors' titles are recounted from them, whichever of its names it won them under. The `Race results refresh` workflow runs it right after the circuits.
 
 - A standing links to its team once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`, over the seasons it raced under that name. The refresh lists the seasons a team still on the grid raced without a standing.
+- The leader of a season still running holds the Constructors' title as a driver holds the World title, with 43 points at stake for each Grand Prix left and 15 for each sprint, its two cars finishing first and second.
 - The seeders load `data/standings.json`, a snapshot each refresh writes, and count the teams' titles from it. To write it without sending it to the API:
 
   ```sh

@@ -22,6 +22,10 @@ _Avoid_: Race (a round may hold a sprint too), event, leg
 A Drivers' or Constructors' standing as the championship stood once a Round's points were counted, with the dropped scores and shared points of its time; the last Round's is the season's standing.
 _Avoid_: Intermediate standing, progression
 
+**Points at stake**:
+The most points a driver or a Team can still score in the Current season while it runs, under today's points system: 25 for each Grand Prix left and 8 for each sprint left for a driver, 43 and 15 for a Team, whose two cars can finish first and second.
+_Avoid_: Remaining points, maximum points
+
 ### Circuits
 
 **Circuit**:
@@ -43,7 +47,7 @@ An entry on the grid followed through its successive names and owners, such as T
 _Avoid_: Constructor
 
 **Constructors' title**:
-A constructors' championship won by a Team, whichever of its names it raced under that season, counted only once its season is over.
+A constructors' championship won by a Team, whichever of its names it raced under that season, counted once won: as soon as its lead over the second Team is greater than the Points at stake, and at the latest when its season is over.
 _Avoid_: World championship, World title
 
 **Constructors' standing**:
@@ -90,7 +94,7 @@ A Grand Prix race finished first; sprint races do not count, and a winning car s
 _Avoid_: Victory, race win
 
 **World title**:
-A drivers' championship won, counted only once its season is over.
+A drivers' championship won, counted once won: as soon as its leader's lead over the second driver is greater than the Points at stake, and at the latest when its season is over.
 _Avoid_: Championship (alone, it also means the season)
 
 **Drivers' standing**:
@@ -130,8 +134,9 @@ _Avoid_: Cache, snapshot (the seeders' data files), download
 ## Relationships
 
 - A **Driver** has one set of **Figures**, covering all the teams they raced for
-- A **World title** belongs to exactly one season; the leader of a **Current season** still running has none yet
-- A **World title** is a final **Drivers' standing** in first place
+- A **World title** belongs to exactly one season; the leader of a **Current season** still running holds it once no one can catch them: Antonelli from round 19 of 2026, 119 points ahead of Verstappen with 100 at stake
+- A **World title** is a **Drivers' standing** in first place, final or with a lead the **Points at stake** no longer cover
+- A lead equal to the **Points at stake** wins no title yet: a tie at the end goes to the most wins, then the most second places, which the points cannot tell
 - A driver or a **Team** has a **Standing after a round** from the first **Round** they raced in the season on: Tsunoda, brought in at round 12 of 2026, has none after the eleven before
 - A **Team** excluded from a season's championship is unclassified after every one of its **Rounds**: McLaren, excluded in 2007, never ranks that season
 - A **Drivers' standing** goes with the **Team** the driver ended the season with: Gasly's 2019 is Toro Rosso's, though he started it at Red Bull

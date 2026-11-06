@@ -16,21 +16,52 @@ function toPosition(positionText) {
 }
 
 /**
- * Turns a Jolpica constructor standing into a team's standing
- * @param {object} standing - The constructor standing, as Jolpica returns it
+ * Turns a Jolpica constructor or driver standing into a standing of its season
+ * @param {object} standing - The standing, as Jolpica returns it
  * @param {number} season - The season
  * @param {boolean} isFinal - Whether the season is over
- * @returns {{ season: number, position: number|null, points: number, wins: number, isExcluded: boolean, isFinal: boolean }} The standing, without position when unclassified
+ * @param {boolean} [isLeadSafe] - Whether the season, still running, has a leader no one can catch any more
+ * @returns {{ season: number, position: number|null, points: number, wins: number, isExcluded: boolean, isFinal: boolean, isClinched: boolean }} The standing, without position when unclassified, clinched for that leader only
  */
-function toStanding({ positionText, points, wins }, season, isFinal) {
+function toStanding({ positionText, points, wins }, season, isFinal, isLeadSafe = false) {
+	const position = toPosition(positionText);
+
 	return {
 		season,
-		position: toPosition(positionText),
+		position,
 		points: Number(points),
 		wins: Number(wins),
 		isExcluded: EXCLUDED_POSITIONS.includes(positionText),
-		isFinal
+		isFinal,
+		isClinched: isLeadSafe && position === 1
 	};
+}
+
+/**
+ * Tells whether a season's leader can no longer be caught: their lead over the second is greater than the Points at stake
+ * A lead equal to them wins nothing yet: a tie at the end goes to the most wins, which the points cannot tell
+ * @param {{ positionText: string, points: string }[]} standings - The season's standings, as Jolpica returns them
+ * @param {number} pointsAtStake - The Points at stake
+ * @returns {boolean} Whether the leader holds the title
+ */
+function isLeadSafe(standings, pointsAtStake) {
+	const leader = standings.find(({ positionText }) => positionText === "1");
+	const second = standings.find(({ positionText }) => positionText === "2");
+
+	return Boolean(leader) && Number(leader.points) - Number(second?.points ?? 0) > pointsAtStake;
+}
+
+/**
+ * Counts the Points at stake in a season still running, under today's points system
+ * @param {{ round: string, Sprint?: object }[]} races - The season's races, raced or not, as Jolpica returns them
+ * @param {number} lastRound - The last round raced
+ * @param {{ GRAND_PRIX: number, SPRINT: number }} points - The most points a driver or a team scores in a Grand Prix and in a sprint
+ * @returns {number} The points still to score, 0 once the last round is raced
+ */
+function countPointsAtStake(races, lastRound, points) {
+	return races
+		.filter(({ round }) => Number(round) > lastRound)
+		.reduce((total, { Sprint }) => total + points.GRAND_PRIX + (Sprint ? points.SPRINT : 0), 0);
 }
 
 /**
@@ -63,21 +94,24 @@ function compareStandings(standing, other) {
  * @param {object[]} sources.standingsLists - The standings of each season, as Jolpica returns them
  * @param {object[]} sources.teams - The teams, as data/teams.json holds them
  * @param {number|null} sources.runningSeason - The season still running, whose standings are not final yet
+ * @param {number} [sources.pointsAtStake] - The running season's Points at stake, none known without them
  * @returns {{ slug: string, standings: object[] }[]} Every team, with its standings in season order
  */
-function buildStandings({ standingsLists, teams, runningSeason }) {
+function buildStandings({ standingsLists, teams, runningSeason, pointsAtStake = Infinity }) {
 	const teamNames = listTeamNames(teams);
 	const standingsByTeam = new Map(teams.map(({ slug }) => [slug, new Map()]));
 
 	for (const { season, ConstructorStandings } of standingsLists) {
 		const seasonNumber = Number(season);
+		const isRunning = seasonNumber === runningSeason;
+		const isClinched = isRunning && isLeadSafe(ConstructorStandings, pointsAtStake);
 
 		for (const constructorStanding of ConstructorStandings) {
 			const { slug } = findTeam(teamNames, constructorStanding.Constructor, seasonNumber);
 
 			if (!slug) continue;
 
-			const standing = toStanding(constructorStanding, seasonNumber, seasonNumber !== runningSeason);
+			const standing = toStanding(constructorStanding, seasonNumber, !isRunning, isClinched);
 			const teamStandings = standingsByTeam.get(slug);
 			const current = teamStandings.get(seasonNumber);
 
@@ -99,9 +133,10 @@ function buildStandings({ standingsLists, teams, runningSeason }) {
  * @param {object[]} sources.drivers - The drivers, as data/drivers.json holds them, each with a jolpicaId
  * @param {object[]} sources.teams - The teams, as data/teams.json holds them
  * @param {number|null} sources.runningSeason - The season still running, whose standings are not final yet
+ * @param {number} [sources.pointsAtStake] - The running season's Points at stake, none known without them
  * @returns {{ slug: string, standings: object[] }[]} Every driver, with their standings in season order
  */
-function buildDriverStandings({ standingsLists, drivers, teams, runningSeason }) {
+function buildDriverStandings({ standingsLists, drivers, teams, runningSeason, pointsAtStake = Infinity }) {
 	const teamNames = listTeamNames(teams);
 
 	return drivers.map(({ slug, jolpicaId }) => ({
@@ -109,11 +144,12 @@ function buildDriverStandings({ standingsLists, drivers, teams, runningSeason })
 		standings: standingsLists.flatMap(({ season, DriverStandings }) => {
 			const driverStanding = DriverStandings.find(({ Driver }) => Driver.driverId === jolpicaId);
 			const seasonNumber = Number(season);
+			const isRunning = seasonNumber === runningSeason;
 
 			if (!driverStanding) return [];
 
 			return [{
-				...toStanding(driverStanding, seasonNumber, seasonNumber !== runningSeason),
+				...toStanding(driverStanding, seasonNumber, !isRunning, isRunning && isLeadSafe(DriverStandings, pointsAtStake)),
 				teams: driverStanding.Constructors.map((constructor) => findTeam(teamNames, constructor, seasonNumber))
 			}];
 		}).sort((a, b) => a.season - b.season)
@@ -262,12 +298,12 @@ function isValidRoundStandings(item) {
 }
 
 /**
- * Tells whether a standing is a title, a constructors' or a world one: first once its season is over
- * @param {{ position: number|null, isFinal: boolean }} standing - The standing
- * @returns {boolean} Whether the championship was won that season
+ * Tells whether a standing is a title, a constructors' or a world one: first once its season is over, or once no one can catch it
+ * @param {{ position: number|null, isFinal: boolean, isClinched: boolean }} standing - The standing
+ * @returns {boolean} Whether the championship is won that season
  */
-function isTitle({ position, isFinal }) {
-	return position === 1 && isFinal;
+function isTitle({ position, isFinal, isClinched }) {
+	return position === 1 && (isFinal || isClinched === true);
 }
 
 /**
@@ -290,7 +326,8 @@ function isValidStanding(standing) {
 		Number.isFinite(standing.points) && standing.points >= 0 &&
 		Number.isInteger(standing.wins) && standing.wins >= 0 &&
 		typeof standing.isExcluded === "boolean" &&
-		typeof standing.isFinal === "boolean";
+		typeof standing.isFinal === "boolean" &&
+		typeof standing.isClinched === "boolean";
 }
 
 /**
@@ -357,6 +394,7 @@ module.exports = {
 	FIRST_SEASON,
 	buildStandings,
 	buildDriverStandings,
+	countPointsAtStake,
 	buildTeamRoundStandings,
 	buildDriverRoundStandings,
 	findLastRound,
