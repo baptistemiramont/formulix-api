@@ -1,8 +1,9 @@
-const { Driver, DriverStanding, Standing, Team, TeamDetail } = require("../models/index.js");
+const { Op } = require("sequelize");
+const { Driver, DriverRoundStanding, DriverStanding, GrandPrix, RoundStanding, Standing, Team, TeamDetail, sequelize } = require("../models/index.js");
 const { CACHE } = require("../utils/constants.js");
 const { formatDriverAvatar, formatTeamLogo } = require("../utils/functions.js");
 const { findAvatarCredit } = require("../utils/portraits.js");
-const { compareStandings, isTitle } = require("../utils/standings.js");
+const { alignRoundStandings, compareStandings, isTitle, isValidRoundStandings } = require("../utils/standings.js");
 const { findSeasonColor, findSeasonName } = require("../utils/teams.js");
 
 // A season asked for is a year
@@ -38,6 +39,28 @@ function findSeason(askedSeason, seasons) {
 }
 
 /**
+ * Finds a season's Rounds and the Standings after each of them
+ * @param {object} model - The Standings after a round model: RoundStanding for the constructors, DriverRoundStanding for the drivers
+ * @param {string} key - The column naming the team or the driver: teamId or driverId
+ * @param {number} season - The season
+ * @returns {Promise<{ rounds: { round: number, name: string|null }[], findAfterRounds: (id: number) => object[] }>} The Rounds with the name of their Grand Prix, in order, and what lines up a team's or driver's Standings after a round with them
+ */
+async function findRoundStandings(model, key, season) {
+	const [roundStandings, grandsPrix] = await Promise.all([
+		model.findAll({ where: { season }, attributes: [key, "round", "position", "points"], raw: true }),
+		GrandPrix.findAll({ where: { season }, attributes: ["round", "name"], raw: true })
+	]);
+	const names = new Map(grandsPrix.map(({ round, name }) => [round, name]));
+	const rounds = [...new Set(roundStandings.map(({ round }) => round))].sort((a, b) => a - b);
+	const standingsById = Map.groupBy(roundStandings, (standing) => standing[key]);
+
+	return {
+		rounds: rounds.map((round) => ({ round, name: names.get(round) ?? null })),
+		findAfterRounds: (id) => alignRoundStandings(rounds, standingsById.get(id) ?? [])
+	};
+}
+
+/**
  * Finds a season's drivers' championship: every Drivers' standing, with the team the driver ended the season with
  * @param {string|number} [askedSeason] - The season, the Current season when none is asked for
  * @returns {Promise<object|null>} The championship and the seasons with standings, or null when the season has none
@@ -48,15 +71,18 @@ async function findDriversChampionship(askedSeason) {
 
 	if (season === undefined) return null;
 
-	const standings = (await DriverStanding.findAll({
-		where: { season },
-		include: [
-			{
-				model: Driver,
-				attributes: ["firstName", "lastName", "slug", "avatar"]
-			}
-		]
-	})).map((standing) => standing.toJSON());
+	const [standings, { rounds, findAfterRounds }] = await Promise.all([
+		DriverStanding.findAll({
+			where: { season },
+			include: [
+				{
+					model: Driver,
+					attributes: ["firstName", "lastName", "slug", "avatar"]
+				}
+			]
+		}).then((rows) => rows.map((standing) => standing.toJSON())),
+		findRoundStandings(DriverRoundStanding, "driverId", season)
+	]);
 
 	// The season goes with the team the driver ended it with
 	const seasonTeams = standings.map(({ teams }) => teams.at(-1));
@@ -67,7 +93,7 @@ async function findDriversChampionship(askedSeason) {
 	});
 	const teamsBySlug = new Map(teams.map((team) => [team.slug, team.get({ plain: true })]));
 
-	const driverStandings = standings.map(({ position, points, wins, isExcluded, isFinal, Driver: driver }, index) => {
+	const driverStandings = standings.map(({ driverId, position, points, wins, isExcluded, isFinal, Driver: driver }, index) => {
 		const { name, slug } = seasonTeams[index];
 		const team = teamsBySlug.get(slug);
 
@@ -88,7 +114,8 @@ async function findDriversChampionship(askedSeason) {
 				name,
 				slug,
 				color: team ? findSeasonColor(team, season) : null
-			}
+			},
+			afterRounds: findAfterRounds(driverId)
 		};
 	}).sort((a, b) => compareStandings(a, b) || a.driver.lastName.localeCompare(b.driver.lastName));
 
@@ -96,6 +123,7 @@ async function findDriversChampionship(askedSeason) {
 		season,
 		isFinal: standings.every(({ isFinal }) => isFinal),
 		seasons,
+		rounds,
 		standings: driverStandings
 	};
 }
@@ -111,18 +139,21 @@ async function findConstructorsChampionship(askedSeason) {
 
 	if (season === undefined) return null;
 
-	const standings = (await Standing.findAll({
-		where: { season },
-		include: [
-			{
-				model: Team,
-				attributes: ["name", "slug", "logo", "color"],
-				include: [TEAM_NAMES]
-			}
-		]
-	})).map((standing) => standing.toJSON());
+	const [standings, { rounds, findAfterRounds }] = await Promise.all([
+		Standing.findAll({
+			where: { season },
+			include: [
+				{
+					model: Team,
+					attributes: ["name", "slug", "logo", "color"],
+					include: [TEAM_NAMES]
+				}
+			]
+		}).then((rows) => rows.map((standing) => standing.toJSON())),
+		findRoundStandings(RoundStanding, "teamId", season)
+	]);
 
-	const teamStandings = standings.map(({ position, points, wins, isExcluded, isFinal, Team: team }) => {
+	const teamStandings = standings.map(({ teamId, position, points, wins, isExcluded, isFinal, Team: team }) => {
 		// The name and logo the team raced under that season
 		const seasonName = findSeasonName(team.TeamDetails, season) ?? team;
 
@@ -137,7 +168,8 @@ async function findConstructorsChampionship(askedSeason) {
 				slug: team.slug,
 				logo: formatTeamLogo(seasonName.logo),
 				color: findSeasonColor(team, season)
-			}
+			},
+			afterRounds: findAfterRounds(teamId)
 		};
 	}).sort((a, b) => compareStandings(a, b) || a.team.name.localeCompare(b.team.name));
 
@@ -145,8 +177,34 @@ async function findConstructorsChampionship(askedSeason) {
 		season,
 		isFinal: standings.every(({ isFinal }) => isFinal),
 		seasons,
+		rounds,
 		standings: teamStandings
 	};
+}
+
+/**
+ * Lists the rounds Standings after a round are sent for
+ * @param {{ standings: { season: number, round: number }[] }[]} items - The drivers or teams, with their Standings after a round
+ * @returns {{ season: number, round: number }[]} Each round once
+ */
+function listSentRounds(items) {
+	const rounds = new Map(items.flatMap(({ standings }) => standings.map(({ season, round }) => [`${season}-${round}`, { season, round }])));
+
+	return [...rounds.values()];
+}
+
+/**
+ * Replaces the Standings after a round held for the rounds sent, keeping the others
+ * @param {object} model - The Standings after a round model
+ * @param {object[]} rows - The standings to hold, each with its team or driver id
+ * @param {{ season: number, round: number }[]} rounds - The rounds sent
+ * @param {object} transaction - The transaction to run in
+ */
+async function replaceRounds(model, rows, rounds, transaction) {
+	if (!rounds.length) return;
+
+	await model.destroy({ where: { [Op.or]: rounds }, transaction });
+	await model.bulkCreate(rows, { transaction });
 }
 
 const StandingController = {
@@ -189,6 +247,55 @@ const StandingController = {
 			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
 				data: championship
+			});
+		} catch (error) {
+			return next(error);
+		}
+	},
+	async replaceRoundStandings(req, res, next) {
+		try {
+			const { drivers, teams } = req.body || {};
+
+			// Without a driver's standing, the refresh failed: every round raced ranks drivers
+			if (!Array.isArray(drivers) || !Array.isArray(teams) || ![...drivers, ...teams].every(isValidRoundStandings) || !drivers.some(({ standings }) => standings.length)) {
+				return res.status(400).json({
+					message: "Drivers and teams must be lists of { slug, standings }, with at least one driver's standing"
+				});
+			}
+
+			const [knownDrivers, knownTeams] = await Promise.all([
+				Driver.findAll({ where: { slug: drivers.map(({ slug }) => slug) }, attributes: ["id", "slug"], raw: true }),
+				Team.findAll({ where: { slug: teams.map(({ slug }) => slug) }, attributes: ["id", "slug"], raw: true })
+			]);
+			const driverIds = new Map(knownDrivers.map(({ id, slug }) => [slug, id]));
+			const teamIds = new Map(knownTeams.map(({ id, slug }) => [slug, id]));
+			const unknown = [
+				...drivers.filter(({ slug }) => !driverIds.has(slug)),
+				...teams.filter(({ slug }) => !teamIds.has(slug))
+			].map(({ slug }) => slug);
+			const driverRows = drivers.filter(({ slug }) => driverIds.has(slug)).flatMap(({ slug, standings }) => {
+				return standings.map((standing) => ({ ...standing, driverId: driverIds.get(slug) }));
+			});
+			const teamRows = teams.filter(({ slug }) => teamIds.has(slug)).flatMap(({ slug, standings }) => {
+				return standings.map((standing) => ({ ...standing, teamId: teamIds.get(slug) }));
+			});
+			const before = await Promise.all([DriverRoundStanding.count(), RoundStanding.count()]);
+
+			// A refresh only sends the latest rounds: the ones it sends are replaced whole, the others kept
+			await sequelize.transaction(async (transaction) => {
+				await replaceRounds(DriverRoundStanding, driverRows, listSentRounds(drivers), transaction);
+				await replaceRounds(RoundStanding, teamRows, listSentRounds(teams), transaction);
+			});
+
+			const after = await Promise.all([DriverRoundStanding.count(), RoundStanding.count()]);
+
+			return res.status(200).json({
+				message: "ok",
+				data: {
+					drivers: [before[0], after[0]],
+					teams: [before[1], after[1]],
+					unknown
+				}
 			});
 		} catch (error) {
 			return next(error);

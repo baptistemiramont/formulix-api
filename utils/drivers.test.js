@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { toDriverSlug, groupRacesByDriver, listDrivers, findCurrentTeams, listDriverTeamNames, isValidDriver } = require("./drivers.js");
+const { toDriverSlug, groupRacesByDriver, listDrivers, addNewDrivers, findCurrentTeams, listDriverTeamNames, isValidDriver } = require("./drivers.js");
 const { listTeamNames } = require("./teams.js");
 
 const TEAMS = [
@@ -127,6 +127,20 @@ describe("listDrivers", () => {
 
 	it("lists the drivers in the order of their first GP start", () => {
 		assert.deepEqual(listDrivers({ racesByDriver, drivers }).map(({ jolpicaId }) => jolpicaId), ["verstappen", "hulkenberg", "vergne"]);
+	});
+});
+
+describe("addNewDrivers", () => {
+	const drivers = [{ slug: "pierre-gasly", jolpicaId: "gasly" }, { slug: "jos-verstappen", jolpicaId: "verstappen" }];
+
+	it("names a driver data/drivers.json does not list, once, after the listed ones", () => {
+		assert.deepEqual(addNewDrivers(drivers, [DRIVERS.gasly, DRIVERS.vergne, DRIVERS.vergne]), [...drivers, { jolpicaId: "vergne", slug: "jean-eric-vergne" }]);
+	});
+
+	it("gives a taken slug the driver's year of birth, as the drivers' refresh does", () => {
+		const namesake = { driverId: "verstappen_jr", givenName: "Jos", familyName: "Verstappen", dateOfBirth: "1997-09-30" };
+
+		assert.deepEqual(addNewDrivers(drivers, [namesake]).at(-1), { jolpicaId: "verstappen_jr", slug: "jos-verstappen-1997" });
 	});
 });
 

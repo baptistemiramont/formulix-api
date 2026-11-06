@@ -33,6 +33,7 @@
 		"refresh-figures": "node scripts/refresh-figures.js",
 		"refresh-circuits": "node scripts/refresh-circuits.js",
 		"refresh-standings": "node scripts/refresh-standings.js",
+		"refresh-round-standings": "node scripts/refresh-round-standings.js",
 		"fetch-portraits": "node scripts/fetch-portraits.js",
 		"convert-images": "node scripts/convert-images.js"
 	},

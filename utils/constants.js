@@ -8,6 +8,8 @@ const TABLE_NAMES = {
 	GRAND_PRIX_WINNERS: "GrandPrixWinners",
 	STANDINGS: "Standings",
 	DRIVER_STANDINGS: "DriverStandings",
+	ROUND_STANDINGS: "RoundStandings",
+	DRIVER_ROUND_STANDINGS: "DriverRoundStandings",
 	SUBSCRIPTIONS: "Subscriptions"
 };
 
@@ -37,6 +39,11 @@ const JOLPICA = {
 	PAGE_SIZE: 100,
 	// Jolpica documents 4 requests per second and 500 per hour, but throttles long bursts sooner (429 and Retry-After)
 	MIN_DELAY_MS: 350,
+	// A run of more requests than an hour allows keeps to 480 an hour, under the 500
+	HOURLY_DELAY_MS: 7500,
+	// How long a throttled request waits when Jolpica does not say: past the hourly limit, a burst's pause would not do
+	RETRY_AFTER_S: 5,
+	HOURLY_RETRY_AFTER_S: 60,
 	MAX_ATTEMPTS: 5
 };
 

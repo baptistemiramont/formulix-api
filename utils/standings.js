@@ -7,6 +7,15 @@ const FIRST_SEASON = 1958;
 const EXCLUDED_POSITIONS = ["E", "D"];
 
 /**
+ * Reads a position as Jolpica writes it
+ * @param {string} positionText - The position, "-" when unclassified, "E" when excluded or "D" when disqualified
+ * @returns {number|null} The position, or null when unclassified
+ */
+function toPosition(positionText) {
+	return /^\d+$/.test(positionText) ? Number(positionText) : null;
+}
+
+/**
  * Turns a Jolpica constructor standing into a team's standing
  * @param {object} standing - The constructor standing, as Jolpica returns it
  * @param {number} season - The season
@@ -16,7 +25,7 @@ const EXCLUDED_POSITIONS = ["E", "D"];
 function toStanding({ positionText, points, wins }, season, isFinal) {
 	return {
 		season,
-		position: /^\d+$/.test(positionText) ? Number(positionText) : null,
+		position: toPosition(positionText),
 		points: Number(points),
 		wins: Number(wins),
 		isExcluded: EXCLUDED_POSITIONS.includes(positionText),
@@ -109,6 +118,128 @@ function buildDriverStandings({ standingsLists, drivers, teams, runningSeason })
 			}];
 		}).sort((a, b) => a.season - b.season)
 	}));
+}
+
+/**
+ * Turns a Jolpica driver or constructor standing after a round into a Standing after a round
+ * @param {{ positionText: string, points: string }} standing - The standing, as Jolpica returns it
+ * @param {number} season - The season
+ * @param {number} round - The round
+ * @returns {{ season: number, round: number, position: number|null, points: number }} The standing, without position when unclassified
+ */
+function toRoundStanding({ positionText, points }, season, round) {
+	return { season, round, position: toPosition(positionText), points: Number(points) };
+}
+
+/**
+ * Orders Standings after a round by season, then by round
+ * @param {{ season: number, round: number }} standing - The standing
+ * @param {{ season: number, round: number }} other - The other standing
+ * @returns {number} Negative when the standing comes first
+ */
+function compareRounds(standing, other) {
+	return standing.season - other.season || standing.round - other.round;
+}
+
+/**
+ * Builds each team's Standings after a round from Jolpica data
+ * A team entering several constructors in a season keeps the best ranked one, as its season's standing does
+ * @param {object} sources - The data to build from
+ * @param {object[]} sources.standingsLists - The constructors' standings after each round, as Jolpica returns them
+ * @param {object[]} sources.teams - The teams, as data/teams.json holds them
+ * @returns {{ slug: string, standings: object[] }[]} Every team, with its standings in round order
+ */
+function buildTeamRoundStandings({ standingsLists, teams }) {
+	const teamNames = listTeamNames(teams);
+	const standingsByTeam = new Map(teams.map(({ slug }) => [slug, new Map()]));
+
+	for (const { season, round, ConstructorStandings } of standingsLists) {
+		const seasonNumber = Number(season);
+
+		for (const constructorStanding of ConstructorStandings) {
+			const { slug } = findTeam(teamNames, constructorStanding.Constructor, seasonNumber);
+
+			if (!slug) continue;
+
+			const standing = toRoundStanding(constructorStanding, seasonNumber, Number(round));
+			const teamStandings = standingsByTeam.get(slug);
+			const key = `${season}-${round}`;
+			const current = teamStandings.get(key);
+
+			if (!current || ranksAbove(standing, current)) teamStandings.set(key, standing);
+		}
+	}
+
+	return teams.map(({ slug }) => ({
+		slug,
+		standings: [...standingsByTeam.get(slug).values()].sort(compareRounds)
+	}));
+}
+
+/**
+ * Builds each driver's Standings after a round from Jolpica data
+ * @param {object} sources - The data to build from
+ * @param {object[]} sources.standingsLists - The drivers' standings after each round, as Jolpica returns them
+ * @param {{ jolpicaId: string, slug: string }[]} sources.drivers - The drivers, each with a jolpicaId: a driver missing from them is left out
+ * @returns {{ slug: string, standings: object[] }[]} Every driver with a Standing after a round, in the order of their first one
+ */
+function buildDriverRoundStandings({ standingsLists, drivers }) {
+	const slugs = new Map(drivers.filter(({ jolpicaId }) => jolpicaId).map(({ jolpicaId, slug }) => [jolpicaId, slug]));
+	const standingsByDriver = new Map();
+
+	for (const { season, round, DriverStandings } of [...standingsLists].sort(compareRounds)) {
+		for (const driverStanding of DriverStandings) {
+			const slug = slugs.get(driverStanding.Driver.driverId);
+
+			if (!slug) continue;
+
+			if (!standingsByDriver.has(slug)) standingsByDriver.set(slug, []);
+
+			standingsByDriver.get(slug).push(toRoundStanding(driverStanding, Number(season), Number(round)));
+		}
+	}
+
+	return [...standingsByDriver].map(([slug, standings]) => ({ slug, standings: standings.sort(compareRounds) }));
+}
+
+/**
+ * Lines up a driver's or team's Standings after a round with the Rounds of their season
+ * @param {number[]} rounds - The season's rounds, in order
+ * @param {{ round: number, position: number|null, points: number }[]} standings - The driver's or team's Standings after a round in the season
+ * @returns {({ position: number|null, points: number }|null)[]} The standing after each round, null where they have none, before the first round they raced
+ */
+function alignRoundStandings(rounds, standings) {
+	const standingsByRound = new Map(standings.map(({ round, position, points }) => [round, { position, points }]));
+
+	return rounds.map((round) => standingsByRound.get(round) ?? null);
+}
+
+/**
+ * Finds the last round Standings after a round are held for
+ * @param {{ standings: { season: number, round: number }[] }[]} items - The drivers or teams, each with their Standings after a round
+ * @returns {{ season: number, round: number }|null} The season and round, or null without any standing
+ */
+function findLastRound(items) {
+	return items.flatMap(({ standings }) => standings).reduce((last, standing) => {
+		return !last || compareRounds(standing, last) > 0 ? { season: standing.season, round: standing.round } : last;
+	}, null);
+}
+
+/**
+ * Checks a driver's or a team's Standings after a round as sent for a refresh
+ * @param {object} item - The driver's or team's slug, with their standings
+ * @returns {boolean} Whether the slug is set and every standing is well formed, one per round
+ */
+function isValidRoundStandings(item) {
+	return typeof item?.slug === "string" && item.slug !== "" &&
+		Array.isArray(item.standings) &&
+		item.standings.every((standing) => {
+			return Number.isInteger(standing?.season) &&
+				Number.isInteger(standing.round) && standing.round > 0 &&
+				(standing.position === null || (Number.isInteger(standing.position) && standing.position > 0)) &&
+				Number.isFinite(standing.points) && standing.points >= 0;
+		}) &&
+		new Set(item.standings.map(({ season, round }) => `${season}-${round}`)).size === item.standings.length;
 }
 
 /**
@@ -207,10 +338,15 @@ module.exports = {
 	FIRST_SEASON,
 	buildStandings,
 	buildDriverStandings,
+	buildTeamRoundStandings,
+	buildDriverRoundStandings,
+	findLastRound,
+	alignRoundStandings,
 	compareStandings,
 	findTeamSeasons,
 	isTitle,
 	countTitles,
 	isValidTeamStandings,
-	isValidDriverStandings
+	isValidDriverStandings,
+	isValidRoundStandings
 };
