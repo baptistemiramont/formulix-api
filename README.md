@@ -15,6 +15,7 @@
 - [Portraits](#portraits)
 - [Circuits refresh](#circuits-refresh)
 - [Constructors' standings refresh](#constructors-standings-refresh)
+- [Standings after each round](#standings-after-each-round)
 - [Grand Prix reminders](#grand-prix-reminders)
 - [Security](#security)
 - Documents
@@ -208,6 +209,24 @@ Each team's place in the constructors' championship, season by season since 1958
   ```sh
   API_URL=http://localhost:3000 REFRESH_TOKEN=... npm run refresh-standings
   ```
+
+## Standings after each round
+
+The drivers' and constructors' standings of `/standings/drivers` and `/standings/teams` come with the season's rounds, each with the name of its Grand Prix, and each standing with its place and points after every one of them (`afterRounds`, `null` before the first round the driver or team raced). They are Jolpica's standings after each round, as the championship counted them then: dropped scores and shared points included, an excluded team unclassified from the first round on.
+
+- Every round since 1950 takes some 2300 requests, about 5 hours at the pace of Jolpica's hourly limit, which the snapshot keeps to: the seeders load them from `data/driver-round-standings.json` and `data/round-standings.json`, a snapshot the `Round standings snapshot` workflow takes on GitHub's runners, run by hand from the Actions tab. It pushes the snapshot to a `round-standings-snapshot-…` branch, to open a pull request from. To take it locally instead:
+
+  ```sh
+  npm run refresh-round-standings -- --snapshot
+  ```
+
+- A refresh only fetches the rounds from the snapshot's last one on, the current season's as a rule, and sends them through `PUT /api/v1/admin/round-standings`, protected by the same `REFRESH_TOKEN`: the rounds it sends are replaced, the others kept. The `Race results refresh` workflow runs it after the constructors' standings. To run it by hand:
+
+  ```sh
+  API_URL=http://localhost:3000 REFRESH_TOKEN=... npm run refresh-round-standings
+  ```
+
+- A rookie missing from `data/drivers.json` takes the slug the drivers' refresh gives them. The seeders leave them out until the drivers' snapshot lists them, the next refresh brings them back.
 
 ## Grand Prix reminders
 

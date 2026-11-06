@@ -57,3 +57,11 @@ jobs:
           API_URL: http://localhost:3999
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
         run: npm run refresh-standings
+
+      # Standings after each round do not depend on the season's standings: refresh them even when an earlier step failed
+      - name: Refresh standings after each round
+        if: ${{ !cancelled() }}
+        env:
+          API_URL: http://localhost:3999
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: npm run refresh-round-standings
