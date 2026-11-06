@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { buildStandings, buildDriverStandings, buildTeamRoundStandings, buildDriverRoundStandings, findLastRound, mergeRoundStandings, alignRoundStandings, compareStandings, findTeamSeasons, isTitle, countTitles, isValidTeamStandings, isValidDriverStandings, isValidRoundStandings } = require("./standings.js");
+const { buildStandings, buildDriverStandings, countPointsAtStake, buildTeamRoundStandings, buildDriverRoundStandings, findLastRound, mergeRoundStandings, alignRoundStandings, compareStandings, findTeamSeasons, isTitle, countTitles, isValidTeamStandings, isValidDriverStandings, isValidRoundStandings } = require("./standings.js");
 
 const TEAMS = [
 	{
@@ -71,7 +71,7 @@ function driverStanding(driverId, positionText, constructorIds, points = "0", wi
  * @returns {object} The standing
  */
 function teamStanding(season, position, isFinal = true) {
-	return { season, position, points: 0, wins: 0, isExcluded: false, isFinal };
+	return { season, position, points: 0, wins: 0, isExcluded: false, isFinal, isClinched: false };
 }
 
 describe("buildStandings", () => {
@@ -90,15 +90,15 @@ describe("buildStandings", () => {
 	});
 
 	it("reads the points and wins", () => {
-		assert.deepEqual(mercedes.standings.at(-1), { season: 2026, position: 1, points: 538.5, wins: 11, isExcluded: false, isFinal: false });
+		assert.deepEqual(mercedes.standings.at(-1), { season: 2026, position: 1, points: 538.5, wins: 11, isExcluded: false, isFinal: false, isClinched: false });
 	});
 
 	it("keeps the best ranked of the constructors a team entered in a season", () => {
-		assert.deepEqual(mclaren.standings.find(({ season }) => season === 1968), { season: 1968, position: 2, points: 49, wins: 3, isExcluded: false, isFinal: true });
+		assert.deepEqual(mclaren.standings.find(({ season }) => season === 1968), { season: 1968, position: 2, points: 49, wins: 3, isExcluded: false, isFinal: true, isClinched: false });
 	});
 
 	it("leaves an excluded team unclassified, its wins kept", () => {
-		assert.deepEqual(mclaren.standings.find(({ season }) => season === 2007), { season: 2007, position: null, points: 0, wins: 8, isExcluded: true, isFinal: true });
+		assert.deepEqual(mclaren.standings.find(({ season }) => season === 2007), { season: 2007, position: null, points: 0, wins: 8, isExcluded: true, isFinal: true, isClinched: false });
 	});
 
 	it("leaves out a constructor Formulix does not follow", () => {
@@ -108,7 +108,26 @@ describe("buildStandings", () => {
 	});
 
 	it("keeps a team without a point in a running season", () => {
-		assert.deepEqual(cadillac.standings, [{ season: 2026, position: 11, points: 0, wins: 0, isExcluded: false, isFinal: false }]);
+		assert.deepEqual(cadillac.standings, [{ season: 2026, position: 11, points: 0, wins: 0, isExcluded: false, isFinal: false, isClinched: false }]);
+	});
+
+	describe("a running season's leader", () => {
+		const running = [{ season: "2026", ConstructorStandings: [standing("mercedes", "1", "630", "13"), standing("mclaren", "2", "504", "4")] }];
+		const isClinched = (pointsAtStake) => buildStandings({ standingsLists: running, teams: TEAMS, runningSeason: 2026, pointsAtStake })
+			.map(({ slug, standings: [only] }) => [slug, only?.isClinched]);
+
+		it("holds the title once their lead is greater than the Points at stake", () => {
+			assert.deepEqual(isClinched(125), [["mercedes", true], ["mclaren", false], ["cadillac", undefined]]);
+		});
+
+		it("does not hold it while the Points at stake cover their lead, or match it", () => {
+			assert.deepEqual(isClinched(172), [["mercedes", false], ["mclaren", false], ["cadillac", undefined]]);
+			assert.deepEqual(isClinched(126), [["mercedes", false], ["mclaren", false], ["cadillac", undefined]]);
+		});
+
+		it("does not hold it without Points at stake known", () => {
+			assert.equal(buildStandings({ standingsLists: running, teams: TEAMS, runningSeason: 2026 })[0].standings[0].isClinched, false);
+		});
 	});
 });
 
@@ -152,6 +171,7 @@ describe("buildDriverStandings", () => {
 			wins: 0,
 			isExcluded: false,
 			isFinal: true,
+			isClinched: false,
 			teams: [{ name: "Red Bull Racing", slug: "red-bull" }, { name: "Toro Rosso", slug: "rb" }]
 		});
 	});
@@ -165,6 +185,32 @@ describe("buildDriverStandings", () => {
 		const [driver] = buildDriverStandings({ standingsLists: lists, drivers: drivers.slice(0, 1), teams, runningSeason: null });
 
 		assert.deepEqual(driver.standings.map(({ position, isExcluded }) => [position, isExcluded]), [[null, true]]);
+	});
+
+	it("gives the title to a running season's leader the Points at stake can no longer catch", () => {
+		const lists = [{
+			season: "2026",
+			DriverStandings: [driverStanding("antonelli", "1", ["mercedes"], "380", "9"), driverStanding("max_verstappen", "2", ["red_bull"], "261", "3")]
+		}];
+		const contenders = [{ slug: "kimi-antonelli", jolpicaId: "antonelli" }, { slug: "max-verstappen", jolpicaId: "max_verstappen" }];
+		const isClinched = (pointsAtStake) => buildDriverStandings({ standingsLists: lists, drivers: contenders, teams, runningSeason: 2026, pointsAtStake })
+			.map(({ standings: [only] }) => only.isClinched);
+
+		assert.deepEqual(isClinched(100), [true, false]);
+		assert.deepEqual(isClinched(119), [false, false]);
+	});
+});
+
+describe("countPointsAtStake", () => {
+	const races = [{ round: "18" }, { round: "19", Sprint: {} }, { round: "20", Sprint: {} }, { round: "21" }, { round: "22" }];
+	const driverPoints = { GRAND_PRIX: 25, SPRINT: 8 };
+
+	it("counts every Grand Prix and sprint after the last round raced", () => {
+		assert.equal(countPointsAtStake(races, 19, driverPoints), 25 + 8 + 25 + 25);
+	});
+
+	it("counts none once the last round is raced", () => {
+		assert.equal(countPointsAtStake(races, 22, driverPoints), 0);
 	});
 });
 
@@ -314,6 +360,10 @@ describe("isTitle", () => {
 		assert.equal(isTitle(teamStanding(2026, 1, false)), false);
 	});
 
+	it("counts the leader of the running season once the title is clinched", () => {
+		assert.equal(isTitle({ ...teamStanding(2026, 1, false), isClinched: true }), true);
+	});
+
 	it("leaves out any other place", () => {
 		assert.equal(isTitle(teamStanding(1968, 2)), false);
 		assert.equal(isTitle(teamStanding(2007, null)), false);
@@ -323,6 +373,7 @@ describe("isTitle", () => {
 describe("countTitles", () => {
 	it("counts the titles won under every name", () => {
 		assert.equal(countTitles([teamStanding(1971, 1), teamStanding(2009, 1), teamStanding(2014, 1), teamStanding(2026, 1, false)]), 3);
+		assert.equal(countTitles([teamStanding(2025, 1), { ...teamStanding(2026, 1, false), isClinched: true }]), 2);
 	});
 
 	it("counts none without any standing", () => {
@@ -351,6 +402,7 @@ describe("isValidTeamStandings", () => {
 	it("rejects negative points or wins", () => {
 		assert.equal(isValidTeamStandings({ slug: "mercedes", standings: [{ ...teamStanding(1971, 1), points: -1 }] }), false);
 		assert.equal(isValidTeamStandings({ slug: "mercedes", standings: [{ ...teamStanding(1971, 1), wins: 1.5 }] }), false);
+		assert.equal(isValidTeamStandings({ slug: "mercedes", standings: [{ ...teamStanding(1971, 1), isClinched: undefined }] }), false);
 	});
 
 	it("rejects two standings for the same season", () => {

@@ -88,6 +88,7 @@ erDiagram
         int wins
         bool isExcluded
         bool isFinal
+        bool isClinched
     }
 
     DRIVER_STANDING {
@@ -99,6 +100,7 @@ erDiagram
         int wins
         bool isExcluded
         bool isFinal
+        bool isClinched
         json teams
     }
 
