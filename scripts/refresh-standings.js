@@ -1,6 +1,6 @@
-// Rebuilds each team's constructors' standings, season by season, from Jolpica, and sends them to the API
+// Rebuilds each team's constructors' standings, season by season, from Jolpica, writes them to data/standings.json, which the seeders load, and sends them to the API
 // Usage: API_URL=https://... REFRESH_TOKEN=... node scripts/refresh-standings.js
-// With --snapshot, writes them to data/standings.json instead, which the seeders load
+// With --snapshot, only writes them
 const fs = require("fs");
 const path = require("path");
 const teams = require("../data/teams.json");
@@ -31,11 +31,6 @@ function writeSnapshot(builtTeams) {
  */
 async function sendStandings(builtTeams) {
 	const { API_URL, REFRESH_TOKEN } = process.env;
-
-	if (!API_URL || !REFRESH_TOKEN) {
-		throw new Error("API_URL and REFRESH_TOKEN are required");
-	}
-
 	const response = await fetch(`${API_URL}${RESOURCES_PATH.ENDPOINTS_ROOT}/admin/standings`, {
 		method: "PUT",
 		headers: {
@@ -73,6 +68,11 @@ function findSeasonsWithoutStanding({ yearOfStart, yearOfEnd }, standings, lastS
 
 async function main() {
 	const isSnapshot = process.argv.includes("--snapshot");
+
+	// Checked first: a refresh that cannot send would still rewrite the snapshot
+	if (!isSnapshot && (!process.env.API_URL || !process.env.REFRESH_TOKEN)) {
+		throw new Error("API_URL and REFRESH_TOKEN are required");
+	}
 	const latestSeason = Number(await fetchLatestSeason());
 	const seasons = Array.from({ length: latestSeason - FIRST_SEASON + 1 }, (_, index) => String(FIRST_SEASON + index));
 	const standingsLists = (await Promise.all(seasons.map(fetchConstructorStandings))).filter(Boolean);
@@ -95,8 +95,10 @@ async function main() {
 		if (missing.length) console.log(`⚠️  No standing for ${team.slug} in ${missing.join(", ")}`);
 	}
 
+	// Written at each refresh: a deployment seeds the snapshot, and starts from this refresh
+	writeSnapshot(builtTeams);
+
 	if (isSnapshot) {
-		writeSnapshot(builtTeams);
 		console.log(`✅ ${builtTeams.length} team(s) written to ${path.relative(process.cwd(), SNAPSHOT_PATH)}`);
 		return;
 	}
