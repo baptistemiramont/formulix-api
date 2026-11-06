@@ -83,6 +83,13 @@ const CALENDAR = {
 	NEXT_GRAND_PRIX_MAX_AGE_S: 300
 };
 
+// Today's points system, which a running season is scored under: 25 points to a Grand Prix winner and 18 to the second, 8 and 7 in a sprint
+// A Team can finish first and second with its two cars
+const POINTS_AT_STAKE = {
+	DRIVER: { GRAND_PRIX: 25, SPRINT: 8 },
+	TEAM: { GRAND_PRIX: 25 + 18, SPRINT: 8 + 7 }
+};
+
 const REMINDERS = {
 	// A Reminder reaches each device three days before the race day, at 10 am in its time zone
 	DAYS_BEFORE: 3,
@@ -99,4 +106,4 @@ const REMINDERS = {
 	BODY_LIMIT: "4kb"
 };
 
-module.exports = { TABLE_NAMES, RESOURCES_PATH, DEFAULT_IMAGES, IMAGES, JOLPICA, WIKIPEDIA, ADMIN_BODY_LIMIT, CACHE, LISTS, CALENDAR, REMINDERS };
+module.exports = { TABLE_NAMES, RESOURCES_PATH, DEFAULT_IMAGES, IMAGES, JOLPICA, WIKIPEDIA, ADMIN_BODY_LIMIT, CACHE, LISTS, CALENDAR, POINTS_AT_STAKE, REMINDERS };

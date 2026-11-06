@@ -44,6 +44,12 @@ module.exports = (sequelize, DataTypes) => {
 			type: DataTypes.BOOLEAN,
 			allowNull: false,
 		},
+		// True for the leader of a running season whose lead the Points at stake no longer cover: the title is theirs already
+		isClinched: {
+			type: DataTypes.BOOLEAN,
+			allowNull: false,
+			defaultValue: false,
+		},
 		// The teams the driver raced for that season, in order: the season goes with the last one
 		teams: {
 			type: DataTypes.JSON,

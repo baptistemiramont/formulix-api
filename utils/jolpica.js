@@ -97,17 +97,6 @@ async function fetchDriverRaces(jolpicaId) {
 }
 
 /**
- * Counts the races on a season's calendar, raced or not
- * @param {string} season - The season, e.g. "2026"
- * @returns {Promise<number>} The number of races
- */
-async function fetchRacesCount(season) {
-	const { total } = await request(`/${season}/races/`, { limit: 1 });
-
-	return Number(total);
-}
-
-/**
  * Fetches race results matching a filter, page after page
  * A page holds a set number of results, not of races: a race cut between two pages is put back together
  * @param {string} path - The results path, e.g. "/results/1/" for every winner
@@ -239,7 +228,7 @@ async function fetchLatestSeason() {
 /**
  * Fetches a season's calendar, raced or not
  * @param {string|number} season - The season, e.g. "2026"
- * @returns {Promise<object[]>} The races, each with its date and, once Jolpica knows it, its start time
+ * @returns {Promise<object[]>} The races, each with its date, its sprint when it has one and, once Jolpica knows it, its start time
  */
 async function fetchRaces(season) {
 	const { RaceTable } = await request(`/${season}/races/`, { limit: JOLPICA.PAGE_SIZE });
@@ -250,7 +239,6 @@ async function fetchRaces(season) {
 module.exports = {
 	keepToHourlyLimit,
 	fetchDriverRaces,
-	fetchRacesCount,
 	fetchConstructorStandings,
 	fetchConstructorStandingsAfterRound,
 	fetchDriverStandings,

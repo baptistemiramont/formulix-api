@@ -4,9 +4,9 @@
 const fs = require("fs");
 const path = require("path");
 const teams = require("../data/teams.json");
-const { fetchConstructorStandings, fetchLatestSeason, fetchRacesCount } = require("../utils/jolpica.js");
-const { FIRST_SEASON, buildStandings } = require("../utils/standings.js");
-const { RESOURCES_PATH } = require("../utils/constants.js");
+const { fetchConstructorStandings, fetchLatestSeason, fetchRaces } = require("../utils/jolpica.js");
+const { FIRST_SEASON, buildStandings, countPointsAtStake } = require("../utils/standings.js");
+const { POINTS_AT_STAKE, RESOURCES_PATH } = require("../utils/constants.js");
 
 const SNAPSHOT_PATH = path.join(__dirname, "../data/standings.json");
 
@@ -84,8 +84,11 @@ async function main() {
 
 	const lastList = standingsLists.at(-1);
 	const lastSeason = Number(lastList.season);
-	const runningSeason = Number(lastList.round) < await fetchRacesCount(lastList.season) ? lastSeason : null;
-	const builtTeams = buildStandings({ standingsLists, teams, runningSeason });
+	const calendar = await fetchRaces(lastList.season);
+	const runningSeason = Number(lastList.round) < calendar.length ? lastSeason : null;
+	const pointsAtStake = countPointsAtStake(calendar, Number(lastList.round), POINTS_AT_STAKE.TEAM);
+	const builtTeams = buildStandings({ standingsLists, teams, runningSeason, pointsAtStake });
+	const champion = builtTeams.find(({ standings }) => standings.some(({ isClinched }) => isClinched));
 
 	// A team of the past keeps the gaps of its history, the seasons it sat out: only the grid's tell of a constructor missing from its jolpicaIds
 	for (const team of teams.filter(({ yearOfEnd }) => yearOfEnd === null)) {
@@ -111,7 +114,7 @@ async function main() {
 
 	if (unknown.length) console.log(`⚠️  Unknown to the API: ${unknown.join(", ")}`);
 
-	console.log(`✅ ${after} standing(s), before ${before}; ${runningSeason ? `${runningSeason} still running` : `${lastSeason} over`}`);
+	console.log(`✅ ${after} standing(s), before ${before}; ${runningSeason ? `${runningSeason} still running, ${pointsAtStake} point(s) at stake${champion ? `, won by ${champion.slug}` : ""}` : `${lastSeason} over`}`);
 }
 
 main().catch((error) => {

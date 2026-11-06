@@ -6,13 +6,13 @@ const fs = require("fs");
 const path = require("path");
 const drivers = require("../data/drivers.json");
 const teams = require("../data/teams.json");
-const { fetchDriverStandings, fetchRaceResults, fetchRacesCount } = require("../utils/jolpica.js");
+const { fetchDriverStandings, fetchRaceResults, fetchRaces } = require("../utils/jolpica.js");
 const { NATIONALITY_COUNTRIES, groupRacesByDriver, listDrivers, findCurrentTeams, listDriverTeamNames } = require("../utils/drivers.js");
 const { computeDriverFigures } = require("../utils/figures.js");
 const { readDriverIdentity } = require("../utils/identity.js");
-const { buildDriverStandings } = require("../utils/standings.js");
+const { buildDriverStandings, countPointsAtStake } = require("../utils/standings.js");
 const { listTeamNames } = require("../utils/teams.js");
-const { RESOURCES_PATH } = require("../utils/constants.js");
+const { POINTS_AT_STAKE, RESOURCES_PATH } = require("../utils/constants.js");
 
 const DRIVERS_PATH = path.join(__dirname, "../data/drivers.json");
 const SNAPSHOT_PATH = path.join(__dirname, "../data/driver-standings.json");
@@ -94,10 +94,13 @@ async function main() {
 		throw new Error("Jolpica answered without any drivers' standings");
 	}
 
-	// Only the latest season can still be running: its leader is not a champion yet
+	// Only the latest season can still be running: its leader is champion once the Points at stake no longer cover their lead
 	const lastList = standingsLists.at(-1);
-	const runningSeason = Number(lastList.round) < await fetchRacesCount(lastList.season) ? Number(lastList.season) : null;
-	const builtStandings = buildDriverStandings({ standingsLists, drivers: listedDrivers, teams, runningSeason });
+	const calendar = await fetchRaces(lastList.season);
+	const runningSeason = Number(lastList.round) < calendar.length ? Number(lastList.season) : null;
+	const pointsAtStake = countPointsAtStake(calendar, Number(lastList.round), POINTS_AT_STAKE.DRIVER);
+	const builtStandings = buildDriverStandings({ standingsLists, drivers: listedDrivers, teams, runningSeason, pointsAtStake });
+	const champion = builtStandings.find(({ standings }) => standings.some(({ isClinched }) => isClinched));
 	const standingsBySlug = new Map(builtStandings.map(({ slug, standings }) => [slug, standings]));
 	const teamNames = listTeamNames(teams);
 	const currentTeams = findCurrentTeams(races, teamNames);
@@ -160,7 +163,7 @@ async function main() {
 
 	if (unknown.length) console.log(`⚠️  Unknown to the API: ${unknown.join(", ")}`);
 
-	console.log(`✅ ${after} drivers' standing(s), before ${before}; ${runningSeason ? `${runningSeason} still running` : `${lastList.season} over`}`);
+	console.log(`✅ ${after} drivers' standing(s), before ${before}; ${runningSeason ? `${runningSeason} still running, ${pointsAtStake} point(s) at stake${champion ? `, won by ${champion.slug}` : ""}` : `${lastList.season} over`}`);
 }
 
 main().catch((error) => {
