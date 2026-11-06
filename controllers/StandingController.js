@@ -1,8 +1,9 @@
-const { Driver, DriverStanding, Standing, Team, TeamDetail } = require("../models/index.js");
+const { Op } = require("sequelize");
+const { Driver, DriverRoundStanding, DriverStanding, RoundStanding, Standing, Team, TeamDetail, sequelize } = require("../models/index.js");
 const { CACHE } = require("../utils/constants.js");
 const { formatDriverAvatar, formatTeamLogo } = require("../utils/functions.js");
 const { findAvatarCredit } = require("../utils/portraits.js");
-const { compareStandings, isTitle } = require("../utils/standings.js");
+const { compareStandings, isTitle, isValidRoundStandings } = require("../utils/standings.js");
 const { findSeasonColor, findSeasonName } = require("../utils/teams.js");
 
 // A season asked for is a year
@@ -149,6 +150,31 @@ async function findConstructorsChampionship(askedSeason) {
 	};
 }
 
+/**
+ * Lists the rounds Standings after a round are sent for
+ * @param {{ standings: { season: number, round: number }[] }[]} items - The drivers or teams, with their Standings after a round
+ * @returns {{ season: number, round: number }[]} Each round once
+ */
+function listSentRounds(items) {
+	const rounds = new Map(items.flatMap(({ standings }) => standings.map(({ season, round }) => [`${season}-${round}`, { season, round }])));
+
+	return [...rounds.values()];
+}
+
+/**
+ * Replaces the Standings after a round held for the rounds sent, keeping the others
+ * @param {object} model - The Standings after a round model
+ * @param {object[]} rows - The standings to hold, each with its team or driver id
+ * @param {{ season: number, round: number }[]} rounds - The rounds sent
+ * @param {object} transaction - The transaction to run in
+ */
+async function replaceRounds(model, rows, rounds, transaction) {
+	if (!rounds.length) return;
+
+	await model.destroy({ where: { [Op.or]: rounds }, transaction });
+	await model.bulkCreate(rows, { transaction });
+}
+
 const StandingController = {
 	async getDriverStandings(req, res, next) {
 		try {
@@ -189,6 +215,55 @@ const StandingController = {
 			return res.status(200).set("Cache-Control", CACHE.REFERENCE_DATA).json({
 				message: "ok",
 				data: championship
+			});
+		} catch (error) {
+			return next(error);
+		}
+	},
+	async replaceRoundStandings(req, res, next) {
+		try {
+			const { drivers, teams } = req.body || {};
+
+			// Without a driver's standing, the refresh failed: every round raced ranks drivers
+			if (!Array.isArray(drivers) || !Array.isArray(teams) || ![...drivers, ...teams].every(isValidRoundStandings) || !drivers.some(({ standings }) => standings.length)) {
+				return res.status(400).json({
+					message: "Drivers and teams must be lists of { slug, standings }, with at least one driver's standing"
+				});
+			}
+
+			const [knownDrivers, knownTeams] = await Promise.all([
+				Driver.findAll({ where: { slug: drivers.map(({ slug }) => slug) }, attributes: ["id", "slug"], raw: true }),
+				Team.findAll({ where: { slug: teams.map(({ slug }) => slug) }, attributes: ["id", "slug"], raw: true })
+			]);
+			const driverIds = new Map(knownDrivers.map(({ id, slug }) => [slug, id]));
+			const teamIds = new Map(knownTeams.map(({ id, slug }) => [slug, id]));
+			const unknown = [
+				...drivers.filter(({ slug }) => !driverIds.has(slug)),
+				...teams.filter(({ slug }) => !teamIds.has(slug))
+			].map(({ slug }) => slug);
+			const driverRows = drivers.filter(({ slug }) => driverIds.has(slug)).flatMap(({ slug, standings }) => {
+				return standings.map((standing) => ({ ...standing, driverId: driverIds.get(slug) }));
+			});
+			const teamRows = teams.filter(({ slug }) => teamIds.has(slug)).flatMap(({ slug, standings }) => {
+				return standings.map((standing) => ({ ...standing, teamId: teamIds.get(slug) }));
+			});
+			const before = await Promise.all([DriverRoundStanding.count(), RoundStanding.count()]);
+
+			// A refresh only sends the latest rounds: the ones it sends are replaced whole, the others kept
+			await sequelize.transaction(async (transaction) => {
+				await replaceRounds(DriverRoundStanding, driverRows, listSentRounds(drivers), transaction);
+				await replaceRounds(RoundStanding, teamRows, listSentRounds(teams), transaction);
+			});
+
+			const after = await Promise.all([DriverRoundStanding.count(), RoundStanding.count()]);
+
+			return res.status(200).json({
+				message: "ok",
+				data: {
+					drivers: [before[0], after[0]],
+					teams: [before[1], after[1]],
+					unknown
+				}
 			});
 		} catch (error) {
 			return next(error);

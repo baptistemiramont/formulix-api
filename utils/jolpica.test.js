@@ -1,6 +1,6 @@
 const { describe, it, afterEach } = require("node:test");
 const assert = require("node:assert/strict");
-const { fetchDriverStandings } = require("./jolpica.js");
+const { fetchDriverStandings, fetchConstructorStandingsAfterRound } = require("./jolpica.js");
 
 const { fetch: realFetch } = globalThis;
 
@@ -44,5 +44,28 @@ describe("fetchDriverStandings", () => {
 		globalThis.fetch = answerStandings(0, []);
 
 		assert.equal(await fetchDriverStandings("2027"), null);
+	});
+});
+
+describe("fetchConstructorStandingsAfterRound", () => {
+	afterEach(() => {
+		globalThis.fetch = realFetch;
+	});
+
+	it("asks for the standings after the round", async () => {
+		const requested = [];
+
+		globalThis.fetch = async (url) => {
+			requested.push(new URL(url).pathname);
+
+			return new Response(JSON.stringify({
+				MRData: { total: "1", StandingsTable: { StandingsLists: [{ season: "2009", round: "3", ConstructorStandings: [{ positionText: "1" }] }] } }
+			}));
+		};
+
+		const standings = await fetchConstructorStandingsAfterRound(2009, 3);
+
+		assert.deepEqual(requested, ["/ergast/f1/2009/3/constructorstandings/"]);
+		assert.equal(standings.round, "3");
 	});
 });

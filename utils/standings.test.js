@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { buildStandings, buildDriverStandings, compareStandings, findTeamSeasons, isTitle, countTitles, isValidTeamStandings, isValidDriverStandings } = require("./standings.js");
+const { buildStandings, buildDriverStandings, buildTeamRoundStandings, buildDriverRoundStandings, findLastRound, compareStandings, findTeamSeasons, isTitle, countTitles, isValidTeamStandings, isValidDriverStandings, isValidRoundStandings } = require("./standings.js");
 
 const TEAMS = [
 	{
@@ -168,6 +168,65 @@ describe("buildDriverStandings", () => {
 	});
 });
 
+describe("buildTeamRoundStandings", () => {
+	const standingsLists = [
+		{ season: "2009", round: "2", ConstructorStandings: [standing("brawn", "1", "30"), standing("mclaren", "6", "4")] },
+		{ season: "2009", round: "1", ConstructorStandings: [standing("brawn", "1", "18"), standing("mclaren", "-")] },
+		{ season: "1968", round: "3", ConstructorStandings: [standing("mclaren-brm", "9", "1"), standing("mclaren-ford", "4", "10")] },
+		{ season: "2007", round: "1", ConstructorStandings: [standing("mclaren", "E")] }
+	];
+	const [mercedes, mclaren, cadillac] = buildTeamRoundStandings({ standingsLists, teams: TEAMS });
+
+	it("follows a team through its names, round after round", () => {
+		assert.deepEqual(mercedes.standings, [
+			{ season: 2009, round: 1, position: 1, points: 18 },
+			{ season: 2009, round: 2, position: 1, points: 30 }
+		]);
+	});
+
+	it("keeps the best ranked of the constructors a team entered, and an unclassified team", () => {
+		assert.deepEqual(mclaren.standings.map(({ season, round, position }) => [season, round, position]), [[1968, 3, 4], [2007, 1, null], [2009, 1, null], [2009, 2, 6]]);
+	});
+
+	it("keeps a team that did not race yet without standings", () => {
+		assert.deepEqual(cadillac.standings, []);
+	});
+});
+
+describe("buildDriverRoundStandings", () => {
+	const drivers = [
+		{ slug: "lewis-hamilton", jolpicaId: "hamilton" },
+		{ slug: "pierre-gasly", jolpicaId: "gasly" }
+	];
+	const standingsLists = [
+		{ season: "2026", round: "2", DriverStandings: [driverStanding("gasly", "8", ["alpine"], "6"), driverStanding("hamilton", "2", ["ferrari"], "33")] },
+		{ season: "2026", round: "1", DriverStandings: [driverStanding("hamilton", "1", ["ferrari"], "25"), driverStanding("lindblad", "11", ["rb"])] }
+	];
+	const built = buildDriverRoundStandings({ standingsLists, drivers });
+
+	it("reads each driver's standings in round order, drivers in the order of their first one", () => {
+		assert.deepEqual(built, [
+			{ slug: "lewis-hamilton", standings: [{ season: 2026, round: 1, position: 1, points: 25 }, { season: 2026, round: 2, position: 2, points: 33 }] },
+			{ slug: "pierre-gasly", standings: [{ season: 2026, round: 2, position: 8, points: 6 }] }
+		]);
+	});
+});
+
+describe("findLastRound", () => {
+	it("finds the latest round of the latest season", () => {
+		const items = [
+			{ slug: "lewis-hamilton", standings: [{ season: 2025, round: 24 }, { season: 2026, round: 3 }] },
+			{ slug: "pierre-gasly", standings: [{ season: 2026, round: 2 }] }
+		];
+
+		assert.deepEqual(findLastRound(items), { season: 2026, round: 3 });
+	});
+
+	it("answers null without any standing", () => {
+		assert.equal(findLastRound([{ slug: "cadillac", standings: [] }]), null);
+	});
+});
+
 describe("compareStandings", () => {
 	const ranked = (position, points) => ({ position, points });
 
@@ -277,5 +336,24 @@ describe("isValidDriverStandings", () => {
 
 	it("rejects a season sent twice", () => {
 		assert.equal(isValidDriverStandings({ slug: "pierre-gasly", standings: [driverStandingRow, driverStandingRow] }), false);
+	});
+});
+
+describe("isValidRoundStandings", () => {
+	const valid = { slug: "lewis-hamilton", standings: [{ season: 2026, round: 1, position: 1, points: 25 }, { season: 2026, round: 2, position: null, points: 25 }] };
+
+	it("accepts standings one per round, unclassified ones included", () => {
+		assert.equal(isValidRoundStandings(valid), true);
+		assert.equal(isValidRoundStandings({ slug: "cadillac", standings: [] }), true);
+	});
+
+	it("turns down a round given twice, a round 0 or negative points", () => {
+		assert.equal(isValidRoundStandings({ ...valid, standings: [valid.standings[0], valid.standings[0]] }), false);
+		assert.equal(isValidRoundStandings({ ...valid, standings: [{ season: 2026, round: 0, position: 1, points: 25 }] }), false);
+		assert.equal(isValidRoundStandings({ ...valid, standings: [{ season: 2026, round: 1, position: 1, points: -1 }] }), false);
+	});
+
+	it("turns down a missing slug", () => {
+		assert.equal(isValidRoundStandings({ standings: [] }), false);
 	});
 });

@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 process.env.DB_DIALECT = "mysql";
 process.env.NODE_ENV = "test";
 process.env.API_KEY = "test-api-key";
+process.env.REFRESH_TOKEN = "test-refresh-token";
 
 const { app } = require("../app.js");
 
@@ -38,5 +39,41 @@ describe("standings", () => {
 
 	it("turns down a season given twice", async () => {
 		assert.equal((await request("/drivers?season=1988&season=1989")).status, 400);
+	});
+});
+
+describe("standings after a round refresh", () => {
+	/**
+	 * Sends Standings after a round, as the refresh script does
+	 * @param {object} body - The body, sent as JSON
+	 * @param {string} [token] - The refresh token
+	 * @returns {Promise<number>} The response status
+	 */
+	async function refresh(body, token = "test-refresh-token") {
+		const response = await fetch(baseUrl.replace("/standings", "/admin/round-standings"), {
+			method: "PUT",
+			headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+			body: JSON.stringify(body)
+		});
+
+		await response.arrayBuffer();
+
+		return response.status;
+	}
+
+	const hamilton = { slug: "lewis-hamilton", standings: [{ season: 2026, round: 1, position: 1, points: 25 }] };
+
+	it("answers only the refresh token", async () => {
+		assert.equal(await refresh({ drivers: [hamilton], teams: [] }, "test-api-key"), 401);
+	});
+
+	it("turns down a refresh without any driver's standing", async () => {
+		assert.equal(await refresh({ drivers: [], teams: [] }), 400);
+		assert.equal(await refresh({ drivers: [{ slug: "lewis-hamilton", standings: [] }], teams: [] }), 400);
+	});
+
+	it("turns down a refresh without teams or with a malformed standing", async () => {
+		assert.equal(await refresh({ drivers: [hamilton] }), 400);
+		assert.equal(await refresh({ drivers: [hamilton], teams: [{ slug: "ferrari", standings: [{ season: 2026, round: "1", position: 1, points: 43 }] }] }), 400);
 	});
 });
