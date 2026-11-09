@@ -738,7 +738,8 @@
 			{"season":2022,"round":21,"name":"São Paulo Grand Prix","pole":{"jolpicaId":"russell","name":"George Russell","slug":"george-russell"},"winners":[{"jolpicaId":"russell","name":"George Russell","slug":"george-russell","team":{"name":"Mercedes","slug":"mercedes"}}]},
 			{"season":2023,"round":20,"name":"São Paulo Grand Prix","pole":{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen"},"winners":[{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen","team":{"name":"Red Bull Racing","slug":"red-bull"}}]},
 			{"season":2024,"round":21,"name":"São Paulo Grand Prix","pole":{"jolpicaId":"norris","name":"Lando Norris","slug":"lando-norris"},"winners":[{"jolpicaId":"max_verstappen","name":"Max Verstappen","slug":"max-verstappen","team":{"name":"Red Bull Racing","slug":"red-bull"}}]},
-			{"season":2025,"round":21,"name":"São Paulo Grand Prix","pole":{"jolpicaId":"norris","name":"Lando Norris","slug":"lando-norris"},"winners":[{"jolpicaId":"norris","name":"Lando Norris","slug":"lando-norris","team":{"name":"McLaren","slug":"mclaren"}}]}
+			{"season":2025,"round":21,"name":"São Paulo Grand Prix","pole":{"jolpicaId":"norris","name":"Lando Norris","slug":"lando-norris"},"winners":[{"jolpicaId":"norris","name":"Lando Norris","slug":"lando-norris","team":{"name":"McLaren","slug":"mclaren"}}]},
+			{"season":2026,"round":20,"name":"Brazilian Grand Prix","pole":{"jolpicaId":"norris","name":"Lando Norris","slug":"lando-norris"},"winners":[{"jolpicaId":"norris","name":"Lando Norris","slug":"lando-norris","team":{"name":"McLaren","slug":"mclaren"}}]}
 		]
 	},
 	{
