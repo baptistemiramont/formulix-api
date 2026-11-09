@@ -134,6 +134,7 @@ _Avoid_: Cache, snapshot (the seeders' data files), download
 ## Relationships
 
 - A **Driver** has one set of **Figures**, covering all the teams they raced for
+- A **Driver** always has a **Nationality**: one whose race results give none, as Câmara's first GP start in Brazil 2026 did, stays out of Formulix until it is written by hand
 - A **World title** belongs to exactly one season; the leader of a **Current season** still running holds it once no one can catch them: Antonelli from round 19 of 2026, 119 points ahead of Verstappen with 100 at stake
 - A **World title** is a **Drivers' standing** in first place, final or with a lead the **Points at stake** no longer cover
 - A lead equal to the **Points at stake** wins no title yet: a tie at the end goes to the most wins, then the most second places, which the points cannot tell
