@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { toDriverSlug, groupRacesByDriver, listDrivers, addNewDrivers, findCurrentTeams, listDriverTeamNames, isValidDriver } = require("./drivers.js");
+const { toDriverSlug, groupRacesByDriver, listDrivers, addNewDrivers, findCurrentTeams, listDriverTeamNames, isValidDriver, setAsideWithoutNationality } = require("./drivers.js");
 const { listTeamNames } = require("./teams.js");
 
 const TEAMS = [
@@ -212,5 +212,31 @@ describe("isValidDriver", () => {
 
 	it("turns down teams that are not slugs", () => {
 		assert.equal(isValidDriver({ ...driver, teams: [{ slug: "toro-rosso" }] }), false);
+	});
+});
+
+describe("setAsideWithoutNationality", () => {
+	const drivers = [
+		{ slug: "oliver-bearman", country: "United Kingdom" },
+		{ slug: "rafael-camara", country: null }
+	];
+	const standings = [
+		{ slug: "oliver-bearman", standings: [{ season: 2026, position: 13 }] },
+		{ slug: "rafael-camara", standings: [{ season: 2026, position: 22 }] }
+	];
+
+	it("keeps the drivers with a nationality, and their standings", () => {
+		const kept = setAsideWithoutNationality(drivers, standings);
+
+		assert.deepEqual(kept.drivers.map(({ slug }) => slug), ["oliver-bearman"]);
+		assert.deepEqual(kept.standings.map(({ slug }) => slug), ["oliver-bearman"]);
+	});
+
+	it("names the drivers set aside without a nationality", () => {
+		assert.deepEqual(setAsideWithoutNationality(drivers, standings).withoutNationality, ["rafael-camara"]);
+	});
+
+	it("sets aside an empty nationality too", () => {
+		assert.deepEqual(setAsideWithoutNationality([{ slug: "rafael-camara", country: "" }], []).withoutNationality, ["rafael-camara"]);
 	});
 });
