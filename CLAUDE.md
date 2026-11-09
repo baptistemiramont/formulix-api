@@ -2,7 +2,7 @@
 
 ## Commits
 
-- Sujet uniquement, en français, sans gitmoji ni préfixe de type (`feat:`, `fix:`).
-- Majuscule initiale, pas de point final, 4 à 10 mots.
-- Décrit l'état résultant, pas l'action : « Chiffres des pilotes recalculés depuis les résultats » et non « Ajoute le recalcul des chiffres ».
-- L'historique en anglais avec gitmoji ne fait plus référence.
+- Subject only, in English, with no gitmoji and no type prefix (`feat:`, `fix:`).
+- Capitalized, no trailing period, 4 to 10 words.
+- Describes the resulting state, not the action: "Driver stats recomputed from race results", not "Add driver stats recomputation".
+- Neither the French commits of autumn 2026 nor the older gitmoji ones are the reference.
