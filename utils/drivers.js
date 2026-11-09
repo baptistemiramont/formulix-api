@@ -228,6 +228,23 @@ function isValidDriver(entry) {
 		Array.isArray(entry.teams) && entry.teams.every((slug) => typeof slug === "string" && slug !== "");
 }
 
+/**
+ * Sets aside the drivers without a nationality, which the API turns down, along with their standings, which the seeders could not tie to them
+ * @param {object[]} builtDrivers - The drivers, as the drivers' refresh builds them
+ * @param {object[]} builtStandings - The drivers' standings, as buildDriverStandings returns them
+ * @returns {{ drivers: object[], standings: object[], withoutNationality: string[] }} The drivers and standings kept, and the slugs set aside
+ */
+function setAsideWithoutNationality(builtDrivers, builtStandings) {
+	const withoutNationality = builtDrivers.filter(({ country }) => typeof country !== "string" || country === "").map(({ slug }) => slug);
+	const setAside = new Set(withoutNationality);
+
+	return {
+		drivers: builtDrivers.filter(({ slug }) => !setAside.has(slug)),
+		standings: builtStandings.filter(({ slug }) => !setAside.has(slug)),
+		withoutNationality
+	};
+}
+
 module.exports = {
 	NATIONALITY_COUNTRIES,
 	REFRESHED_FIELDS: [...CATALOGUE_FIELDS, ...FIGURE_FIELDS, ...IDENTITY_FIELDS],
@@ -238,5 +255,6 @@ module.exports = {
 	addNewDrivers,
 	findCurrentTeams,
 	listDriverTeamNames,
-	isValidDriver
+	isValidDriver,
+	setAsideWithoutNationality
 };

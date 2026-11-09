@@ -7,7 +7,7 @@ const path = require("path");
 const drivers = require("../data/drivers.json");
 const teams = require("../data/teams.json");
 const { fetchDriverStandings, fetchRaceResults, fetchRaces } = require("../utils/jolpica.js");
-const { NATIONALITY_COUNTRIES, groupRacesByDriver, listDrivers, findCurrentTeams, listDriverTeamNames } = require("../utils/drivers.js");
+const { NATIONALITY_COUNTRIES, groupRacesByDriver, listDrivers, findCurrentTeams, listDriverTeamNames, setAsideWithoutNationality } = require("../utils/drivers.js");
 const { computeDriverFigures } = require("../utils/figures.js");
 const { readDriverIdentity } = require("../utils/identity.js");
 const { buildDriverStandings, countPointsAtStake } = require("../utils/standings.js");
@@ -129,23 +129,26 @@ async function main() {
 	const withoutCountry = listedDrivers.filter(({ jolpicaId }) => !knownIds.has(jolpicaId)).flatMap(({ jolpicaId, slug }) => {
 		const { nationality } = racesByDriver.get(jolpicaId).at(-1).Results[0].Driver;
 
-		return NATIONALITY_COUNTRIES[nationality] ? [] : [`${slug} (${nationality})`];
+		return !nationality || NATIONALITY_COUNTRIES[nationality] ? [] : [`${slug} (${nationality})`];
 	});
 	const unfollowedTeams = findUnfollowedTeams(builtStandings);
+	// The API would turn the whole list down for one driver without a nationality: the others go without them
+	const { drivers: keptDrivers, standings: keptStandings, withoutNationality } = setAsideWithoutNationality(builtDrivers, builtStandings);
 
 	if (withoutStart.length) console.log(`⚠️  No GP start found, driver kept as is: ${withoutStart.map(({ slug }) => slug).join(", ")}`);
 	if (withoutCountry.length) console.log(`⚠️  No country for the nationality of: ${withoutCountry.join(", ")}`);
 	if (unfollowedTeams.length) console.log(`⚠️  Raced for a team Formulix does not follow: ${unfollowedTeams.join(", ")}`);
+	if (withoutNationality.length) console.log(`⚠️  No nationality, left out until data/drivers.json gives their country: ${withoutNationality.join(", ")}`);
 
 	// The API keeps a driver without a GP start, such as a rookie written by hand before their first Grand Prix: so does the snapshot
-	writeSnapshot([...builtDrivers, ...withoutStart], builtStandings);
+	writeSnapshot([...keptDrivers, ...withoutStart], keptStandings);
 
 	if (isSnapshot) {
-		console.log(`✅ ${builtDrivers.length} driver(s) written to ${path.relative(process.cwd(), DRIVERS_PATH)} and ${path.relative(process.cwd(), SNAPSHOT_PATH)}`);
+		console.log(`✅ ${keptDrivers.length} driver(s) written to ${path.relative(process.cwd(), DRIVERS_PATH)} and ${path.relative(process.cwd(), SNAPSHOT_PATH)}`);
 		return;
 	}
 
-	const driversData = await send("/drivers", { drivers: builtDrivers });
+	const driversData = await send("/drivers", { drivers: keptDrivers });
 
 	for (const { slug, changes } of driversData.updated) {
 		const details = Object.entries(changes).map(([field, [before, after]]) => `${field} ${before} → ${after}`);
@@ -159,11 +162,16 @@ async function main() {
 
 	console.log(`✅ ${driversData.created.length} driver(s) created, ${driversData.updated.length} updated, ${driversData.unchanged} unchanged; ${teamsAfter} driver's team(s), before ${teamsBefore}`);
 
-	const { standings: [before, after], unknown } = await send("/driver-standings", { drivers: builtStandings });
+	const { standings: [before, after], unknown } = await send("/driver-standings", { drivers: keptStandings });
 
 	if (unknown.length) console.log(`⚠️  Unknown to the API: ${unknown.join(", ")}`);
 
 	console.log(`✅ ${after} drivers' standing(s), before ${before}; ${runningSeason ? `${runningSeason} still running, ${pointsAtStake} point(s) at stake${champion ? `, won by ${champion.slug}` : ""}` : `${lastList.season} over`}`);
+
+	// Left out silently, a driver would be missing from Formulix unnoticed: the refresh fails once the others are sent
+	if (withoutNationality.length) {
+		throw new Error(`${withoutNationality.length} driver(s) left out without a nationality: ${withoutNationality.join(", ")}`);
+	}
 }
 
 main().catch((error) => {
