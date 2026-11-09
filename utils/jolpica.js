@@ -33,7 +33,8 @@ async function waitForSlot() {
 		const pausesBefore = pauses;
 
 		nextRequestAt = startAt + minDelay;
-		await wait(startAt - Date.now());
+		// A slot free right away may have passed by a millisecond: a negative delay only gets a warning from Node
+		await wait(Math.max(0, startAt - Date.now()));
 
 		// Jolpica throttled another request meanwhile: queue again after the pause
 		if (pauses === pausesBefore) return;
