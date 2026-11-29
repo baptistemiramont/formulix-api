@@ -976,7 +976,9 @@
 			{"season":2026,"round":17,"position":1,"points":578},
 			{"season":2026,"round":18,"position":1,"points":607},
 			{"season":2026,"round":19,"position":1,"points":630},
-			{"season":2026,"round":20,"position":1,"points":652}
+			{"season":2026,"round":20,"position":1,"points":652},
+			{"season":2026,"round":21,"position":1,"points":666},
+			{"season":2026,"round":22,"position":1,"points":709}
 		]
 	},
 	{
@@ -1553,7 +1555,9 @@
 			{"season":2026,"round":17,"position":4,"points":332},
 			{"season":2026,"round":18,"position":3,"points":355},
 			{"season":2026,"round":19,"position":3,"points":382},
-			{"season":2026,"round":20,"position":3,"points":415}
+			{"season":2026,"round":20,"position":3,"points":415},
+			{"season":2026,"round":21,"position":3,"points":440},
+			{"season":2026,"round":22,"position":3,"points":456}
 		]
 	},
 	{
@@ -2662,7 +2666,9 @@
 			{"season":2026,"round":17,"position":2,"points":444},
 			{"season":2026,"round":18,"position":2,"points":474},
 			{"season":2026,"round":19,"position":2,"points":504},
-			{"season":2026,"round":20,"position":2,"points":510}
+			{"season":2026,"round":20,"position":2,"points":510},
+			{"season":2026,"round":21,"position":2,"points":517},
+			{"season":2026,"round":22,"position":2,"points":531}
 		]
 	},
 	{
@@ -3694,7 +3700,9 @@
 			{"season":2026,"round":17,"position":3,"points":339},
 			{"season":2026,"round":18,"position":4,"points":355},
 			{"season":2026,"round":19,"position":4,"points":365},
-			{"season":2026,"round":20,"position":4,"points":398}
+			{"season":2026,"round":20,"position":4,"points":398},
+			{"season":2026,"round":21,"position":4,"points":431},
+			{"season":2026,"round":22,"position":4,"points":456}
 		]
 	},
 	{
@@ -4511,7 +4519,9 @@
 			{"season":2026,"round":17,"position":6,"points":68},
 			{"season":2026,"round":18,"position":6,"points":69},
 			{"season":2026,"round":19,"position":6,"points":69},
-			{"season":2026,"round":20,"position":6,"points":69}
+			{"season":2026,"round":20,"position":6,"points":69},
+			{"season":2026,"round":21,"position":6,"points":87},
+			{"season":2026,"round":22,"position":6,"points":87}
 		]
 	},
 	{
@@ -5281,7 +5291,9 @@
 			{"season":2026,"round":17,"position":5,"points":100},
 			{"season":2026,"round":18,"position":5,"points":102},
 			{"season":2026,"round":19,"position":5,"points":108},
-			{"season":2026,"round":20,"position":5,"points":114}
+			{"season":2026,"round":20,"position":5,"points":114},
+			{"season":2026,"round":21,"position":5,"points":114},
+			{"season":2026,"round":22,"position":5,"points":116}
 		]
 	},
 	{
@@ -5955,7 +5967,9 @@
 			{"season":2026,"round":17,"position":10,"points":7},
 			{"season":2026,"round":18,"position":10,"points":7},
 			{"season":2026,"round":19,"position":10,"points":7},
-			{"season":2026,"round":20,"position":10,"points":7}
+			{"season":2026,"round":20,"position":10,"points":7},
+			{"season":2026,"round":21,"position":10,"points":7},
+			{"season":2026,"round":22,"position":10,"points":7}
 		]
 	},
 	{
@@ -6832,7 +6846,9 @@
 			{"season":2026,"round":17,"position":9,"points":12},
 			{"season":2026,"round":18,"position":9,"points":12},
 			{"season":2026,"round":19,"position":9,"points":12},
-			{"season":2026,"round":20,"position":9,"points":12}
+			{"season":2026,"round":20,"position":9,"points":12},
+			{"season":2026,"round":21,"position":9,"points":16},
+			{"season":2026,"round":22,"position":9,"points":16}
 		]
 	},
 	{
@@ -7474,7 +7490,9 @@
 			{"season":2026,"round":17,"position":8,"points":23},
 			{"season":2026,"round":18,"position":8,"points":23},
 			{"season":2026,"round":19,"position":8,"points":27},
-			{"season":2026,"round":20,"position":8,"points":28}
+			{"season":2026,"round":20,"position":8,"points":28},
+			{"season":2026,"round":21,"position":8,"points":28},
+			{"season":2026,"round":22,"position":8,"points":29}
 		]
 	},
 	{
@@ -7713,7 +7731,9 @@
 			{"season":2026,"round":17,"position":7,"points":30},
 			{"season":2026,"round":18,"position":7,"points":30},
 			{"season":2026,"round":19,"position":7,"points":31},
-			{"season":2026,"round":20,"position":7,"points":31}
+			{"season":2026,"round":20,"position":7,"points":31},
+			{"season":2026,"round":21,"position":7,"points":31},
+			{"season":2026,"round":22,"position":7,"points":31}
 		]
 	},
 	{
@@ -7738,7 +7758,9 @@
 			{"season":2026,"round":17,"position":11,"points":0},
 			{"season":2026,"round":18,"position":11,"points":0},
 			{"season":2026,"round":19,"position":11,"points":0},
-			{"season":2026,"round":20,"position":11,"points":0}
+			{"season":2026,"round":20,"position":11,"points":0},
+			{"season":2026,"round":21,"position":11,"points":0},
+			{"season":2026,"round":22,"position":11,"points":0}
 		]
 	},
 	{
