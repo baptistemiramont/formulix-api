@@ -8,7 +8,7 @@ const drivers = require("../data/drivers.json");
 const teams = require("../data/teams.json");
 const { fetchDriverStandings, fetchRaceResults, fetchRaces } = require("../utils/jolpica.js");
 const { NATIONALITY_COUNTRIES, groupRacesByDriver, listDrivers, findCurrentTeams, listDriverTeamNames, setAsideWithoutNationality } = require("../utils/drivers.js");
-const { computeDriverFigures } = require("../utils/figures.js");
+const { computeDriverFigures, readDriverCareer } = require("../utils/figures.js");
 const { readDriverIdentity } = require("../utils/identity.js");
 const { buildDriverStandings, countPointsAtStake } = require("../utils/standings.js");
 const { listTeamNames } = require("../utils/teams.js");
@@ -107,6 +107,7 @@ async function main() {
 	const builtDrivers = listedDrivers.map(({ jolpicaId, slug, firstName, lastName, country }) => {
 		const driverRaces = racesByDriver.get(jolpicaId);
 		const { podiums, grandPrixParticipation, worldChampionshipsTitle } = computeDriverFigures(driverRaces, standingsBySlug.get(slug));
+		const currentTeam = currentTeams.get(jolpicaId) ?? null;
 
 		return {
 			firstName,
@@ -117,7 +118,8 @@ async function main() {
 			worldChampionshipsTitle,
 			podiums,
 			grandPrixParticipation,
-			currentTeam: currentTeams.get(jolpicaId) ?? null,
+			...readDriverCareer(driverRaces, currentTeam !== null),
+			currentTeam,
 			teams: listDriverTeamNames(driverRaces, teamNames),
 			...readDriverIdentity(driverRaces)
 		};
@@ -150,8 +152,11 @@ async function main() {
 
 	const driversData = await send("/drivers", { drivers: keptDrivers });
 
+	// A part of the career is an object or a list, shown as the JSON it is sent as
+	const show = (value) => (typeof value === "object" && value !== null ? JSON.stringify(value) : value);
+
 	for (const { slug, changes } of driversData.updated) {
-		const details = Object.entries(changes).map(([field, [before, after]]) => `${field} ${before} → ${after}`);
+		const details = Object.entries(changes).map(([field, [before, after]]) => `${field} ${show(before)} → ${show(after)}`);
 		console.log(`✏️  ${slug}: ${details.join(", ")}`);
 	}
 

@@ -1,6 +1,7 @@
 const { Driver, DriverStanding, DriverTeamDetail, Team, TeamDetail, sequelize } = require("../models/index.js");
 const { CACHE } = require("../utils/constants.js");
 const { listDriverWinsAndPoles } = require("../utils/circuits.js");
+const { addFirstWinAndPole, isSameValue } = require("../utils/figures.js");
 const { REFRESHED_FIELDS, isValidDriver } = require("../utils/drivers.js");
 const { findWonOrPoleGrandsPrix } = require("./CircuitController.js");
 const { findDriverAvatar } = require("../utils/functions.js");
@@ -81,7 +82,7 @@ async function listDrivers() {
 }
 
 /**
- * Finds what a driver's page shows: their Figures, identity, teams, Drivers' standings, Grand Prix wins and Pole positions
+ * Finds what a driver's page shows: their Figures, Firsts, Recent form, identity, teams, Drivers' standings, Grand Prix wins and Pole positions
  * @param {string} slug - The driver's slug
  * @returns {Promise<object|null>} The driver, or null when no driver has this slug
  */
@@ -140,6 +141,11 @@ async function findDriver(slug) {
 		grandPrixParticipation: driverJson.grandPrixParticipation,
 		grandPrixWins,
 		polePositions,
+		fastestLaps: driverJson.fastestLaps,
+		retirements: driverJson.retirements,
+		bestFinish: driverJson.bestFinish,
+		firsts: addFirstWinAndPole(driverJson.firsts, winsAndPoles),
+		recentForm: driverJson.recentForm,
 		raceNumber: driverJson.raceNumber,
 		code: driverJson.code,
 		dateOfBirth: driverJson.dateOfBirth,
@@ -223,7 +229,7 @@ const DriverController = {
 			if (!Array.isArray(drivers) || !drivers.length || !drivers.every(isValidDriver) ||
 				new Set(drivers.map(({ slug }) => slug)).size !== drivers.length) {
 				return res.status(400).json({
-					message: "Drivers must be a list of { slug, firstName, lastName, country, currentTeam, teams, podiums, grandPrixParticipation, worldChampionshipsTitle, raceNumber, code, dateOfBirth, wikipediaUrl }, one per slug"
+					message: "Drivers must be a list of { slug, firstName, lastName, country, currentTeam, teams, podiums, grandPrixParticipation, worldChampionshipsTitle, fastestLaps, retirements, bestFinish, firsts, recentForm, raceNumber, code, dateOfBirth, wikipediaUrl }, one per slug"
 				});
 			}
 
@@ -259,7 +265,7 @@ const DriverController = {
 						continue;
 					}
 
-					const changes = [...REFRESHED_FIELDS, "avatar"].filter((field) => driver[field] !== fields[field]).map((field) => [field, [driver[field], fields[field]]]);
+					const changes = [...REFRESHED_FIELDS, "avatar"].filter((field) => !isSameValue(driver[field], fields[field])).map((field) => [field, [driver[field], fields[field]]]);
 
 					if (driver.currentTeamId !== fields.currentTeamId) {
 						changes.push(["currentTeam", [driver.Team?.slug ?? null, teamIds.has(entry.currentTeam) ? entry.currentTeam : null]]);
