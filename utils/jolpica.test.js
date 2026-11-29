@@ -1,6 +1,6 @@
 const { describe, it, afterEach } = require("node:test");
 const assert = require("node:assert/strict");
-const { fetchDriverStandings, fetchConstructorStandingsAfterRound } = require("./jolpica.js");
+const { fetchDriverStandings, fetchConstructorStandingsAfterRound, fetchLatestSeason } = require("./jolpica.js");
 
 const { fetch: realFetch } = globalThis;
 
@@ -67,5 +67,25 @@ describe("fetchConstructorStandingsAfterRound", () => {
 
 		assert.deepEqual(requested, ["/ergast/f1/2009/3/constructorstandings/"]);
 		assert.equal(standings.round, "3");
+	});
+});
+
+describe("Jolpica requests", () => {
+	afterEach(() => {
+		globalThis.fetch = realFetch;
+	});
+
+	it("name Formulix in their User-Agent: Jolpica turns down Node's own with a 403", async () => {
+		const userAgents = [];
+
+		globalThis.fetch = async (url, options) => {
+			userAgents.push(new Headers(options?.headers).get("User-Agent"));
+
+			return new Response(JSON.stringify({ MRData: { total: "77", SeasonTable: { Seasons: [{ season: "2026" }] } } }));
+		};
+
+		assert.equal(await fetchLatestSeason(), "2026");
+		assert.equal(userAgents.length, 2);
+		assert.ok(userAgents.every((userAgent) => /^FormulixRefresh\/\d/.test(userAgent ?? "")), `sent: ${userAgents.join(", ")}`);
 	});
 });

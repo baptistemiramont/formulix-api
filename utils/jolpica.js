@@ -62,7 +62,7 @@ async function request(path, params = {}) {
 	for (let attempt = 1; attempt <= JOLPICA.MAX_ATTEMPTS; attempt++) {
 		await waitForSlot();
 
-		const response = await fetch(url);
+		const response = await fetch(url, { headers: { "User-Agent": JOLPICA.USER_AGENT } });
 
 		if (response.status === 429 && attempt < JOLPICA.MAX_ATTEMPTS) {
 			pauseRequests(response);
