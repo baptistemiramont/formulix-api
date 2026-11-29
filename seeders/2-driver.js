@@ -24,6 +24,12 @@ module.exports = {
 			worldChampionshipsTitle: driver.worldChampionshipsTitle,
 			podiums: driver.podiums,
 			grandPrixParticipation: driver.grandPrixParticipation,
+			fastestLaps: driver.fastestLaps ?? null,
+			retirements: driver.retirements ?? null,
+			// Inserted without the model, the career goes in as the JSON text the columns hold
+			bestFinish: JSON.stringify(driver.bestFinish ?? null),
+			firsts: JSON.stringify(driver.firsts ?? null),
+			recentForm: JSON.stringify(driver.recentForm ?? null),
 			raceNumber: driver.raceNumber ?? null,
 			code: driver.code ?? null,
 			dateOfBirth: driver.dateOfBirth ?? null,
