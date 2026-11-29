@@ -69,6 +69,8 @@ erDiagram
         string poleJolpicaId
         string poleName
         string poleSlug
+        string poleTeamName
+        string poleTeamSlug
     }
 
     GRAND_PRIX_WINNER {

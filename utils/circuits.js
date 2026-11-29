@@ -106,9 +106,9 @@ function buildCircuits({ circuits, activeCircuitIds, winnerRaces, poleRaces, dri
 	// A car shared in the 1950s puts every one of its drivers on the first grid slot, and Jolpica does not tell who started it:
 	// the pole position stays unknown rather than going to a driver who may not have started
 	const polesByRace = new Map(poleRaces.map((race) => {
-		const drivers = new Map(race.Results.map(({ Driver }) => [Driver.driverId, Driver]));
+		const results = new Map(race.Results.map((result) => [result.Driver.driverId, result]));
 
-		return [`${race.season}-${race.round}`, drivers.size === 1 ? [...drivers.values()][0] : null];
+		return [`${race.season}-${race.round}`, results.size === 1 ? [...results.values()][0] : null];
 	}));
 	const grandsPrixByCircuit = new Map();
 
@@ -119,7 +119,8 @@ function buildCircuits({ circuits, activeCircuitIds, winnerRaces, poleRaces, dri
 			season,
 			round: Number(race.round),
 			name: race.raceName,
-			pole: pole ? describeDriver(pole, driverSlugs) : null,
+			// The team of the car first on the grid takes the pole position too
+			pole: pole ? { ...describeDriver(pole.Driver, driverSlugs), team: findTeam(teamNames, pole.Constructor, season) } : null,
 			// A shared drive credits the win to every driver of the car
 			winners: race.Results.filter(({ position }) => position === WINNER_POSITION).map((result) => ({
 				...describeDriver(result.Driver, driverSlugs),
@@ -188,6 +189,16 @@ function isValidDriver(driver) {
 }
 
 /**
+ * Checks a driver and the team of their car as sent for a circuit refresh
+ * @param {object} driver - The winner or the driver on pole position
+ * @returns {boolean} Whether the driver is well formed and the team named, its slug a string or null
+ */
+function isValidDriverWithTeam(driver) {
+	return isValidDriver(driver) &&
+		typeof driver.team?.name === "string" && (driver.team.slug === null || typeof driver.team.slug === "string");
+}
+
+/**
  * Checks a Grand Prix as sent for a circuit refresh
  * @param {object} grandPrix - The Grand Prix
  * @returns {boolean} Whether the season, round, name, pole position and winners are well formed
@@ -195,10 +206,9 @@ function isValidDriver(driver) {
 function isValidGrandPrix(grandPrix) {
 	return Number.isInteger(grandPrix?.season) && Number.isInteger(grandPrix.round) &&
 		typeof grandPrix.name === "string" && grandPrix.name !== "" &&
-		(grandPrix.pole === null || isValidDriver(grandPrix.pole)) &&
+		(grandPrix.pole === null || isValidDriverWithTeam(grandPrix.pole)) &&
 		Array.isArray(grandPrix.winners) && grandPrix.winners.length > 0 &&
-		grandPrix.winners.every((winner) => isValidDriver(winner) &&
-			typeof winner.team?.name === "string" && (winner.team.slug === null || typeof winner.team.slug === "string"));
+		grandPrix.winners.every(isValidDriverWithTeam);
 }
 
 /**
@@ -239,6 +249,8 @@ function toCircuitRow({ grandsPrix, ...circuit }) {
 			poleJolpicaId: pole?.jolpicaId ?? null,
 			poleName: pole?.name ?? null,
 			poleSlug: pole?.slug ?? null,
+			poleTeamName: pole?.team.name ?? null,
+			poleTeamSlug: pole?.team.slug ?? null,
 			winners: winners.map(({ jolpicaId, name, slug, team }) => ({
 				driverJolpicaId: jolpicaId,
 				driverName: name,
@@ -255,18 +267,76 @@ function toCircuitRow({ grandsPrix, ...circuit }) {
  * @param {object} row - The Grand Prix row, with its winner rows
  * @returns {object} The Grand Prix
  */
-function fromGrandPrixRow({ season, round, name, poleJolpicaId, poleName, poleSlug, winners }) {
+function fromGrandPrixRow({ season, round, name, poleJolpicaId, poleName, poleSlug, poleTeamName, poleTeamSlug, winners }) {
 	return {
 		season,
 		round,
 		name,
-		pole: poleJolpicaId ? { jolpicaId: poleJolpicaId, name: poleName, slug: poleSlug } : null,
+		pole: poleJolpicaId ? { jolpicaId: poleJolpicaId, name: poleName, slug: poleSlug, team: { name: poleTeamName, slug: poleTeamSlug } } : null,
 		winners: winners.map(({ driverJolpicaId, driverName, driverSlug, teamName, teamSlug }) => ({
 			jolpicaId: driverJolpicaId,
 			name: driverName,
 			slug: driverSlug,
 			team: { name: teamName, slug: teamSlug }
 		}))
+	};
+}
+
+/**
+ * Orders Grands Prix the latest first, as the app lists them
+ * @param {{ season: number, round: number }} a - A Grand Prix
+ * @param {{ season: number, round: number }} b - Another Grand Prix
+ * @returns {number} Negative when the first one is the latest
+ */
+function compareLatestFirst(a, b) {
+	return b.season - a.season || b.round - a.round;
+}
+
+/**
+ * Lists the Grands Prix a driver won or started from pole position, with what their page shows of each
+ * @param {object[]} grandsPrix - Grands Prix as fromGrandPrixRow returns them, each with its circuit's name, slug and countryCode
+ * @param {string} driverSlug - The driver's slug
+ * @returns {{ grandPrixWins: number, polePositions: number, winsAndPoles: object[] }} Their Grand Prix wins, their Pole positions and those Grands Prix, the latest first
+ */
+function listDriverWinsAndPoles(grandsPrix, driverSlug) {
+	const winsAndPoles = grandsPrix.flatMap(({ season, round, name, circuit, pole, winners }) => {
+		const win = winners.find(({ slug }) => slug === driverSlug);
+		const isPole = pole?.slug === driverSlug;
+
+		if (!win && !isPole) return [];
+
+		// One car: the team they won with is the one they started first on the grid for
+		return [{ season, round, name, circuit, team: (win ?? pole).team, isWin: Boolean(win), isPole }];
+	}).sort(compareLatestFirst);
+
+	return {
+		grandPrixWins: winsAndPoles.filter(({ isWin }) => isWin).length,
+		polePositions: winsAndPoles.filter(({ isPole }) => isPole).length,
+		winsAndPoles
+	};
+}
+
+/**
+ * Lists the Grands Prix a team won or started from pole position, whichever of its names it raced under, with what its page shows of each
+ * @param {object[]} grandsPrix - Grands Prix as fromGrandPrixRow returns them, each with its circuit's name, slug and countryCode
+ * @param {string} teamSlug - The team's slug
+ * @returns {{ grandPrixWins: number, polePositions: number, winsAndPoles: object[] }} Its Grand Prix wins, its Pole positions and those Grands Prix, the latest first
+ */
+function listTeamWinsAndPoles(grandsPrix, teamSlug) {
+	const winsAndPoles = grandsPrix.flatMap(({ season, round, name, circuit, pole, winners }) => {
+		// A car shared in the 1950s gives its team one win, whoever of its drivers won it
+		const teamWinners = winners.filter(({ team }) => team.slug === teamSlug).map(({ name, slug }) => ({ name, slug }));
+		const teamPole = pole?.team.slug === teamSlug ? { name: pole.name, slug: pole.slug } : null;
+
+		if (!teamWinners.length && !teamPole) return [];
+
+		return [{ season, round, name, circuit, winners: teamWinners, pole: teamPole }];
+	}).sort(compareLatestFirst);
+
+	return {
+		grandPrixWins: winsAndPoles.filter(({ winners }) => winners.length).length,
+		polePositions: winsAndPoles.filter(({ pole }) => pole).length,
+		winsAndPoles
 	};
 }
 
@@ -277,5 +347,7 @@ module.exports = {
 	computeCircuitRecord,
 	isValidCircuit,
 	toCircuitRow,
-	fromGrandPrixRow
+	fromGrandPrixRow,
+	listDriverWinsAndPoles,
+	listTeamWinsAndPoles
 };

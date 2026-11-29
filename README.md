@@ -185,7 +185,8 @@ Circuits, the Grands Prix they hosted, their winners and pole positions are rebu
 
 - A circuit is active when it is on the calendar of the latest season Jolpica knows.
 - A circuit's `latitude` and `longitude`, in degrees, are the ones Jolpica gives: the app places it on its map with them.
-- A winner links to their driver once `jolpicaId` is set in `data/drivers.json`, and their team once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`, over the seasons it raced under that name.
+- A winner, or the driver on pole position, links to their driver once `jolpicaId` is set in `data/drivers.json`, and to the team of their car once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`, over the seasons it raced under that name.
+- A driver's page and a team's page count their Grand Prix wins and pole positions, and list the Grands Prix they won or started first, the latest first: a team's are those of its car under any of its names, Brawn's 2009 Australian Grand Prix being one of Mercedes'.
 - The seeders load `data/circuits.json`, a snapshot each refresh writes. To write it without sending it to the API:
 
   ```sh
