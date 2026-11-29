@@ -21,8 +21,8 @@ module.exports = {
 		const circuitIds = new Map(insertedCircuits.map(({ id, slug }) => [slug, id]));
 		const grandsPrix = rows.flatMap(({ slug, grandsPrix }) => grandsPrix.map((grandPrix) => ({ ...grandPrix, circuitId: circuitIds.get(slug) })));
 
-		await queryInterface.bulkInsert(TABLE_NAMES.GRANDS_PRIX, grandsPrix.map(({ circuitId, season, round, name, poleJolpicaId, poleName, poleSlug }) => {
-			return { circuitId, season, round, name, poleJolpicaId, poleName, poleSlug };
+		await queryInterface.bulkInsert(TABLE_NAMES.GRANDS_PRIX, grandsPrix.map(({ circuitId, season, round, name, poleJolpicaId, poleName, poleSlug, poleTeamName, poleTeamSlug }) => {
+			return { circuitId, season, round, name, poleJolpicaId, poleName, poleSlug, poleTeamName, poleTeamSlug };
 		}));
 
 		const insertedGrandsPrix = await queryInterface.sequelize.query(

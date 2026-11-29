@@ -61,14 +61,14 @@ function race(circuitId, season, round, raceName, results) {
  * @returns {object} The Grand Prix
  */
 function grandPrix(season, name, winnerIds, poleId = null) {
-	const describe = (jolpicaId) => ({ jolpicaId, name: jolpicaId, slug: null });
+	const describe = (jolpicaId) => ({ jolpicaId, name: jolpicaId, slug: null, team: { name: "Ferrari", slug: "ferrari" } });
 
 	return {
 		season,
 		round: 1,
 		name,
 		pole: poleId ? describe(poleId) : null,
-		winners: winnerIds.map((jolpicaId) => ({ ...describe(jolpicaId), team: { name: "Ferrari", slug: "ferrari" } }))
+		winners: winnerIds.map(describe)
 	};
 }
 
@@ -94,12 +94,12 @@ describe("buildCircuits", () => {
 	];
 	const poleRaces = [
 		race("aintree", "1957", "5", "British Grand Prix", [
-			{ Driver: driver("brooks", "Tony", "Brooks") },
-			{ Driver: driver("moss", "Stirling", "Moss") }
+			result("1", "brooks", "Tony", "Brooks", "vanwall", "Vanwall"),
+			result("1", "moss", "Stirling", "Moss", "vanwall", "Vanwall")
 		]),
 		race("red_bull_ring", "2005", "9", "Austrian Grand Prix", [
-			{ Driver: driver("alonso", "Fernando", "Alonso") },
-			{ Driver: driver("alonso", "Fernando", "Alonso") }
+			result("2", "alonso", "Fernando", "Alonso", "renault", "Renault"),
+			result("2", "alonso", "Fernando", "Alonso", "renault", "Renault")
 		])
 	];
 	const built = buildCircuits({ circuits, activeCircuitIds: ["red_bull_ring", "madring"], winnerRaces, poleRaces, drivers: DRIVERS, teams: TEAMS });
@@ -148,8 +148,13 @@ describe("buildCircuits", () => {
 		assert.deepEqual(aintree.grandsPrix[0].winners[0].team, { name: "Vanwall", slug: null });
 	});
 
-	it("gives the pole position to the driver first on the grid, even listed twice", () => {
-		assert.deepEqual(redBullRing.grandsPrix[0].pole, { jolpicaId: "alonso", name: "Fernando Alonso", slug: "fernando-alonso" });
+	it("gives the pole position to the driver first on the grid, even listed twice, and to the team of their car", () => {
+		assert.deepEqual(redBullRing.grandsPrix[0].pole, {
+			jolpicaId: "alonso",
+			name: "Fernando Alonso",
+			slug: "fernando-alonso",
+			team: { name: "Renault F1 Team", slug: "alpine" }
+		});
 	});
 
 	it("leaves the pole position unknown when drivers shared the car first on the grid", () => {
@@ -261,6 +266,12 @@ describe("isValidCircuit", () => {
 		const [winner] = circuit.grandsPrix[0].winners;
 
 		assert.equal(isValidCircuit({ ...circuit, grandsPrix: [{ ...circuit.grandsPrix[0], winners: [{ ...winner, team: null }] }] }), false);
+	});
+
+	it("rejects a pole position without team", () => {
+		const { pole } = circuit.grandsPrix[0];
+
+		assert.equal(isValidCircuit({ ...circuit, grandsPrix: [{ ...circuit.grandsPrix[0], pole: { ...pole, team: undefined } }] }), false);
 	});
 });
 
