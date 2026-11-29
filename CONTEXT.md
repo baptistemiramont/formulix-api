@@ -79,7 +79,7 @@ _Avoid_: Copyright, source
 ### Figures
 
 **Figures**:
-A driver's career podiums, GP starts and world titles, recomputed from race results.
+A driver's career podiums, GP starts, world titles, Fastest laps, Retirements and Best finish, recomputed from race results.
 _Avoid_: Stats, numbers
 
 **GP start**:
@@ -100,6 +100,26 @@ _Avoid_: Championship (alone, it also means the season)
 **Drivers' standing**:
 A driver's place in the drivers' championship of a season, final once the season is over. A driver disqualified from the championship, or without a point in the seasons that left such drivers unranked, is unclassified: below the last one ranked.
 _Avoid_: Ranking, rank
+
+**Fastest lap**:
+The quickest lap of a Grand Prix race, counted from 2004 on, the first season race results give it for every Grand Prix; a driver without a Grand Prix since has no count of them.
+_Avoid_: Best lap, lap record
+
+**Retirement**:
+A GP start the driver stopped before the end of: neither a disqualification nor a car still running at the finish, too far behind to be classified.
+_Avoid_: DNF, abandonment
+
+**Best finish**:
+A driver's highest place at the end of a Grand Prix race, with the number of times they finished there.
+_Avoid_: Best result, top finish
+
+**Firsts**:
+A driver's first GP start, first Podium, first Grand Prix win and first Pole position, each at its Grand Prix; a driver without a win has no first win.
+_Avoid_: Debuts, milestones
+
+**Recent form**:
+The results of a driver's latest five Grands Prix, a place or a Retirement, for a driver with a Current team only.
+_Avoid_: Last results, streak
 
 **Race number**:
 The number a driver races under today, which the world champion may swap for 1; a retired driver keeps the last one they raced under.
@@ -134,6 +154,8 @@ _Avoid_: Cache, snapshot (the seeders' data files), download
 ## Relationships
 
 - A **Driver** has one set of **Figures**, covering all the teams they raced for
+- A **Driver** has no career points total: the points systems since 1950 cannot be added up
+- A driver who started their career before 2004 counts only the **Fastest laps** set since: Schumacher's from his 2004 season on
 - A **Driver** always has a **Nationality**: one whose race results give none, as Câmara's first GP start in Brazil 2026 did, stays out of Formulix until it is written by hand
 - A **World title** belongs to exactly one season; the leader of a **Current season** still running holds it once no one can catch them: Antonelli from round 19 of 2026, 119 points ahead of Verstappen with 100 at stake
 - A **World title** is a **Drivers' standing** in first place, final or with a lead the **Points at stake** no longer cover
