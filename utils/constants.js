@@ -44,7 +44,9 @@ const JOLPICA = {
 	// How long a throttled request waits when Jolpica does not say: past the hourly limit, a burst's pause would not do
 	RETRY_AFTER_S: 5,
 	HOURLY_RETRY_AFTER_S: 60,
-	MAX_ATTEMPTS: 5
+	MAX_ATTEMPTS: 5,
+	// Jolpica turns down a request sent with Node's own User-Agent, answering 403 since November 2026: it asks for the app's name and version
+	USER_AGENT: "FormulixRefresh/1.0 (https://github.com/baptistemiramont/formulix-api)"
 };
 
 const WIKIPEDIA = {
