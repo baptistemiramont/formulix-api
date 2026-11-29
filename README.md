@@ -1,267 +1,162 @@
-# Formulix API 🏎️
+<div align="center">
+  <img src=".github/readme/icon.svg" alt="Formulix icon" width="112" height="112">
+  <h1>Formulix API</h1>
+  <p>
+    <strong>The data behind Formulix.</strong><br>
+    Drivers, teams, circuits and standings from more than 70 years of Formula 1, kept up to date from race results and served to the Formulix app.
+  </p>
+  <p>
+    <a href="https://formulix.baptistemiramont.fr"><strong>Open the app</strong></a>
+    ·
+    <a href="#features">Features</a>
+    ·
+    <a href="#getting-started">Getting started</a>
+  </p>
+  <p>
+    <a href="https://github.com/baptistemiramont/formulix-api/actions/workflows/prod-deploy.yml"><img alt="Deploy status" src="https://github.com/baptistemiramont/formulix-api/actions/workflows/prod-deploy.yml/badge.svg"></a>
+    <img alt="Node.js" src="https://img.shields.io/badge/Node.js-24-5FA04E?logo=nodedotjs&logoColor=white">
+    <img alt="Express" src="https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white">
+    <img alt="MySQL" src="https://img.shields.io/badge/MySQL-9.7-4479A1?logo=mysql&logoColor=white">
+    <img alt="Sequelize" src="https://img.shields.io/badge/Sequelize-52B0E7?logo=sequelize&logoColor=white">
+  </p>
+</div>
 
-## Summary
+## Features
 
-- [Project Setup](#project-setup)
-- [Troubleshoot](#troubleshoot)
-- [Database](#database)
-- [Lists](#lists)
-- [Next Grand Prix](#next-grand-prix)
-- [Records](#records)
-- [Offline copy](#offline-copy)
-- [Images](#images)
-- [Teams](#teams)
-- [Drivers refresh](#drivers-refresh)
-- [Portraits](#portraits)
-- [Circuits refresh](#circuits-refresh)
-- [Constructors' standings refresh](#constructors-standings-refresh)
-- [Standings after each round](#standings-after-each-round)
-- [Grand Prix reminders](#grand-prix-reminders)
-- [Security](#security)
-- Documents
-  - [Entity Relationship Diagram](./documents/er.md)
-  - [ADR 0001: Persistent database](./documents/adr/0001-persistent-database.md)
+- **Searchable lists**: every driver who started a Grand Prix since 1950, every team and every circuit, in the order the app shows them, searched by name, filtered and served 24 to a page, each filter's options counted under the others.
+- **Driver pages**: podiums, GP starts and world titles recomputed from race results, wins and pole positions Grand Prix by Grand Prix, fastest laps since 2004, retirements, best finish, firsts and recent form, with the driver's identity, portrait and its credit, teams and championship position season by season.
+- **Team pages**: every name a team raced under, from Tyrrell to Mercedes, its constructors' titles under any of them, its wins and pole positions, its drivers and its championship position season by season.
+- **Circuit pages**: the record of each circuit, with the winner, team and pole position of every Grand Prix it hosted, and its position on the globe.
+- **Standings**: the drivers' and constructors' championships of every season, back to 1950 and 1958, with everyone's place and points after each round; a title counts as soon as no one can catch its leader.
+- **Next Grand Prix**: its round, race day and race start, read from the calendar a few times a day.
+- **Records**: Formula 1 since 1950 in numbers and its all-time records, shared by everyone tied on them.
+- **Offline copy**: in a single answer, every page the app shows, for it to work without a connection from the first visit.
+- **Grand Prix reminders**: a push notification three days before each race day, at 10 am in the device's time zone.
+- **Images in WebP**: the drivers' cutouts and free photos and the teams' logos, converted and served by the API.
+- **Weekly refresh**: every Monday, the race results, standings and circuits are rebuilt from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and committed as snapshots, which every deployment seeds.
 
-## Project Setup
+The routes and their answers are described in [`documents/api.md`](documents/api.md).
 
-1. Duplicate file and define environnement variables :
+## Tech stack
 
-   ```sh
-   cp .env.example .env
-   ```
-
-1. Set the environment variables in the `.env` file: `API_START_COMMAND=npm run dev` starts the API for development, left empty it starts for production
-
-1. Launch the Docker containers with the following command, which returns once the database answers :
-
-   ```sh
-   npm run up
-   ```
-
-1. Run database migrations :
-
-   ```sh
-   npm run migrate
-   ```
-
-1. Seed database :
-
-   ```sh
-   npm run seed
-   ```
-
-## Troubleshoot
-
-- Unseed database
-
-  ```sh
-  npm run unseed
-  ```
-
-- Unmigrate database
-
-  ```sh
-  npm run unmigrate
-  ```
-
-- Down containers and remove volumes (data)
-
-  ```sh
-  npm run down
-  ```
-
-## Database
-
-The database outlives deployments ([ADR 0001](./documents/adr/0001-persistent-database.md)): a deployment stops the containers without removing their volume, runs the pending migrations, then seeds the derived data again (teams, drivers, circuits, standings) from the snapshots in `data/`, which the refreshes bring up to date. The reminder subscriptions stay.
-
-- Each refresh writes the snapshots it rebuilt, and the `Race results refresh` workflow commits them to main as `github-actions[bot]` ([ADR 0002](./documents/adr/0002-snapshots-committed-by-the-refresh.md)): a deployment seeds the data of the last refresh, never older. That commit starts no deployment. A refresh run by hand writes them too: `git restore data` drops them.
-
-- A schema change comes as a new migration: a migration that has run in production is never edited again.
-- Migrations run in the order of their file names compared as text: a `10-…` would run before `2-…` on an empty database.
-
-## Lists
-
-With the API key, `GET /api/v1/drivers`, `/teams` and `/circuits` give each list in the order the app shows it. A query narrows it, the parameters adding up:
-
-| List | Parameters |
+| Area | Tools |
 | --- | --- |
-| Drivers | `search` (first and last names), `team` (a current team's slug, `none` for the drivers without one), `nationality`, `champion=true` |
-| Teams | `search` (name and full name), `status` (`active` or `inactive`), `titled=true` |
-| Circuits | `search` (name, locality and country), `status` (`active` or `inactive`), `country` |
+| Server | [Node.js](https://nodejs.org), [Express](https://expressjs.com) |
+| Data | [MySQL](https://www.mysql.com), [Sequelize](https://sequelize.org) |
+| Sources | [Jolpica-F1](https://github.com/jolpica/jolpica-f1), [Wikipedia](https://www.wikipedia.org) and [Wikidata](https://www.wikidata.org) for the photos |
+| Reminders | [web-push](https://github.com/web-push-libs/web-push) |
+| Images | [sharp](https://sharp.pixelplumbing.com) |
+| Security | [helmet](https://helmetjs.github.io), [cors](https://github.com/expressjs/cors), [express-rate-limit](https://github.com/express-rate-limit/express-rate-limit) |
+| Quality | [ESLint](https://eslint.org), the Node.js test runner |
+| Delivery | GitHub Actions, Docker Compose, nginx |
 
-- A search ignores case and accents, and finds a word from its start: `ham` finds Hamilton, not Graham Hill.
-- With `page`, from 1, the answer holds 24 items, and a `meta` with the total, the page count and the options of the drivers' team and nationality and of the circuits' country, each counted under the other parameters. A page past the end gives the last one.
-- An unknown value, or a parameter given twice, is turned down with a 400.
+## Getting started
 
-## Next Grand Prix
+The API runs in Docker, beside its MySQL database.
 
-With the API key, `GET /api/v1/calendar/next` gives the Grand Prix whose race start is to come: its season, its round out of the season's `roundCount`, its name, its race day, its race start and its circuit. The calendar comes from [Jolpica-F1](https://github.com/jolpica/jolpica-f1), read again a few times a day and shared with the reminders.
+Requirements: Docker with Compose, and Node.js 24 with npm for the scripts.
 
-- Once the lights go out, the next Grand Prix takes its place: the answer is never kept past the race start.
-- A Grand Prix whose race start Jolpica does not give yet comes with a `null` start, and stays the next one until its race day is over.
-- Should Jolpica fail, the last calendar read stands. Without any Grand Prix to come, before the next season's calendar is out, the answer is a 404.
+1. Set the environment variables:
 
-## Records
+    ```sh
+    cp .env.example .env
+    ```
 
-With the API key, `GET /api/v1/records` gives the totals since 1950, the drivers and those on the grid, the teams and the active ones, the circuits and the active ones, the Grands Prix and the seasons, along with the all-time records: the most World titles, Grand Prix wins, podiums and GP starts for a driver, the most constructors' titles for a team, the most Grands Prix hosted for a circuit.
+    | Variable | Description |
+    | --- | --- |
+    | `API_PORT` | Port the API listens on, on the host's loopback |
+    | `API_URL` | Base URL the API serves its images from |
+    | `API_START_COMMAND` | `npm run dev` for development; left empty, the API starts for production |
+    | `DB_ROOT_PASSWORD`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | MySQL credentials and database |
+    | `DB_HOST`, `DB_DIALECT`, `DB_PORT` | `formulix_db`, the database service, `mysql`, and the port MySQL publishes on the host's loopback |
+    | `API_KEY` | Key the app sends with every request |
+    | `REFRESH_TOKEN` | Bearer token of the refreshes' admin routes |
+    | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | Keys of the reminders, from `npx web-push generate-vapid-keys` |
 
-- A record lists everyone tied on it: Schumacher and Hamilton share the most World titles.
-- A winning car shared in the 1950s gives each of its drivers a Grand Prix win.
+2. Start the containers, which returns once the database answers:
 
-## Offline copy
+    ```sh
+    npm run up
+    ```
 
-With the API key, `GET /api/v1/offline` gives in a single answer what the app keeps to show its pages without a connection: the answers of the routes it shows them from, each by its path under `/api/v1` (`/drivers/lewis-hamilton`, `/standings/drivers?season=1988`, `/drivers?page=3`…), and the images it keeps from the start.
+3. Run the migrations, then seed the database from the snapshots in `data/`:
 
-- The answers cover every driver, team and circuit page, the drivers' and constructors' standings of the Current season, with and without its year, and of every season before it, the Records, the whole teams and circuits lists, and each list page by page as it opens. A search or a filter stays out: the app keeps the ones it made online.
-- Each answer is the body its route gives: the app files it under the route's address and reads it there as it would online.
-- The images are the teams' logos and the drivers' cutouts, with the default ones; the app keeps a free photo once its driver's page was seen.
-- The copy weighs about 4.5 MB, some 350 KB once nginx compresses it. Built at the first request, in a few seconds, it is kept in memory until a refresh goes through or the API restarts.
-- A single request: the copy hardly uses up the visitor's quota.
+    ```sh
+    npm run migrate
+    npm run seed
+    ```
 
-## Images
+4. Add the pre-commit hook, which runs ESLint on staged files:
 
-The API serves its images, the drivers' cutouts and photos and the teams' logos, in WebP, at most 440 px wide: a cutout weighs about 22 KB, against 237 KB in PNG, and a photo about 36 KB, against 82 KB in JPEG.
+    ```sh
+    cp git/pre-commit .git/hooks
+    ```
 
-- An image dropped by hand, such as a new driver's cutout in `assets/images/drivers/<slug>.png`, shows as it is until its conversion, which replaces it with a WebP of the same name:
+### Scripts
 
-  ```sh
-  npm run convert-images
-  ```
+| Command | Description |
+| --- | --- |
+| `npm run up` | Build and start the containers, once the database answers |
+| `npm run stop` | Stop the containers, keeping the database |
+| `npm run down` | Stop the containers and remove the database |
+| `npm run dev` | API with reload on change, as `API_START_COMMAND` runs it |
+| `npm run migrate`, `npm run unmigrate` | Run, or undo, every migration |
+| `npm run seed`, `npm run unseed` | Load, or remove, the data of the snapshots |
+| `npm run lint` | ESLint over the whole project |
+| `npm test` | The tests, with the Node.js test runner |
+| `npm run refresh-figures` | Rebuild the drivers, their standings and race results ([Data](documents/data.md)) |
+| `npm run refresh-circuits` | Rebuild the circuits and the Grands Prix they hosted |
+| `npm run refresh-standings` | Rebuild the constructors' standings |
+| `npm run refresh-round-standings` | Add the standings after the latest rounds |
+| `npm run fetch-portraits` | Take the free photos of the drivers without a portrait |
+| `npm run convert-images` | Convert the images dropped by hand to WebP |
 
-- The conversion takes [sharp](https://sharp.pixelplumbing.com), a development dependency: the server, installed without them, never converts.
-- An address in PNG, JPEG or GIF, such as one a browser kept from before the conversion, leads to the WebP that replaced it.
+A refresh takes `--snapshot` to only write its snapshot, without sending it to the API.
 
-## Teams
+## Project structure
 
-`data/teams.json` holds every team that started a Grand Prix since 1950, written by hand: each with its successive names, the Jolpica constructors it raced as under each of them, and its colour. Race results name a constructor after its chassis and engine: every engine of a chassis goes to the same team, Lotus-Climax and Lotus-Ford to Team Lotus.
+```text
+app.js          Express app: security headers, rate limit, routes
+index.js        Server start and reminders' schedule
+config/         Database configuration for Sequelize
+controllers/    One controller per resource, the admin routes beside them
+data/           Snapshots the refreshes write and the seeders load, the teams written by hand, the portraits' credits
+database/       Database connection
+jobs/           Grand Prix reminders, checked every five minutes
+middlewares/    API key, refresh token, errors and the images' former addresses
+migrations/     Schema, one migration per change
+models/         Sequelize models
+routers/        Routes under /api/v1
+scripts/        Refreshes, portraits and image conversion
+seeders/        Load the snapshots into the database
+utils/          Race results, standings, lists and Jolpica requests, with their tests
+assets/images/  Drivers' cutouts and photos, teams' logos
+documents/      API routes, data, security, schema and ADRs
+```
 
-- A constructor no team lists shows in the warnings of the refreshes below, such as the first season of a new team: it takes a new entry in `data/teams.json`.
-- A team, or one of its names, shows its logo once `assets/images/teams/<slug>.webp` exists, a default one until then ([Images](#images)).
+## Deployment
 
-## Drivers refresh
+Every push to `main` runs the checks, lint, tests and an audit of the production dependencies, then copies the code to the server over rsync and restarts the containers. The database outlives deployments: only the pending migrations run, and the derived data is seeded again from the snapshots of the last refresh ([ADR 0001](documents/adr/0001-persistent-database.md), [ADR 0002](documents/adr/0002-snapshots-committed-by-the-refresh.md)). The `Race results refresh` workflow runs every Monday and on demand. The nginx virtual host lives in [`site.nginx`](site.nginx).
 
-Every driver with a GP start since 1950 is rebuilt from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) race results and standings: their podiums, GP starts, world titles, fastest laps, retirements, best finish, first GP start and first podium, the results of their latest five Grands Prix while they race, place in the drivers' championship season by season, the teams they raced for and their current team, the one they raced for at the latest Grand Prix, along with their race number, code, date of birth and Wikipedia link. They are written to the database through `PUT /api/v1/admin/drivers`, which adds the drivers it does not hold yet, such as a rookie after their first Grand Prix, and `PUT /api/v1/admin/driver-standings`, both protected by the `REFRESH_TOKEN` bearer token. The `Race results refresh` workflow runs it every Monday and on demand; a deployment runs none, it seeds the snapshots of the last refresh ([ADR 0002](./documents/adr/0002-snapshots-committed-by-the-refresh.md)).
+## Documentation
 
-- The `REFRESH_TOKEN` repository secret must be set: the deployment writes it into the server `.env` and the workflow sends it.
-- nginx does not serve the admin routes, so the workflow reaches the API through an SSH tunnel to the server, with the `SERVER_IP`, `SERVER_SSH_KEY` and `SERVER_HOST_KEY` secrets of the deployment.
-- The refresh reads every race result at once: a few hundred requests, within the 500 an hour Jolpica allows, where a page per driver would take more than a thousand.
-- Every request to Jolpica names Formulix in its User-Agent (`JOLPICA.USER_AGENT` in `utils/constants.js`): Jolpica answers 403 to one sent with Node's own.
-- A driver keeps the name, slug and country written in `data/drivers.json`; another takes them from Jolpica, the country from their nationality as `utils/drivers.js` translates it. The refresh lists the nationalities it cannot translate.
-- A driver Jolpica gives no nationality, as it may for a rookie after their first Grand Prix, is left out of the API and the snapshots until `data/drivers.json` gives their country: the other drivers are sent, then the refresh fails naming them.
-- A driver shows their portrait as [Portraits](#portraits) tells, a default silhouette without one.
-- Fastest laps count from 2004 on, the first season Jolpica gives every one of them: a driver without a Grand Prix since has none rather than 0. A retirement is a start the driver stopped before the end of, neither a disqualification nor a car still running too far behind to be classified. A driver's page adds their first win and pole position from the Grands Prix, and gives no career points total, which the points systems since 1950 would make meaningless.
-- A season goes with the team the driver ended it with, once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`; the refresh lists the seasons raced for a team Formulix does not follow.
-- The leader of a season still running holds the World title once their lead over the second is greater than the points still at stake: 25 for each Grand Prix left and 8 for each sprint left, under today's points system (`POINTS_AT_STAKE` in `utils/constants.js`, to update when the system changes). A lead equal to them is not enough, a tie going to the most wins. The refresh logs the points at stake and the driver who has clinched the title.
-- The seeders load the drivers from `data/drivers.json`, and the standings from `data/driver-standings.json`, snapshots each refresh writes. A driver without a GP start stays in them as written. To write them without sending them to the API:
+- [API routes](documents/api.md): lists, next Grand Prix, records, offline copy and reminders
+- [Data](documents/data.md): database, teams, images, portraits and the refreshes
+- [Security](documents/security.md): what guards the API, layer by layer
+- [Entity Relationship Diagram](documents/er.md)
+- [ADR 0001: Persistent database](documents/adr/0001-persistent-database.md)
+- [ADR 0002: Snapshots committed by the refresh](documents/adr/0002-snapshots-committed-by-the-refresh.md)
+- [Glossary](CONTEXT.md)
 
-  ```sh
-  npm run refresh-figures -- --snapshot
-  ```
+## Credits
 
-- To run the refresh by hand:
+- Race results, standings, circuits and calendars from [Jolpica-F1](https://github.com/jolpica/jolpica-f1), the successor of the Ergast API.
+- Drivers' photos from [Wikimedia Commons](https://commons.wikimedia.org), each under its own free licence, credited with the photo wherever the API serves it.
 
-  ```sh
-  API_URL=http://localhost:3000 REFRESH_TOKEN=... npm run refresh-figures
-  ```
+## Disclaimer
 
-## Portraits
+Formulix is an independent fan project. It is not affiliated with, endorsed by, or associated with Formula One, the FIA, or any official Formula 1 team, sponsor, driver or organisation. All logos, names, images and brand references belong to their respective owners.
 
-A driver shows their cutout, `assets/images/drivers/<slug>.webp`, otherwise the free photo leading their Wikipedia page, otherwise the one their Wikidata item gives, otherwise a default silhouette. A photo comes with its credit, its author and licence, which the API sends along with the driver's image wherever it serves one (`avatarCredit`, `null` for a cutout or the silhouette) and the app shows under the photo on the driver's page.
+---
 
-- The photos are taken by hand, as the snapshots are, for the drivers without a cutout or a photo yet: the script writes them in WebP to `assets/images/drivers/photos` and their credits to `data/portraits.json`.
-
-  ```sh
-  npm run fetch-portraits
-  ```
-
-- Only a photo in the public domain, or under CC0, CC BY, CC BY-SA, the Free Art License, "Attribution" or "Copyrighted free use", is taken: none asks for more than the credit. The script lists the drivers whose photo asks for more.
-- A photo that does not show the driver, such as a car or a helmet, is turned down after looking at it: its file goes to the `rejected` list of `data/portraits.json`, which later runs pass over.
-
-  ```sh
-  npm run fetch-portraits -- --reject <slug>…
-  ```
-
-## Circuits refresh
-
-Circuits, the Grands Prix they hosted, their winners and pole positions are rebuilt from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and replace the ones in the database through `PUT /api/v1/admin/circuits`, protected by the same `REFRESH_TOKEN`. The `Race results refresh` workflow runs it right after the drivers.
-
-- A circuit is active when it is on the calendar of the latest season Jolpica knows.
-- A circuit's `latitude` and `longitude`, in degrees, are the ones Jolpica gives: the app places it on its map with them.
-- A winner, or the driver on pole position, links to their driver once `jolpicaId` is set in `data/drivers.json`, and to the team of their car once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`, over the seasons it raced under that name.
-- A driver's page and a team's page count their Grand Prix wins and pole positions, and list the Grands Prix they won or started first, the latest first: a team's are those of its car under any of its names, Brawn's 2009 Australian Grand Prix being one of Mercedes'.
-- The seeders load `data/circuits.json`, a snapshot each refresh writes. To write it without sending it to the API:
-
-  ```sh
-  npm run refresh-circuits -- --snapshot
-  ```
-
-- To run the refresh by hand:
-
-  ```sh
-  API_URL=http://localhost:3000 REFRESH_TOKEN=... npm run refresh-circuits
-  ```
-
-## Constructors' standings refresh
-
-Each team's place in the constructors' championship, season by season since 1958, is rebuilt from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and replaces the standings in the database through `PUT /api/v1/admin/standings`, protected by the same `REFRESH_TOKEN`. Each team's constructors' titles are recounted from them, whichever of its names it won them under. The `Race results refresh` workflow runs it right after the circuits.
-
-- A standing links to its team once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`, over the seasons it raced under that name. The refresh lists the seasons a team still on the grid raced without a standing.
-- The leader of a season still running holds the Constructors' title as a driver holds the World title, with 43 points at stake for each Grand Prix left and 15 for each sprint, its two cars finishing first and second.
-- The seeders load `data/standings.json`, a snapshot each refresh writes, and count the teams' titles from it. To write it without sending it to the API:
-
-  ```sh
-  npm run refresh-standings -- --snapshot
-  ```
-
-- To run the refresh by hand:
-
-  ```sh
-  API_URL=http://localhost:3000 REFRESH_TOKEN=... npm run refresh-standings
-  ```
-
-## Standings after each round
-
-The drivers' and constructors' standings of `/standings/drivers` and `/standings/teams` come with the season's rounds, each with the name of its Grand Prix, and each standing with its place and points after every one of them (`afterRounds`, `null` before the first round the driver or team raced). They are Jolpica's standings after each round, as the championship counted them then: dropped scores and shared points included, an excluded team unclassified from the first round on.
-
-- Every round since 1950 takes some 2300 requests, about 5 hours at the pace of Jolpica's hourly limit, which the snapshot keeps to: the seeders load them from `data/driver-round-standings.json` and `data/round-standings.json`, a snapshot the `Round standings snapshot` workflow takes on GitHub's runners, run by hand from the Actions tab. It pushes the snapshot to a `round-standings-snapshot-…` branch, to open a pull request from. To take it locally instead:
-
-  ```sh
-  npm run refresh-round-standings -- --snapshot
-  ```
-
-- A refresh only fetches the rounds from the snapshot's last one on, the current season's as a rule, adds them to the snapshot and sends them through `PUT /api/v1/admin/round-standings`, protected by the same `REFRESH_TOKEN`: the rounds it sends are replaced, the others kept. The `Race results refresh` workflow runs it after the constructors' standings. To run it by hand:
-
-  ```sh
-  API_URL=http://localhost:3000 REFRESH_TOKEN=... npm run refresh-round-standings
-  ```
-
-- A rookie missing from `data/drivers.json` takes the slug the drivers' refresh gives them, which writes them to it in the same run.
-
-## Grand Prix reminders
-
-A device that subscribed from the app gets a push notification three days before each race day, at 10 am in its time zone, giving the race start in that time zone. The API reads the calendar from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and checks every five minutes which reminders are due; the app writes their text.
-
-- With the API key, `GET /api/v1/reminders/key` gives the VAPID public key, `PUT /api/v1/reminders/subscription` saves a device's push subscription with its time zone, and `DELETE /api/v1/reminders/subscription` removes it.
-- The API only sends to the push services of Chrome, Chromium, Safari, Firefox and Edge.
-- The `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` repository secrets must be set: the deployment writes them into the server `.env`. Without them, no reminder is sent. To generate a pair:
-
-  ```sh
-  npx web-push generate-vapid-keys
-  ```
-
-- New keys break every subscription: each device has to subscribe again from the app.
-
-## Security
-
-What guards the API, layer by layer, and what each layer is worth:
-
-- **API key**: the app sends it with each request, so it ships in the app's public bundle. It is no secret: it only tells the app's requests from casual ones.
-- **nginx filter**: `site.nginx` turns down requests without a baptistemiramont.fr referer or with a command-line user agent. The client sets both headers: this discourages naive scraping and guards nothing.
-- **Rate limit**: 200 requests per 15 minutes for each visitor, told apart by the address nginx appends to `X-Forwarded-For`; images do not count. This is what bounds a client's load. It applies unless `NODE_ENV` is `development`, as does the CORS policy that only lets `https://formulix.baptistemiramont.fr` read the answers.
-- **Refreshes**: the admin routes answer only the `REFRESH_TOKEN` bearer token, compared in constant time, and nginx does not serve them: the workflow reaches them through an SSH tunnel.
-- **Reminders**: the API only sends to the push services it knows, so a subscription cannot make it call any other host.
-- **Errors**: a server failure answers `Internal Server Error`, its details stay in the logs.
-- **Headers**: helmet sets the security headers; `Cross-Origin-Resource-Policy: same-site` lets the app show the images.
-- **Containers**: the API and MySQL only listen on the server's loopback, behind nginx, and the API runs as the image's unprivileged `node` user.
-- **Delivery**: lint, tests and an audit of the production dependencies run on each pull request and before each deployment. The workflows get a read-only token and use actions pinned to a commit, which Dependabot keeps up to date. `.git` and the development dependencies stay off the server.
-- **Server identity**: the workflows check the server's host key against the `SERVER_HOST_KEY` repository secret, the line `cat /etc/ssh/ssh_host_ed25519_key.pub` prints on the server. Without it, they trust the key the server presents and warn about it.
+<p align="center">Made by <a href="https://baptistemiramont.fr">Baptiste Miramont</a></p>
