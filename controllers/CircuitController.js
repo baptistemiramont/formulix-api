@@ -1,3 +1,4 @@
+const { Op } = require("sequelize");
 const { Circuit, GrandPrix, GrandPrixWinner, sequelize } = require("../models/index.js");
 const { CACHE } = require("../utils/constants.js");
 const { computeCircuitRecord, isValidCircuit, toCircuitRow, fromGrandPrixRow } = require("../utils/circuits.js");
@@ -117,6 +118,35 @@ async function findCircuit(circuitSlug) {
 	};
 }
 
+/**
+ * Finds the Grands Prix a driver or a team won or started from pole position
+ * @param {{ winner: object, pole: object }} where - The winners and the pole positions that count, e.g. { winner: { driverSlug }, pole: { poleSlug } }
+ * @returns {Promise<object[]>} The Grands Prix, as fromGrandPrixRow returns them, each with its circuit's name, slug and countryCode
+ */
+async function findWonOrPoleGrandsPrix({ winner, pole }) {
+	const wins = await GrandPrixWinner.findAll({ attributes: ["grandPrixId"], where: winner, raw: true });
+	const grandsPrix = await GrandPrix.findAll({
+		where: { [Op.or]: [{ id: wins.map(({ grandPrixId }) => grandPrixId) }, pole] },
+		include: [
+			{
+				model: GrandPrixWinner,
+				as: "winners"
+			},
+			{
+				model: Circuit,
+				attributes: ["name", "slug", "countryCode"]
+			}
+		],
+		order: [[{ model: GrandPrixWinner, as: "winners" }, "id", "ASC"]]
+	});
+
+	return grandsPrix.map((grandPrix) => {
+		const { Circuit: { name, slug, countryCode }, ...row } = grandPrix.toJSON();
+
+		return { ...fromGrandPrixRow(row), circuit: { name, slug, countryCode } };
+	});
+}
+
 const CircuitController = {
 	async getCircuits(req, res, next) {
 		try {
@@ -206,4 +236,4 @@ const CircuitController = {
 	},
 };
 
-module.exports = { CircuitController, listCircuits, findCircuit };
+module.exports = { CircuitController, listCircuits, findCircuit, findWonOrPoleGrandsPrix };

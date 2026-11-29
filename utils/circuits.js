@@ -282,6 +282,64 @@ function fromGrandPrixRow({ season, round, name, poleJolpicaId, poleName, poleSl
 	};
 }
 
+/**
+ * Orders Grands Prix the latest first, as the app lists them
+ * @param {{ season: number, round: number }} a - A Grand Prix
+ * @param {{ season: number, round: number }} b - Another Grand Prix
+ * @returns {number} Negative when the first one is the latest
+ */
+function compareLatestFirst(a, b) {
+	return b.season - a.season || b.round - a.round;
+}
+
+/**
+ * Lists the Grands Prix a driver won or started from pole position, with what their page shows of each
+ * @param {object[]} grandsPrix - Grands Prix as fromGrandPrixRow returns them, each with its circuit's name, slug and countryCode
+ * @param {string} driverSlug - The driver's slug
+ * @returns {{ grandPrixWins: number, polePositions: number, winsAndPoles: object[] }} Their Grand Prix wins, their Pole positions and those Grands Prix, the latest first
+ */
+function listDriverWinsAndPoles(grandsPrix, driverSlug) {
+	const winsAndPoles = grandsPrix.flatMap(({ season, round, name, circuit, pole, winners }) => {
+		const win = winners.find(({ slug }) => slug === driverSlug);
+		const isPole = pole?.slug === driverSlug;
+
+		if (!win && !isPole) return [];
+
+		// One car: the team they won with is the one they started first on the grid for
+		return [{ season, round, name, circuit, team: (win ?? pole).team, isWin: Boolean(win), isPole }];
+	}).sort(compareLatestFirst);
+
+	return {
+		grandPrixWins: winsAndPoles.filter(({ isWin }) => isWin).length,
+		polePositions: winsAndPoles.filter(({ isPole }) => isPole).length,
+		winsAndPoles
+	};
+}
+
+/**
+ * Lists the Grands Prix a team won or started from pole position, whichever of its names it raced under, with what its page shows of each
+ * @param {object[]} grandsPrix - Grands Prix as fromGrandPrixRow returns them, each with its circuit's name, slug and countryCode
+ * @param {string} teamSlug - The team's slug
+ * @returns {{ grandPrixWins: number, polePositions: number, winsAndPoles: object[] }} Its Grand Prix wins, its Pole positions and those Grands Prix, the latest first
+ */
+function listTeamWinsAndPoles(grandsPrix, teamSlug) {
+	const winsAndPoles = grandsPrix.flatMap(({ season, round, name, circuit, pole, winners }) => {
+		// A car shared in the 1950s gives its team one win, whoever of its drivers won it
+		const teamWinners = winners.filter(({ team }) => team.slug === teamSlug).map(({ name, slug }) => ({ name, slug }));
+		const teamPole = pole?.team.slug === teamSlug ? { name: pole.name, slug: pole.slug } : null;
+
+		if (!teamWinners.length && !teamPole) return [];
+
+		return [{ season, round, name, circuit, winners: teamWinners, pole: teamPole }];
+	}).sort(compareLatestFirst);
+
+	return {
+		grandPrixWins: winsAndPoles.filter(({ winners }) => winners.length).length,
+		polePositions: winsAndPoles.filter(({ pole }) => pole).length,
+		winsAndPoles
+	};
+}
+
 module.exports = {
 	toCircuitSlug,
 	describeCircuit,
@@ -289,5 +347,7 @@ module.exports = {
 	computeCircuitRecord,
 	isValidCircuit,
 	toCircuitRow,
-	fromGrandPrixRow
+	fromGrandPrixRow,
+	listDriverWinsAndPoles,
+	listTeamWinsAndPoles
 };
