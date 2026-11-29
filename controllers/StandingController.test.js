@@ -77,3 +77,40 @@ describe("standings after a round refresh", () => {
 		assert.equal(await refresh({ drivers: [hamilton], teams: [{ slug: "ferrari", standings: [{ season: 2026, round: "1", position: 1, points: 43 }] }] }), 400);
 	});
 });
+
+describe("race results refresh", () => {
+	/**
+	 * Sends Race results, as the drivers' refresh does
+	 * @param {object} body - The body, sent as JSON
+	 * @param {string} [token] - The refresh token
+	 * @returns {Promise<number>} The response status
+	 */
+	async function refresh(body, token = "test-refresh-token") {
+		const response = await fetch(baseUrl.replace("/standings", "/admin/race-results"), {
+			method: "PUT",
+			headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+			body: JSON.stringify(body)
+		});
+
+		await response.arrayBuffer();
+
+		return response.status;
+	}
+
+	const result = { season: 2026, round: 1, result: "1", points: 25, team: { name: "Mercedes", slug: "mercedes" } };
+
+	it("answers only the refresh token", async () => {
+		assert.equal(await refresh({ drivers: [{ slug: "kimi-antonelli", results: [result] }] }, "test-api-key"), 401);
+	});
+
+	it("turns down a refresh without any Race result, as a failed one would send", async () => {
+		assert.equal(await refresh({ drivers: [] }), 400);
+		assert.equal(await refresh({ drivers: [{ slug: "kimi-antonelli", results: [] }] }), 400);
+		assert.equal(await refresh({}), 400);
+	});
+
+	it("turns down a malformed Race result", async () => {
+		assert.equal(await refresh({ drivers: [{ slug: "kimi-antonelli", results: [{ ...result, result: "DNF" }] }] }), 400);
+		assert.equal(await refresh({ drivers: [{ slug: "kimi-antonelli", results: [{ ...result, round: "1" }] }] }), 400);
+	});
+});

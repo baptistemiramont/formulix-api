@@ -1,8 +1,9 @@
 const { Op } = require("sequelize");
-const { Driver, DriverRoundStanding, DriverStanding, GrandPrix, RoundStanding, Standing, Team, TeamDetail, sequelize } = require("../models/index.js");
+const { Driver, DriverRoundStanding, DriverStanding, GrandPrix, RaceResult, RoundStanding, Standing, Team, TeamDetail, sequelize } = require("../models/index.js");
 const { CACHE } = require("../utils/constants.js");
 const { formatDriverAvatar, formatTeamLogo } = require("../utils/functions.js");
 const { findAvatarCredit } = require("../utils/portraits.js");
+const { alignRaceResults, isValidDriverRaceResults } = require("../utils/results.js");
 const { alignRoundStandings, compareStandings, isTitle, isValidRoundStandings } = require("../utils/standings.js");
 const { findSeasonColor, findSeasonName } = require("../utils/teams.js");
 
@@ -71,7 +72,7 @@ async function findDriversChampionship(askedSeason) {
 
 	if (season === undefined) return null;
 
-	const [standings, { rounds, findAfterRounds }] = await Promise.all([
+	const [standings, { rounds, findAfterRounds }, raceResults] = await Promise.all([
 		DriverStanding.findAll({
 			where: { season },
 			include: [
@@ -81,8 +82,10 @@ async function findDriversChampionship(askedSeason) {
 				}
 			]
 		}).then((rows) => rows.map((standing) => standing.toJSON())),
-		findRoundStandings(DriverRoundStanding, "driverId", season)
+		findRoundStandings(DriverRoundStanding, "driverId", season),
+		RaceResult.findAll({ where: { season }, attributes: ["driverId", "round", "result", "points"], raw: true })
 	]);
+	const raceResultsByDriver = Map.groupBy(raceResults, ({ driverId }) => driverId);
 
 	// The season goes with the team the driver ended it with
 	const seasonTeams = standings.map(({ teams }) => teams.at(-1));
@@ -115,7 +118,9 @@ async function findDriversChampionship(askedSeason) {
 				slug,
 				color: team ? findSeasonColor(team, season) : null
 			},
-			afterRounds: findAfterRounds(driverId)
+			afterRounds: findAfterRounds(driverId),
+			// At each of the same rounds: null where the driver was not entered
+			raceResults: alignRaceResults(rounds.map(({ round }) => round), raceResultsByDriver.get(driverId) ?? [])
 		};
 	}).sort((a, b) => compareStandings(a, b) || a.driver.lastName.localeCompare(b.driver.lastName));
 
@@ -207,6 +212,33 @@ async function replaceRounds(model, rows, rounds, transaction) {
 	await model.bulkCreate(rows, { transaction });
 }
 
+/**
+ * Replaces the Race results with the ones a refresh sends, every season at once
+ * @param {object[]} drivers - The drivers, each with their slug and Race results
+ * @returns {Promise<{ results: number[], unknown: string[] }>} The counts before and after, and the drivers the API does not hold
+ */
+async function replaceRaceResults(drivers) {
+	const knownDrivers = await Driver.findAll({ where: { slug: drivers.map(({ slug }) => slug) }, attributes: ["id", "slug"], raw: true });
+	const driverIds = new Map(knownDrivers.map(({ id, slug }) => [slug, id]));
+	const rows = drivers.filter(({ slug }) => driverIds.has(slug)).flatMap(({ slug, results }) => results.map(({ season, round, result, points, team }) => ({
+		driverId: driverIds.get(slug),
+		season,
+		round,
+		result,
+		points,
+		teamName: team.name,
+		teamSlug: team.slug
+	})));
+	const before = await RaceResult.count();
+
+	await sequelize.transaction(async (transaction) => {
+		await RaceResult.destroy({ where: {}, transaction });
+		await RaceResult.bulkCreate(rows, { transaction });
+	});
+
+	return { results: [before, rows.length], unknown: drivers.filter(({ slug }) => !driverIds.has(slug)).map(({ slug }) => slug) };
+}
+
 const StandingController = {
 	async getDriverStandings(req, res, next) {
 		try {
@@ -248,6 +280,22 @@ const StandingController = {
 				message: "ok",
 				data: championship
 			});
+		} catch (error) {
+			return next(error);
+		}
+	},
+	async replaceRaceResults(req, res, next) {
+		try {
+			const { drivers } = req.body || {};
+
+			// Without a single Race result, the refresh failed: the API keeps the ones it holds
+			if (!Array.isArray(drivers) || !drivers.every(isValidDriverRaceResults) || !drivers.some(({ results }) => results.length)) {
+				return res.status(400).json({
+					message: "Drivers must be a list of { slug, results }, each result a { season, round, result, points, team }, with at least one result"
+				});
+			}
+
+			return res.status(200).json({ message: "ok", data: await replaceRaceResults(drivers) });
 		} catch (error) {
 			return next(error);
 		}
