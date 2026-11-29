@@ -196,18 +196,31 @@ describe("isValidDriver", () => {
 		podiums: 0,
 		grandPrixParticipation: 58,
 		worldChampionshipsTitle: 0,
+		fastestLaps: 0,
+		retirements: 13,
+		bestFinish: { position: 6, count: 2 },
+		firsts: {
+			start: { season: 2012, round: 1, name: "Australian Grand Prix", circuit: { name: "Albert Park Grand Prix Circuit", slug: "albert-park", countryCode: "au" } },
+			podium: null
+		},
+		recentForm: null,
 		raceNumber: 25,
 		code: "VER",
 		dateOfBirth: "1990-04-25",
 		wikipediaUrl: "https://en.wikipedia.org/wiki/Jean-%C3%89ric_Vergne"
 	};
 
-	it("accepts a driver with their figures, identity and teams", () => {
+	it("accepts a driver with their figures, career, identity and teams", () => {
 		assert.equal(isValidDriver(driver), true);
 	});
 
 	it("turns down a driver without a country", () => {
 		assert.equal(isValidDriver({ ...driver, country: null }), false);
+	});
+
+	it("turns down a driver without their career", () => {
+		assert.equal(isValidDriver({ ...driver, retirements: undefined }), false);
+		assert.equal(isValidDriver({ ...driver, firsts: undefined }), false);
 	});
 
 	it("turns down teams that are not slugs", () => {

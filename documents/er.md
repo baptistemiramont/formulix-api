@@ -14,6 +14,11 @@ erDiagram
         int worldChampionshipsTitle
         int podiums
         int grandPrixParticipation
+        int fastestLaps
+        int retirements
+        json bestFinish
+        json firsts
+        json recentForm
         int raceNumber
         string code
         date dateOfBirth

@@ -1,4 +1,4 @@
-const { FIGURE_FIELDS, isGrandPrixStart, isValidDriverFigures } = require("./figures.js");
+const { CAREER_FIELDS, FIGURE_FIELDS, isGrandPrixStart, isValidDriverCareer, isValidDriverFigures } = require("./figures.js");
 const { IDENTITY_FIELDS, isValidDriverIdentity } = require("./identity.js");
 const { findTeam, findTeamName } = require("./teams.js");
 
@@ -222,7 +222,7 @@ function listDriverTeamNames(races, teamNames) {
  * @returns {boolean} Whether every field is well formed
  */
 function isValidDriver(entry) {
-	return isValidDriverFigures(entry) && isValidDriverIdentity(entry) &&
+	return isValidDriverFigures(entry) && isValidDriverCareer(entry) && isValidDriverIdentity(entry) &&
 		CATALOGUE_FIELDS.every((field) => typeof entry[field] === "string" && entry[field] !== "") &&
 		(entry.currentTeam === null || (typeof entry.currentTeam === "string" && entry.currentTeam !== "")) &&
 		Array.isArray(entry.teams) && entry.teams.every((slug) => typeof slug === "string" && slug !== "");
@@ -247,7 +247,7 @@ function setAsideWithoutNationality(builtDrivers, builtStandings) {
 
 module.exports = {
 	NATIONALITY_COUNTRIES,
-	REFRESHED_FIELDS: [...CATALOGUE_FIELDS, ...FIGURE_FIELDS, ...IDENTITY_FIELDS],
+	REFRESHED_FIELDS: [...CATALOGUE_FIELDS, ...FIGURE_FIELDS, ...CAREER_FIELDS, ...IDENTITY_FIELDS],
 	toDriverSlug,
 	toNewDriverSlug,
 	groupRacesByDriver,
