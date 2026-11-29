@@ -24,5 +24,6 @@ adminRouter.put("/circuits", CircuitController.replaceCircuits);
 adminRouter.put("/standings", TeamController.replaceStandings);
 adminRouter.put("/driver-standings", DriverController.replaceStandings);
 adminRouter.put("/round-standings", StandingController.replaceRoundStandings);
+adminRouter.put("/race-results", StandingController.replaceRaceResults);
 
 module.exports = { adminRouter };
