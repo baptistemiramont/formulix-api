@@ -101,6 +101,10 @@ _Avoid_: Championship (alone, it also means the season)
 A driver's place in the drivers' championship of a season, final once the season is over. A driver disqualified from the championship, or without a point in the seasons that left such drivers unranked, is unclassified: below the last one ranked.
 _Avoid_: Ranking, rank
 
+**Race result**:
+A driver's classification at the end of a Grand Prix race, a place, a Retirement, a disqualification, a car not classified or a start missed, with the points it scored that day; a driver who shared cars in the 1950s has one per Grand Prix, their best place with the points of all their cars.
+_Avoid_: Finish (a Retirement is a result too), classification
+
 **Fastest lap**:
 The quickest lap of a Grand Prix race, counted from 2004 on, the first season race results give it for every Grand Prix; a driver without a Grand Prix since has no count of them.
 _Avoid_: Best lap, lap record
@@ -154,6 +158,7 @@ _Avoid_: Cache, snapshot (the seeders' data files), download
 ## Relationships
 
 - A **Driver** has one set of **Figures**, covering all the teams they raced for
+- A driver not entered at a Grand Prix has no **Race result** there: the results of a season leave it blank
 - A **Driver** has no career points total: the points systems since 1950 cannot be added up
 - A driver who started their career before 2004 counts only the **Fastest laps** set since: Schumacher's from his 2004 season on
 - A **Driver** always has a **Nationality**: one whose race results give none, as Câmara's first GP start in Brazil 2026 did, stays out of Formulix until it is written by hand

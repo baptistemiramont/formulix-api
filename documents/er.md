@@ -131,6 +131,17 @@ erDiagram
         float points
     }
 
+    RACE_RESULT {
+        int id PK
+        int driverId FK
+        int season
+        int round
+        string result
+        float points
+        string teamName
+        string teamSlug
+    }
+
     SUBSCRIPTION {
         int id PK
         string endpoint
@@ -149,6 +160,7 @@ erDiagram
     DRIVER ||--o{ DRIVER_STANDING : ""
     TEAM ||--o{ ROUND_STANDING : ""
     DRIVER ||--o{ DRIVER_ROUND_STANDING : ""
+    DRIVER ||--o{ RACE_RESULT : ""
     CIRCUIT ||--o{ GRAND_PRIX : ""
     GRAND_PRIX ||--|{ GRAND_PRIX_WINNER : ""
 ```
