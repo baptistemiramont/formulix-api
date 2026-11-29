@@ -9,7 +9,7 @@ A deployment seeds the derived data from the snapshots in `data/` ([ADR 0001](./
 - A branch catches up with these commits like any other: the snapshots are generated, a conflict on them is solved by taking main's.
 - Only the job that commits holds a token that may push, and none of the server's secrets: the refresh hands it the snapshots as an artifact.
 - A commit merged on main during a refresh goes first; one that changed the same snapshots wins, and the next refresh catches up.
-- A deployment still starts from what the last refresh saw: a race run since then shows once the refresh that follows the deployment is over, as before.
+- A deployment starts from what the last refresh saw, and since November 2026 runs no refresh of its own: one that failed, as every one did once Jolpica turned down Node's own User-Agent on 23 November, marked the deployment failed though the API was up. A race run since the last refresh shows with the next Monday's.
 
 ## Considered options
 
