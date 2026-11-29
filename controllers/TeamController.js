@@ -1,10 +1,12 @@
 const { Driver, DriverStanding, DriverTeamDetail, Standing, TeamDetail, Team, sequelize } = require("../models/index.js");
 const { CACHE } = require("../utils/constants.js");
+const { listTeamWinsAndPoles } = require("../utils/circuits.js");
 const { formatDriverAvatar } = require("../utils/functions.js");
 const { findAvatarCredit } = require("../utils/portraits.js");
 const { LIST_SPECS, listItems } = require("../utils/lists.js");
 const { countTitles, findTeamSeasons, isTitle, isValidTeamStandings } = require("../utils/standings.js");
 const { compareTeamDrivers } = require("../utils/teams.js");
+const { findWonOrPoleGrandsPrix } = require("./CircuitController.js");
 
 /**
  * Lists every team, in the order the app shows them: the grid first, then the teams that left it, the latest first
@@ -38,7 +40,7 @@ async function listTeams() {
 }
 
 /**
- * Finds what a team's page shows: its names, its drivers and its Constructors' standings
+ * Finds what a team's page shows: its names, its drivers, its Constructors' standings, its Grand Prix wins and Pole positions
  * @param {string} teamSlug - The team's slug
  * @returns {Promise<object|null>} The team, or null when no team has this slug
  */
@@ -116,11 +118,18 @@ async function findTeam(teamSlug) {
 		return { id, name, slug, yearOfStart, yearOfEnd, logo };
 	});
 
-	const driverStandings = await DriverStanding.findAll({
-		where: { driverId: Array.from(mappedDrivers.values(), ({ id }) => id) },
-		attributes: ["driverId", "season", "teams"]
-	});
+	const [driverStandings, grandsPrix] = await Promise.all([
+		DriverStanding.findAll({
+			where: { driverId: Array.from(mappedDrivers.values(), ({ id }) => id) },
+			attributes: ["driverId", "season", "teams"]
+		}),
+		findWonOrPoleGrandsPrix({ winner: { teamSlug: slug }, pole: { poleTeamSlug: slug } })
+	]);
 	const teamSeasons = findTeamSeasons(driverStandings.map((standing) => standing.toJSON()), slug);
+	const { grandPrixWins, polePositions, winsAndPoles } = listTeamWinsAndPoles(grandsPrix, slug);
+
+	teamWithDetails.grandPrixWins = grandPrixWins;
+	teamWithDetails.polePositions = polePositions;
 
 	teamWithDetails.drivers = Array.from(mappedDrivers, ([, driver]) => ({
 		id: driver.id,
@@ -145,6 +154,7 @@ async function findTeam(teamSlug) {
 		isFinal,
 		isTitle: isTitle({ position, isFinal, isClinched })
 	}));
+	teamWithDetails.winsAndPoles = winsAndPoles;
 
 	return teamWithDetails;
 }

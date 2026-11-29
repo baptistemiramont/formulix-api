@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { buildCircuits, computeCircuitRecord, isValidCircuit, toCircuitRow, fromGrandPrixRow } = require("./circuits.js");
+const { buildCircuits, computeCircuitRecord, isValidCircuit, toCircuitRow, fromGrandPrixRow, listDriverWinsAndPoles, listTeamWinsAndPoles } = require("./circuits.js");
 
 const TEAMS = [
 	{
@@ -282,5 +282,101 @@ describe("toCircuitRow and fromGrandPrixRow", () => {
 
 		assert.equal(row.slug, "silverstone");
 		assert.deepEqual(row.grandsPrix.map(fromGrandPrixRow), grandsPrix);
+	});
+});
+
+/**
+ * Builds a Grand Prix as fromGrandPrixRow returns it, with its circuit
+ * @param {number} season - The season
+ * @param {number} round - The round
+ * @param {{ slug: string, team: string }[]} winners - The winners, each with the slug of their team
+ * @param {{ slug: string, team: string }|null} pole - The driver on pole position, with the slug of their team
+ * @returns {object} The Grand Prix
+ */
+function raced(season, round, winners, pole = null) {
+	const describe = ({ slug, team }) => ({ jolpicaId: slug, name: slug, slug, team: { name: team, slug: team } });
+
+	return {
+		season,
+		round,
+		name: `Grand Prix ${round}`,
+		circuit: { name: "Circuit de Monaco", slug: "monaco", countryCode: "mc" },
+		pole: pole && describe(pole),
+		winners: winners.map(describe)
+	};
+}
+
+describe("listDriverWinsAndPoles", () => {
+	const hamilton = { slug: "lewis-hamilton", team: "mercedes" };
+	const rosberg = { slug: "nico-rosberg", team: "mercedes" };
+	const grandsPrix = [
+		raced(2014, 1, [rosberg], hamilton),
+		raced(2014, 2, [hamilton], hamilton),
+		raced(2008, 5, [{ slug: "lewis-hamilton", team: "mclaren" }], rosberg),
+		raced(2014, 3, [rosberg], rosberg)
+	];
+	const { grandPrixWins, polePositions, winsAndPoles } = listDriverWinsAndPoles(grandsPrix, "lewis-hamilton");
+
+	it("counts the driver's Grand Prix wins and Pole positions", () => {
+		assert.equal(grandPrixWins, 2);
+		assert.equal(polePositions, 2);
+	});
+
+	it("lists once each Grand Prix won or started from pole position, the latest first, with the team of the car", () => {
+		assert.deepEqual(winsAndPoles.map(({ season, round, team, isWin, isPole }) => [season, round, team.slug, isWin, isPole]), [
+			[2014, 2, "mercedes", true, true],
+			[2014, 1, "mercedes", false, true],
+			[2008, 5, "mclaren", true, false]
+		]);
+	});
+
+	it("keeps each Grand Prix's name and circuit", () => {
+		assert.equal(winsAndPoles[0].name, "Grand Prix 2");
+		assert.deepEqual(winsAndPoles[0].circuit, { name: "Circuit de Monaco", slug: "monaco", countryCode: "mc" });
+	});
+
+	it("credits a shared win to every driver of the car", () => {
+		const shared = [raced(1957, 5, [{ slug: "tony-brooks", team: "vanwall" }, { slug: "stirling-moss", team: "vanwall" }])];
+
+		assert.equal(listDriverWinsAndPoles(shared, "stirling-moss").grandPrixWins, 1);
+	});
+
+	it("lists nothing for a driver who never won nor started first", () => {
+		assert.deepEqual(listDriverWinsAndPoles(grandsPrix, "jean-eric-vergne"), { grandPrixWins: 0, polePositions: 0, winsAndPoles: [] });
+	});
+});
+
+describe("listTeamWinsAndPoles", () => {
+	const grandsPrix = [
+		raced(2009, 1, [{ slug: "jenson-button", team: "mercedes" }], { slug: "jenson-button", team: "mercedes" }),
+		raced(2009, 2, [{ slug: "sebastian-vettel", team: "red-bull" }], { slug: "jenson-button", team: "mercedes" }),
+		raced(2009, 3, [{ slug: "rubens-barrichello", team: "mercedes" }], { slug: "sebastian-vettel", team: "red-bull" }),
+		raced(2010, 1, [{ slug: "sebastian-vettel", team: "red-bull" }], null)
+	];
+	const { grandPrixWins, polePositions, winsAndPoles } = listTeamWinsAndPoles(grandsPrix, "mercedes");
+
+	it("counts the team's Grand Prix wins and Pole positions", () => {
+		assert.equal(grandPrixWins, 2);
+		assert.equal(polePositions, 2);
+	});
+
+	it("names the team's winners and driver on pole position, the latest Grand Prix first", () => {
+		assert.deepEqual(winsAndPoles.map(({ round, winners, pole }) => [round, winners.map(({ slug }) => slug), pole?.slug ?? null]), [
+			[3, ["rubens-barrichello"], null],
+			[2, [], "jenson-button"],
+			[1, ["jenson-button"], "jenson-button"]
+		]);
+	});
+
+	it("gives a shared win to its team once", () => {
+		const shared = [raced(1957, 5, [{ slug: "tony-brooks", team: "vanwall" }, { slug: "stirling-moss", team: "vanwall" }])];
+		const { grandPrixWins: wins, winsAndPoles: [won] } = listTeamWinsAndPoles(shared, "vanwall");
+
+		assert.equal(wins, 1);
+		assert.deepEqual(won.winners, [{ name: "tony-brooks", slug: "tony-brooks" }, { name: "stirling-moss", slug: "stirling-moss" }]);
+	});
+
+	it("counts no pole position at a Grand Prix whose pole position is unknown", () => {
+		assert.equal(listTeamWinsAndPoles(grandsPrix, "red-bull").polePositions, 1);
 	});
 });
