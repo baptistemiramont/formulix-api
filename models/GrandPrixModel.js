@@ -50,6 +50,15 @@ module.exports = (sequelize, DataTypes) => {
 			type: DataTypes.STRING,
 			allowNull: true,
 		},
+		// The team of the car first on the grid, its slug null when Formulix does not follow it
+		poleTeamName: {
+			type: DataTypes.STRING,
+			allowNull: true,
+		},
+		poleTeamSlug: {
+			type: DataTypes.STRING,
+			allowNull: true,
+		},
 	}, {
 		sequelize,
 		modelName: "GrandPrix",

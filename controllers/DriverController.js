@@ -1,6 +1,8 @@
 const { Driver, DriverStanding, DriverTeamDetail, Team, TeamDetail, sequelize } = require("../models/index.js");
 const { CACHE } = require("../utils/constants.js");
+const { listDriverWinsAndPoles } = require("../utils/circuits.js");
 const { REFRESHED_FIELDS, isValidDriver } = require("../utils/drivers.js");
+const { findWonOrPoleGrandsPrix } = require("./CircuitController.js");
 const { findDriverAvatar } = require("../utils/functions.js");
 const { findAvatarCredit } = require("../utils/portraits.js");
 const { LIST_SPECS, listItems } = require("../utils/lists.js");
@@ -79,7 +81,7 @@ async function listDrivers() {
 }
 
 /**
- * Finds what a driver's page shows: their Figures, identity, teams and Drivers' standings
+ * Finds what a driver's page shows: their Figures, identity, teams, Drivers' standings, Grand Prix wins and Pole positions
  * @param {string} slug - The driver's slug
  * @returns {Promise<object|null>} The driver, or null when no driver has this slug
  */
@@ -120,6 +122,10 @@ async function findDriver(slug) {
 	const driverJson = driver.toJSON();
 	const currentTeamJson = driverJson.Team && driverJson.Team.toJSON();
 	const currentTeamSlug = currentTeamJson ? currentTeamJson.slug : null;
+	const { grandPrixWins, polePositions, winsAndPoles } = listDriverWinsAndPoles(
+		await findWonOrPoleGrandsPrix({ winner: { driverSlug: slug }, pole: { poleSlug: slug } }),
+		slug
+	);
 
 	return {
 		id: driverJson.id,
@@ -132,6 +138,8 @@ async function findDriver(slug) {
 		worldChampionshipsTitle: driverJson.worldChampionshipsTitle,
 		podiums: driverJson.podiums,
 		grandPrixParticipation: driverJson.grandPrixParticipation,
+		grandPrixWins,
+		polePositions,
 		raceNumber: driverJson.raceNumber,
 		code: driverJson.code,
 		dateOfBirth: driverJson.dateOfBirth,
@@ -158,6 +166,7 @@ async function findDriver(slug) {
 			isTitle: isTitle({ position, isFinal, isClinched }),
 			teams
 		})),
+		winsAndPoles
 	};
 }
 

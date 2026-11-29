@@ -149,6 +149,7 @@ _Avoid_: Cache, snapshot (the seeders' data files), download
 - A **Team** started at least one Grand Prix, and keeps every engine its chassis raced with: Lotus-Climax, Lotus-BRM and Lotus-Ford are all Team Lotus
 - A **Circuit** hosts Grands Prix, under one name or several (Imola hosted the Italian, San Marino and Emilia Romagna Grands Prix)
 - A Grand Prix has one winner, or several when drivers shared the winning car in the 1950s, and one **Pole position**, unknown when drivers shared the car first on the grid
+- A **Grand Prix win** and a **Pole position** count for the driver and for the **Team** of their car at that Grand Prix, whichever of its names it raced under: Button's 2009 pole in Australia is one of Mercedes'
 - A **Subscription** receives one **Reminder** per Grand Prix, at 10 am in its device's time zone, three days before the race day as that time zone sees it: on Thursday for a race on Sunday
 - A **Reminder** gives the **Race start** in the time zone of the device showing it
 - An **Offline copy** shows a list searched or filtered only as it was seen online; without a connection, any other search waits for one
