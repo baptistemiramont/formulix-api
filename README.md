@@ -145,6 +145,7 @@ Every driver with a GP start since 1950 is rebuilt from [Jolpica-F1](https://git
 - The `REFRESH_TOKEN` repository secret must be set: the deployment writes it into the server `.env` and the workflow sends it.
 - nginx does not serve the admin routes, so the workflow reaches the API through an SSH tunnel to the server, with the `SERVER_IP`, `SERVER_SSH_KEY` and `SERVER_HOST_KEY` secrets of the deployment.
 - The refresh reads every race result at once: a few hundred requests, within the 500 an hour Jolpica allows, where a page per driver would take more than a thousand.
+- Every request to Jolpica names Formulix in its User-Agent (`JOLPICA.USER_AGENT` in `utils/constants.js`): Jolpica answers 403 to one sent with Node's own.
 - A driver keeps the name, slug and country written in `data/drivers.json`; another takes them from Jolpica, the country from their nationality as `utils/drivers.js` translates it. The refresh lists the nationalities it cannot translate.
 - A driver Jolpica gives no nationality, as it may for a rookie after their first Grand Prix, is left out of the API and the snapshots until `data/drivers.json` gives their country: the other drivers are sent, then the refresh fails naming them.
 - A driver shows their portrait as [Portraits](#portraits) tells, a default silhouette without one.
