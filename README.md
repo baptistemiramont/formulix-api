@@ -70,8 +70,10 @@ Requirements: Docker with Compose, and Node.js 24 with npm for the scripts.
     | `API_PORT` | Port the API listens on, on the host's loopback |
     | `API_URL` | Base URL the API serves its images from |
     | `API_START_COMMAND` | `npm run dev` for development; left empty, the API starts for production |
-    | `DB_ROOT_PASSWORD`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | MySQL credentials and database |
-    | `DB_HOST`, `DB_DIALECT`, `DB_PORT` | `formulix_db`, the database service, `mysql`, and the port MySQL publishes on the host's loopback |
+    | `DB_ROOT_PASSWORD`, `DB_NAME` | MySQL's root password, which never leaves the database container, and the database |
+    | `DB_USER`, `DB_PASSWORD` | The database's owner, under whom the migrations and seeds run |
+    | `DB_APP_USER`, `DB_APP_PASSWORD` | The API's user, `formulix_app` unless set otherwise, who may only read and write rows |
+    | `DB_HOST`, `DB_DIALECT` | `formulix_db`, the database service, and `mysql` |
     | `API_KEY` | Key the app sends with every request |
     | `REFRESH_TOKEN` | Bearer token of the refreshes' admin routes |
     | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | Keys of the reminders, from `npx web-push generate-vapid-keys` |
@@ -103,8 +105,9 @@ Requirements: Docker with Compose, and Node.js 24 with npm for the scripts.
 | `npm run stop` | Stop the containers, keeping the database |
 | `npm run down` | Stop the containers and remove the database |
 | `npm run dev` | API with reload on change, as `API_START_COMMAND` runs it |
-| `npm run migrate`, `npm run unmigrate` | Run, or undo, every migration |
-| `npm run seed`, `npm run unseed` | Load, or remove, the data of the snapshots |
+| `npm run app-user` | Create the API's database user, or bring it up to date, from `DB_APP_USER` and `DB_APP_PASSWORD` |
+| `npm run migrate`, `npm run unmigrate` | Run, or undo, every migration, in a one-off container under the database's owner |
+| `npm run seed`, `npm run unseed` | Load, or remove, the data of the snapshots, in the same one-off container |
 | `npm run lint` | ESLint over the whole project |
 | `npm test` | The tests, with the Node.js test runner |
 | `npm run refresh-figures` | Rebuild the drivers, their standings and race results ([Data](documents/data.md)) |
@@ -115,6 +118,8 @@ Requirements: Docker with Compose, and Node.js 24 with npm for the scripts.
 | `npm run convert-images` | Convert the images dropped by hand to WebP |
 
 A refresh takes `--snapshot` to only write its snapshot, without sending it to the API.
+
+MySQL publishes no port on the host: query it from its own container, `docker exec -it formulix_db mysql --user=root --password formulix`.
 
 ## Project structure
 
@@ -149,6 +154,7 @@ Every push to `main` runs the checks, lint, tests and an audit of the production
 - [Entity Relationship Diagram](documents/er.md)
 - [ADR 0001: Persistent database](documents/adr/0001-persistent-database.md)
 - [ADR 0002: Snapshots committed by the refresh](documents/adr/0002-snapshots-committed-by-the-refresh.md)
+- [ADR 0003: Database reached with least privilege](documents/adr/0003-database-reached-with-least-privilege.md)
 - [Glossary](CONTEXT.md)
 
 ## Credits

@@ -49,9 +49,14 @@ jobs:
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
           VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          DB_APP_PASSWORD: ${{ secrets.DB_APP_PASSWORD }}
         run: |
           if [ -z "$ENV_VARS" ]; then
             echo "::error::The ENV_VARS secret is missing"
+            exit 1
+          fi
+          if [ -z "$DB_APP_PASSWORD" ]; then
+            echo "::error::The DB_APP_PASSWORD secret is missing: the API would have no database user"
             exit 1
           fi
           if [ -z "$VAPID_PUBLIC_KEY" ] || [ -z "$VAPID_PRIVATE_KEY" ]; then
@@ -62,10 +67,12 @@ jobs:
             printf 'REFRESH_TOKEN=%s\n' "$REFRESH_TOKEN"
             printf 'VAPID_PUBLIC_KEY=%s\n' "$VAPID_PUBLIC_KEY"
             printf 'VAPID_PRIVATE_KEY=%s\n' "$VAPID_PRIVATE_KEY"
+            printf 'DB_APP_PASSWORD=%s\n' "$DB_APP_PASSWORD"
           } | ssh server "umask 077 && cat > ~/formulix-api/.env"
 
       # The database outlives deployments (documents/adr/0001-persistent-database.md): only the derived data is seeded again
-      # The containers start once the database answers, the migrations can follow right away
+      # The database starts first and gets its application user before the API: the API never reaches for a user that does not exist yet
+      # Migrations and seeds run in a one-off container under the owner (documents/adr/0003-database-reached-with-least-privilege.md)
       - name: Deploy
         run: |
           ssh server << 'EOF'
@@ -74,6 +81,8 @@ jobs:
             source ~/.nvm/nvm.sh
             npm ci --omit=dev
             npm run stop
+            docker compose up -d --wait formulix_db
+            npm run app-user
             npm run up
             npm run migrate
             npm run unseed

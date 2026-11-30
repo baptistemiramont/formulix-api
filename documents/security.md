@@ -11,6 +11,7 @@ What guards the API, layer by layer, and what each layer is worth:
 - **Reminders**: the API only sends to the push services it knows, so a subscription cannot make it call any other host.
 - **Errors**: a server failure answers `Internal Server Error`, its details stay in the logs.
 - **Headers**: helmet sets the security headers; `Cross-Origin-Resource-Policy: same-site` lets the app show the images.
-- **Containers**: the API and MySQL only listen on the server's loopback, behind nginx, and the API runs as the image's unprivileged `node` user.
+- **Containers**: the API only listens on the server's loopback, behind nginx, and MySQL publishes no port at all. The API runs as the image's unprivileged `node` user, over its code mounted read-only, with an empty file in place of the project's `.env`.
+- **Database**: the API connects as `formulix_app`, who may only read and write the rows of its database, never alter or drop a table. The migrations and seeds run under the database's owner in a one-off container, and the root password never leaves the database container ([ADR 0003](adr/0003-database-reached-with-least-privilege.md)). The one raw query binds its values: none is ever spliced into SQL.
 - **Delivery**: lint, tests and an audit of the production dependencies run on each pull request and before each deployment. The workflows get a read-only token and use actions pinned to a commit, which Dependabot keeps up to date. `.git` and the development dependencies stay off the server.
 - **Server identity**: the workflows check the server's host key against the `SERVER_HOST_KEY` repository secret, the line `cat /etc/ssh/ssh_host_ed25519_key.pub` prints on the server. Without it, they trust the key the server presents and warn about it.

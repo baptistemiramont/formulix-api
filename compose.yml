@@ -4,53 +4,77 @@ networks:
 volumes:
     db_data:
 
+# The API and the one-off migrations run the same code in the same image: only their database user differs
+# (documents/adr/0003-database-reached-with-least-privilege.md)
+x-node: &node
+    image: node:24
+    # The image's unprivileged user, and an init process that passes the stop signal on to Node
+    user: node
+    init: true
+    working_dir: /app
+    volumes:
+        # Read-only: neither the API nor sequelize-cli writes to the project
+        - .:/app:ro
+        # The project's .env holds the root and owner passwords: an empty file stands in its place
+        - /dev/null:/app/.env:ro
+    depends_on:
+        formulix_db:
+            condition: service_healthy
+    networks:
+        - formulix
+
 services:
     formulix_api:
-        image: node:24
+        <<: *node
         container_name: formulix_api
         # Production unless the .env says otherwise: every safeguard holds by default
         command: ${API_START_COMMAND:-npm run prod}
-        # The image's unprivileged user, and an init process that passes the stop signal on to Node
-        user: node
-        init: true
         ports:
             # Only nginx, on the same host, reaches the API: a port Docker publishes on every address gets past the firewall
             - 127.0.0.1:${API_PORT}:${API_PORT}
         environment:
             API_PORT: ${API_PORT}
             API_URL: ${API_URL}
-            DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
             DB_NAME: ${DB_NAME}
-            DB_USER: ${DB_USER}
-            DB_PASSWORD: ${DB_PASSWORD}
+            # The application user: the rows of the database, never its schema
+            DB_USER: ${DB_APP_USER:-formulix_app}
+            DB_PASSWORD: ${DB_APP_PASSWORD}
             DB_HOST: ${DB_HOST}
             DB_DIALECT: ${DB_DIALECT}
             API_KEY: ${API_KEY}
             REFRESH_TOKEN: ${REFRESH_TOKEN}
             VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY}
             VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY}
-        working_dir: /app
-        volumes:
-            - .:/app
-        depends_on:
-            formulix_db:
-                condition: service_healthy
-        networks:
-            - formulix
+
+    # The migrations and seeds, under the database's owner: started for one command, removed after it
+    formulix_migrate:
+        <<: *node
+        profiles:
+            - tools
+        environment:
+            DB_NAME: ${DB_NAME}
+            DB_USER: ${DB_USER}
+            DB_PASSWORD: ${DB_PASSWORD}
+            DB_HOST: ${DB_HOST}
+            DB_DIALECT: ${DB_DIALECT}
 
     formulix_db:
         container_name: formulix_db
         # The LTS, pinned: a newer image would upgrade the live data directory (documents/adr/0001-persistent-database.md)
         image: mysql:9.7
-        ports:
-            - 127.0.0.1:${DB_PORT}:3306
+        # No published port: the API and the migrations reach MySQL over the formulix network, docker exec reaches it from the host
         environment:
             MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
             MYSQL_DATABASE: ${DB_NAME}
             MYSQL_USER: ${DB_USER}
             MYSQL_PASSWORD: ${DB_PASSWORD}
+            # Read by database/app-user.sh, which creates the application user
+            DB_APP_USER: ${DB_APP_USER:-formulix_app}
+            DB_APP_PASSWORD: ${DB_APP_PASSWORD}
         volumes:
             - db_data:/var/lib/mysql
+            # Run by MySQL on a new data directory only: a deployment runs it again on the live one
+            - ./database/app-user.sh:/docker-entrypoint-initdb.d/app-user.sh:ro
         networks:
             - formulix
         healthcheck:
