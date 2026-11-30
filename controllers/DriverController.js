@@ -8,7 +8,7 @@ const { findWonOrPoleGrandsPrix } = require("./CircuitController.js");
 const { findDriverAvatar } = require("../utils/functions.js");
 const { findAvatarCredit } = require("../utils/portraits.js");
 const { LIST_SPECS, listItems } = require("../utils/lists.js");
-const { listTeammateDuels } = require("../utils/results.js");
+const { listTeammateDuels, readCareerProgression } = require("../utils/results.js");
 const { isTitle, isValidDriverStandings } = require("../utils/standings.js");
 
 /**
@@ -103,7 +103,7 @@ async function findTeamCars(driverId) {
 }
 
 /**
- * Finds what a driver's page shows: their Figures, Firsts, Recent form, identity, teams, Drivers' standings, Teammate duels, Grand Prix wins and Pole positions
+ * Finds what a driver's page shows: their Figures, Firsts, Recent form, identity, teams, Drivers' standings, Teammate duels, Career progression, Grand Prix wins and Pole positions
  * @param {string} slug - The driver's slug
  * @returns {Promise<object|null>} The driver, or null when no driver has this slug
  */
@@ -195,6 +195,8 @@ async function findDriver(slug) {
 			teams
 		})),
 		teammateDuels: listTeammateDuels(teamCars, slug),
+		// The driver's own cars are among their team's
+		careerProgression: readCareerProgression(teamCars.filter(({ driver }) => driver.slug === slug)),
 		winsAndPoles
 	};
 }
