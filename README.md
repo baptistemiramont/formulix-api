@@ -27,7 +27,7 @@
 - **Driver pages**: podiums, GP starts and world titles recomputed from race results, wins and pole positions Grand Prix by Grand Prix, fastest laps since 2004, retirements, best finish, firsts and recent form, with the driver's identity, portrait and its credit, teams and championship position season by season.
 - **Team pages**: every name a team raced under, from Tyrrell to Mercedes, its constructors' titles under any of them, its wins and pole positions, its drivers and its championship position season by season.
 - **Circuit pages**: the record of each circuit, with the winner, team and pole position of every Grand Prix it hosted, and its position on the globe.
-- **Standings**: the drivers' and constructors' championships of every season, back to 1950 and 1958, with everyone's place and points after each round; a title counts as soon as no one can catch its leader.
+- **Standings**: the drivers' and constructors' championships of every season, back to 1950 and 1958, with everyone's place and points after each round and each driver's race result at every Grand Prix; a title counts as soon as no one can catch its leader.
 - **Next Grand Prix**: its round, race day and race start, read from the calendar a few times a day.
 - **Records**: Formula 1 since 1950 in numbers and its all-time records, shared by everyone tied on them.
 - **Offline copy**: in a single answer, every page the app shows, for it to work without a connection from the first visit.

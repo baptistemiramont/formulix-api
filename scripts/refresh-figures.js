@@ -1,5 +1,5 @@
 // Rebuilds every driver from Jolpica race results and standings: identity, figures, Current team, teams and drivers' standings
-// Writes them to data/drivers.json and data/driver-standings.json, which the seeders load, and sends them to the API
+// Writes them to data/drivers.json, data/driver-standings.json and data/race-results.json, which the seeders load, and sends them to the API
 // Usage: API_URL=https://... REFRESH_TOKEN=... node scripts/refresh-figures.js
 // With --snapshot, only writes them
 const fs = require("fs");
@@ -10,28 +10,43 @@ const { fetchDriverStandings, fetchRaceResults, fetchRaces } = require("../utils
 const { NATIONALITY_COUNTRIES, groupRacesByDriver, listDrivers, findCurrentTeams, listDriverTeamNames, setAsideWithoutNationality } = require("../utils/drivers.js");
 const { computeDriverFigures, readDriverCareer } = require("../utils/figures.js");
 const { readDriverIdentity } = require("../utils/identity.js");
+const { readRaceResults } = require("../utils/results.js");
 const { buildDriverStandings, countPointsAtStake } = require("../utils/standings.js");
 const { listTeamNames } = require("../utils/teams.js");
 const { POINTS_AT_STAKE, RESOURCES_PATH } = require("../utils/constants.js");
 
 const DRIVERS_PATH = path.join(__dirname, "../data/drivers.json");
 const SNAPSHOT_PATH = path.join(__dirname, "../data/driver-standings.json");
+const RESULTS_PATH = path.join(__dirname, "../data/race-results.json");
 
 /**
- * Writes the drivers into data/drivers.json and their standings to their snapshot, one driver or season per line
- * @param {object[]} builtDrivers - The drivers, with their figures, identity, Current team and teams
- * @param {object[]} builtStandings - The drivers' standings, as buildDriverStandings returns them
+ * Writes lists of each driver's entries, one entry per line to keep the file readable
+ * @param {{ slug: string }[]} drivers - The drivers, each with their entries under the given key
+ * @param {string} key - The key of the entries, e.g. "standings"
+ * @returns {string} The file's content
  */
-function writeSnapshot(builtDrivers, builtStandings) {
-	const driverLines = builtDrivers.map((driver) => `\t${JSON.stringify(driver)}`);
-	const standingLines = builtStandings.map(({ slug, standings }) => {
-		const standingsLines = standings.map((standing) => `\t\t\t${JSON.stringify(standing)}`).join(",\n");
+function writeByDriver(drivers, key) {
+	const lines = drivers.map(({ slug, [key]: entries }) => {
+		const entryLines = entries.map((entry) => `\t\t\t${JSON.stringify(entry)}`).join(",\n");
 
-		return `\t{\n\t\t"slug": ${JSON.stringify(slug)},\n\t\t"standings": [${standings.length ? `\n${standingsLines}\n\t\t` : ""}]\n\t}`;
+		return `\t{\n\t\t"slug": ${JSON.stringify(slug)},\n\t\t${JSON.stringify(key)}: [${entries.length ? `\n${entryLines}\n\t\t` : ""}]\n\t}`;
 	});
 
+	return `[\n${lines.join(",\n")}\n]\n`;
+}
+
+/**
+ * Writes the drivers into data/drivers.json, their standings and Race results to their snapshots, one driver, season or Grand Prix per line
+ * @param {object[]} builtDrivers - The drivers, with their figures, identity, Current team and teams
+ * @param {object[]} builtStandings - The drivers' standings, as buildDriverStandings returns them
+ * @param {object[]} builtResults - The drivers' Race results, each driver with their slug
+ */
+function writeSnapshot(builtDrivers, builtStandings, builtResults) {
+	const driverLines = builtDrivers.map((driver) => `\t${JSON.stringify(driver)}`);
+
 	fs.writeFileSync(DRIVERS_PATH, `[\n${driverLines.join(",\n")}\n]\n`);
-	fs.writeFileSync(SNAPSHOT_PATH, `[\n${standingLines.join(",\n")}\n]\n`);
+	fs.writeFileSync(SNAPSHOT_PATH, writeByDriver(builtStandings, "standings"));
+	fs.writeFileSync(RESULTS_PATH, writeByDriver(builtResults, "results"));
 }
 
 /**
@@ -142,8 +157,10 @@ async function main() {
 	if (unfollowedTeams.length) console.log(`⚠️  Raced for a team Formulix does not follow: ${unfollowedTeams.join(", ")}`);
 	if (withoutNationality.length) console.log(`⚠️  No nationality, left out until data/drivers.json gives their country: ${withoutNationality.join(", ")}`);
 
+	const builtResults = keptDrivers.map(({ slug, jolpicaId }) => ({ slug, results: readRaceResults(racesByDriver.get(jolpicaId), teamNames) }));
+
 	// The API keeps a driver without a GP start, such as a rookie written by hand before their first Grand Prix: so does the snapshot
-	writeSnapshot([...keptDrivers, ...withoutStart], keptStandings);
+	writeSnapshot([...keptDrivers, ...withoutStart], keptStandings, builtResults);
 
 	if (isSnapshot) {
 		console.log(`✅ ${keptDrivers.length} driver(s) written to ${path.relative(process.cwd(), DRIVERS_PATH)} and ${path.relative(process.cwd(), SNAPSHOT_PATH)}`);
@@ -172,6 +189,12 @@ async function main() {
 	if (unknown.length) console.log(`⚠️  Unknown to the API: ${unknown.join(", ")}`);
 
 	console.log(`✅ ${after} drivers' standing(s), before ${before}; ${runningSeason ? `${runningSeason} still running, ${pointsAtStake} point(s) at stake${champion ? `, won by ${champion.slug}` : ""}` : `${lastList.season} over`}`);
+
+	const { results: [resultsBefore, resultsAfter], unknown: withoutResults } = await send("/race-results", { drivers: builtResults });
+
+	if (withoutResults.length) console.log(`⚠️  Race results of drivers unknown to the API: ${withoutResults.join(", ")}`);
+
+	console.log(`✅ ${resultsAfter} race result(s), before ${resultsBefore}`);
 
 	// Left out silently, a driver would be missing from Formulix unnoticed: the refresh fails once the others are sent
 	if (withoutNationality.length) {
