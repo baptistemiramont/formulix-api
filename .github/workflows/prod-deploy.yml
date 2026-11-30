@@ -40,7 +40,7 @@ jobs:
 
       # What only serves the repository stays off the server, and goes if an earlier deployment left it there
       - name: Rsync files to remote server
-        run: rsync -rtgovh --delete --delete-excluded --progress --chmod=a-w --exclude='.git' --exclude='.insomnia' --exclude='documents' --exclude='README.md' --exclude='.github' ./ server:~/formulix-api/
+        run: rsync -rtgovh --delete --delete-excluded --progress --chmod=a-w --exclude='.git' --exclude='documents' --exclude='README.md' --exclude='.github' ./ server:~/formulix-api/
 
       # Sent through SSH standard input: the values never show in the script nor in the logs
       - name: Write the server environment
