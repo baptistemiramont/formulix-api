@@ -79,6 +79,10 @@ jobs:
             cd ~/formulix-api
             export NVM_DIR=~/.nvm
             source ~/.nvm/nvm.sh
+            # From here a failed step stops the deployment: the running API is never restarted over a broken install
+            set -e
+            # The Node.js of .nvmrc, the one the checks ran on: another npm may read the lock file's overrides differently
+            nvm install
             npm ci --omit=dev
             npm run stop
             docker compose up -d --wait formulix_db
