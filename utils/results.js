@@ -56,8 +56,104 @@ function alignRaceResults(rounds, raceResults) {
 	return rounds.map((round) => resultsByRound.get(round) ?? null);
 }
 
+// Withdrawn or failed to qualify: no start, so no duel
+const NOT_STARTED = ["W", "F"];
+// Behind every driver classified: a Retirement, or a car still running too far behind; a disqualification comes behind those too
+const RETIRED_RANK = 1000;
+const DISQUALIFIED_RANK = 2000;
+const RETIRED = ["R", "N"];
+
+/**
+ * Ranks a Race result for a Teammate duel: the lower, the further ahead
+ * @param {string} result - The result, as race results classify it
+ * @returns {number} The place, or the rank of a Retirement or a disqualification
+ */
+function rankResult(result) {
+	if (/^\d+$/.test(result)) return Number(result);
+
+	return RETIRED.includes(result) ? RETIRED_RANK : DISQUALIFIED_RANK;
+}
+
+/**
+ * Compares two drivers' ranks, the lower ahead
+ * @param {number} rank - The driver's rank
+ * @param {number} teammateRank - Their Teammate's rank
+ * @returns {"ahead"|"behind"|null} Where the driver ended, null when neither is ahead
+ */
+function compareRanks(rank, teammateRank) {
+	if (rank === teammateRank) return null;
+
+	return rank < teammateRank ? "ahead" : "behind";
+}
+
+/**
+ * Rounds points as the championship counts them, shared ones as fractions
+ * @param {number} points - The points
+ * @returns {number} The points, to two decimals
+ */
+function roundPoints(points) {
+	return Math.round(points * 100) / 100;
+}
+
+/**
+ * Lists a driver's Teammate duels, season by season
+ * @param {object[]} cars - Every car of the driver's team at each of the driver's Grands Prix, theirs included: season, round, result, points, grid, teamName, teamSlug and driver
+ * @param {string} driverSlug - The driver's slug
+ * @returns {object[]} A duel per season and Teammate, the latest season first, the Teammate of the most Grands Prix first
+ */
+function listTeammateDuels(cars, driverSlug) {
+	const duels = new Map();
+
+	for (const grandPrixCars of Map.groupBy(cars, ({ season, round }) => `${season}-${round}`).values()) {
+		// A team with more cars than two at a Grand Prix gave its drivers no Teammate there
+		if (grandPrixCars.length !== 2) continue;
+
+		const car = grandPrixCars.find(({ driver }) => driver.slug === driverSlug);
+		const teammateCar = grandPrixCars.find(({ driver }) => driver.slug !== driverSlug);
+
+		if (!car || !teammateCar || [car, teammateCar].some(({ result }) => NOT_STARTED.includes(result))) continue;
+
+		const key = `${car.season}-${teammateCar.driver.slug}`;
+
+		if (!duels.has(key)) {
+			const { firstName, lastName, slug } = teammateCar.driver;
+
+			duels.set(key, {
+				season: car.season,
+				teammate: { firstName, lastName, slug },
+				team: { name: car.teamName, slug: car.teamSlug },
+				grandsPrix: 0,
+				race: { ahead: 0, behind: 0 },
+				grid: { ahead: 0, behind: 0 },
+				points: { driver: 0, teammate: 0 }
+			});
+		}
+
+		const duel = duels.get(key);
+		const race = compareRanks(rankResult(car.result), rankResult(teammateCar.result));
+
+		duel.grandsPrix++;
+		duel.points.driver += car.points;
+		duel.points.teammate += teammateCar.points;
+		if (race) duel.race[race]++;
+
+		// A result kept from before the grid was is left out of the grid's duel
+		if (car.grid !== null && teammateCar.grid !== null) {
+			// A start from the pit lane comes behind the whole grid
+			const grid = compareRanks(car.grid || Infinity, teammateCar.grid || Infinity);
+
+			if (grid) duel.grid[grid]++;
+		}
+	}
+
+	return [...duels.values()]
+		.map((duel) => ({ ...duel, points: { driver: roundPoints(duel.points.driver), teammate: roundPoints(duel.points.teammate) } }))
+		.sort((a, b) => b.season - a.season || b.grandsPrix - a.grandsPrix);
+}
+
 module.exports = {
 	readRaceResults,
+	listTeammateDuels,
 	isValidRaceResult,
 	isValidDriverRaceResults,
 	alignRaceResults

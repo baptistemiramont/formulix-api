@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { readRaceResults, isValidDriverRaceResults, alignRaceResults } = require("./results.js");
+const { readRaceResults, isValidDriverRaceResults, alignRaceResults, listTeammateDuels } = require("./results.js");
 const { listTeamNames } = require("./teams.js");
 
 const TEAM_NAMES = listTeamNames([
@@ -77,5 +77,92 @@ describe("alignRaceResults", () => {
 			null,
 			{ result: "R", points: 0 }
 		]);
+	});
+});
+
+/**
+ * Builds a car of a team at a Grand Prix, as the driver's page reads it
+ * @param {string} slug - The driver's slug
+ * @param {number} round - The round, in 2026
+ * @param {string} result - The result, as race results classify it
+ * @param {number} grid - The place on the grid, 0 from the pit lane
+ * @param {number} [points] - The points scored
+ * @returns {object} The car
+ */
+function car(slug, round, result, grid, points = 0) {
+	return {
+		season: 2026,
+		round,
+		result,
+		points,
+		grid,
+		teamName: "Ferrari",
+		teamSlug: "ferrari",
+		driver: { firstName: slug, lastName: slug, slug }
+	};
+}
+
+describe("listTeammateDuels", () => {
+	it("counts who finished and started ahead, and the points each scored together", () => {
+		const [duel] = listTeammateDuels([
+			car("hamilton", 1, "1", 2, 25), car("leclerc", 1, "3", 1, 15),
+			car("hamilton", 2, "R", 3), car("leclerc", 2, "5", 4, 10)
+		], "hamilton");
+
+		assert.deepEqual(duel, {
+			season: 2026,
+			teammate: { firstName: "leclerc", lastName: "leclerc", slug: "leclerc" },
+			team: { name: "Ferrari", slug: "ferrari" },
+			grandsPrix: 2,
+			race: { ahead: 1, behind: 1 },
+			grid: { ahead: 1, behind: 1 },
+			points: { driver: 25, teammate: 25 }
+		});
+	});
+
+	it("counts two Retirements for neither and puts a disqualification behind a Retirement", () => {
+		const [duel] = listTeammateDuels([
+			car("hamilton", 1, "R", 1), car("leclerc", 1, "R", 2),
+			car("hamilton", 2, "R", 1), car("leclerc", 2, "D", 2),
+			car("hamilton", 3, "10", 1), car("leclerc", 3, "N", 2)
+		], "hamilton");
+
+		assert.deepEqual(duel.race, { ahead: 2, behind: 0 });
+		assert.equal(duel.grandsPrix, 3);
+	});
+
+	it("puts a start from the pit lane behind the whole grid", () => {
+		const [duel] = listTeammateDuels([car("hamilton", 1, "4", 0), car("leclerc", 1, "5", 20)], "hamilton");
+
+		assert.deepEqual(duel.grid, { ahead: 0, behind: 1 });
+	});
+
+	it("gives no Teammate at a Grand Prix where the team ran more than two cars, nor where either did not start", () => {
+		assert.deepEqual(listTeammateDuels([
+			car("fangio", 1, "1", 1), car("moss", 1, "2", 2), car("musso", 1, "R", 3),
+			car("fangio", 2, "1", 1), car("moss", 2, "W", 0)
+		], "fangio"), []);
+	});
+
+	it("keeps a duel per Teammate, the latest season first, the Teammate of the most Grands Prix first", () => {
+		const duels = listTeammateDuels([
+			car("tsunoda", 1, "10", 10), car("verstappen", 1, "1", 1),
+			car("tsunoda", 2, "12", 12), car("lawson", 2, "11", 11),
+			car("tsunoda", 3, "9", 9), car("lawson", 3, "11", 11),
+			{ ...car("tsunoda", 1, "8", 8), season: 2025 }, { ...car("hadjar", 1, "9", 9), season: 2025 }
+		], "tsunoda");
+
+		assert.deepEqual(duels.map(({ season, teammate, grandsPrix }) => [season, teammate.slug, grandsPrix]), [
+			[2026, "lawson", 2],
+			[2026, "verstappen", 1],
+			[2025, "hadjar", 1]
+		]);
+	});
+
+	it("leaves a result without grid out of the grid's duel", () => {
+		const [duel] = listTeammateDuels([{ ...car("hamilton", 1, "1", 1), grid: null }, car("leclerc", 1, "2", 2)], "hamilton");
+
+		assert.deepEqual(duel.grid, { ahead: 0, behind: 0 });
+		assert.deepEqual(duel.race, { ahead: 1, behind: 0 });
 	});
 });

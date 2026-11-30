@@ -9,7 +9,7 @@ Every route below sits under `/api/v1` and answers only the API key, sent in the
 | Route | Answer |
 | --- | --- |
 | `GET /drivers`, `/teams`, `/circuits` | Each list in the order the app shows it, searched, filtered and paged ([Lists](#lists)) |
-| `GET /drivers/:slug` | A driver's page: figures, firsts, recent form, identity, teams, standings, wins and pole positions |
+| `GET /drivers/:slug` | A driver's page: figures, firsts, recent form, identity, teams, standings, teammate duels, wins and pole positions |
 | `GET /teams/:slug` | A team's page: names, drivers, constructors' standings, wins and pole positions |
 | `GET /circuits/:slug` | A circuit's page: its record and every Grand Prix it hosted, with its winners and pole position |
 | `GET /standings/drivers`, `/standings/teams` | A season's championship, the current one without `season`, with the standings after each round and the drivers' race results |
