@@ -6,6 +6,9 @@
     Drivers, teams, circuits and standings from more than 70 years of Formula 1, kept up to date from race results and served to the Formulix app.
   </p>
   <p>
+    <em>An independent, non-commercial fan project, not affiliated with Formula 1. See the <a href="#disclaimer">disclaimer</a>.</em>
+  </p>
+  <p>
     <a href="https://formulix.baptistemiramont.fr"><strong>Open the app</strong></a>
     ·
     <a href="#features">Features</a>
@@ -155,7 +158,9 @@ Every push to `main` runs the checks, lint, tests and an audit of the production
 
 ## Disclaimer
 
-Formulix is an independent fan project. It is not affiliated with, endorsed by, or associated with Formula One, the FIA, or any official Formula 1 team, sponsor, driver or organisation. All logos, names, images and brand references belong to their respective owners.
+Formulix is an independent, non-commercial fan project. It is not affiliated with, endorsed by, or associated with Formula One, the FIA, or any official Formula 1 team, sponsor, driver or organisation. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V. All logos, names, images and brand references belong to their respective owners.
+
+Formulix is run for no profit, solely for informational and entertainment purposes, and does not intend to infringe on any trade mark or copyright.
 
 ---
 
