@@ -36,6 +36,11 @@ module.exports = (sequelize, DataTypes) => {
 			type: DataTypes.FLOAT,
 			allowNull: false,
 		},
+		// The place on the starting grid, 0 for a start from the pit lane
+		grid: {
+			type: DataTypes.INTEGER.UNSIGNED,
+			allowNull: true,
+		},
 		// The team of the car, its slug null when Formulix does not follow it
 		teamName: {
 			type: DataTypes.STRING,

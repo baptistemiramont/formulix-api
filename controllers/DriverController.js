@@ -1,5 +1,6 @@
+const { QueryTypes } = require("sequelize");
 const { Driver, DriverStanding, DriverTeamDetail, Team, TeamDetail, sequelize } = require("../models/index.js");
-const { CACHE } = require("../utils/constants.js");
+const { CACHE, TABLE_NAMES } = require("../utils/constants.js");
 const { listDriverWinsAndPoles } = require("../utils/circuits.js");
 const { addFirstWinAndPole, isSameValue } = require("../utils/figures.js");
 const { REFRESHED_FIELDS, isValidDriver } = require("../utils/drivers.js");
@@ -7,6 +8,7 @@ const { findWonOrPoleGrandsPrix } = require("./CircuitController.js");
 const { findDriverAvatar } = require("../utils/functions.js");
 const { findAvatarCredit } = require("../utils/portraits.js");
 const { LIST_SPECS, listItems } = require("../utils/lists.js");
+const { listTeammateDuels } = require("../utils/results.js");
 const { isTitle, isValidDriverStandings } = require("../utils/standings.js");
 
 /**
@@ -82,7 +84,26 @@ async function listDrivers() {
 }
 
 /**
- * Finds what a driver's page shows: their Figures, Firsts, Recent form, identity, teams, Drivers' standings, Grand Prix wins and Pole positions
+ * Finds every car of a driver's team at each of their Grands Prix, theirs included
+ * @param {number} driverId - The driver's id
+ * @returns {Promise<object[]>} The cars, each with its Race result, grid, team and driver
+ */
+async function findTeamCars(driverId) {
+	// The database pairs the results itself: a driver's page reads a few hundred rows rather than whole seasons
+	const rows = await sequelize.query(
+		`SELECT car.season, car.round, car.result, car.points, car.grid, car.teamName, car.teamSlug, driver.firstName, driver.lastName, driver.slug
+		 FROM ${TABLE_NAMES.RACE_RESULTS} own
+		 JOIN ${TABLE_NAMES.RACE_RESULTS} car ON car.season = own.season AND car.round = own.round AND car.teamName = own.teamName
+		 JOIN ${TABLE_NAMES.DRIVERS} driver ON driver.id = car.driverId
+		 WHERE own.driverId = :driverId`,
+		{ replacements: { driverId }, type: QueryTypes.SELECT }
+	);
+
+	return rows.map(({ firstName, lastName, slug, ...car }) => ({ ...car, driver: { firstName, lastName, slug } }));
+}
+
+/**
+ * Finds what a driver's page shows: their Figures, Firsts, Recent form, identity, teams, Drivers' standings, Teammate duels, Grand Prix wins and Pole positions
  * @param {string} slug - The driver's slug
  * @returns {Promise<object|null>} The driver, or null when no driver has this slug
  */
@@ -123,10 +144,11 @@ async function findDriver(slug) {
 	const driverJson = driver.toJSON();
 	const currentTeamJson = driverJson.Team && driverJson.Team.toJSON();
 	const currentTeamSlug = currentTeamJson ? currentTeamJson.slug : null;
-	const { grandPrixWins, polePositions, winsAndPoles } = listDriverWinsAndPoles(
-		await findWonOrPoleGrandsPrix({ winner: { driverSlug: slug }, pole: { poleSlug: slug } }),
-		slug
-	);
+	const [wonOrPoleGrandsPrix, teamCars] = await Promise.all([
+		findWonOrPoleGrandsPrix({ winner: { driverSlug: slug }, pole: { poleSlug: slug } }),
+		findTeamCars(driverJson.id)
+	]);
+	const { grandPrixWins, polePositions, winsAndPoles } = listDriverWinsAndPoles(wonOrPoleGrandsPrix, slug);
 
 	return {
 		id: driverJson.id,
@@ -172,6 +194,7 @@ async function findDriver(slug) {
 			isTitle: isTitle({ position, isFinal, isClinched }),
 			teams
 		})),
+		teammateDuels: listTeammateDuels(teamCars, slug),
 		winsAndPoles
 	};
 }

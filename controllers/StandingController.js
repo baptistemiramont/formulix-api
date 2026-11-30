@@ -220,12 +220,13 @@ async function replaceRounds(model, rows, rounds, transaction) {
 async function replaceRaceResults(drivers) {
 	const knownDrivers = await Driver.findAll({ where: { slug: drivers.map(({ slug }) => slug) }, attributes: ["id", "slug"], raw: true });
 	const driverIds = new Map(knownDrivers.map(({ id, slug }) => [slug, id]));
-	const rows = drivers.filter(({ slug }) => driverIds.has(slug)).flatMap(({ slug, results }) => results.map(({ season, round, result, points, team }) => ({
+	const rows = drivers.filter(({ slug }) => driverIds.has(slug)).flatMap(({ slug, results }) => results.map(({ season, round, result, points, grid, team }) => ({
 		driverId: driverIds.get(slug),
 		season,
 		round,
 		result,
 		points,
+		grid,
 		teamName: team.name,
 		teamSlug: team.slug
 	})));
@@ -291,7 +292,7 @@ const StandingController = {
 			// Without a single Race result, the refresh failed: the API keeps the ones it holds
 			if (!Array.isArray(drivers) || !drivers.every(isValidDriverRaceResults) || !drivers.some(({ results }) => results.length)) {
 				return res.status(400).json({
-					message: "Drivers must be a list of { slug, results }, each result a { season, round, result, points, team }, with at least one result"
+					message: "Drivers must be a list of { slug, results }, each result a { season, round, result, points, grid, team }, with at least one result"
 				});
 			}
 
