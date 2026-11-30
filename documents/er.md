@@ -138,6 +138,7 @@ erDiagram
         int round
         string result
         float points
+        int grid
         string teamName
         string teamSlug
     }

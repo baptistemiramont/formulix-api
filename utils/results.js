@@ -5,7 +5,7 @@ const { findTeam } = require("./teams.js");
  * A driver who shared cars in the 1950s keeps their best place, which race results list first, and the points of every car
  * @param {object[]} races - The driver's races, as Jolpica returns them, each with the driver's results only
  * @param {object[]} teamNames - The names teams raced under, from listTeamNames
- * @returns {{ season: number, round: number, result: string, points: number, team: { name: string, slug: string|null } }[]} The Race results, in season order
+ * @returns {{ season: number, round: number, result: string, points: number, grid: number, team: { name: string, slug: string|null } }[]} The Race results, in season order
  */
 function readRaceResults(races, teamNames) {
 	return races.map(({ season, round, Results }) => ({
@@ -14,6 +14,8 @@ function readRaceResults(races, teamNames) {
 		result: Results[0].positionText,
 		// Shared points come as fractions: rounded, they add up as the championship counted them
 		points: Math.round(Results.reduce((total, { points }) => total + Number(points), 0) * 100) / 100,
+		// The place on the starting grid, 0 for a start from the pit lane
+		grid: Number(Results[0].grid),
 		team: findTeam(teamNames, Results[0].Constructor, Number(season))
 	}));
 }
@@ -21,14 +23,15 @@ function readRaceResults(races, teamNames) {
 /**
  * Checks a Race result as sent for a refresh
  * @param {object} raceResult - The Race result
- * @returns {boolean} Whether its season, round, result, points and team are well formed
+ * @returns {boolean} Whether its season, round, result, points, grid and team are well formed
  */
 function isValidRaceResult(raceResult) {
-	const { season, round, result, points, team } = raceResult ?? {};
+	const { season, round, result, points, grid, team } = raceResult ?? {};
 
 	return Number.isInteger(season) && Number.isInteger(round) && round > 0 &&
 		typeof result === "string" && /^(\d+|[A-Z])$/.test(result) &&
 		typeof points === "number" && Number.isFinite(points) && points >= 0 &&
+		Number.isInteger(grid) && grid >= 0 &&
 		typeof team?.name === "string" && team.name !== "" && (team.slug === null || typeof team.slug === "string");
 }
 

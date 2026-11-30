@@ -15,12 +15,13 @@ module.exports = {
 
 		// A rookie the snapshot knows before data/drivers.json does is left out until the drivers' snapshot lists them
 		await queryInterface.bulkInsert(TABLE_NAMES.RACE_RESULTS, raceResults.filter(({ slug }) => driverIds.has(slug)).flatMap(({ slug, results }) => {
-			return results.map(({ season, round, result, points, team }) => ({
+			return results.map(({ season, round, result, points, grid, team }) => ({
 				driverId: driverIds.get(slug),
 				season,
 				round,
 				result,
 				points,
+				grid,
 				teamName: team.name,
 				teamSlug: team.slug
 			}));

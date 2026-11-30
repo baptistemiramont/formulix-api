@@ -19,15 +19,15 @@ function race(season, round, results) {
 	return {
 		season,
 		round,
-		Results: results.map(([positionText, points, constructorId]) => ({ positionText, points, Constructor: { constructorId, name: constructorId } }))
+		Results: results.map(([positionText, points, constructorId, grid = "1"]) => ({ positionText, points, grid, Constructor: { constructorId, name: constructorId } }))
 	};
 }
 
 describe("readRaceResults", () => {
 	it("reads the place, the points and the team of the car", () => {
 		assert.deepEqual(readRaceResults([race("2024", "1", [["3", "15", "ferrari"]]), race("2024", "2", [["R", "0", "ferrari"]])], TEAM_NAMES), [
-			{ season: 2024, round: 1, result: "3", points: 15, team: { name: "Ferrari", slug: "ferrari" } },
-			{ season: 2024, round: 2, result: "R", points: 0, team: { name: "Ferrari", slug: "ferrari" } }
+			{ season: 2024, round: 1, result: "3", points: 15, grid: 1, team: { name: "Ferrari", slug: "ferrari" } },
+			{ season: 2024, round: 2, result: "R", points: 0, grid: 1, team: { name: "Ferrari", slug: "ferrari" } }
 		]);
 	});
 
@@ -52,7 +52,7 @@ describe("readRaceResults", () => {
 });
 
 describe("isValidDriverRaceResults", () => {
-	const entry = { slug: "lewis-hamilton", results: [{ season: 2024, round: 1, result: "7", points: 6, team: { name: "Mercedes", slug: "mercedes" } }] };
+	const entry = { slug: "lewis-hamilton", results: [{ season: 2024, round: 1, result: "7", points: 6, grid: 8, team: { name: "Mercedes", slug: "mercedes" } }] };
 
 	it("accepts well formed Race results", () => {
 		assert.equal(isValidDriverRaceResults(entry), true);
@@ -66,6 +66,7 @@ describe("isValidDriverRaceResults", () => {
 		assert.equal(isValidDriverRaceResults({ ...entry, results: [{ ...result, result: "DNF" }] }), false);
 		assert.equal(isValidDriverRaceResults({ ...entry, results: [{ ...result, points: -1 }] }), false);
 		assert.equal(isValidDriverRaceResults({ ...entry, results: [{ ...result, team: null }] }), false);
+		assert.equal(isValidDriverRaceResults({ ...entry, results: [{ ...result, grid: undefined }] }), false);
 	});
 });
 
