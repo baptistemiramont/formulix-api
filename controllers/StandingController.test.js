@@ -97,7 +97,7 @@ describe("race results refresh", () => {
 		return response.status;
 	}
 
-	const result = { season: 2026, round: 1, result: "1", points: 25, team: { name: "Mercedes", slug: "mercedes" } };
+	const result = { season: 2026, round: 1, result: "1", points: 25, grid: 2, team: { name: "Mercedes", slug: "mercedes" } };
 
 	it("answers only the refresh token", async () => {
 		assert.equal(await refresh({ drivers: [{ slug: "kimi-antonelli", results: [result] }] }, "test-api-key"), 401);
