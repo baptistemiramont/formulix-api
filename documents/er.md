@@ -10,6 +10,7 @@ erDiagram
         string firstName
         string lastName
         string slug
+        string avatar
         string country
         int worldChampionshipsTitle
         int podiums
@@ -153,7 +154,7 @@ erDiagram
         int remindedRound
     }
 
-    DRIVER ||--|| TEAM : ""
+    TEAM |o--o{ DRIVER : ""
     DRIVER ||--o{ DRIVER_TEAM_DETAIL : ""
     TEAM_DETAIL ||--o{ DRIVER_TEAM_DETAIL : ""
     TEAM ||--o{ TEAM_DETAIL : ""
