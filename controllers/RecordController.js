@@ -3,7 +3,7 @@ const { Circuit, Driver, GrandPrix, GrandPrixWinner, Team } = require("../models
 const { CACHE } = require("../utils/constants.js");
 const { formatDriverAvatar, formatTeamLogo } = require("../utils/functions.js");
 const { findAvatarCredit } = require("../utils/portraits.js");
-const { findRecord } = require("../utils/records.js");
+const { computeSharesOfWins, findRecord } = require("../utils/records.js");
 
 /**
  * Counts the rows of a model by the value of a column
@@ -39,11 +39,11 @@ const describeTeam = ({ name, slug, logo, color }) => ({ name, slug, logo: forma
 const describeCircuit = ({ name, slug, locality, country, countryCode }) => ({ name, slug, locality, country, countryCode });
 
 /**
- * Finds Formula 1 since 1950 in numbers and its Records
- * @returns {Promise<{ totals: object, records: object }>} The totals and the Records
+ * Finds Formula 1 since 1950 in numbers, its Records and each Team's Share of wins season by season
+ * @returns {Promise<{ totals: object, records: object, sharesOfWins: object }>} The totals, the Records and the Shares of wins
  */
 async function findRecords() {
-	const [drivers, teams, circuits, winsByDriver, grandsPrixByCircuit, seasons] = await Promise.all([
+	const [drivers, teams, circuits, winsByDriver, grandsPrixByCircuit, seasons, wonGrandsPrix] = await Promise.all([
 		Driver.findAll({
 			attributes: ["firstName", "lastName", "slug", "avatar", "currentTeamId", "worldChampionshipsTitle", "podiums", "grandPrixParticipation"],
 			order: [["lastName", "ASC"], ["firstName", "ASC"]],
@@ -53,7 +53,11 @@ async function findRecords() {
 		Circuit.findAll({ attributes: ["id", "name", "slug", "locality", "country", "countryCode", "isActive"], order: [["name", "ASC"]], raw: true }),
 		countBy(GrandPrixWinner, "driverSlug", { driverSlug: { [Op.ne]: null } }),
 		countBy(GrandPrix, "circuitId"),
-		GrandPrix.count({ distinct: true, col: "season" })
+		GrandPrix.count({ distinct: true, col: "season" }),
+		GrandPrix.findAll({
+			attributes: ["id", "season"],
+			include: [{ model: GrandPrixWinner, as: "winners", attributes: ["teamSlug"] }]
+		})
 	]);
 
 	const driverRecord = (mark) => describeRecord(findRecord(drivers, mark), describeDriver);
@@ -77,7 +81,11 @@ async function findRecords() {
 			grandPrixStarts: driverRecord(({ grandPrixParticipation }) => grandPrixParticipation),
 			constructorsTitles: describeRecord(findRecord(teams, ({ worldChampionships }) => worldChampionships), describeTeam),
 			grandsPrixHosted: describeRecord(findRecord(circuits, ({ id }) => grandsPrixByCircuit.get(id) ?? 0), describeCircuit)
-		}
+		},
+		sharesOfWins: computeSharesOfWins(
+			wonGrandsPrix.map(({ season, winners }) => ({ season, teamSlugs: winners.map(({ teamSlug }) => teamSlug) })),
+			teams
+		)
 	};
 }
 

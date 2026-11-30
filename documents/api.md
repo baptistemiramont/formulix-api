@@ -14,7 +14,7 @@ Every route below sits under `/api/v1` and answers only the API key, sent in the
 | `GET /circuits/:slug` | A circuit's page: its record and every Grand Prix it hosted, with its winners and pole position |
 | `GET /standings/drivers`, `/standings/teams` | A season's championship, the current one without `season`, with the standings after each round and the drivers' race results |
 | `GET /calendar/next` | The next Grand Prix ([Next Grand Prix](#next-grand-prix)) |
-| `GET /records` | Formula 1 since 1950 in numbers and its all-time records ([Records](#records)) |
+| `GET /records` | Formula 1 since 1950 in numbers, its all-time records and each team's share of wins season by season ([Records](#records)) |
 | `GET /offline` | Every answer the app keeps to work offline ([Offline copy](#offline-copy)) |
 | `GET /reminders/key`, `PUT` and `DELETE /reminders/subscription` | The reminders' public key and a device's subscription ([Grand Prix reminders](#grand-prix-reminders)) |
 | `PUT /admin/…` | The refreshes, with the `REFRESH_TOKEN` ([Data](./data.md)) |
@@ -46,6 +46,7 @@ With the API key, `GET /api/v1/calendar/next` gives the Grand Prix whose race st
 With the API key, `GET /api/v1/records` gives the totals since 1950, the drivers and those on the grid, the teams and the active ones, the circuits and the active ones, the Grands Prix and the seasons, along with the all-time records: the most World titles, Grand Prix wins, podiums and GP starts for a driver, the most constructors' titles for a team, the most Grands Prix hosted for a circuit.
 
 - A record lists everyone tied on it: Schumacher and Hamilton share the most World titles.
+- The answer also gives each team's share of wins season by season (`sharesOfWins`): the 8 teams that won the most, each with its colour and wins, then each season's Grands Prix and the wins of each of them, in the same order, and of the others together. A team counts under any of its names, and a car shared in the 1950s gives it a single win.
 - A winning car shared in the 1950s gives each of its drivers a Grand Prix win.
 
 ## Offline copy
