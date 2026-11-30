@@ -144,7 +144,7 @@ documents/      API routes, data, security, schema and ADRs
 
 ## Deployment
 
-Every push to `main` runs the checks, lint, tests and an audit of the production dependencies, then copies the code to the server over rsync and restarts the containers. The database outlives deployments: only the pending migrations run, and the derived data is seeded again from the snapshots of the last refresh ([ADR 0001](documents/adr/0001-persistent-database.md), [ADR 0002](documents/adr/0002-snapshots-committed-by-the-refresh.md)). The `Race results refresh` workflow runs every Monday and on demand. The nginx virtual host lives in [`site.nginx`](site.nginx).
+Every push to `main` runs the checks, lint, tests and an audit that turns down any known vulnerability of the production dependencies, moderate ones included, then copies the code to the server over rsync and restarts the containers. The database outlives deployments: only the pending migrations run, and the derived data is seeded again from the snapshots of the last refresh ([ADR 0001](documents/adr/0001-persistent-database.md), [ADR 0002](documents/adr/0002-snapshots-committed-by-the-refresh.md)). The `Race results refresh` workflow runs every Monday and on demand. The nginx virtual host lives in [`site.nginx`](site.nginx).
 
 ## Documentation
 
