@@ -50,6 +50,10 @@ _Avoid_: Constructor
 A constructors' championship won by a Team, whichever of its names it raced under that season, counted once won: as soon as its lead over the second Team is greater than the Points at stake, and at the latest when its season is over.
 _Avoid_: World championship, World title
 
+**Share of wins**:
+A Team's Grand Prix wins in a season over the Grands Prix raced that season, whichever of its names it raced under; a car shared in the 1950s gives its Team a single win.
+_Avoid_: Win rate, dominance
+
 **Constructors' standing**:
 A Team's place in the constructors' championship of a season, from 1958 on, final once the season is over. A Team excluded from the championship, or without a point in the seasons that left such teams unranked, is unclassified: below the last one ranked.
 _Avoid_: Ranking, rank
