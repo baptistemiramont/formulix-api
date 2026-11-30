@@ -40,6 +40,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$BRANCH"
-          git commit -m "Classements après chaque manche depuis 1950 en snapshot"
+          git commit -m "Standings after every round since 1950 as a snapshot"
           git push origin "$BRANCH"
           echo "::notice::Snapshot pushed to $BRANCH: open a pull request from it"
