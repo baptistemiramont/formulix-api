@@ -105,6 +105,14 @@ _Avoid_: Ranking, rank
 A driver's classification at the end of a Grand Prix race, a place, a Retirement, a disqualification, a car not classified or a start missed, with the points it scored that day; a driver who shared cars in the 1950s has one per Grand Prix, their best place with the points of all their cars.
 _Avoid_: Finish (a Retirement is a result too), classification
 
+**Teammate**:
+The other driver of a driver's Team at a Grand Prix where it ran exactly two cars; at one where it ran more, as when customers raced its chassis in the 1950s and 1960s, no driver has a Teammate.
+_Avoid_: Partner, team-mate
+
+**Teammate duel**:
+Season by season, how often a driver finished ahead of a Teammate at the Grands Prix they raced together, how often they started ahead of them on the grid, and the points each scored at those Grands Prix; a Retirement finishes behind a driver classified, two Retirements count for neither, a disqualification finishes behind, and a start from the pit lane comes behind the whole grid.
+_Avoid_: Head-to-head, teammate battle, qualifying duel (the grid counts its penalties)
+
 **Fastest lap**:
 The quickest lap of a Grand Prix race, counted from 2004 on, the first season race results give it for every Grand Prix; a driver without a Grand Prix since has no count of them.
 _Avoid_: Best lap, lap record
