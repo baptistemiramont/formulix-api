@@ -113,6 +113,10 @@ _Avoid_: Partner, team-mate
 Season by season, how often a driver finished ahead of a Teammate at the Grands Prix they raced together, how often they started ahead of them on the grid, and the points each scored at those Grands Prix; a Retirement finishes behind a driver classified, two Retirements count for neither, a disqualification finishes behind, and a start from the pit lane comes behind the whole grid.
 _Avoid_: Head-to-head, teammate battle, qualifying duel (the grid counts its penalties)
 
+**Career progression**:
+A driver's Grand Prix wins and Podiums added up GP start after GP start, so that two careers of different eras compare start for start.
+_Avoid_: Timeline, career curve
+
 **Fastest lap**:
 The quickest lap of a Grand Prix race, counted from 2004 on, the first season race results give it for every Grand Prix; a driver without a Grand Prix since has no count of them.
 _Avoid_: Best lap, lap record
