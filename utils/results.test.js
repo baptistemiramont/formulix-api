@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { readRaceResults, isValidDriverRaceResults, alignRaceResults, listTeammateDuels } = require("./results.js");
+const { readRaceResults, isValidDriverRaceResults, alignRaceResults, listTeammateDuels, readCareerProgression } = require("./results.js");
 const { listTeamNames } = require("./teams.js");
 
 const TEAM_NAMES = listTeamNames([
@@ -164,5 +164,28 @@ describe("listTeammateDuels", () => {
 
 		assert.deepEqual(duel.grid, { ahead: 0, behind: 0 });
 		assert.deepEqual(duel.race, { ahead: 1, behind: 0 });
+	});
+});
+
+describe("readCareerProgression", () => {
+	const result = (season, round, place) => ({ season, round, result: place });
+
+	it("adds up wins and Podiums GP start after GP start, in season order", () => {
+		assert.deepEqual(readCareerProgression([result(2008, 1, "1"), result(2007, 2, "3"), result(2007, 1, "R"), result(2008, 2, "2")]), {
+			wins: [0, 0, 1, 1],
+			podiums: [0, 1, 2, 3],
+			seasons: [{ season: 2007, start: 1 }, { season: 2008, start: 3 }]
+		});
+	});
+
+	it("leaves out the Grands Prix the driver did not start", () => {
+		const progression = readCareerProgression([result(1960, 1, "W"), result(1960, 2, "F"), result(1961, 1, "1")]);
+
+		assert.deepEqual(progression.wins, [1]);
+		assert.deepEqual(progression.seasons, [{ season: 1961, start: 1 }]);
+	});
+
+	it("gives an empty progression to a driver without a start", () => {
+		assert.deepEqual(readCareerProgression([]), { wins: [], podiums: [], seasons: [] });
 	});
 });

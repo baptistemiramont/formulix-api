@@ -151,8 +151,37 @@ function listTeammateDuels(cars, driverSlug) {
 		.sort((a, b) => b.season - a.season || b.grandsPrix - a.grandsPrix);
 }
 
+const PODIUM_RESULTS = ["1", "2", "3"];
+
+/**
+ * Reads a driver's Career progression: their Grand Prix wins and Podiums added up GP start after GP start
+ * @param {{ season: number, round: number, result: string }[]} raceResults - The driver's Race results, in any order
+ * @returns {{ wins: number[], podiums: number[], seasons: { season: number, start: number }[] }} The wins and Podiums after each GP start, the first one at index 0, and the GP start each season began with
+ */
+function readCareerProgression(raceResults) {
+	const starts = raceResults
+		.filter(({ result }) => !NOT_STARTED.includes(result))
+		.sort((a, b) => a.season - b.season || a.round - b.round);
+	const progression = { wins: [], podiums: [], seasons: [] };
+	let wins = 0;
+	let podiums = 0;
+
+	starts.forEach(({ season, result }, index) => {
+		if (result === "1") wins++;
+		if (PODIUM_RESULTS.includes(result)) podiums++;
+
+		progression.wins.push(wins);
+		progression.podiums.push(podiums);
+
+		if (progression.seasons.at(-1)?.season !== season) progression.seasons.push({ season, start: index + 1 });
+	});
+
+	return progression;
+}
+
 module.exports = {
 	readRaceResults,
+	readCareerProgression,
 	listTeammateDuels,
 	isValidRaceResult,
 	isValidDriverRaceResults,
