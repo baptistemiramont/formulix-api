@@ -12,5 +12,5 @@ What guards the API, layer by layer, and what each layer is worth:
 - **Errors**: a server failure answers `Internal Server Error`, its details stay in the logs.
 - **Headers**: helmet sets the security headers; `Cross-Origin-Resource-Policy: same-site` lets the app show the images.
 - **Containers**: the API and MySQL only listen on the server's loopback, behind nginx, and the API runs as the image's unprivileged `node` user.
-- **Delivery**: lint, tests and an audit of the production dependencies run on each pull request and before each deployment. The workflows get a read-only token and use actions pinned to a commit, which Dependabot keeps up to date. `.git` and the development dependencies stay off the server.
+- **Delivery**: lint, tests and an audit of the production dependencies run on each pull request and before each deployment. The audit fails from a moderate vulnerability up. The workflows get a read-only token and use actions pinned to a commit, which Dependabot keeps up to date. `.git` and the development dependencies stay off the server.
 - **Server identity**: the workflows check the server's host key against the `SERVER_HOST_KEY` repository secret, the line `cat /etc/ssh/ssh_host_ed25519_key.pub` prints on the server. Without it, they trust the key the server presents and warn about it.

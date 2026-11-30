@@ -31,6 +31,6 @@ jobs:
       - name: Test
         run: npm test
 
-      # What runs in production must carry no known serious vulnerability
+      # What runs in production must carry no known vulnerability, moderate ones included
       - name: Audit production dependencies
-        run: npm audit --omit=dev --audit-level=high
+        run: npm audit --omit=dev --audit-level=moderate
