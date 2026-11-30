@@ -12,7 +12,7 @@ Every route below sits under `/api/v1` and answers only the API key, sent in the
 | `GET /drivers/:slug` | A driver's page: figures, firsts, recent form, identity, teams, standings, wins and pole positions |
 | `GET /teams/:slug` | A team's page: names, drivers, constructors' standings, wins and pole positions |
 | `GET /circuits/:slug` | A circuit's page: its record and every Grand Prix it hosted, with its winners and pole position |
-| `GET /standings/drivers`, `/standings/teams` | A season's championship, the current one without `season`, with the standings after each round |
+| `GET /standings/drivers`, `/standings/teams` | A season's championship, the current one without `season`, with the standings after each round and the drivers' race results |
 | `GET /calendar/next` | The next Grand Prix ([Next Grand Prix](#next-grand-prix)) |
 | `GET /records` | Formula 1 since 1950 in numbers and its all-time records ([Records](#records)) |
 | `GET /offline` | Every answer the app keeps to work offline ([Offline copy](#offline-copy)) |
