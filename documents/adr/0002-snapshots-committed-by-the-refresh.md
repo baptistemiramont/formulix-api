@@ -4,7 +4,7 @@ A deployment seeds the derived data from the snapshots in `data/` ([ADR 0001](./
 
 ## Consequences
 
-- main gets a commit from `github-actions[bot]` after each refresh that changed something, "Snapshots à jour de la manche …": one a week outside deployments.
+- main gets a commit from `github-actions[bot]` after each refresh that changed something, "Snapshots up to date with round …": one a week outside deployments.
 - Pushed with the workflow's token, that commit starts no workflow: no deployment follows it, the next one carries it.
 - A branch catches up with these commits like any other: the snapshots are generated, a conflict on them is solved by taking main's.
 - Only the job that commits holds a token that may push, and none of the server's secrets: the refresh hands it the snapshots as an artifact.
