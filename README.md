@@ -29,7 +29,7 @@
 - **Circuit pages**: the record of each circuit, with the winner, team and pole position of every Grand Prix it hosted, and its position on the globe.
 - **Standings**: the drivers' and constructors' championships of every season, back to 1950 and 1958, with everyone's place and points after each round and each driver's race result at every Grand Prix; a title counts as soon as no one can catch its leader.
 - **Next Grand Prix**: its round, race day and race start, read from the calendar a few times a day.
-- **Records**: Formula 1 since 1950 in numbers and its all-time records, shared by everyone tied on them.
+- **Records**: Formula 1 since 1950 in numbers and its all-time records, shared by everyone tied on them, with each team's share of wins season by season.
 - **Offline copy**: in a single answer, every page the app shows, for it to work without a connection from the first visit.
 - **Grand Prix reminders**: a push notification three days before each race day, at 10 am in the device's time zone.
 - **Images in WebP**: the drivers' cutouts and free photos and the teams' logos, converted and served by the API.
