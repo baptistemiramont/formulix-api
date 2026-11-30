@@ -108,10 +108,10 @@ jobs:
             echo "::notice::The snapshots did not change"
             exit 0
           fi
-          LAST_ROUND=$(node -p 'const { season, round } = require("./utils/standings.js").findLastRound(require("./data/driver-round-standings.json")); `${round} de ${season}`')
+          LAST_ROUND=$(node -p 'const { season, round } = require("./utils/standings.js").findLastRound(require("./data/driver-round-standings.json")); `${round} of ${season}`')
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Snapshots à jour de la manche $LAST_ROUND"
+          git commit -m "Snapshots up to date with round $LAST_ROUND"
           # A commit merged meanwhile goes first; one that changed the same snapshots wins, the next refresh catches up
           if ! git pull --rebase origin main; then
             git rebase --abort
