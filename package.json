@@ -29,7 +29,7 @@
 		"unmigrate": "docker compose run --rm formulix_migrate npx sequelize-cli db:migrate:undo:all",
 		"seed": "docker compose run --rm formulix_migrate npx sequelize-cli db:seed:all",
 		"unseed": "docker compose run --rm formulix_migrate npx sequelize-cli db:seed:undo:all",
-		"lint": "eslint --ext .js .",
+		"lint": "eslint .",
 		"test": "node --test",
 		"refresh-figures": "node scripts/refresh-figures.js",
 		"refresh-circuits": "node scripts/refresh-circuits.js",
@@ -39,7 +39,10 @@
 		"convert-images": "node scripts/convert-images.js"
 	},
 	"devDependencies": {
-		"eslint": "^8.56.0",
+		"@eslint/js": "^10.0.1",
+		"@stylistic/eslint-plugin": "^6.0.1",
+		"eslint": "^10.16.0",
+		"globals": "^17.15.0",
 		"sharp": "^0.35.5"
 	},
 	"dependencies": {
