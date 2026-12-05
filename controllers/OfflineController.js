@@ -3,7 +3,7 @@ const { CACHE } = require("../utils/constants.js");
 const { collectAnswers, listKeptImages } = require("../utils/offline.js");
 const { findCircuit, listCircuits } = require("../services/circuits.js");
 const { findDriver, listDrivers } = require("../services/drivers.js");
-const { findRecords } = require("./RecordController.js");
+const { findRecords } = require("../services/records.js");
 const { findConstructorsChampionship, findDriversChampionship } = require("../services/standings.js");
 const { findTeam, listTeams } = require("../services/teams.js");
 
