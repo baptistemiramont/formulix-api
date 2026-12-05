@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { LIST_SPECS, NO_CURRENT_TEAM, listItems, matchesSearch, orderCircuits, orderDrivers } = require("./lists.js");
+const { LIST_SPECS, NO_CURRENT_TEAM, listItems, matchesSearch, orderCircuits, orderDrivers, orderTeams } = require("./lists.js");
 const { LISTS } = require("./constants.js");
 
 /**
@@ -220,6 +220,21 @@ describe("orderDrivers", () => {
 		assert.deepEqual(orderDrivers(drivers, standings).map(({ id }) => id), [4, 3, 2, 1]);
 	});
 });
+
+describe("orderTeams", () => {
+	it("keeps the grid in its own order, then the teams that left it, the latest to leave first", () => {
+		const teams = [
+			{ slug: "mclaren", isActive: true },
+			{ slug: "tyrrell", isActive: false, yearOfStart: 1970, yearOfEnd: 1998 },
+			{ slug: "ferrari", isActive: true },
+			{ slug: "toro-rosso", isActive: false, yearOfStart: 1985, yearOfEnd: 2019 },
+			{ slug: "force-india", isActive: false, yearOfStart: 1991, yearOfEnd: 2019 }
+		];
+
+		assert.deepEqual(orderTeams(teams).map(({ slug }) => slug), ["mclaren", "ferrari", "force-india", "toro-rosso", "tyrrell"]);
+	});
+});
+
 describe("orderCircuits", () => {
 	it("puts the Active circuits first, each group by name", () => {
 		const circuits = [

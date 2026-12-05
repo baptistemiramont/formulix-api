@@ -216,6 +216,21 @@ function orderDrivers(drivers, standings) {
 }
 
 /**
+ * Orders the teams as the app shows them: the grid in its own order, then the teams that left it, the latest first
+ * @param {object[]} teams - The teams, the grid in its own order
+ * @returns {object[]} The teams, in order
+ */
+function orderTeams(teams) {
+	return [...teams].sort((a, b) => {
+		if (a.isActive && !b.isActive) return -1;
+		if (!a.isActive && b.isActive) return 1;
+		// The grid keeps its own order, the teams that left it follow, the latest first
+		if (a.isActive) return 0;
+		return b.yearOfEnd - a.yearOfEnd || b.yearOfStart - a.yearOfStart;
+	});
+}
+
+/**
  * Orders the circuits as the app shows them: the active ones first, then by name
  * @param {object[]} circuits - The circuits
  * @returns {object[]} The circuits, in order
@@ -234,5 +249,6 @@ module.exports = {
 	listItems,
 	matchesSearch,
 	orderDrivers,
+	orderTeams,
 	orderCircuits
 };

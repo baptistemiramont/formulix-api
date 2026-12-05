@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { listTeamNames, findTeamName, findTeam, findSeasonName, findSeasonColor, compareTeamDrivers } = require("./teams.js");
+const { listTeamNames, findTeamName, findTeam, findSeasonName, findSeasonColor, compareTeamDrivers, listTeamDrivers } = require("./teams.js");
 
 const TEAMS = [
 	{
@@ -132,5 +132,37 @@ describe("compareTeamDrivers", () => {
 
 	it("puts last the drivers without a season with the team", () => {
 		assert.equal([driver("Unknown", null, null), driver("Bruce", 1966, 1970)].sort(compareTeamDrivers)[1].lastName, "Unknown");
+	});
+});
+
+describe("listTeamDrivers", () => {
+	const RED_BULL = { name: "Red Bull", slug: "red-bull", color: "#4781D7" };
+	const driver = (id, lastName, currentTeam = null) => ({ id, firstName: "A", lastName, slug: lastName.toLowerCase(), avatar: `${lastName.toLowerCase()}.webp`, Team: currentTeam });
+	// Racing Bulls under two of its names: Verstappen raced under the first one only, yet both list him
+	const TEAM_DETAILS = [
+		{ slug: "toro-rosso", Drivers: [driver(1, "Vettel"), driver(2, "Verstappen", RED_BULL), driver(4, "Bourdais")] },
+		{ slug: "rb", Drivers: [driver(3, "Lawson", { name: "Racing Bulls", slug: "rb", color: "#6C98FF" }), driver(2, "Verstappen", RED_BULL)] }
+	];
+	const TEAM_SEASONS = new Map([[1, { firstSeason: 2007, lastSeason: 2008 }], [2, { firstSeason: 2015, lastSeason: 2016 }], [3, { firstSeason: 2025, lastSeason: 2026 }]]);
+
+	it("lists each driver once, whichever of the team's names they raced under, the latest to race for it first", () => {
+		assert.deepEqual(listTeamDrivers(TEAM_DETAILS, ["lawson"], TEAM_SEASONS).map(({ slug }) => slug), ["lawson", "verstappen", "vettel", "bourdais"]);
+	});
+
+	it("tells the team's current drivers and where the others race now", () => {
+		const drivers = listTeamDrivers(TEAM_DETAILS, ["lawson"], TEAM_SEASONS).map(({ slug, isCurrentDriver, currentTeam }) => ({ slug, isCurrentDriver, currentTeam }));
+
+		assert.deepEqual(drivers, [
+			{ slug: "lawson", isCurrentDriver: true, currentTeam: { name: "Racing Bulls", slug: "rb", color: "#6C98FF" } },
+			{ slug: "verstappen", isCurrentDriver: false, currentTeam: RED_BULL },
+			{ slug: "vettel", isCurrentDriver: false, currentTeam: null },
+			{ slug: "bourdais", isCurrentDriver: false, currentTeam: null }
+		]);
+	});
+
+	it("gives each driver their seasons with the team, none to a driver without a Drivers' standing", () => {
+		const seasons = listTeamDrivers(TEAM_DETAILS, [], TEAM_SEASONS).map(({ slug, firstSeason, lastSeason }) => [slug, firstSeason, lastSeason]);
+
+		assert.deepEqual(seasons, [["lawson", 2025, 2026], ["verstappen", 2015, 2016], ["vettel", 2007, 2008], ["bourdais", null, null]]);
 	});
 });

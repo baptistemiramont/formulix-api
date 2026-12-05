@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { planDriversRefresh, toStandingRows } = require("./refreshes.js");
+const { planDriversRefresh, planTeamStandingsRefresh, toStandingRows } = require("./refreshes.js");
 
 // A driver as the drivers' refresh sends them, with the image the API names for them
 const VERGNE = {
@@ -108,5 +108,27 @@ describe("toStandingRows", () => {
 			rows: [{ season: 2007, position: 2, driverId: 1 }, { season: 2008, position: 1, driverId: 1 }],
 			unknown: ["nyck-de-vries"]
 		});
+	});
+});
+describe("planTeamStandingsRefresh", () => {
+	const title = (season) => ({ season, position: 1, isFinal: true, isClinched: false });
+	const known = [{ id: 1, slug: "brawn", worldChampionships: 0 }, { id: 2, slug: "ferrari", worldChampionships: 1 }];
+
+	it("recounts the Constructors' titles of each team the API holds, reporting the ones that changed", () => {
+		const teams = [
+			{ slug: "brawn", standings: [title(2009)] },
+			{ slug: "ferrari", standings: [title(2007), { season: 2008, position: 1, isFinal: false, isClinched: false }] },
+			{ slug: "manor", standings: [{ season: 2016, position: 11, isFinal: true, isClinched: false }] }
+		];
+		const { titles, unknown } = planTeamStandingsRefresh(teams, known);
+
+		assert.deepEqual(titles, [{ slug: "brawn", worldChampionships: [0, 1] }]);
+		assert.deepEqual(unknown, ["manor"]);
+	});
+
+	it("gives each Constructors' standing its team's id", () => {
+		const { rows } = planTeamStandingsRefresh([{ slug: "ferrari", standings: [title(2007)] }], known);
+
+		assert.deepEqual(rows, [{ ...title(2007), teamId: 2 }]);
 	});
 });

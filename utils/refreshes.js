@@ -1,5 +1,6 @@
 const { REFRESHED_FIELDS } = require("./drivers.js");
 const { isSameValue } = require("./figures.js");
+const { countTitles } = require("./standings.js");
 
 /**
  * Plans a drivers' refresh against the drivers the API holds: who to create, who to update and how, the team names each one raced under
@@ -80,7 +81,27 @@ function toStandingRows(items, ids, key) {
 	return toKnownRows(items, ids, ({ standings }, id) => standings.map((standing) => ({ ...standing, [key]: id })));
 }
 
+/**
+ * Plans a Constructors' standings refresh: the rows of the teams the API holds, and their Constructors' titles counted again
+ * @param {{ slug: string, standings: object[] }[]} teams - The teams the refresh sends, each with their standings
+ * @param {{ id: number, slug: string, worldChampionships: number }[]} knownTeams - The teams the API holds, among the ones sent
+ * @returns {{ rows: object[], unknown: string[], titles: { slug: string, worldChampionships: number[] }[] }} The rows, the teams the API does not hold, and the titles that changed, before and after
+ */
+function planTeamStandingsRefresh(teams, knownTeams) {
+	const knownBySlug = new Map(knownTeams.map((team) => [team.slug, team]));
+	const { rows, unknown } = toStandingRows(teams, new Map(knownTeams.map(({ id, slug }) => [slug, id])), "teamId");
+	const titles = teams.filter(({ slug }) => knownBySlug.has(slug)).flatMap(({ slug, standings }) => {
+		const before = knownBySlug.get(slug).worldChampionships;
+		const after = countTitles(standings);
+
+		return before === after ? [] : [{ slug, worldChampionships: [before, after] }];
+	});
+
+	return { rows, unknown, titles };
+}
+
 module.exports = {
 	planDriversRefresh,
-	toStandingRows
+	toStandingRows,
+	planTeamStandingsRefresh
 };

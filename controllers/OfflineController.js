@@ -5,7 +5,7 @@ const { findCircuit, listCircuits } = require("../services/circuits.js");
 const { findDriver, listDrivers } = require("../services/drivers.js");
 const { findRecords } = require("./RecordController.js");
 const { findConstructorsChampionship, findDriversChampionship } = require("./StandingController.js");
-const { findTeam, listTeams } = require("./TeamController.js");
+const { findTeam, listTeams } = require("../services/teams.js");
 
 // Built at the first request, then kept until a refresh changes the data or the API restarts: the body, ready to send
 let offlineCopy = null;
