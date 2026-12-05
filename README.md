@@ -162,6 +162,14 @@ Every push to `main` runs the checks, lint, tests and an audit that turns down a
 - Race results, standings, circuits and calendars from [Jolpica-F1](https://github.com/jolpica/jolpica-f1), the successor of the Ergast API.
 - Drivers' photos from [Wikimedia Commons](https://commons.wikimedia.org), each under its own free licence, credited with the photo wherever the API serves it.
 
+## Licence
+
+The code is released under the [MIT License](LICENSE). It does not cover:
+
+- the data in `data/`, drawn for the most part from [Jolpica-F1](https://github.com/jolpica/jolpica-f1), which stays under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) licence: it may be shared and adapted for non-commercial use, crediting Jolpica-F1, under the same licence;
+- the images in `assets/images`: the drivers' cutouts and the teams' logos belong to their owners, and each photo comes under its own licence, credited in `data/portraits.json`;
+- the Formulix name and icon.
+
 ## Disclaimer
 
 Formulix is an independent, non-commercial fan project. It is not affiliated with, endorsed by, or associated with Formula One, the FIA, or any official Formula 1 team, sponsor, driver or organisation. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V. All logos, names, images and brand references belong to their respective owners.

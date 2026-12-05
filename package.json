@@ -4,6 +4,7 @@
 	"description": "The data behind Formulix: drivers, teams, circuits and standings from more than 70 years of Formula 1",
 	"private": true,
 	"version": "1.0.0",
+	"license": "MIT",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/baptistemiramont/formulix-api.git"
