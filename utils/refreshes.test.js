@@ -1,0 +1,112 @@
+const { describe, it } = require("node:test");
+const assert = require("node:assert/strict");
+const { planDriversRefresh, toStandingRows } = require("./refreshes.js");
+
+// A driver as the drivers' refresh sends them, with the image the API names for them
+const VERGNE = {
+	slug: "jean-eric-vergne",
+	firstName: "Jean-Éric",
+	lastName: "Vergne",
+	country: "France",
+	currentTeam: "toro-rosso",
+	teams: ["toro-rosso"],
+	podiums: 0,
+	grandPrixParticipation: 58,
+	worldChampionshipsTitle: 0,
+	fastestLaps: 0,
+	retirements: 13,
+	bestFinish: { position: 6, count: 2 },
+	firsts: { start: null, podium: null },
+	recentForm: null,
+	raceNumber: 25,
+	code: "VER",
+	dateOfBirth: "1990-04-25",
+	wikipediaUrl: "https://en.wikipedia.org/wiki/Jean-%C3%89ric_Vergne",
+	avatar: "jean-eric-vergne.webp"
+};
+
+const TEAM_IDS = new Map([["toro-rosso", 8], ["red-bull", 9]]);
+const TEAM_NAME_IDS = new Map([["toro-rosso", 21], ["red-bull", 22]]);
+
+/**
+ * Holds a driver as the API does once a refresh sent them
+ * @param {object} driver - The driver, as the refresh sent them
+ * @returns {object} The driver as the API holds them, with their Current team's slug
+ */
+function holdDriver(driver) {
+	const knownDriver = structuredClone(driver);
+
+	delete knownDriver.teams;
+
+	return knownDriver;
+}
+
+describe("planDriversRefresh", () => {
+	it("creates a driver the API does not hold yet, with their Current team", () => {
+		const { created, updated, unchanged } = planDriversRefresh([VERGNE], [], TEAM_IDS, TEAM_NAME_IDS);
+
+		assert.deepEqual(created.map(({ slug }) => slug), ["jean-eric-vergne"]);
+		assert.equal(created[0].fields.currentTeamId, 8);
+		assert.equal(created[0].fields.avatar, "jean-eric-vergne.webp");
+		assert.deepEqual([updated, unchanged], [[], []]);
+	});
+
+	it("leaves a driver unchanged when the refresh sends what the API holds", () => {
+		const { created, updated, unchanged } = planDriversRefresh([VERGNE], [holdDriver(VERGNE)], TEAM_IDS, TEAM_NAME_IDS);
+
+		assert.deepEqual([created, updated, unchanged], [[], [], ["jean-eric-vergne"]]);
+	});
+
+	it("tells each change of a driver it holds, their Current team by its slug", () => {
+		const before = { ...holdDriver(VERGNE), retirements: 12, bestFinish: { position: 8, count: 1 } };
+		const { updated } = planDriversRefresh([{ ...VERGNE, currentTeam: "red-bull" }], [before], TEAM_IDS, TEAM_NAME_IDS);
+
+		assert.deepEqual(updated.map(({ slug, changes }) => ({ slug, changes })), [{
+			slug: "jean-eric-vergne",
+			changes: {
+				retirements: [12, 13],
+				bestFinish: [{ position: 8, count: 1 }, { position: 6, count: 2 }],
+				currentTeam: ["toro-rosso", "red-bull"]
+			}
+		}]);
+		assert.equal(updated[0].fields.currentTeamId, 9);
+	});
+
+	it("leaves a driver without a Current team the API does not hold, and reports it", () => {
+		const { updated, unknownTeams } = planDriversRefresh([{ ...VERGNE, currentTeam: "andretti" }], [holdDriver(VERGNE)], TEAM_IDS, TEAM_NAME_IDS);
+
+		assert.deepEqual(updated[0].changes, { currentTeam: ["toro-rosso", null] });
+		assert.equal(updated[0].fields.currentTeamId, null);
+		assert.deepEqual(unknownTeams, ["andretti"]);
+	});
+
+	it("links each driver to the team names they raced under, an unknown name reported once", () => {
+		const albon = { ...VERGNE, slug: "alexander-albon", currentTeam: "virgin", teams: ["toro-rosso", "red-bull"] };
+		const kvyat = { ...VERGNE, slug: "daniil-kvyat", currentTeam: null, teams: ["red-bull", "virgin", "toro-rosso"] };
+		const { teamLinks, unknownTeams } = planDriversRefresh([albon, kvyat], [], TEAM_IDS, TEAM_NAME_IDS);
+
+		assert.deepEqual(teamLinks, [
+			{ slug: "alexander-albon", teamDetailId: 21 },
+			{ slug: "alexander-albon", teamDetailId: 22 },
+			{ slug: "daniil-kvyat", teamDetailId: 22 },
+			{ slug: "daniil-kvyat", teamDetailId: 21 }
+		]);
+		assert.deepEqual(unknownTeams, ["virgin"]);
+	});
+});
+
+describe("toStandingRows", () => {
+	it("gives each standing the id of its driver or team, and reports the ones the API does not hold", () => {
+		const items = [
+			{ slug: "lewis-hamilton", standings: [{ season: 2007, position: 2 }, { season: 2008, position: 1 }] },
+			{ slug: "nyck-de-vries", standings: [{ season: 2022, position: 21 }] },
+			{ slug: "kimi-antonelli", standings: [] }
+		];
+		const ids = new Map([["lewis-hamilton", 1], ["kimi-antonelli", 2]]);
+
+		assert.deepEqual(toStandingRows(items, ids, "driverId"), {
+			rows: [{ season: 2007, position: 2, driverId: 1 }, { season: 2008, position: 1, driverId: 1 }],
+			unknown: ["nyck-de-vries"]
+		});
+	});
+});

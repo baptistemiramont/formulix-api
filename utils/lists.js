@@ -191,6 +191,31 @@ function listItems(items, query, { searchFields, filters }) {
 }
 
 /**
+ * Orders the drivers as the app shows them: the current grid team by team, then from the latest season raced to the oldest, the best ranked first
+ * @param {object[]} drivers - The drivers, each with their id, names and Current team
+ * @param {{ driverId: number, season: number, position: number|null }[]} standings - The Drivers' standings of every season
+ * @returns {object[]} The drivers, in order
+ */
+function orderDrivers(drivers, standings) {
+	const latestStandings = new Map();
+
+	for (const standing of standings) {
+		if ((latestStandings.get(standing.driverId)?.season ?? 0) < standing.season) latestStandings.set(standing.driverId, standing);
+	}
+
+	return [...drivers].sort((a, b) => {
+		if (a.currentTeam && b.currentTeam && a.currentTeam.slug !== b.currentTeam.slug) return a.currentTeam.slug < b.currentTeam.slug ? -1 : 1;
+		if (Boolean(a.currentTeam) !== Boolean(b.currentTeam)) return a.currentTeam ? -1 : 1;
+
+		const [standingA, standingB] = [latestStandings.get(a.id), latestStandings.get(b.id)];
+		const seasonOrder = (standingB?.season ?? 0) - (standingA?.season ?? 0);
+		const positionOrder = (standingA?.position ?? Infinity) - (standingB?.position ?? Infinity);
+
+		return seasonOrder || positionOrder || a.lastName.localeCompare(b.lastName) || a.firstName.localeCompare(b.firstName);
+	});
+}
+
+/**
  * Orders the circuits as the app shows them: the active ones first, then by name
  * @param {object[]} circuits - The circuits
  * @returns {object[]} The circuits, in order
@@ -208,5 +233,6 @@ module.exports = {
 	NO_CURRENT_TEAM,
 	listItems,
 	matchesSearch,
+	orderDrivers,
 	orderCircuits
 };

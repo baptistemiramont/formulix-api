@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { LIST_SPECS, NO_CURRENT_TEAM, listItems, matchesSearch, orderCircuits } = require("./lists.js");
+const { LIST_SPECS, NO_CURRENT_TEAM, listItems, matchesSearch, orderCircuits, orderDrivers } = require("./lists.js");
 const { LISTS } = require("./constants.js");
 
 /**
@@ -181,6 +181,43 @@ describe("listItems, by page", () => {
 
 	it("gives no options to a list whose filters have none", () => {
 		assert.deepEqual(listItems(TEAMS, { page: "1" }, LIST_SPECS.teams).meta.filters, {});
+	});
+});
+
+describe("orderDrivers", () => {
+	const driver = (id, lastName, currentTeam = null) => ({ id, firstName: "A", lastName, currentTeam: currentTeam && { slug: currentTeam } });
+
+	it("puts the grid first, team by team, its best ranked driver first", () => {
+		const drivers = [driver(1, "Hadjar", "red-bull"), driver(2, "Leclerc", "ferrari"), driver(3, "Verstappen", "red-bull"), driver(4, "Vettel")];
+		const standings = [
+			{ driverId: 1, season: 2026, position: 9 },
+			{ driverId: 2, season: 2026, position: 4 },
+			{ driverId: 3, season: 2026, position: 2 },
+			{ driverId: 4, season: 2022, position: 12 }
+		];
+
+		assert.deepEqual(orderDrivers(drivers, standings).map(({ lastName }) => lastName), ["Leclerc", "Verstappen", "Hadjar", "Vettel"]);
+	});
+
+	it("orders the drivers without a Current team from their latest season, by their place in it", () => {
+		const drivers = [driver(1, "Fangio"), driver(2, "Button"), driver(3, "Rosberg"), driver(4, "Webber")];
+		const standings = [
+			{ driverId: 1, season: 1957, position: 1 },
+			{ driverId: 2, season: 2016, position: 15 },
+			{ driverId: 3, season: 2015, position: 2 },
+			{ driverId: 3, season: 2016, position: 1 },
+			{ driverId: 4, season: 2009, position: 1 },
+			{ driverId: 4, season: 2013, position: 7 }
+		];
+
+		assert.deepEqual(orderDrivers(drivers, standings).map(({ lastName }) => lastName), ["Rosberg", "Button", "Webber", "Fangio"]);
+	});
+
+	it("puts the drivers without a Drivers' standing last, by name", () => {
+		const drivers = [driver(1, "Zanardi"), { ...driver(2, "Alesi"), firstName: "Jean" }, driver(3, "Alesi"), driver(4, "Prost")];
+		const standings = [{ driverId: 4, season: 1993, position: 1 }];
+
+		assert.deepEqual(orderDrivers(drivers, standings).map(({ id }) => id), [4, 3, 2, 1]);
 	});
 });
 describe("orderCircuits", () => {
