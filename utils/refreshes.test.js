@@ -1,18 +1,18 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { listSentRounds, planDriversRefresh, planTeamStandingsRefresh, toRaceResultRows, toStandingRows } = require("./refreshes.js");
+const { listSentRounds, planConstructorsStandingsRefresh, planDriversRefresh, toRaceResultRows, toStandingRows } = require("./refreshes.js");
 
-// A driver as the drivers' refresh sends them, with the image the API names for them
+// A driver as the drivers' refresh sends them, with the image of the Portrait the API names for them
 const VERGNE = {
 	slug: "jean-eric-vergne",
 	firstName: "Jean-Éric",
 	lastName: "Vergne",
-	country: "France",
+	nationality: "France",
 	currentTeam: "toro-rosso",
-	teams: ["toro-rosso"],
+	teamNames: ["toro-rosso"],
 	podiums: 0,
-	grandPrixParticipation: 58,
-	worldChampionshipsTitle: 0,
+	gpStarts: 58,
+	worldTitles: 0,
 	fastestLaps: 0,
 	retirements: 13,
 	bestFinish: { position: 6, count: 2 },
@@ -22,7 +22,7 @@ const VERGNE = {
 	code: "VER",
 	dateOfBirth: "1990-04-25",
 	wikipediaUrl: "https://en.wikipedia.org/wiki/Jean-%C3%89ric_Vergne",
-	avatar: "jean-eric-vergne.webp"
+	portrait: "jean-eric-vergne.webp"
 };
 
 const TEAM_IDS = new Map([["toro-rosso", 8], ["red-bull", 9]]);
@@ -36,7 +36,7 @@ const TEAM_NAME_IDS = new Map([["toro-rosso", 21], ["red-bull", 22]]);
 function holdDriver(driver) {
 	const knownDriver = structuredClone(driver);
 
-	delete knownDriver.teams;
+	delete knownDriver.teamNames;
 
 	return knownDriver;
 }
@@ -47,7 +47,7 @@ describe("planDriversRefresh", () => {
 
 		assert.deepEqual(created.map(({ slug }) => slug), ["jean-eric-vergne"]);
 		assert.equal(created[0].fields.currentTeamId, 8);
-		assert.equal(created[0].fields.avatar, "jean-eric-vergne.webp");
+		assert.equal(created[0].fields.portrait, "jean-eric-vergne.webp");
 		assert.deepEqual([updated, unchanged], [[], []]);
 	});
 
@@ -80,16 +80,16 @@ describe("planDriversRefresh", () => {
 		assert.deepEqual(unknownTeams, ["andretti"]);
 	});
 
-	it("links each driver to the team names they raced under, an unknown name reported once", () => {
-		const albon = { ...VERGNE, slug: "alexander-albon", currentTeam: "virgin", teams: ["toro-rosso", "red-bull"] };
-		const kvyat = { ...VERGNE, slug: "daniil-kvyat", currentTeam: null, teams: ["red-bull", "virgin", "toro-rosso"] };
-		const { teamLinks, unknownTeams } = planDriversRefresh([albon, kvyat], [], TEAM_IDS, TEAM_NAME_IDS);
+	it("links each driver to the Team names they raced under, an unknown name reported once", () => {
+		const albon = { ...VERGNE, slug: "alexander-albon", currentTeam: "virgin", teamNames: ["toro-rosso", "red-bull"] };
+		const kvyat = { ...VERGNE, slug: "daniil-kvyat", currentTeam: null, teamNames: ["red-bull", "virgin", "toro-rosso"] };
+		const { teamNameLinks, unknownTeams } = planDriversRefresh([albon, kvyat], [], TEAM_IDS, TEAM_NAME_IDS);
 
-		assert.deepEqual(teamLinks, [
-			{ slug: "alexander-albon", teamDetailId: 21 },
-			{ slug: "alexander-albon", teamDetailId: 22 },
-			{ slug: "daniil-kvyat", teamDetailId: 22 },
-			{ slug: "daniil-kvyat", teamDetailId: 21 }
+		assert.deepEqual(teamNameLinks, [
+			{ slug: "alexander-albon", teamNameId: 21 },
+			{ slug: "alexander-albon", teamNameId: 22 },
+			{ slug: "daniil-kvyat", teamNameId: 22 },
+			{ slug: "daniil-kvyat", teamNameId: 21 }
 		]);
 		assert.deepEqual(unknownTeams, ["virgin"]);
 	});
@@ -139,9 +139,9 @@ describe("listSentRounds", () => {
 	});
 });
 
-describe("planTeamStandingsRefresh", () => {
+describe("planConstructorsStandingsRefresh", () => {
 	const title = (season) => ({ season, position: 1, isFinal: true, isClinched: false });
-	const known = [{ id: 1, slug: "brawn", worldChampionships: 0 }, { id: 2, slug: "ferrari", worldChampionships: 1 }];
+	const known = [{ id: 1, slug: "brawn", constructorsTitles: 0 }, { id: 2, slug: "ferrari", constructorsTitles: 1 }];
 
 	it("recounts the Constructors' titles of each team the API holds, reporting the ones that changed", () => {
 		const teams = [
@@ -149,14 +149,14 @@ describe("planTeamStandingsRefresh", () => {
 			{ slug: "ferrari", standings: [title(2007), { season: 2008, position: 1, isFinal: false, isClinched: false }] },
 			{ slug: "manor", standings: [{ season: 2016, position: 11, isFinal: true, isClinched: false }] }
 		];
-		const { titles, unknown } = planTeamStandingsRefresh(teams, known);
+		const { titles, unknown } = planConstructorsStandingsRefresh(teams, known);
 
-		assert.deepEqual(titles, [{ slug: "brawn", worldChampionships: [0, 1] }]);
+		assert.deepEqual(titles, [{ slug: "brawn", constructorsTitles: [0, 1] }]);
 		assert.deepEqual(unknown, ["manor"]);
 	});
 
 	it("gives each Constructors' standing its team's id", () => {
-		const { rows } = planTeamStandingsRefresh([{ slug: "ferrari", standings: [title(2007)] }], known);
+		const { rows } = planConstructorsStandingsRefresh([{ slug: "ferrari", standings: [title(2007)] }], known);
 
 		assert.deepEqual(rows, [{ ...title(2007), teamId: 2 }]);
 	});

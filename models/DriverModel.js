@@ -7,8 +7,8 @@ module.exports = (sequelize, DataTypes) => {
 			this.belongsTo(models.Team, {
 				foreignKey: "currentTeamId",
 			});
-			this.belongsToMany(models.TeamDetail, {
-				through: models.DriverTeamDetail,
+			this.belongsToMany(models.TeamName, {
+				through: models.DriverTeamName,
 				foreignKey: "driverId"
 			});
 			this.hasMany(models.DriverStanding, {
@@ -20,7 +20,7 @@ module.exports = (sequelize, DataTypes) => {
 		toJSON() {
 			return {
 				...this.get(),
-				avatar: `${process.env.API_URL}${RESOURCES_PATH.DRIVERS_ASSETS}/${this.avatar}`,
+				portrait: `${process.env.API_URL}${RESOURCES_PATH.DRIVERS_ASSETS}/${this.portrait}`,
 				createdAt: undefined,
 				updatedAt: undefined
 			};
@@ -55,19 +55,19 @@ module.exports = (sequelize, DataTypes) => {
 				notEmpty: true,
 			},
 		},
-		avatar: {
+		portrait: {
 			type: DataTypes.STRING,
 			validate: {
 				notEmpty: true,
 			},
 		},
-		country: {
+		nationality: {
 			type: DataTypes.STRING,
 			validate: {
 				notEmpty: true,
 			},
 		},
-		worldChampionshipsTitle: {
+		worldTitles: {
 			type: DataTypes.INTEGER.UNSIGNED,
 			validate: {
 				isInt: true,
@@ -81,7 +81,7 @@ module.exports = (sequelize, DataTypes) => {
 				min: 0
 			},
 		},
-		grandPrixParticipation: {
+		gpStarts: {
 			type: DataTypes.INTEGER.UNSIGNED,
 			validate: {
 				isInt: true,

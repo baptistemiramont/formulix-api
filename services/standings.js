@@ -1,19 +1,19 @@
 const { Op } = require("sequelize");
-const { Driver, DriverRoundStanding, DriverStanding, GrandPrix, RaceResult, RoundStanding, Standing, Team, TeamDetail, sequelize } = require("../models/index.js");
+const { ConstructorsRoundStanding, ConstructorsStanding, Driver, DriverRoundStanding, DriverStanding, GrandPrix, RaceResult, Team, TeamName, sequelize } = require("../models/index.js");
 const { findSeason, findSeasonTeam, isValidSeason, toConstructorsChampionship, toDriversChampionship } = require("../utils/championships.js");
 const { listSentRounds, toRaceResultRows, toStandingRows } = require("../utils/refreshes.js");
 const { isValidDriverRaceResults } = require("../utils/results.js");
 const { isValidRoundStandings } = require("../utils/standings.js");
 
-// A team's names, to tell which one it raced under in a season
-const TEAM_NAMES = {
-	model: TeamDetail,
+// A team's Team names, to tell which one it raced under in a season
+const TEAM_NAMES_INCLUDE = {
+	model: TeamName,
 	attributes: ["name", "slug", "logo", "yearOfStart", "yearOfEnd"]
 };
 
 /**
  * Lists the seasons with standings, the latest first
- * @param {object} model - The standings model: Standing for the constructors, DriverStanding for the drivers
+ * @param {object} model - The standings model: ConstructorsStanding for the constructors, DriverStanding for the drivers
  * @returns {Promise<number[]>} The seasons
  */
 async function listSeasons(model) {
@@ -24,7 +24,7 @@ async function listSeasons(model) {
 
 /**
  * Finds a season's Standings after a round and its Grands Prix, to line them up
- * @param {object} model - The Standings after a round model: RoundStanding for the constructors, DriverRoundStanding for the drivers
+ * @param {object} model - The Standings after a round model: ConstructorsRoundStanding for the constructors, DriverRoundStanding for the drivers
  * @param {string} key - The column naming the team or the driver: teamId or driverId
  * @param {number} season - The season
  * @returns {Promise<{ roundStandings: object[], grandsPrix: { round: number, name: string }[] }>} The season's Standings after a round and Grands Prix
@@ -57,7 +57,7 @@ async function findDriversChampionship(askedSeason) {
 			include: [
 				{
 					model: Driver,
-					attributes: ["firstName", "lastName", "slug", "avatar"]
+					attributes: ["firstName", "lastName", "slug", "portrait"]
 				}
 			]
 		}).then((rows) => rows.map((standing) => standing.toJSON())),
@@ -67,7 +67,7 @@ async function findDriversChampionship(askedSeason) {
 	const teams = await Team.findAll({
 		where: { slug: standings.map((standing) => findSeasonTeam(standing).slug).filter(Boolean) },
 		attributes: ["slug", "color"],
-		include: [TEAM_NAMES]
+		include: [TEAM_NAMES_INCLUDE]
 	});
 
 	return toDriversChampionship({
@@ -89,23 +89,23 @@ async function findDriversChampionship(askedSeason) {
 async function findConstructorsChampionship(askedSeason) {
 	if (!isValidSeason(askedSeason)) return { error: "Season must be a year" };
 
-	const seasons = await listSeasons(Standing);
+	const seasons = await listSeasons(ConstructorsStanding);
 	const season = findSeason(askedSeason, seasons);
 
 	if (season === undefined) return null;
 
 	const [standings, { roundStandings, grandsPrix }] = await Promise.all([
-		Standing.findAll({
+		ConstructorsStanding.findAll({
 			where: { season },
 			include: [
 				{
 					model: Team,
 					attributes: ["name", "slug", "logo", "color"],
-					include: [TEAM_NAMES]
+					include: [TEAM_NAMES_INCLUDE]
 				}
 			]
 		}).then((rows) => rows.map((standing) => standing.toJSON())),
-		findRoundStandings(RoundStanding, "teamId", season)
+		findRoundStandings(ConstructorsRoundStanding, "teamId", season)
 	]);
 
 	return toConstructorsChampionship({ season, seasons, standings, roundStandings, grandsPrix });
@@ -174,15 +174,15 @@ async function replaceRoundStandings(drivers, teams) {
 	const [driverIds, teamIds] = await Promise.all([findIds(Driver, drivers), findIds(Team, teams)]);
 	const driverRows = toStandingRows(drivers, driverIds, "driverId");
 	const teamRows = toStandingRows(teams, teamIds, "teamId");
-	const before = await Promise.all([DriverRoundStanding.count(), RoundStanding.count()]);
+	const before = await Promise.all([DriverRoundStanding.count(), ConstructorsRoundStanding.count()]);
 
 	// A refresh only sends the latest rounds: the ones it sends are replaced whole, the others kept
 	await sequelize.transaction(async (transaction) => {
 		await replaceRounds(DriverRoundStanding, driverRows.rows, listSentRounds(drivers), transaction);
-		await replaceRounds(RoundStanding, teamRows.rows, listSentRounds(teams), transaction);
+		await replaceRounds(ConstructorsRoundStanding, teamRows.rows, listSentRounds(teams), transaction);
 	});
 
-	const after = await Promise.all([DriverRoundStanding.count(), RoundStanding.count()]);
+	const after = await Promise.all([DriverRoundStanding.count(), ConstructorsRoundStanding.count()]);
 
 	return {
 		drivers: [before[0], after[0]],

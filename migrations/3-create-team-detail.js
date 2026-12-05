@@ -2,11 +2,13 @@
 
 const { TABLE_NAMES } = require("../utils/constants.js");
 
+// The tables a later migration renamed keep here the name they had when this one ran
+
 /** @type {import('sequelize-cli').Migration} */
 
 module.exports = {
 	async up(queryInterface, Sequelize) {
-		await queryInterface.createTable(TABLE_NAMES.TEAM_DETAILS, {
+		await queryInterface.createTable("TeamDetails", {
 			id: {
 				type: Sequelize.INTEGER.UNSIGNED,
 				allowNull: false,
@@ -71,6 +73,6 @@ module.exports = {
 		});
 	},
 	async down(queryInterface) {
-		await queryInterface.dropTable(TABLE_NAMES.TEAM_DETAILS);
+		await queryInterface.dropTable("TeamDetails");
 	}
 };

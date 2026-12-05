@@ -1,17 +1,26 @@
 const fs = require("fs");
 const path = require("path");
 const { RESOURCES_PATH, DEFAULT_IMAGES } = require("./constants.js");
-const { findPhoto } = require("./portraits.js");
+const { findPhoto, findPhotoCredit } = require("./portraits.js");
 
 const IMAGES_PATH = path.join(__dirname, "../assets/images");
 
 /**
- * Formats a driver avatar filename into a complete URL
- * @param {string} avatar - The avatar filename
- * @returns {string} The complete URL to the avatar image
+ * Formats the image of a driver's Portrait into a complete URL
+ * @param {string} portrait - The image's path within the drivers' images
+ * @returns {string} The complete URL to the image
  */
-function formatDriverAvatar(avatar) {
-	return `${process.env.API_URL}${RESOURCES_PATH.DRIVERS_ASSETS}/${avatar}`;
+function formatPortrait(portrait) {
+	return `${process.env.API_URL}${RESOURCES_PATH.DRIVERS_ASSETS}/${portrait}`;
+}
+
+/**
+ * Gives a driver's Portrait as the app reads it, under the field names of its contract
+ * @param {string} portrait - The image of the driver's Portrait, as the database holds it
+ * @returns {{ avatar: string, avatarCredit: object|null }} The complete URL to the image and its Photo credit, null for a cutout or the silhouette
+ */
+function describePortrait(portrait) {
+	return { avatar: formatPortrait(portrait), avatarCredit: findPhotoCredit(portrait) };
 }
 
 /**
@@ -43,7 +52,7 @@ function findImage(folder, slug) {
  * @param {string} slug - The driver's slug
  * @returns {string} The image's path within the drivers' images
  */
-function findDriverAvatar(slug) {
+function findPortrait(slug) {
 	const cutout = findImage("drivers", slug);
 	const photo = findPhoto(slug);
 
@@ -62,8 +71,9 @@ function findTeamLogo(slug) {
 }
 
 module.exports = {
-	formatDriverAvatar,
+	formatPortrait,
+	describePortrait,
 	formatTeamLogo,
-	findDriverAvatar,
+	findPortrait,
 	findTeamLogo
 };

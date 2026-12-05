@@ -1,5 +1,5 @@
 const { DEFAULT_IMAGES } = require("./constants.js");
-const { formatDriverAvatar, formatTeamLogo } = require("./functions.js");
+const { formatPortrait, formatTeamLogo } = require("./functions.js");
 const { LIST_SPECS, listItems } = require("./lists.js");
 const { PHOTOS_FOLDER } = require("./portraits.js");
 
@@ -72,15 +72,15 @@ async function collectAnswers(sources) {
 /**
  * Lists the images the Offline copy keeps from the start: every logo and every cutout, with the default ones
  * A free photo stays out, kept once its driver's page was seen
- * @param {string[]} avatars - The drivers' images, as the database holds them
- * @param {string[]} logos - The logos of the teams and of their names, as the database holds them
+ * @param {string[]} portraits - The images of the drivers' Portraits, as the database holds them
+ * @param {string[]} logos - The logos of the Teams and of their Team names, as the database holds them
  * @returns {string[]} The images' addresses, each once
  */
-function listKeptImages(avatars, logos) {
-	const cutouts = avatars.filter((avatar) => !avatar.startsWith(`${PHOTOS_FOLDER}/`));
+function listKeptImages(portraits, logos) {
+	const cutouts = portraits.filter((portrait) => !portrait.startsWith(`${PHOTOS_FOLDER}/`));
 
 	return [...new Set([
-		...[DEFAULT_IMAGES.drivers, ...cutouts].map(formatDriverAvatar),
+		...[DEFAULT_IMAGES.drivers, ...cutouts].map(formatPortrait),
 		...[DEFAULT_IMAGES.teams, ...logos].map(formatTeamLogo)
 	])];
 }

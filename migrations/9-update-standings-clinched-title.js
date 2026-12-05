@@ -2,7 +2,9 @@
 
 const { TABLE_NAMES } = require("../utils/constants.js");
 
-const STANDING_TABLES = [TABLE_NAMES.STANDINGS, TABLE_NAMES.DRIVER_STANDINGS];
+// The tables a later migration renamed keep here the name they had when this one ran
+
+const STANDING_TABLES = ["Standings", TABLE_NAMES.DRIVER_STANDINGS];
 
 /** @type {import('sequelize-cli').Migration} */
 

@@ -64,14 +64,14 @@ describe("computeDriverFigures", () => {
 
 		assert.deepEqual(computeDriverFigures(races, standings), {
 			podiums: 2,
-			grandPrixParticipation: 3,
-			worldChampionshipsTitle: 1
+			gpStarts: 3,
+			worldTitles: 1
 		});
 	});
 });
 
 describe("isValidDriverFigures", () => {
-	const figures = { slug: "lando-norris", podiums: 49, grandPrixParticipation: 166, worldChampionshipsTitle: 1 };
+	const figures = { slug: "lando-norris", podiums: 49, gpStarts: 166, worldTitles: 1 };
 
 	it("accepts natural numbers with a slug", () => {
 		assert.equal(isValidDriverFigures(figures), true);
@@ -80,8 +80,8 @@ describe("isValidDriverFigures", () => {
 	it("refuses a missing slug, a negative or a non-integer figure", () => {
 		assert.equal(isValidDriverFigures({ ...figures, slug: "" }), false);
 		assert.equal(isValidDriverFigures({ ...figures, podiums: -1 }), false);
-		assert.equal(isValidDriverFigures({ ...figures, grandPrixParticipation: "166" }), false);
-		assert.equal(isValidDriverFigures({ ...figures, worldChampionshipsTitle: undefined }), false);
+		assert.equal(isValidDriverFigures({ ...figures, gpStarts: "166" }), false);
+		assert.equal(isValidDriverFigures({ ...figures, worldTitles: undefined }), false);
 		assert.equal(isValidDriverFigures(null), false);
 	});
 });

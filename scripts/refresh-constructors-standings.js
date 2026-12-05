@@ -1,5 +1,5 @@
-// Rebuilds each team's constructors' standings, season by season, from Jolpica, writes them to data/standings.json, which the seeders load, and sends them to the API
-// Usage: API_URL=https://... REFRESH_TOKEN=... node scripts/refresh-standings.js
+// Rebuilds each team's constructors' standings, season by season, from Jolpica, writes them to data/constructors-standings.json, which the seeders load, and sends them to the API
+// Usage: API_URL=https://... REFRESH_TOKEN=... node scripts/refresh-constructors-standings.js
 // With --snapshot, only writes them
 const fs = require("fs");
 const path = require("path");
@@ -8,7 +8,7 @@ const { fetchConstructorStandings, fetchLatestSeason, fetchRaces } = require("..
 const { FIRST_SEASON, buildConstructorsStandings, countPointsAtStake } = require("../utils/standings.js");
 const { POINTS_AT_STAKE, RESOURCES_PATH } = require("../utils/constants.js");
 
-const SNAPSHOT_PATH = path.join(__dirname, "../data/standings.json");
+const SNAPSHOT_PATH = path.join(__dirname, "../data/constructors-standings.json");
 
 /**
  * Writes the standings to the snapshot, one season per line to keep the file readable
@@ -31,7 +31,7 @@ function writeSnapshot(builtTeams) {
  */
 async function sendStandings(builtTeams) {
 	const { API_URL, REFRESH_TOKEN } = process.env;
-	const response = await fetch(`${API_URL}${RESOURCES_PATH.ENDPOINTS_ROOT}/admin/standings`, {
+	const response = await fetch(`${API_URL}${RESOURCES_PATH.ENDPOINTS_ROOT}/admin/constructors-standings`, {
 		method: "PUT",
 		headers: {
 			"Content-Type": "application/json",
@@ -108,7 +108,7 @@ async function main() {
 
 	const { standings: [before, after], titles, unknown } = await sendStandings(builtTeams);
 
-	for (const { slug, worldChampionships: [titlesBefore, titlesAfter] } of titles) {
+	for (const { slug, constructorsTitles: [titlesBefore, titlesAfter] } of titles) {
 		console.log(`✏️  ${slug}: constructors' titles ${titlesBefore} → ${titlesAfter}`);
 	}
 

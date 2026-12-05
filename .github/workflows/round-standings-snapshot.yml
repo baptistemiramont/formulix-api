@@ -32,7 +32,7 @@ jobs:
         env:
           BRANCH: round-standings-snapshot-${{ github.run_number }}
         run: |
-          git add data/driver-round-standings.json data/round-standings.json
+          git add data/driver-round-standings.json data/constructors-round-standings.json
           if git diff --cached --quiet; then
             echo "::notice::The snapshot did not change"
             exit 0

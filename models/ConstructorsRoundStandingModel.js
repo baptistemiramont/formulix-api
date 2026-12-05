@@ -2,7 +2,7 @@ const { Model } = require("sequelize");
 
 // A team's Constructors' standing as it stood after a Round
 module.exports = (sequelize, DataTypes) => {
-	class RoundStanding extends Model {
+	class ConstructorsRoundStanding extends Model {
 		static associate(models) {
 			this.belongsTo(models.Team, {
 				foreignKey: "teamId"
@@ -10,7 +10,7 @@ module.exports = (sequelize, DataTypes) => {
 		}
 	}
 
-	RoundStanding.init({
+	ConstructorsRoundStanding.init({
 		teamId: {
 			type: DataTypes.INTEGER.UNSIGNED,
 			allowNull: false,
@@ -38,9 +38,9 @@ module.exports = (sequelize, DataTypes) => {
 		},
 	}, {
 		sequelize,
-		modelName: "RoundStanding",
+		modelName: "ConstructorsRoundStanding",
 		timestamps: true,
 	});
 
-	return RoundStanding;
+	return ConstructorsRoundStanding;
 };

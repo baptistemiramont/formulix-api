@@ -5,6 +5,7 @@ Until the Grand Prix reminders, every deployment wiped the database (`docker com
 ## Consequences
 
 - A migration that has run in production is never edited again: every schema change comes as a new migration, written for tables that already hold rows.
+- `TABLE_NAMES` follows the current schema: a migration naming a table that a later one renamed writes out the name the table had when it ran. That is the only edit an earlier migration takes, as it changes nothing it runs.
 - Migrations now pile up, and sequelize-cli runs them in the order of their file names compared as text: past `9-…`, a plain number would run before `2-…` on an empty database.
 - Seeded rows get new ids at each deployment: nothing may keep the id of a derived row across deployments, slugs are what lasts.
 - `mysql:latest` would upgrade a live data directory whenever the server pulls a newer image: the MySQL version is worth pinning to the one the server runs.

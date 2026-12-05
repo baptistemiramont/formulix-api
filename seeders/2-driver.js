@@ -2,7 +2,7 @@
 
 const drivers = require("../data/drivers.json");
 const { TABLE_NAMES } = require("../utils/constants.js");
-const { findDriverAvatar } = require("../utils/functions.js");
+const { findPortrait } = require("../utils/functions.js");
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -19,11 +19,11 @@ module.exports = {
 			firstName: driver.firstName,
 			lastName: driver.lastName,
 			slug: driver.slug,
-			avatar: findDriverAvatar(driver.slug),
-			country: driver.country,
-			worldChampionshipsTitle: driver.worldChampionshipsTitle,
+			portrait: findPortrait(driver.slug),
+			nationality: driver.nationality,
+			worldTitles: driver.worldTitles,
 			podiums: driver.podiums,
-			grandPrixParticipation: driver.grandPrixParticipation,
+			gpStarts: driver.gpStarts,
 			fastestLaps: driver.fastestLaps ?? null,
 			retirements: driver.retirements ?? null,
 			// Inserted without the model, the career goes in as the JSON text the columns hold

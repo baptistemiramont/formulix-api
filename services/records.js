@@ -1,7 +1,6 @@
 const { Op, col, fn } = require("sequelize");
 const { Circuit, Driver, GrandPrix, GrandPrixWinner, Team } = require("../models/index.js");
-const { formatDriverAvatar, formatTeamLogo } = require("../utils/functions.js");
-const { findAvatarCredit } = require("../utils/portraits.js");
+const { describePortrait, formatTeamLogo } = require("../utils/functions.js");
 const { computeSharesOfWins, findRecord } = require("../utils/records.js");
 
 /**
@@ -27,13 +26,7 @@ function describeRecord(record, describe) {
 	return record && { count: record.count, holders: record.holders.map(describe) };
 }
 
-const describeDriverHolder = ({ firstName, lastName, slug, avatar }) => ({
-	firstName,
-	lastName,
-	slug,
-	avatar: formatDriverAvatar(avatar),
-	avatarCredit: findAvatarCredit(avatar)
-});
+const describeDriverHolder = ({ firstName, lastName, slug, portrait }) => ({ firstName, lastName, slug, ...describePortrait(portrait) });
 const describeTeamHolder = ({ name, slug, logo, color }) => ({ name, slug, logo: formatTeamLogo(logo), color });
 const describeCircuitHolder = ({ name, slug, locality, country, countryCode }) => ({ name, slug, locality, country, countryCode });
 
@@ -44,11 +37,11 @@ const describeCircuitHolder = ({ name, slug, locality, country, countryCode }) =
 async function findRecords() {
 	const [drivers, teams, circuits, winsByDriver, grandsPrixByCircuit, seasons, wonGrandsPrix] = await Promise.all([
 		Driver.findAll({
-			attributes: ["firstName", "lastName", "slug", "avatar", "currentTeamId", "worldChampionshipsTitle", "podiums", "grandPrixParticipation"],
+			attributes: ["firstName", "lastName", "slug", "portrait", "currentTeamId", "worldTitles", "podiums", "gpStarts"],
 			order: [["lastName", "ASC"], ["firstName", "ASC"]],
 			raw: true
 		}),
-		Team.findAll({ attributes: ["name", "slug", "logo", "color", "isActive", "worldChampionships"], order: [["name", "ASC"]], raw: true }),
+		Team.findAll({ attributes: ["name", "slug", "logo", "color", "isActive", "constructorsTitles"], order: [["name", "ASC"]], raw: true }),
 		Circuit.findAll({ attributes: ["id", "name", "slug", "locality", "country", "countryCode", "isActive"], order: [["name", "ASC"]], raw: true }),
 		countBy(GrandPrixWinner, "driverSlug", { driverSlug: { [Op.ne]: null } }),
 		countBy(GrandPrix, "circuitId"),
@@ -74,11 +67,11 @@ async function findRecords() {
 			seasons
 		},
 		records: {
-			worldTitles: driverRecord(({ worldChampionshipsTitle }) => worldChampionshipsTitle),
+			worldTitles: driverRecord(({ worldTitles }) => worldTitles),
 			grandPrixWins: driverRecord(({ slug }) => winsByDriver.get(slug) ?? 0),
 			podiums: driverRecord(({ podiums }) => podiums),
-			grandPrixStarts: driverRecord(({ grandPrixParticipation }) => grandPrixParticipation),
-			constructorsTitles: describeRecord(findRecord(teams, ({ worldChampionships }) => worldChampionships), describeTeamHolder),
+			grandPrixStarts: driverRecord(({ gpStarts }) => gpStarts),
+			constructorsTitles: describeRecord(findRecord(teams, ({ constructorsTitles }) => constructorsTitles), describeTeamHolder),
 			grandsPrixHosted: describeRecord(findRecord(circuits, ({ id }) => grandsPrixByCircuit.get(id) ?? 0), describeCircuitHolder)
 		},
 		sharesOfWins: computeSharesOfWins(

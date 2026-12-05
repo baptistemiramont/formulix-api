@@ -11,7 +11,7 @@ const RACING_BULLS = {
 	slug: "rb",
 	logo: "rb.webp",
 	color: "#6C98FF",
-	TeamDetails: [
+	TeamNames: [
 		{ name: "Toro Rosso", slug: "toro-rosso", logo: "toro-rosso.webp", yearOfStart: 2006, yearOfEnd: 2019 },
 		{ name: "Racing Bulls", slug: "rb", logo: "rb.webp", yearOfStart: 2024, yearOfEnd: null }
 	]
@@ -21,7 +21,7 @@ const MERCEDES = {
 	slug: "mercedes",
 	logo: "mercedes.webp",
 	color: "#27F4D2",
-	TeamDetails: [{ name: "Mercedes", slug: "mercedes", logo: "mercedes.webp", yearOfStart: 2010, yearOfEnd: null }]
+	TeamNames: [{ name: "Mercedes", slug: "mercedes", logo: "mercedes.webp", yearOfStart: 2010, yearOfEnd: null }]
 };
 const GRANDS_PRIX = [{ round: 1, name: "Australian Grand Prix" }, { round: 2, name: "Bahrain Grand Prix" }];
 
@@ -40,7 +40,7 @@ function driverStanding(driverId, lastName, fields) {
 		isExcluded: false,
 		isFinal: true,
 		isClinched: false,
-		Driver: { firstName: "A", lastName, slug: lastName.toLowerCase(), avatar: `${lastName.toLowerCase()}.webp` },
+		Driver: { firstName: "A", lastName, slug: lastName.toLowerCase(), portrait: `${lastName.toLowerCase()}.webp` },
 		...fields
 	};
 }

@@ -10,11 +10,11 @@ erDiagram
         string firstName
         string lastName
         string slug
-        string avatar
-        string country
-        int worldChampionshipsTitle
+        string portrait
+        string nationality
+        int worldTitles
         int podiums
-        int grandPrixParticipation
+        int gpStarts
         int fastestLaps
         int retirements
         json bestFinish
@@ -34,12 +34,12 @@ erDiagram
         string slug
         string logo
         string color
-        int worldChampionships
+        int constructorsTitles
         int yearOfStart
         int yearOfEnd
     }
 
-    TEAM_DETAIL {
+    TEAM_NAME {
         int id PK
         int teamId FK
         string name
@@ -49,9 +49,9 @@ erDiagram
         int yearOfEnd
     }
 
-    DRIVER_TEAM_DETAIL {
+    DRIVER_TEAM_NAME {
         int driverId PK, FK
-        int teamDetailId PK, FK
+        int teamNameId PK, FK
     }
 
     CIRCUIT {
@@ -89,7 +89,7 @@ erDiagram
         string teamSlug
     }
 
-    STANDING {
+    CONSTRUCTORS_STANDING {
         int id PK
         int teamId FK
         int season
@@ -114,7 +114,7 @@ erDiagram
         json teams
     }
 
-    ROUND_STANDING {
+    CONSTRUCTORS_ROUND_STANDING {
         int id PK
         int teamId FK
         int season
@@ -155,12 +155,12 @@ erDiagram
     }
 
     TEAM |o--o{ DRIVER : ""
-    DRIVER ||--o{ DRIVER_TEAM_DETAIL : ""
-    TEAM_DETAIL ||--o{ DRIVER_TEAM_DETAIL : ""
-    TEAM ||--o{ TEAM_DETAIL : ""
-    TEAM ||--o{ STANDING : ""
+    DRIVER ||--o{ DRIVER_TEAM_NAME : ""
+    TEAM_NAME ||--o{ DRIVER_TEAM_NAME : ""
+    TEAM ||--o{ TEAM_NAME : ""
+    TEAM ||--o{ CONSTRUCTORS_STANDING : ""
     DRIVER ||--o{ DRIVER_STANDING : ""
-    TEAM ||--o{ ROUND_STANDING : ""
+    TEAM ||--o{ CONSTRUCTORS_ROUND_STANDING : ""
     DRIVER ||--o{ DRIVER_ROUND_STANDING : ""
     DRIVER ||--o{ RACE_RESULT : ""
     CIRCUIT ||--o{ GRAND_PRIX : ""

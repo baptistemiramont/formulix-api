@@ -1,7 +1,7 @@
 "use strict";
 
 const teams = require("../data/teams.json");
-const standings = require("../data/standings.json");
+const constructorsStandings = require("../data/constructors-standings.json");
 const { TABLE_NAMES } = require("../utils/constants.js");
 const { countTitles } = require("../utils/standings.js");
 const { findTeamLogo } = require("../utils/functions.js");
@@ -10,14 +10,14 @@ const { findTeamLogo } = require("../utils/functions.js");
 
 module.exports = {
 	async up(queryInterface) {
-		const standingsBySlug = new Map(standings.map(({ slug, standings }) => [slug, standings]));
+		const standingsBySlug = new Map(constructorsStandings.map(({ slug, standings }) => [slug, standings]));
 
 		await queryInterface.bulkInsert(TABLE_NAMES.TEAMS, teams.map(team => ({
 			isActive: Boolean(!team.yearOfEnd),
 			name: team.name,
 			fullName: team.fullName,
 			slug: team.slug,
-			worldChampionships: countTitles(standingsBySlug.get(team.slug) ?? []),
+			constructorsTitles: countTitles(standingsBySlug.get(team.slug) ?? []),
 			logo: findTeamLogo(team.slug),
 			color: team.color,
 			yearOfStart: team.yearOfStart,

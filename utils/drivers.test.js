@@ -97,7 +97,7 @@ describe("listRaceResultDrivers", () => {
 		race("2012", "1", [result(DRIVERS.vergne, "toro_rosso"), result(DRIVERS.hulkenberg, "force_india")])
 	]);
 	const drivers = [
-		{ firstName: "Nico", lastName: "Hulkenberg", slug: "nico-hulkenberg", jolpicaId: "hulkenberg", country: "Germany" }
+		{ firstName: "Nico", lastName: "Hulkenberg", slug: "nico-hulkenberg", jolpicaId: "hulkenberg", nationality: "Germany" }
 	];
 
 	it("leaves out a driver without any GP start", () => {
@@ -106,16 +106,16 @@ describe("listRaceResultDrivers", () => {
 		assert.equal(slugs.includes("bernie-ecclestone"), false);
 	});
 
-	it("keeps the name, slug and country written in data/drivers.json", () => {
+	it("keeps the name, slug and Nationality written in data/drivers.json", () => {
 		const hulkenberg = listRaceResultDrivers({ racesByDriver, drivers }).find(({ jolpicaId }) => jolpicaId === "hulkenberg");
 
-		assert.deepEqual(hulkenberg, { jolpicaId: "hulkenberg", slug: "nico-hulkenberg", firstName: "Nico", lastName: "Hulkenberg", country: "Germany" });
+		assert.deepEqual(hulkenberg, { jolpicaId: "hulkenberg", slug: "nico-hulkenberg", firstName: "Nico", lastName: "Hulkenberg", nationality: "Germany" });
 	});
 
-	it("takes a new driver's name from Jolpica, and their country from their nationality", () => {
+	it("takes a new driver's name and Nationality from Jolpica", () => {
 		const vergne = listRaceResultDrivers({ racesByDriver, drivers }).find(({ jolpicaId }) => jolpicaId === "vergne");
 
-		assert.deepEqual(vergne, { jolpicaId: "vergne", slug: "jean-eric-vergne", firstName: "Jean-Éric", lastName: "Vergne", country: "France" });
+		assert.deepEqual(vergne, { jolpicaId: "vergne", slug: "jean-eric-vergne", firstName: "Jean-Éric", lastName: "Vergne", nationality: "France" });
 	});
 
 	it("gives a slug already taken the driver's year of birth", () => {
@@ -190,12 +190,12 @@ describe("isValidDriver", () => {
 		slug: "jean-eric-vergne",
 		firstName: "Jean-Éric",
 		lastName: "Vergne",
-		country: "France",
+		nationality: "France",
 		currentTeam: null,
-		teams: ["toro-rosso"],
+		teamNames: ["toro-rosso"],
 		podiums: 0,
-		grandPrixParticipation: 58,
-		worldChampionshipsTitle: 0,
+		gpStarts: 58,
+		worldTitles: 0,
 		fastestLaps: 0,
 		retirements: 13,
 		bestFinish: { position: 6, count: 2 },
@@ -210,12 +210,12 @@ describe("isValidDriver", () => {
 		wikipediaUrl: "https://en.wikipedia.org/wiki/Jean-%C3%89ric_Vergne"
 	};
 
-	it("accepts a driver with their figures, career, identity and teams", () => {
+	it("accepts a driver with their Figures, career, identity and Team names", () => {
 		assert.equal(isValidDriver(driver), true);
 	});
 
-	it("turns down a driver without a country", () => {
-		assert.equal(isValidDriver({ ...driver, country: null }), false);
+	it("turns down a driver without a Nationality", () => {
+		assert.equal(isValidDriver({ ...driver, nationality: null }), false);
 	});
 
 	it("turns down a driver without their career", () => {
@@ -223,33 +223,33 @@ describe("isValidDriver", () => {
 		assert.equal(isValidDriver({ ...driver, firsts: undefined }), false);
 	});
 
-	it("turns down teams that are not slugs", () => {
-		assert.equal(isValidDriver({ ...driver, teams: [{ slug: "toro-rosso" }] }), false);
+	it("turns down Team names that are not slugs", () => {
+		assert.equal(isValidDriver({ ...driver, teamNames: [{ slug: "toro-rosso" }] }), false);
 	});
 });
 
 describe("setAsideWithoutNationality", () => {
 	const drivers = [
-		{ slug: "oliver-bearman", country: "United Kingdom" },
-		{ slug: "rafael-camara", country: null }
+		{ slug: "oliver-bearman", nationality: "United Kingdom" },
+		{ slug: "rafael-camara", nationality: null }
 	];
 	const standings = [
 		{ slug: "oliver-bearman", standings: [{ season: 2026, position: 13 }] },
 		{ slug: "rafael-camara", standings: [{ season: 2026, position: 22 }] }
 	];
 
-	it("keeps the drivers with a nationality, and their standings", () => {
+	it("keeps the drivers with a Nationality, and their standings", () => {
 		const kept = setAsideWithoutNationality(drivers, standings);
 
 		assert.deepEqual(kept.drivers.map(({ slug }) => slug), ["oliver-bearman"]);
 		assert.deepEqual(kept.standings.map(({ slug }) => slug), ["oliver-bearman"]);
 	});
 
-	it("names the drivers set aside without a nationality", () => {
+	it("names the drivers set aside without a Nationality", () => {
 		assert.deepEqual(setAsideWithoutNationality(drivers, standings).withoutNationality, ["rafael-camara"]);
 	});
 
-	it("sets aside an empty nationality too", () => {
-		assert.deepEqual(setAsideWithoutNationality([{ slug: "rafael-camara", country: "" }], []).withoutNationality, ["rafael-camara"]);
+	it("sets aside an empty Nationality too", () => {
+		assert.deepEqual(setAsideWithoutNationality([{ slug: "rafael-camara", nationality: "" }], []).withoutNationality, ["rafael-camara"]);
 	});
 });

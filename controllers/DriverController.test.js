@@ -12,12 +12,12 @@ const DRIVER = {
 	slug: "jean-eric-vergne",
 	firstName: "Jean-Éric",
 	lastName: "Vergne",
-	country: "France",
+	nationality: "France",
 	currentTeam: null,
-	teams: ["toro-rosso"],
+	teamNames: ["toro-rosso"],
 	podiums: 0,
-	grandPrixParticipation: 58,
-	worldChampionshipsTitle: 0,
+	gpStarts: 58,
+	worldTitles: 0,
 	fastestLaps: 0,
 	retirements: 13,
 	bestFinish: { position: 6, count: 2 },
@@ -67,8 +67,8 @@ describe("drivers refresh", () => {
 		assert.equal(await refreshDrivers({ drivers: [] }), 400);
 	});
 
-	it("turns down a driver without a country", async () => {
-		assert.equal(await refreshDrivers({ drivers: [{ ...DRIVER, country: null }] }), 400);
+	it("turns down a driver without a Nationality", async () => {
+		assert.equal(await refreshDrivers({ drivers: [{ ...DRIVER, nationality: null }] }), 400);
 	});
 
 	it("turns down a slug sent twice", async () => {

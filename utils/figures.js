@@ -2,7 +2,7 @@ const { isDeepStrictEqual } = require("node:util");
 const { describeCircuit } = require("./circuits.js");
 const { countTitles } = require("./standings.js");
 
-const FIGURE_FIELDS = ["podiums", "grandPrixParticipation", "worldChampionshipsTitle"];
+const FIGURE_FIELDS = ["podiums", "gpStarts", "worldTitles"];
 
 // Read out of race results along with the figures, objects and lists among them
 const CAREER_FIELDS = ["fastestLaps", "retirements", "bestFinish", "firsts", "recentForm"];
@@ -179,13 +179,13 @@ function addFirstWinAndPole(firsts, winsAndPoles) {
  * Computes a driver's figures from their race results and drivers' standings
  * @param {object[]} races - The driver's races, as Jolpica returns them
  * @param {object[]} standings - The driver's standings, as buildDriverStandings returns them
- * @returns {{ podiums: number, grandPrixParticipation: number, worldChampionshipsTitle: number }} The driver's figures
+ * @returns {{ podiums: number, gpStarts: number, worldTitles: number }} The driver's figures
  */
 function computeDriverFigures(races, standings) {
 	return {
 		podiums: countPodiums(races),
-		grandPrixParticipation: countGrandPrixStarts(races),
-		worldChampionshipsTitle: countTitles(standings)
+		gpStarts: countGrandPrixStarts(races),
+		worldTitles: countTitles(standings)
 	};
 }
 

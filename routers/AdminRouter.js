@@ -21,7 +21,7 @@ adminRouter.use((req, res, next) => {
 adminRouter.use(express.json({ limit: ADMIN_BODY_LIMIT }));
 adminRouter.put("/drivers", DriverController.replaceDrivers);
 adminRouter.put("/circuits", CircuitController.replaceCircuits);
-adminRouter.put("/standings", TeamController.replaceConstructorsStandings);
+adminRouter.put("/constructors-standings", TeamController.replaceConstructorsStandings);
 adminRouter.put("/driver-standings", DriverController.replaceDriverStandings);
 adminRouter.put("/round-standings", StandingController.replaceRoundStandings);
 adminRouter.put("/race-results", StandingController.replaceRaceResults);

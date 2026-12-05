@@ -2,11 +2,11 @@ const { Model } = require("sequelize");
 const { RESOURCES_PATH } = require("../utils/constants.js");
 
 module.exports = (sequelize, DataTypes) => {
-	class TeamDetail extends Model {
+	class TeamName extends Model {
 		static associate(models) {
 			this.belongsToMany(models.Driver, {
-				through: models.DriverTeamDetail,
-				foreignKey: "teamDetailId",
+				through: models.DriverTeamName,
+				foreignKey: "teamNameId",
 			});
 			this.belongsTo(models.Team, {
 				foreignKey: "teamId"
@@ -23,7 +23,7 @@ module.exports = (sequelize, DataTypes) => {
 		}
 	}
 
-	TeamDetail.init({
+	TeamName.init({
 		teamId: {
 			type: DataTypes.INTEGER.UNSIGNED,
 			allowNull: false,
@@ -71,9 +71,9 @@ module.exports = (sequelize, DataTypes) => {
 		}
 	}, {
 		sequelize,
-		modelName: "TeamDetail",
+		modelName: "TeamName",
 		timestamps: true,
 	});
 
-	return TeamDetail;
+	return TeamName;
 };

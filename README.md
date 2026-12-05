@@ -113,7 +113,7 @@ Requirements: Docker with Compose, and Node.js 24 with npm for the scripts.
 | `npm test` | The tests, with the Node.js test runner |
 | `npm run refresh-figures` | Rebuild the drivers, their standings and race results ([Data](documents/data.md)) |
 | `npm run refresh-circuits` | Rebuild the circuits and the Grands Prix they hosted |
-| `npm run refresh-standings` | Rebuild the constructors' standings |
+| `npm run refresh-constructors-standings` | Rebuild the constructors' standings |
 | `npm run refresh-round-standings` | Add the standings after the latest rounds |
 | `npm run fetch-portraits` | Take the free photos of the drivers without a portrait |
 | `npm run convert-images` | Convert the images dropped by hand to WebP |

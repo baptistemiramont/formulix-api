@@ -1,14 +1,14 @@
 const TABLE_NAMES = {
 	TEAMS: "Teams",
-	TEAM_DETAILS: "TeamDetails",
+	TEAM_NAMES: "TeamNames",
 	DRIVERS: "Drivers",
-	DRIVER_TEAM_DETAILS: "DriverTeamDetails",
+	DRIVER_TEAM_NAMES: "DriverTeamNames",
 	CIRCUITS: "Circuits",
 	GRANDS_PRIX: "GrandsPrix",
 	GRAND_PRIX_WINNERS: "GrandPrixWinners",
-	STANDINGS: "Standings",
+	CONSTRUCTORS_STANDINGS: "ConstructorsStandings",
 	DRIVER_STANDINGS: "DriverStandings",
-	ROUND_STANDINGS: "RoundStandings",
+	CONSTRUCTORS_ROUND_STANDINGS: "ConstructorsRoundStandings",
 	DRIVER_ROUND_STANDINGS: "DriverRoundStandings",
 	RACE_RESULTS: "RaceResults",
 	SUBSCRIPTIONS: "Subscriptions"

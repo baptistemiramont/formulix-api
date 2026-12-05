@@ -1,5 +1,4 @@
-const { formatDriverAvatar, formatTeamLogo } = require("./functions.js");
-const { findAvatarCredit } = require("./portraits.js");
+const { describePortrait, formatTeamLogo } = require("./functions.js");
 const { alignRaceResults } = require("./results.js");
 const { alignRoundStandings, compareStandings, isTitle } = require("./standings.js");
 const { findSeasonColor, findSeasonName } = require("./teams.js");
@@ -87,8 +86,7 @@ function toDriversChampionship({ season, seasons, standings, roundStandings, gra
 				firstName: driver.firstName,
 				lastName: driver.lastName,
 				slug: driver.slug,
-				avatar: formatDriverAvatar(driver.avatar),
-				avatarCredit: findAvatarCredit(driver.avatar)
+				...describePortrait(driver.portrait)
 			},
 			team: {
 				name,
@@ -125,7 +123,7 @@ function toConstructorsChampionship({ season, seasons, standings, roundStandings
 
 	const teamStandings = standings.map(({ teamId, position, points, wins, isExcluded, isFinal, isClinched, Team: team }) => {
 		// The name and logo the team raced under that season
-		const seasonName = findSeasonName(team.TeamDetails, season) ?? team;
+		const seasonName = findSeasonName(team.TeamNames, season) ?? team;
 
 		return {
 			position,

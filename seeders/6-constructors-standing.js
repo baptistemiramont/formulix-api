@@ -1,6 +1,6 @@
 "use strict";
 
-const standings = require("../data/standings.json");
+const constructorsStandings = require("../data/constructors-standings.json");
 const { TABLE_NAMES } = require("../utils/constants.js");
 
 /** @type {import('sequelize-cli').Migration} */
@@ -13,11 +13,11 @@ module.exports = {
 		);
 		const teamIds = new Map(insertedTeams.map(({ id, slug }) => [slug, id]));
 
-		await queryInterface.bulkInsert(TABLE_NAMES.STANDINGS, standings.flatMap(({ slug, standings }) => {
+		await queryInterface.bulkInsert(TABLE_NAMES.CONSTRUCTORS_STANDINGS, constructorsStandings.flatMap(({ slug, standings }) => {
 			return standings.map((standing) => ({ ...standing, teamId: teamIds.get(slug) }));
 		}));
 	},
 	async down(queryInterface) {
-		await queryInterface.bulkDelete(TABLE_NAMES.STANDINGS, null, {});
+		await queryInterface.bulkDelete(TABLE_NAMES.CONSTRUCTORS_STANDINGS, null, {});
 	}
 };

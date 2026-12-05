@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { toPhotoCredit, findWikidataImage, findPhoto, findAvatarCredit } = require("./portraits.js");
+const { toPhotoCredit, findWikidataImage, findPhoto, findPhotoCredit } = require("./portraits.js");
 
 const SOURCE = "https://commons.wikimedia.org/wiki/File:Jim_Clark_in_1963_(cropped).JPG";
 
@@ -91,9 +91,9 @@ describe("findPhoto", () => {
 	});
 });
 
-describe("findAvatarCredit", () => {
+describe("findPhotoCredit", () => {
 	it("credits the photo a driver shows", () => {
-		assert.deepEqual(findAvatarCredit("photos/jim-clark.webp", PHOTOS), {
+		assert.deepEqual(findPhotoCredit("photos/jim-clark.webp", PHOTOS), {
 			author: "Joop van Bilsen / Anefo",
 			license: "CC0",
 			licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -102,7 +102,7 @@ describe("findAvatarCredit", () => {
 	});
 
 	it("credits nothing for a cutout or the silhouette", () => {
-		assert.equal(findAvatarCredit("lewis-hamilton.webp", PHOTOS), null);
-		assert.equal(findAvatarCredit("default-driver-avatar.webp", PHOTOS), null);
+		assert.equal(findPhotoCredit("lewis-hamilton.webp", PHOTOS), null);
+		assert.equal(findPhotoCredit("default-driver-avatar.webp", PHOTOS), null);
 	});
 });

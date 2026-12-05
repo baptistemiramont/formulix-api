@@ -3,14 +3,14 @@ const { isSameValue } = require("./figures.js");
 const { countTitles } = require("./standings.js");
 
 /**
- * Plans a drivers' refresh against the drivers the API holds: who to create, who to update and how, the team names each one raced under
- * @param {object[]} drivers - The drivers the refresh sends, each with the image the API names for them
+ * Plans a drivers' refresh against the drivers the API holds: who to create, who to update and how, the Team names each one raced under
+ * @param {object[]} drivers - The drivers the refresh sends, each with the image of the Portrait the API names for them
  * @param {object[]} knownDrivers - The drivers the API holds, each with their Current team's slug
  * @param {Map<string, number>} teamIds - The ids of the teams the API holds, by slug
- * @param {Map<string, number>} teamDetailIds - The ids of the team names the API holds, by slug
- * @returns {{ created: object[], updated: object[], unchanged: string[], teamLinks: { slug: string, teamDetailId: number }[], unknownTeams: string[] }} The drivers to create and to update, each with their fields, the ones left as they are, each driver's team names and the teams the API does not hold
+ * @param {Map<string, number>} teamNameIds - The ids of the Team names the API holds, by slug
+ * @returns {{ created: object[], updated: object[], unchanged: string[], teamNameLinks: { slug: string, teamNameId: number }[], unknownTeams: string[] }} The drivers to create and to update, each with their fields, the ones left as they are, each driver's Team names and the teams the API does not hold
  */
-function planDriversRefresh(drivers, knownDrivers, teamIds, teamDetailIds) {
+function planDriversRefresh(drivers, knownDrivers, teamIds, teamNameIds) {
 	const knownBySlug = new Map(knownDrivers.map((driver) => [driver.slug, driver]));
 	const unknownTeams = new Set();
 	const created = [];
@@ -22,7 +22,7 @@ function planDriversRefresh(drivers, knownDrivers, teamIds, teamDetailIds) {
 
 		const fields = {
 			...Object.fromEntries(REFRESHED_FIELDS.map((field) => [field, driver[field]])),
-			avatar: driver.avatar,
+			portrait: driver.portrait,
 			currentTeamId: teamIds.get(driver.currentTeam) ?? null
 		};
 		const knownDriver = knownBySlug.get(driver.slug);
@@ -33,7 +33,7 @@ function planDriversRefresh(drivers, knownDrivers, teamIds, teamDetailIds) {
 		}
 
 		const currentTeam = teamIds.has(driver.currentTeam) ? driver.currentTeam : null;
-		const changes = [...REFRESHED_FIELDS, "avatar"].filter((field) => !isSameValue(knownDriver[field], fields[field])).map((field) => [field, [knownDriver[field], fields[field]]]);
+		const changes = [...REFRESHED_FIELDS, "portrait"].filter((field) => !isSameValue(knownDriver[field], fields[field])).map((field) => [field, [knownDriver[field], fields[field]]]);
 
 		if (knownDriver.currentTeam !== currentTeam) changes.push(["currentTeam", [knownDriver.currentTeam, currentTeam]]);
 
@@ -44,16 +44,16 @@ function planDriversRefresh(drivers, knownDrivers, teamIds, teamDetailIds) {
 		}
 	}
 
-	const teamLinks = drivers.flatMap(({ slug, teams }) => teams.flatMap((teamSlug) => {
-		if (!teamDetailIds.has(teamSlug)) {
-			unknownTeams.add(teamSlug);
+	const teamNameLinks = drivers.flatMap(({ slug, teamNames }) => teamNames.flatMap((teamNameSlug) => {
+		if (!teamNameIds.has(teamNameSlug)) {
+			unknownTeams.add(teamNameSlug);
 			return [];
 		}
 
-		return [{ slug, teamDetailId: teamDetailIds.get(teamSlug) }];
+		return [{ slug, teamNameId: teamNameIds.get(teamNameSlug) }];
 	}));
 
-	return { created, updated, unchanged, teamLinks, unknownTeams: [...unknownTeams] };
+	return { created, updated, unchanged, teamNameLinks, unknownTeams: [...unknownTeams] };
 }
 
 /**
@@ -114,17 +114,17 @@ function listSentRounds(items) {
 /**
  * Plans a Constructors' standings refresh: the rows of the teams the API holds, and their Constructors' titles counted again
  * @param {{ slug: string, standings: object[] }[]} teams - The teams the refresh sends, each with their standings
- * @param {{ id: number, slug: string, worldChampionships: number }[]} knownTeams - The teams the API holds, among the ones sent
- * @returns {{ rows: object[], unknown: string[], titles: { slug: string, worldChampionships: number[] }[] }} The rows, the teams the API does not hold, and the titles that changed, before and after
+ * @param {{ id: number, slug: string, constructorsTitles: number }[]} knownTeams - The teams the API holds, among the ones sent
+ * @returns {{ rows: object[], unknown: string[], titles: { slug: string, constructorsTitles: number[] }[] }} The rows, the teams the API does not hold, and the titles that changed, before and after
  */
-function planTeamStandingsRefresh(teams, knownTeams) {
+function planConstructorsStandingsRefresh(teams, knownTeams) {
 	const knownBySlug = new Map(knownTeams.map((team) => [team.slug, team]));
 	const { rows, unknown } = toStandingRows(teams, new Map(knownTeams.map(({ id, slug }) => [slug, id])), "teamId");
 	const titles = teams.filter(({ slug }) => knownBySlug.has(slug)).flatMap(({ slug, standings }) => {
-		const before = knownBySlug.get(slug).worldChampionships;
+		const before = knownBySlug.get(slug).constructorsTitles;
 		const after = countTitles(standings);
 
-		return before === after ? [] : [{ slug, worldChampionships: [before, after] }];
+		return before === after ? [] : [{ slug, constructorsTitles: [before, after] }];
 	});
 
 	return { rows, unknown, titles };
@@ -135,5 +135,5 @@ module.exports = {
 	toStandingRows,
 	toRaceResultRows,
 	listSentRounds,
-	planTeamStandingsRefresh
+	planConstructorsStandingsRefresh
 };

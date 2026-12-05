@@ -1,4 +1,4 @@
-// Rebuilds every driver's and team's Standings after a round from Jolpica, writes them to data/driver-round-standings.json and data/round-standings.json, which the seeders load, and sends them to the API
+// Rebuilds every driver's and team's Standings after a round from Jolpica, writes them to data/driver-round-standings.json and data/constructors-round-standings.json, which the seeders load, and sends them to the API
 // Every round since 1950 takes hours within the Jolpica rate limit: the snapshot holds them, a refresh only fetches the rounds from its last one on
 // Usage: API_URL=https://... REFRESH_TOKEN=... node scripts/refresh-round-standings.js
 // With --snapshot, fetches every round since 1950 and only writes them
@@ -12,7 +12,7 @@ const { FIRST_SEASON, buildDriverRoundStandings, buildTeamRoundStandings, findLa
 const { RESOURCES_PATH } = require("../utils/constants.js");
 
 const DRIVERS_SNAPSHOT_PATH = path.join(__dirname, "../data/driver-round-standings.json");
-const TEAMS_SNAPSHOT_PATH = path.join(__dirname, "../data/round-standings.json");
+const TEAMS_SNAPSHOT_PATH = path.join(__dirname, "../data/constructors-round-standings.json");
 
 // The first round of the world championship, where a snapshot starts
 const FIRST_ROUND = { season: 1950, round: 1 };
