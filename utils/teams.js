@@ -1,3 +1,6 @@
+const { formatDriverAvatar } = require("./functions.js");
+const { findAvatarCredit } = require("./portraits.js");
+
 /**
  * Lists the names a team raced under, the current one included
  * The current name starts the year after the last former one and shares the team's slug, as the team details seeder sets it
@@ -87,11 +90,37 @@ function compareTeamDrivers(driver, other) {
 		driver.lastName.localeCompare(other.lastName);
 }
 
+/**
+ * Lists the drivers of a team's page: each once, whichever of its names they raced under, the latest to race for it first
+ * @param {object[]} teamDetails - The team's names, each with its drivers and their Current team
+ * @param {string[]} currentDriverSlugs - The slugs of the drivers whose Current team it is
+ * @param {Map<number, { firstSeason: number, lastSeason: number }>} teamSeasons - Each driver's seasons with the team, by driver id
+ * @returns {object[]} The drivers, as the team's page shows them
+ */
+function listTeamDrivers(teamDetails, currentDriverSlugs, teamSeasons) {
+	const drivers = new Map(teamDetails.flatMap(({ Drivers }) => Drivers.map((driver) => [driver.slug, driver])));
+
+	return Array.from(drivers.values(), ({ id, firstName, lastName, slug, avatar, Team: currentTeam }) => ({
+		id,
+		isCurrentDriver: currentDriverSlugs.includes(slug),
+		firstName,
+		lastName,
+		slug,
+		avatar: formatDriverAvatar(avatar),
+		avatarCredit: findAvatarCredit(avatar),
+		// Their Current team, wherever it is: a former driver with one still races in Formula 1
+		currentTeam: currentTeam && { name: currentTeam.name, slug: currentTeam.slug, color: currentTeam.color },
+		firstSeason: teamSeasons.get(id)?.firstSeason ?? null,
+		lastSeason: teamSeasons.get(id)?.lastSeason ?? null
+	})).sort(compareTeamDrivers);
+}
+
 module.exports = {
 	listTeamNames,
 	findTeamName,
 	findTeam,
 	findSeasonName,
 	findSeasonColor,
-	compareTeamDrivers
+	compareTeamDrivers,
+	listTeamDrivers
 };

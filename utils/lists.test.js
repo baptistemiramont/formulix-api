@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { LIST_SPECS, NO_CURRENT_TEAM, listItems, matchesSearch } = require("./lists.js");
+const { LIST_SPECS, NO_CURRENT_TEAM, listItems, matchesSearch, orderCircuits, orderDrivers, orderTeams } = require("./lists.js");
 const { LISTS } = require("./constants.js");
 
 /**
@@ -181,5 +181,69 @@ describe("listItems, by page", () => {
 
 	it("gives no options to a list whose filters have none", () => {
 		assert.deepEqual(listItems(TEAMS, { page: "1" }, LIST_SPECS.teams).meta.filters, {});
+	});
+});
+
+describe("orderDrivers", () => {
+	const driver = (id, lastName, currentTeam = null) => ({ id, firstName: "A", lastName, currentTeam: currentTeam && { slug: currentTeam } });
+
+	it("puts the grid first, team by team, its best ranked driver first", () => {
+		const drivers = [driver(1, "Hadjar", "red-bull"), driver(2, "Leclerc", "ferrari"), driver(3, "Verstappen", "red-bull"), driver(4, "Vettel")];
+		const standings = [
+			{ driverId: 1, season: 2026, position: 9 },
+			{ driverId: 2, season: 2026, position: 4 },
+			{ driverId: 3, season: 2026, position: 2 },
+			{ driverId: 4, season: 2022, position: 12 }
+		];
+
+		assert.deepEqual(orderDrivers(drivers, standings).map(({ lastName }) => lastName), ["Leclerc", "Verstappen", "Hadjar", "Vettel"]);
+	});
+
+	it("orders the drivers without a Current team from their latest season, by their place in it", () => {
+		const drivers = [driver(1, "Fangio"), driver(2, "Button"), driver(3, "Rosberg"), driver(4, "Webber")];
+		const standings = [
+			{ driverId: 1, season: 1957, position: 1 },
+			{ driverId: 2, season: 2016, position: 15 },
+			{ driverId: 3, season: 2015, position: 2 },
+			{ driverId: 3, season: 2016, position: 1 },
+			{ driverId: 4, season: 2009, position: 1 },
+			{ driverId: 4, season: 2013, position: 7 }
+		];
+
+		assert.deepEqual(orderDrivers(drivers, standings).map(({ lastName }) => lastName), ["Rosberg", "Button", "Webber", "Fangio"]);
+	});
+
+	it("puts the drivers without a Drivers' standing last, by name", () => {
+		const drivers = [driver(1, "Zanardi"), { ...driver(2, "Alesi"), firstName: "Jean" }, driver(3, "Alesi"), driver(4, "Prost")];
+		const standings = [{ driverId: 4, season: 1993, position: 1 }];
+
+		assert.deepEqual(orderDrivers(drivers, standings).map(({ id }) => id), [4, 3, 2, 1]);
+	});
+});
+
+describe("orderTeams", () => {
+	it("keeps the grid in its own order, then the teams that left it, the latest to leave first", () => {
+		const teams = [
+			{ slug: "mclaren", isActive: true },
+			{ slug: "tyrrell", isActive: false, yearOfStart: 1970, yearOfEnd: 1998 },
+			{ slug: "ferrari", isActive: true },
+			{ slug: "toro-rosso", isActive: false, yearOfStart: 1985, yearOfEnd: 2019 },
+			{ slug: "force-india", isActive: false, yearOfStart: 1991, yearOfEnd: 2019 }
+		];
+
+		assert.deepEqual(orderTeams(teams).map(({ slug }) => slug), ["mclaren", "ferrari", "force-india", "toro-rosso", "tyrrell"]);
+	});
+});
+
+describe("orderCircuits", () => {
+	it("puts the Active circuits first, each group by name", () => {
+		const circuits = [
+			{ name: "Zandvoort", isActive: true },
+			{ name: "Aintree", isActive: false },
+			{ name: "Albert Park", isActive: true },
+			{ name: "Montjuïc", isActive: false }
+		];
+
+		assert.deepEqual(orderCircuits(circuits).map(({ name }) => name), ["Albert Park", "Zandvoort", "Aintree", "Montjuïc"]);
 	});
 });

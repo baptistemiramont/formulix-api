@@ -1,7 +1,7 @@
 const express = require("express");
 const { CircuitController } = require("../controllers/CircuitController.js");
 const { DriverController } = require("../controllers/DriverController.js");
-const { forgetOfflineCopy } = require("../controllers/OfflineController.js");
+const { forgetOfflineCopy } = require("../services/offline.js");
 const { StandingController } = require("../controllers/StandingController.js");
 const { TeamController } = require("../controllers/TeamController.js");
 const { checkRefreshToken } = require("../middlewares/index.js");
