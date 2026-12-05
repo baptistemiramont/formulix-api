@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { planDriversRefresh, planTeamStandingsRefresh, toStandingRows } = require("./refreshes.js");
+const { listSentRounds, planDriversRefresh, planTeamStandingsRefresh, toRaceResultRows, toStandingRows } = require("./refreshes.js");
 
 // A driver as the drivers' refresh sends them, with the image the API names for them
 const VERGNE = {
@@ -110,6 +110,35 @@ describe("toStandingRows", () => {
 		});
 	});
 });
+
+describe("toRaceResultRows", () => {
+	it("gives each Race result its driver's id and its team by name and slug", () => {
+		const result = { season: 2026, round: 1, result: "1", points: 25, grid: 2, team: { name: "Mercedes", slug: "mercedes" } };
+		const drivers = [{ slug: "kimi-antonelli", results: [result] }, { slug: "arvid-lindblad", results: [{ ...result, result: "R" }] }];
+
+		assert.deepEqual(toRaceResultRows(drivers, new Map([["kimi-antonelli", 7]])), {
+			rows: [{ driverId: 7, season: 2026, round: 1, result: "1", points: 25, grid: 2, teamName: "Mercedes", teamSlug: "mercedes" }],
+			unknown: ["arvid-lindblad"]
+		});
+	});
+});
+
+describe("listSentRounds", () => {
+	it("lists each round sent once, the rounds a refresh replaces", () => {
+		const items = [
+			{ slug: "lando-norris", standings: [{ season: 2026, round: 23, position: 2 }, { season: 2026, round: 24, position: 1 }] },
+			{ slug: "oscar-piastri", standings: [{ season: 2026, round: 24, position: 3 }] },
+			{ slug: "franco-colapinto", standings: [] }
+		];
+
+		assert.deepEqual(listSentRounds(items), [{ season: 2026, round: 23 }, { season: 2026, round: 24 }]);
+	});
+
+	it("lists no round when nothing is sent, so that nothing is replaced", () => {
+		assert.deepEqual(listSentRounds([]), []);
+	});
+});
+
 describe("planTeamStandingsRefresh", () => {
 	const title = (season) => ({ season, position: 1, isFinal: true, isClinched: false });
 	const known = [{ id: 1, slug: "brawn", worldChampionships: 0 }, { id: 2, slug: "ferrari", worldChampionships: 1 }];

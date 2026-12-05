@@ -82,6 +82,36 @@ function toStandingRows(items, ids, key) {
 }
 
 /**
+ * Turns the Race results a refresh sends into rows, the team of the car by its name and slug
+ * @param {{ slug: string, results: object[] }[]} drivers - The drivers, each with their Race results
+ * @param {Map<string, number>} ids - The ids of the drivers the API holds, by slug
+ * @returns {{ rows: object[], unknown: string[] }} The rows, and the drivers the API does not hold
+ */
+function toRaceResultRows(drivers, ids) {
+	return toKnownRows(drivers, ids, ({ results }, driverId) => results.map(({ season, round, result, points, grid, team }) => ({
+		driverId,
+		season,
+		round,
+		result,
+		points,
+		grid,
+		teamName: team.name,
+		teamSlug: team.slug
+	})));
+}
+
+/**
+ * Lists the rounds Standings after a round are sent for: the ones a refresh replaces, the others kept
+ * @param {{ standings: { season: number, round: number }[] }[]} items - The drivers or teams, with their Standings after a round
+ * @returns {{ season: number, round: number }[]} Each round once
+ */
+function listSentRounds(items) {
+	const rounds = new Map(items.flatMap(({ standings }) => standings.map(({ season, round }) => [`${season}-${round}`, { season, round }])));
+
+	return [...rounds.values()];
+}
+
+/**
  * Plans a Constructors' standings refresh: the rows of the teams the API holds, and their Constructors' titles counted again
  * @param {{ slug: string, standings: object[] }[]} teams - The teams the refresh sends, each with their standings
  * @param {{ id: number, slug: string, worldChampionships: number }[]} knownTeams - The teams the API holds, among the ones sent
@@ -103,5 +133,7 @@ function planTeamStandingsRefresh(teams, knownTeams) {
 module.exports = {
 	planDriversRefresh,
 	toStandingRows,
+	toRaceResultRows,
+	listSentRounds,
 	planTeamStandingsRefresh
 };
