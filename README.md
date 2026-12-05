@@ -67,7 +67,7 @@ Requirements: Docker with Compose, and Node.js 24 with npm for the scripts.
 
     | Variable | Description |
     | --- | --- |
-    | `API_PORT` | Port the API listens on, on the host's loopback |
+    | `API_PORT` | Port the API listens on, on the host's loopback: 3000, the one `site.nginx` passes the requests to |
     | `API_URL` | Base URL the API serves its images from |
     | `API_START_COMMAND` | `npm run dev` for development; left empty, the API starts for production |
     | `DB_ROOT_PASSWORD`, `DB_NAME` | MySQL's root password, which never leaves the database container, and the database |
@@ -105,6 +105,7 @@ Requirements: Docker with Compose, and Node.js 24 with npm for the scripts.
 | `npm run stop` | Stop the containers, keeping the database |
 | `npm run down` | Stop the containers and remove the database |
 | `npm run dev` | API with reload on change, as `API_START_COMMAND` runs it |
+| `npm run prod` | API for production, as the container starts it without `API_START_COMMAND` |
 | `npm run app-user` | Create the API's database user, or bring it up to date, from `DB_APP_USER` and `DB_APP_PASSWORD` |
 | `npm run migrate`, `npm run unmigrate` | Run, or undo, every migration, in a one-off container under the database's owner |
 | `npm run seed`, `npm run unseed` | Load, or remove, the data of the snapshots, in the same one-off container |
@@ -129,17 +130,18 @@ index.js        Server start and reminders' schedule
 config/         Database configuration for Sequelize
 controllers/    One controller per resource, the admin routes beside them
 data/           Snapshots the refreshes write and the seeders load, the teams written by hand, the portraits' credits
-database/       Database connection
+database/       Database connection, and the script that creates the API's database user
 jobs/           Grand Prix reminders, checked every five minutes
 middlewares/    API key, refresh token, errors and the images' former addresses
 migrations/     Schema, one migration per change
 models/         Sequelize models
 routers/        Routes under /api/v1
-scripts/        Refreshes, portraits and image conversion
+scripts/        Refreshes, portraits, image conversion and the pre-commit lint
 seeders/        Load the snapshots into the database
 utils/          Race results, standings, lists and Jolpica requests, with their tests
 assets/images/  Drivers' cutouts and photos, teams' logos
 documents/      API routes, data, security, schema and ADRs
+git/            Pre-commit hook
 ```
 
 ## Deployment

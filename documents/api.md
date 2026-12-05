@@ -2,7 +2,7 @@
 
 [Back to Home](../README.md)
 
-Every route below sits under `/api/v1` and answers only the API key, sent in the `APIKey` header, except the admin routes, which answer only the `REFRESH_TOKEN` bearer token.
+Every route below sits under `/api/v1` and answers only the API key, sent in the `APIKey` header, except the admin routes, which answer only the `REFRESH_TOKEN` bearer token. The images, the drivers' cutouts and photos and the teams' logos, are served outside it under `/assets/images`, without the key and outside the rate limit ([Images](./data.md#images)).
 
 ## Routes
 
@@ -31,7 +31,7 @@ With the API key, `GET /api/v1/drivers`, `/teams` and `/circuits` give each list
 
 - A search ignores case and accents, and finds a word from its start: `ham` finds Hamilton, not Graham Hill.
 - With `page`, from 1, the answer holds 24 items, and a `meta` with the total, the page count and the options of the drivers' team and nationality and of the circuits' country, each counted under the other parameters. A page past the end gives the last one.
-- An unknown value, or a parameter given twice, is turned down with a 400.
+- A `status`, `champion` or `titled` outside its values, a `page` that is not a whole number from 1, a search over 100 characters, or a parameter given twice is turned down with a 400. A team, nationality or country that no item takes leaves the list empty.
 
 ## Next Grand Prix
 
