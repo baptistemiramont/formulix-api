@@ -106,6 +106,12 @@ describe("listRaceResultDrivers", () => {
 		assert.equal(slugs.includes("bernie-ecclestone"), false);
 	});
 
+	it("keeps a driver whose only GP start is a withdrawal after a lap covered", () => {
+		const withdrawn = groupRacesByDriver([race("1974", "15", [result(DRIVERS.ecclestone, "surtees", "W", "25")])]);
+
+		assert.deepEqual(listRaceResultDrivers({ racesByDriver: withdrawn, drivers: [] }).map(({ slug }) => slug), ["bernie-ecclestone"]);
+	});
+
 	it("keeps the name, slug and Nationality written in data/drivers.json", () => {
 		const hulkenberg = listRaceResultDrivers({ racesByDriver, drivers }).find(({ jolpicaId }) => jolpicaId === "hulkenberg");
 
@@ -161,6 +167,12 @@ describe("findCurrentTeams", () => {
 
 		assert.equal(currentTeams.has("hulkenberg"), false);
 		assert.equal(currentTeams.has("vergne"), false);
+	});
+
+	it("gives a driver who withdrew after a lap covered the team they raced for", () => {
+		const currentTeams = findCurrentTeams([race("2026", "18", [result(DRIVERS.hulkenberg, "rb", "W", "12")])], listTeamNames(TEAMS));
+
+		assert.equal(currentTeams.get("hulkenberg"), "rb");
 	});
 });
 

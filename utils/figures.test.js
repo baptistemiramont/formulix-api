@@ -10,6 +10,7 @@ const {
 	findBestFinish,
 	findFirsts,
 	readRecentForm,
+	readDriverCareer,
 	isValidDriverCareer,
 	addFirstWinAndPole,
 	isSameValue
@@ -127,6 +128,10 @@ describe("countRetirements", () => {
 	it("counts neither a disqualification, a car not classified nor a withdrawal", () => {
 		assert.equal(countRetirements([raced(2024, 1, "D"), raced(2024, 2, "N"), raced(2024, 3, "W", { laps: "0" }), raced(2024, 4, "E")]), 0);
 	});
+
+	it("counts a withdrawal after a lap covered as a Retirement", () => {
+		assert.equal(countRetirements([raced(1976, 16, "W", { laps: "2" }), raced(1979, 12, "W", { laps: "4" })]), 2);
+	});
 });
 
 describe("findBestFinish", () => {
@@ -169,6 +174,21 @@ describe("readRecentForm", () => {
 
 	it("reads fewer for a rookie", () => {
 		assert.equal(readRecentForm(races.slice(0, 2), true).length, 2);
+	});
+
+	it("reads a withdrawal after a lap covered as a Retirement", () => {
+		assert.deepEqual(readRecentForm([raced(2023, 20, "W", { laps: "47" })], true).map(({ result }) => result), ["R"]);
+	});
+});
+
+describe("readDriverCareer", () => {
+	it("takes a withdrawal after a lap covered for a GP start stopped before the end", () => {
+		const career = readDriverCareer([raced(1974, 14, "W", { laps: "0" }), raced(1974, 15, "W", { laps: "25" }), raced(1975, 1, "5")], true);
+
+		assert.equal(career.retirements, 1);
+		assert.equal(career.firsts.start.round, 15);
+		assert.deepEqual(career.bestFinish, { position: 5, count: 1 });
+		assert.deepEqual(career.recentForm.map(({ result }) => result), ["W", "R", "5"]);
 	});
 });
 
