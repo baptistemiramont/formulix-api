@@ -75,6 +75,7 @@ jobs:
           path: |
             data/drivers.json
             data/driver-standings.json
+            data/race-results.json
             data/circuits.json
             data/standings.json
             data/driver-round-standings.json

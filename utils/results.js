@@ -183,7 +183,6 @@ module.exports = {
 	readRaceResults,
 	readCareerProgression,
 	listTeammateDuels,
-	isValidRaceResult,
 	isValidDriverRaceResults,
 	alignRaceResults
 };

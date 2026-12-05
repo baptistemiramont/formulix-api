@@ -102,7 +102,6 @@ function findAvatarCredit(avatar, photos = PHOTOS) {
 }
 
 module.exports = {
-	PORTRAITS_PATH,
 	PHOTOS_FOLDER,
 	readPortraits,
 	writePortraits,

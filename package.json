@@ -1,12 +1,13 @@
 {
-	"name": "formulix_api",
+	"name": "formulix-api",
 	"type": "commonjs",
-	"description": "A Formula 1 API",
+	"description": "The data behind Formulix: drivers, teams, circuits and standings from more than 70 years of Formula 1",
 	"private": true,
 	"version": "1.0.0",
+	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/baptistemiramont/formula-one.git"
+		"url": "git+https://github.com/baptistemiramont/formulix-api.git"
 	},
 	"keywords": [
 		"formula one",
@@ -14,12 +15,12 @@
 	],
 	"author": "Baptiste Miramont",
 	"bugs": {
-		"url": "https://github.com/baptistemiramont/formula-one/issues"
+		"url": "https://github.com/baptistemiramont/formulix-api/issues"
 	},
-	"homepage": "https://github.com/baptistemiramont/formula-one#readme",
-	"main": "app/index.js",
+	"homepage": "https://github.com/baptistemiramont/formulix-api#readme",
+	"main": "index.js",
 	"scripts": {
-		"up": "docker compose up --build -d --wait",
+		"up": "docker compose up -d --wait",
 		"down": "docker compose down -v",
 		"stop": "docker compose down",
 		"dev": "NODE_ENV=development node --watch index.js",

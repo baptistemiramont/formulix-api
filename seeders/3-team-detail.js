@@ -7,18 +7,16 @@ const { findTeamLogo } = require("../utils/functions.js");
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
 	async up(queryInterface, Sequelize) {
+		const insertedTeams = await queryInterface.sequelize.query(
+			`SELECT id, slug
+			 FROM ${TABLE_NAMES.TEAMS}`,
+			{ type: Sequelize.QueryTypes.SELECT }
+		);
+		const teamIds = new Map(insertedTeams.map(({ id, slug }) => [slug, id]));
 		const teamDetailsToInsert = [];
 
 		for (const { name, slug, yearOfStart, yearOfEnd, formerNames } of teams) {
-			const { id: teamId } = await queryInterface.sequelize.query(
-				`SELECT id
-				 FROM ${TABLE_NAMES.TEAMS}
-				 WHERE slug LIKE '${slug}'`,
-				{
-					type: Sequelize.QueryTypes.SELECT,
-					plain: true
-				}
-			);
+			const teamId = teamIds.get(slug);
 
 			// Here we push the current team identity
 			formerNames.push({

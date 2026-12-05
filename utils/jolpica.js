@@ -81,23 +81,6 @@ async function request(path, params = {}) {
 }
 
 /**
- * Fetches every race result of a driver, page after page
- * @param {string} jolpicaId - The driver's Jolpica id
- * @returns {Promise<object[]>} The driver's races, each with the driver's result only
- */
-async function fetchDriverRaces(jolpicaId) {
-	const races = [];
-
-	for (let offset = 0; ; offset += JOLPICA.PAGE_SIZE) {
-		const { total, RaceTable } = await request(`/drivers/${jolpicaId}/results/`, { limit: JOLPICA.PAGE_SIZE, offset });
-
-		races.push(...RaceTable.Races);
-
-		if (offset + JOLPICA.PAGE_SIZE >= Number(total)) return races;
-	}
-}
-
-/**
  * Fetches race results matching a filter, page after page
  * A page holds a set number of results, not of races: a race cut between two pages is put back together
  * @param {string} path - The results path, e.g. "/results/1/" for every winner
@@ -239,7 +222,6 @@ async function fetchRaces(season) {
 
 module.exports = {
 	keepToHourlyLimit,
-	fetchDriverRaces,
 	fetchConstructorStandings,
 	fetchConstructorStandingsAfterRound,
 	fetchDriverStandings,

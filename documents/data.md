@@ -6,7 +6,7 @@ Where the API's data comes from, how the refreshes bring it up to date and how t
 
 ## Database
 
-The database outlives deployments ([ADR 0001](./adr/0001-persistent-database.md)): a deployment stops the containers without removing their volume, runs the pending migrations, then seeds the derived data again (teams, drivers, circuits, standings) from the snapshots in `data/`, which the refreshes bring up to date. The reminder subscriptions stay.
+The database outlives deployments ([ADR 0001](./adr/0001-persistent-database.md)): a deployment stops the containers without removing their volume, runs the pending migrations, then seeds the derived data again (teams, drivers, circuits, standings, race results) from the snapshots in `data/`, which the refreshes bring up to date. The reminder subscriptions stay.
 
 - Each refresh writes the snapshots it rebuilt, and the `Race results refresh` workflow commits them to main as `github-actions[bot]` ([ADR 0002](./adr/0002-snapshots-committed-by-the-refresh.md)): a deployment seeds the data of the last refresh, never older. That commit starts no deployment. A refresh run by hand writes them too: `git restore data` drops them.
 

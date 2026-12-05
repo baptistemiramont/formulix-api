@@ -35,8 +35,8 @@ server {
     gzip_min_length 1024;
     gzip_vary on;
 
-    # Discourages naive scraping: the client sets both headers, so this is no access control (README, Security)
-    # Check if the request is coming from your domain or subdomains
+    # Discourages naive scraping: the client sets both headers, so this is no access control (documents/security.md)
+    # 1 for a baptistemiramont.fr referer, 0 for any other, 00 for none
     set $allowed_referer 0;
     if ($http_referer ~* "^https?://([a-zA-Z0-9-]+\.)*baptistemiramont\.fr") {
         set $allowed_referer 1;
@@ -50,7 +50,7 @@ server {
         return 403 "Direct API access not allowed";
     }
 
-    # Block requests without proper referer (except for specific cases)
+    # Only a request without a referer is turned down: one from any other site goes through
     if ($allowed_referer = "00") {
         return 403 "Access denied - requests must originate from baptistemiramont.fr";
     }
