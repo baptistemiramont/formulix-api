@@ -249,7 +249,6 @@ module.exports = {
 	NATIONALITY_COUNTRIES,
 	REFRESHED_FIELDS: [...CATALOGUE_FIELDS, ...FIGURE_FIELDS, ...CAREER_FIELDS, ...IDENTITY_FIELDS],
 	toDriverSlug,
-	toNewDriverSlug,
 	groupRacesByDriver,
 	listDrivers,
 	addNewDrivers,

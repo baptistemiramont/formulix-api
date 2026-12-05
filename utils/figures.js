@@ -250,7 +250,6 @@ function isSameValue(before, after) {
 module.exports = {
 	FIGURE_FIELDS,
 	CAREER_FIELDS,
-	FASTEST_LAPS_SINCE,
 	countFastestLaps,
 	countRetirements,
 	findBestFinish,
