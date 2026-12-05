@@ -101,7 +101,7 @@ Requirements: Docker with Compose, and Node.js 24 with npm for the scripts.
 
 | Command | Description |
 | --- | --- |
-| `npm run up` | Build and start the containers, once the database answers |
+| `npm run up` | Start the containers, returning once the database answers |
 | `npm run stop` | Stop the containers, keeping the database |
 | `npm run down` | Stop the containers and remove the database |
 | `npm run dev` | API with reload on change, as `API_START_COMMAND` runs it |

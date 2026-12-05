@@ -20,7 +20,7 @@
 	"homepage": "https://github.com/baptistemiramont/formulix-api#readme",
 	"main": "index.js",
 	"scripts": {
-		"up": "docker compose up --build -d --wait",
+		"up": "docker compose up -d --wait",
 		"down": "docker compose down -v",
 		"stop": "docker compose down",
 		"dev": "NODE_ENV=development node --watch index.js",
