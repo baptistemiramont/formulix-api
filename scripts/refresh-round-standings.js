@@ -8,7 +8,7 @@ const teams = require("../data/teams.json");
 const { addNewDrivers } = require("../utils/drivers.js");
 const { fetchConstructorStandingsAfterRound, fetchDriverStandings, fetchDriverStandingsAfterRound, fetchLatestSeason, keepToHourlyLimit } = require("../utils/jolpica.js");
 const { FIRST_SEASON, buildDriverRoundStandings, buildTeamRoundStandings, findLastRound, mergeRoundStandings } = require("../utils/standings.js");
-const { RESOURCES_PATH } = require("../utils/constants.js");
+const { runRefresh, sendRefresh } = require("../utils/admin.js");
 const { readSnapshot, writeSnapshot } = require("../utils/snapshots.js");
 
 const DRIVERS_SNAPSHOT_PATH = path.join(__dirname, "../data/driver-round-standings.json");
@@ -58,38 +58,7 @@ async function fetchRoundStandings(from) {
 	return { driverLists, constructorLists };
 }
 
-/**
- * Sends Standings after a round to the API, which replaces the ones it holds for the same rounds
- * @param {{ slug: string, standings: object[] }[]} builtDrivers - The drivers, with their Standings after a round
- * @param {{ slug: string, standings: object[] }[]} builtTeams - The teams, with their Standings after a round
- * @returns {Promise<{ drivers: number[], teams: number[], unknown: string[] }>} The counts before and after, and the slugs the API does not know
- */
-async function sendRoundStandings(builtDrivers, builtTeams) {
-	const { API_URL, REFRESH_TOKEN } = process.env;
-	const response = await fetch(`${API_URL}${RESOURCES_PATH.ENDPOINTS_ROOT}/admin/round-standings`, {
-		method: "PUT",
-		headers: {
-			"Content-Type": "application/json",
-			Authorization: `Bearer ${REFRESH_TOKEN}`
-		},
-		body: JSON.stringify({ drivers: builtDrivers, teams: builtTeams })
-	});
-	const { message, data } = await response.json().catch(() => ({}));
-
-	if (!response.ok) {
-		throw new Error(`The API answered ${response.status}: ${message || response.statusText}`);
-	}
-
-	return data;
-}
-
-async function main() {
-	const isSnapshot = process.argv.includes("--snapshot");
-
-	if (!isSnapshot && (!process.env.API_URL || !process.env.REFRESH_TOKEN)) {
-		throw new Error("API_URL and REFRESH_TOKEN are required");
-	}
-
+async function main({ isSnapshot }) {
 	// The snapshot's last round is fetched again: a penalty given after the race may still change it
 	const lastSnapshotRound = findLastRound(readSnapshot(DRIVERS_SNAPSHOT_PATH));
 
@@ -124,7 +93,7 @@ async function main() {
 		return;
 	}
 
-	const { drivers: [driversBefore, driversAfter], teams: [teamsBefore, teamsAfter], unknown } = await sendRoundStandings(builtDrivers, builtTeams);
+	const { drivers: [driversBefore, driversAfter], teams: [teamsBefore, teamsAfter], unknown } = await sendRefresh("/round-standings", { drivers: builtDrivers, teams: builtTeams });
 	const { season, round } = findLastRound(builtDrivers);
 
 	if (unknown.length) console.log(`⚠️  Unknown to the API: ${unknown.join(", ")}`);
@@ -132,7 +101,4 @@ async function main() {
 	console.log(`✅ ${driversAfter} drivers' and ${teamsAfter} constructors' standing(s) after a round, before ${driversBefore} and ${teamsBefore}; up to round ${round} of ${season}`);
 }
 
-main().catch((error) => {
-	console.error(`❌ ${error.message}`);
-	process.exit(1);
-});
+runRefresh(main);

@@ -5,43 +5,13 @@ const path = require("path");
 const drivers = require("../data/drivers.json");
 const teams = require("../data/teams.json");
 const { fetchCircuits, fetchLatestSeason, fetchRaceResults } = require("../utils/jolpica.js");
+const { runRefresh, sendRefresh } = require("../utils/admin.js");
 const { buildCircuits } = require("../utils/circuits.js");
-const { RESOURCES_PATH } = require("../utils/constants.js");
 const { writeSnapshot } = require("../utils/snapshots.js");
 
 const SNAPSHOT_PATH = path.join(__dirname, "../data/circuits.json");
 
-/**
- * Sends the circuits to the API, which replaces the ones it holds
- * @param {object[]} circuits - The circuits, as buildCircuits returns them
- * @returns {Promise<{ circuits: number[], grandsPrix: number[] }>} The counts before and after
- */
-async function sendCircuits(circuits) {
-	const { API_URL, REFRESH_TOKEN } = process.env;
-	const response = await fetch(`${API_URL}${RESOURCES_PATH.ENDPOINTS_ROOT}/admin/circuits`, {
-		method: "PUT",
-		headers: {
-			"Content-Type": "application/json",
-			Authorization: `Bearer ${REFRESH_TOKEN}`
-		},
-		body: JSON.stringify({ circuits })
-	});
-	const { message, data } = await response.json().catch(() => ({}));
-
-	if (!response.ok) {
-		throw new Error(`The API answered ${response.status}: ${message || response.statusText}`);
-	}
-
-	return data;
-}
-
-async function main() {
-	const isSnapshot = process.argv.includes("--snapshot");
-
-	// Checked first: a refresh that cannot send would still rewrite the snapshot
-	if (!isSnapshot && (!process.env.API_URL || !process.env.REFRESH_TOKEN)) {
-		throw new Error("API_URL and REFRESH_TOKEN are required");
-	}
+async function main({ isSnapshot }) {
 	const latestSeason = await fetchLatestSeason();
 	const [circuits, activeCircuits, winnerRaces, poleRaces] = await Promise.all([
 		fetchCircuits(),
@@ -75,12 +45,9 @@ async function main() {
 		return;
 	}
 
-	const { circuits: [circuitsBefore, circuitsAfter], grandsPrix: [grandsPrixBefore, grandsPrixAfter] } = await sendCircuits(builtCircuits);
+	const { circuits: [circuitsBefore, circuitsAfter], grandsPrix: [grandsPrixBefore, grandsPrixAfter] } = await sendRefresh("/circuits", { circuits: builtCircuits });
 
 	console.log(`✅ ${circuitsAfter} circuit(s), before ${circuitsBefore}; ${grandsPrixAfter} Grand(s) Prix, before ${grandsPrixBefore}; ${latestSeason} calendar`);
 }
 
-main().catch((error) => {
-	console.error(`❌ ${error.message}`);
-	process.exit(1);
-});
+runRefresh(main);

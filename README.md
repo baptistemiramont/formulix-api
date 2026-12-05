@@ -139,7 +139,7 @@ routers/        Routes under /api/v1
 scripts/        Refreshes, portraits, image conversion and the pre-commit lint
 seeders/        Load the snapshots into the database
 services/       Reads and writes on the database, one service per resource
-utils/          Race results, standings, championships, lists, refreshes, snapshots and Jolpica requests, with their tests
+utils/          Race results, standings, championships, lists, refreshes, snapshots and the requests to the admin routes and to Jolpica, with their tests
 assets/images/  Drivers' cutouts and photos, teams' logos
 documents/      API routes, data, security, schema and ADRs
 git/            Pre-commit hook
