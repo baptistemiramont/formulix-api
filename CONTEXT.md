@@ -59,7 +59,7 @@ A Team's Grand Prix wins in a season over the Grands Prix raced that season, whi
 _Avoid_: Win rate, dominance
 
 **Constructors' standing**:
-A Team's place in the constructors' championship of a season, from 1958 on, final once the season is over. A Team excluded from the championship, or without a point in the seasons that left such teams unranked, is unclassified: below the last one ranked.
+A Team's place in the constructors' championship of a season, from 1958 on, final once the season is over.
 _Avoid_: Ranking, rank
 
 ### Drivers
@@ -106,7 +106,7 @@ A drivers' championship won, counted once won: as soon as its leader's lead over
 _Avoid_: Championship (alone, it also means the season)
 
 **Drivers' standing**:
-A driver's place in the drivers' championship of a season, final once the season is over. A driver disqualified from the championship, or without a point in the seasons that left such drivers unranked, is unclassified: below the last one ranked.
+A driver's place in the drivers' championship of a season, final once the season is over.
 _Avoid_: Ranking, rank
 
 **Race result**:
@@ -186,6 +186,8 @@ _Avoid_: Cache, snapshot (the seeders' data files), download
 - A **World title** is a **Drivers' standing** in first place, final or with a lead the **Points at stake** no longer cover
 - A lead equal to the **Points at stake** wins no title yet: a tie at the end goes to the most wins, then the most second places, which the points cannot tell
 - A driver or a **Team** has a **Standing after a round** from the first **Round** they raced in the season on: Tsunoda, brought in at round 12 of 2026, has none after the eleven before
+- A **Team** excluded from the championship, or without a point in the seasons that left such teams unranked, has an unclassified **Constructors' standing**, below the last one ranked
+- A driver disqualified from the championship, or without a point in the seasons that left such drivers unranked, has an unclassified **Drivers' standing**, below the last one ranked
 - A **Team** excluded from a season's championship is unclassified after every one of its **Rounds**: McLaren, excluded in 2007, never ranks that season
 - A **Drivers' standing** goes with the **Team** the driver ended the season with: Gasly's 2019 is Toro Rosso's, though he started it at Red Bull
 - A driver changes **Current team** only by racing for another one: a winter transfer shows at the first Grand Prix of the new season
