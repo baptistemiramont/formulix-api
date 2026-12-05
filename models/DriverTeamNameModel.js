@@ -1,9 +1,9 @@
 const { Model } = require("sequelize");
 
 module.exports = (sequelize, DataTypes) => {
-	class DriverTeamDetail extends Model { }
+	class DriverTeamName extends Model { }
 
-	DriverTeamDetail.init({
+	DriverTeamName.init({
 		driverId: {
 			type: DataTypes.INTEGER.UNSIGNED,
 			primaryKey: true,
@@ -12,20 +12,20 @@ module.exports = (sequelize, DataTypes) => {
 				key: "id"
 			}
 		},
-		teamDetailId: {
+		teamNameId: {
 			type: DataTypes.INTEGER.UNSIGNED,
 			primaryKey: true,
 			references: {
-				model: "TeamDetail",
+				model: "TeamName",
 				key: "id"
 			}
 		}
 	}, {
 		sequelize,
-		modelName: "DriverTeamDetail",
+		modelName: "DriverTeamName",
 		// The table holds the pairs only, without timestamps
 		timestamps: false
 	});
 
-	return DriverTeamDetail;
+	return DriverTeamName;
 };

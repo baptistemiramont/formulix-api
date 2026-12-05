@@ -46,6 +46,10 @@ _Avoid_: Fastest qualifier
 An entry on the grid followed through its successive names and owners, such as Tyrrell, BAR, Honda, Brawn then Mercedes.
 _Avoid_: Constructor
 
+**Team name**:
+A name a Team raced under from one season to another, with its logo: Tyrrell, BAR, Honda, Brawn and Mercedes are Mercedes' Team names.
+_Avoid_: Identity, former name (the current name is one too)
+
 **Constructors' title**:
 A constructors' championship won by a Team, whichever of its names it raced under that season, counted once won: as soon as its lead over the second Team is greater than the Points at stake, and at the latest when its season is over.
 _Avoid_: World championship, World title
@@ -55,7 +59,7 @@ A Team's Grand Prix wins in a season over the Grands Prix raced that season, whi
 _Avoid_: Win rate, dominance
 
 **Constructors' standing**:
-A Team's place in the constructors' championship of a season, from 1958 on, final once the season is over. A Team excluded from the championship, or without a point in the seasons that left such teams unranked, is unclassified: below the last one ranked.
+A Team's place in the constructors' championship of a season, from 1958 on, final once the season is over.
 _Avoid_: Ranking, rank
 
 ### Drivers
@@ -102,7 +106,7 @@ A drivers' championship won, counted once won: as soon as its leader's lead over
 _Avoid_: Championship (alone, it also means the season)
 
 **Drivers' standing**:
-A driver's place in the drivers' championship of a season, final once the season is over. A driver disqualified from the championship, or without a point in the seasons that left such drivers unranked, is unclassified: below the last one ranked.
+A driver's place in the drivers' championship of a season, final once the season is over.
 _Avoid_: Ranking, rank
 
 **Race result**:
@@ -182,17 +186,19 @@ _Avoid_: Cache, snapshot (the seeders' data files), download
 - A **World title** is a **Drivers' standing** in first place, final or with a lead the **Points at stake** no longer cover
 - A lead equal to the **Points at stake** wins no title yet: a tie at the end goes to the most wins, then the most second places, which the points cannot tell
 - A driver or a **Team** has a **Standing after a round** from the first **Round** they raced in the season on: Tsunoda, brought in at round 12 of 2026, has none after the eleven before
+- A **Team** excluded from the championship, or without a point in the seasons that left such teams unranked, has an unclassified **Constructors' standing**, below the last one ranked
+- A driver disqualified from the championship, or without a point in the seasons that left such drivers unranked, has an unclassified **Drivers' standing**, below the last one ranked
 - A **Team** excluded from a season's championship is unclassified after every one of its **Rounds**: McLaren, excluded in 2007, never ranks that season
 - A **Drivers' standing** goes with the **Team** the driver ended the season with: Gasly's 2019 is Toro Rosso's, though he started it at Red Bull
 - A driver changes **Current team** only by racing for another one: a winter transfer shows at the first Grand Prix of the new season
 - A driver still races in Formula 1 while they have a **Current team**: a **Team**'s former driver with another one races on, one without has stopped, or only missed the latest Grand Prix
 - A **Portrait** taken from Wikipedia always comes with its **Photo credit**; the thumbnails of the lists lead to the driver's page that shows it
-- A **Team** counts every **Constructors' title** won under any of its names: Tyrrell's 1971 and Brawn's 2009 are Mercedes' too
+- A **Team** counts every **Constructors' title** won under any of its **Team names**: Tyrrell's 1971 and Brawn's 2009 are Mercedes' too
 - A **Record** is held by everyone who shares it: Schumacher and Hamilton both hold the most **World titles**, seven each
 - A **Team** started at least one Grand Prix, and keeps every engine its chassis raced with: Lotus-Climax, Lotus-BRM and Lotus-Ford are all Team Lotus
 - A **Circuit** hosts Grands Prix, under one name or several (Imola hosted the Italian, San Marino and Emilia Romagna Grands Prix)
 - A Grand Prix has one winner, or several when drivers shared the winning car in the 1950s, and one **Pole position**, unknown when drivers shared the car first on the grid
-- A **Grand Prix win** and a **Pole position** count for the driver and for the **Team** of their car at that Grand Prix, whichever of its names it raced under: Button's 2009 pole in Australia is one of Mercedes'
+- A **Grand Prix win** and a **Pole position** count for the driver and for the **Team** of their car at that Grand Prix, whichever of its **Team names** it raced under: Button's 2009 pole in Australia is one of Mercedes'
 - A **Subscription** receives one **Reminder** per Grand Prix, at 10 am in its device's time zone, three days before the race day as that time zone sees it: on Thursday for a race on Sunday
 - A **Reminder** gives the **Race start** in the time zone of the device showing it
 - An **Offline copy** shows a list searched or filtered only as it was seen online; without a connection, any other search waits for one

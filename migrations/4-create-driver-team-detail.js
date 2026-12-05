@@ -2,11 +2,13 @@
 
 const { TABLE_NAMES } = require("../utils/constants.js");
 
+// The tables a later migration renamed keep here the name they had when this one ran
+
 /** @type {import('sequelize-cli').Migration} */
 
 module.exports = {
 	async up(queryInterface, Sequelize) {
-		await queryInterface.createTable(TABLE_NAMES.DRIVER_TEAM_DETAILS, {
+		await queryInterface.createTable("DriverTeamDetails", {
 			driverId: {
 				type: Sequelize.INTEGER.UNSIGNED,
 				primaryKey: true,
@@ -19,13 +21,13 @@ module.exports = {
 				type: Sequelize.INTEGER.UNSIGNED,
 				primaryKey: true,
 				references: {
-					model: TABLE_NAMES.TEAM_DETAILS,
+					model: "TeamDetails",
 					key: "id"
 				}
 			}
 		});
 	},
 	async down(queryInterface) {
-		await queryInterface.dropTable(TABLE_NAMES.DRIVER_TEAM_DETAILS);
+		await queryInterface.dropTable("DriverTeamDetails");
 	}
 };

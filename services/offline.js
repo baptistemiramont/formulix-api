@@ -1,4 +1,4 @@
-const { Driver, Team, TeamDetail } = require("../models/index.js");
+const { Driver, Team, TeamName } = require("../models/index.js");
 const { collectAnswers, listKeptImages } = require("../utils/offline.js");
 const { findCircuit, listCircuits } = require("./circuits.js");
 const { findDriver, listDrivers } = require("./drivers.js");
@@ -26,11 +26,11 @@ async function buildOfflineCopy() {
 		findRecords
 	});
 	const [drivers, teams, teamNames] = await Promise.all([
-		Driver.findAll({ attributes: ["avatar"], raw: true }),
+		Driver.findAll({ attributes: ["portrait"], raw: true }),
 		Team.findAll({ attributes: ["logo"], raw: true }),
-		TeamDetail.findAll({ attributes: ["logo"], raw: true })
+		TeamName.findAll({ attributes: ["logo"], raw: true })
 	]);
-	const images = listKeptImages(drivers.map(({ avatar }) => avatar), [...teams, ...teamNames].map(({ logo }) => logo));
+	const images = listKeptImages(drivers.map(({ portrait }) => portrait), [...teams, ...teamNames].map(({ logo }) => logo));
 
 	return JSON.stringify({ message: "ok", data: { answers, images } });
 }

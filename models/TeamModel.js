@@ -7,10 +7,10 @@ module.exports = (sequelize, DataTypes) => {
 			this.hasMany(models.Driver, {
 				foreignKey: "currentTeamId"
 			});
-			this.hasMany(models.TeamDetail, {
+			this.hasMany(models.TeamName, {
 				foreignKey: "teamId",
 			});
-			this.hasMany(models.Standing, {
+			this.hasMany(models.ConstructorsStanding, {
 				foreignKey: "teamId",
 				as: "standings"
 			});
@@ -71,7 +71,7 @@ module.exports = (sequelize, DataTypes) => {
 				notEmpty: true,
 			},
 		},
-		worldChampionships: {
+		constructorsTitles: {
 			type: DataTypes.INTEGER.UNSIGNED,
 			validate: {
 				isInt: true,

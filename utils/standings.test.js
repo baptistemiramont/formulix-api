@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { buildStandings, buildDriverStandings, countPointsAtStake, buildTeamRoundStandings, buildDriverRoundStandings, findLastRound, mergeRoundStandings, alignRoundStandings, compareStandings, findTeamSeasons, isTitle, countTitles, isValidTeamStandings, isValidDriverStandings, isValidRoundStandings } = require("./standings.js");
+const { buildConstructorsStandings, buildDriverStandings, countPointsAtStake, buildTeamRoundStandings, buildDriverRoundStandings, findLastRound, mergeRoundStandings, alignRoundStandings, compareStandings, findTeamSeasons, isTitle, countTitles, isValidTeamStandings, isValidDriverStandings, isValidRoundStandings } = require("./standings.js");
 
 const TEAMS = [
 	{
@@ -64,7 +64,7 @@ function driverStanding(driverId, positionText, constructorIds, points = "0", wi
 }
 
 /**
- * Builds a team's standing as buildStandings returns it
+ * Builds a team's standing as buildConstructorsStandings returns it
  * @param {number} season - The season
  * @param {number|null} position - The position, null when unclassified
  * @param {boolean} isFinal - Whether the season is over
@@ -74,7 +74,7 @@ function teamStanding(season, position, isFinal = true) {
 	return { season, position, points: 0, wins: 0, isExcluded: false, isFinal, isClinched: false };
 }
 
-describe("buildStandings", () => {
+describe("buildConstructorsStandings", () => {
 	const standingsLists = [
 		{ season: "2009", ConstructorStandings: [standing("brawn", "1", "172", "8"), standing("mclaren", "3", "71", "2")] },
 		{ season: "1968", ConstructorStandings: [standing("mclaren-brm", "10", "3"), standing("mclaren-ford", "2", "49", "3"), standing("mclaren", "-")] },
@@ -82,7 +82,7 @@ describe("buildStandings", () => {
 		{ season: "2007", ConstructorStandings: [standing("mclaren", "E", "0", "8")] },
 		{ season: "2026", ConstructorStandings: [standing("mercedes", "1", "538.5", "11"), standing("cadillac", "11")] }
 	];
-	const built = buildStandings({ standingsLists, teams: TEAMS, runningSeason: 2026 });
+	const built = buildConstructorsStandings({ standingsLists, teams: TEAMS, runningSeason: 2026 });
 	const [mercedes, mclaren, cadillac] = built;
 
 	it("follows a team through every name it raced under, in season order", () => {
@@ -113,7 +113,7 @@ describe("buildStandings", () => {
 
 	describe("a running season's leader", () => {
 		const running = [{ season: "2026", ConstructorStandings: [standing("mercedes", "1", "630", "13"), standing("mclaren", "2", "504", "4")] }];
-		const isClinched = (pointsAtStake) => buildStandings({ standingsLists: running, teams: TEAMS, runningSeason: 2026, pointsAtStake })
+		const isClinched = (pointsAtStake) => buildConstructorsStandings({ standingsLists: running, teams: TEAMS, runningSeason: 2026, pointsAtStake })
 			.map(({ slug, standings: [only] }) => [slug, only?.isClinched]);
 
 		it("holds the title once their lead is greater than the Points at stake", () => {
@@ -126,7 +126,7 @@ describe("buildStandings", () => {
 		});
 
 		it("does not hold it without Points at stake known", () => {
-			assert.equal(buildStandings({ standingsLists: running, teams: TEAMS, runningSeason: 2026 })[0].standings[0].isClinched, false);
+			assert.equal(buildConstructorsStandings({ standingsLists: running, teams: TEAMS, runningSeason: 2026 })[0].standings[0].isClinched, false);
 		});
 	});
 });
@@ -382,7 +382,7 @@ describe("countTitles", () => {
 });
 
 describe("isValidTeamStandings", () => {
-	it("accepts standings as buildStandings returns them", () => {
+	it("accepts standings as buildConstructorsStandings returns them", () => {
 		assert.equal(isValidTeamStandings({ slug: "mercedes", standings: [teamStanding(1971, 1), teamStanding(2007, null)] }), true);
 	});
 

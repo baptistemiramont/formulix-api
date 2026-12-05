@@ -1,7 +1,7 @@
 "use strict";
 
 const driverRoundStandings = require("../data/driver-round-standings.json");
-const roundStandings = require("../data/round-standings.json");
+const constructorsRoundStandings = require("../data/constructors-round-standings.json");
 const { TABLE_NAMES } = require("../utils/constants.js");
 
 /** @type {import('sequelize-cli').Migration} */
@@ -17,7 +17,7 @@ module.exports = {
 		const teamIds = new Map(insertedTeams.map(({ id, slug }) => [slug, id]));
 		const driverIds = new Map(insertedDrivers.map(({ id, slug }) => [slug, id]));
 
-		await queryInterface.bulkInsert(TABLE_NAMES.ROUND_STANDINGS, roundStandings.flatMap(({ slug, standings }) => {
+		await queryInterface.bulkInsert(TABLE_NAMES.CONSTRUCTORS_ROUND_STANDINGS, constructorsRoundStandings.flatMap(({ slug, standings }) => {
 			return standings.map((standing) => ({ ...standing, teamId: teamIds.get(slug) }));
 		}));
 		// A rookie the snapshot knows before data/drivers.json does is left out until the drivers' snapshot lists them
@@ -27,6 +27,6 @@ module.exports = {
 	},
 	async down(queryInterface) {
 		await queryInterface.bulkDelete(TABLE_NAMES.DRIVER_ROUND_STANDINGS, null, {});
-		await queryInterface.bulkDelete(TABLE_NAMES.ROUND_STANDINGS, null, {});
+		await queryInterface.bulkDelete(TABLE_NAMES.CONSTRUCTORS_ROUND_STANDINGS, null, {});
 	}
 };

@@ -1,12 +1,11 @@
 const { QueryTypes } = require("sequelize");
-const { Driver, DriverStanding, DriverTeamDetail, Team, TeamDetail, sequelize } = require("../models/index.js");
+const { Driver, DriverStanding, DriverTeamName, Team, TeamName, sequelize } = require("../models/index.js");
 const { TABLE_NAMES } = require("../utils/constants.js");
 const { listDriverWinsAndPoles } = require("../utils/circuits.js");
 const { isValidDriver } = require("../utils/drivers.js");
 const { addFirstWinAndPole } = require("../utils/figures.js");
-const { findDriverAvatar } = require("../utils/functions.js");
+const { describePortrait, findPortrait } = require("../utils/functions.js");
 const { LIST_SPECS, listItems, orderDrivers } = require("../utils/lists.js");
-const { findAvatarCredit } = require("../utils/portraits.js");
 const { planDriversRefresh, toStandingRows } = require("../utils/refreshes.js");
 const { listTeammateDuels, readCareerProgression } = require("../utils/results.js");
 const { isTitle, isValidDriverStandings } = require("../utils/standings.js");
@@ -32,17 +31,17 @@ async function listDrivers() {
 	return orderDrivers(drivers.map((driver) => {
 		const driverJson = driver.toJSON();
 
+		// The contract with the app keeps its field names for the Nationality, the World titles and the GP starts
 		return {
 			id: driverJson.id,
 			firstName: driverJson.firstName,
 			lastName: driverJson.lastName,
 			slug: driverJson.slug,
-			avatar: driverJson.avatar,
-			avatarCredit: findAvatarCredit(driver.avatar),
-			country: driverJson.country,
-			worldChampionshipsTitle: driverJson.worldChampionshipsTitle,
+			...describePortrait(driver.portrait),
+			country: driverJson.nationality,
+			worldChampionshipsTitle: driverJson.worldTitles,
 			podiums: driverJson.podiums,
-			grandPrixParticipation: driverJson.grandPrixParticipation,
+			grandPrixParticipation: driverJson.gpStarts,
 			currentTeam: driverJson.Team ? {
 				name: driverJson.Team.name,
 				slug: driverJson.Team.slug
@@ -91,10 +90,10 @@ async function findDriver(slug) {
 		where: { slug },
 		include: [
 			{
-				model: TeamDetail,
+				model: TeamName,
 				attributes: ["id", "name", "slug", "logo"],
 				through: {
-					model: DriverTeamDetail,
+					model: DriverTeamName,
 					attributes: []
 				},
 				include: [
@@ -134,12 +133,12 @@ async function findDriver(slug) {
 		firstName: driverJson.firstName,
 		lastName: driverJson.lastName,
 		slug: driverJson.slug,
-		avatar: driverJson.avatar,
-		avatarCredit: findAvatarCredit(driver.avatar),
-		country: driverJson.country,
-		worldChampionshipsTitle: driverJson.worldChampionshipsTitle,
+		...describePortrait(driver.portrait),
+		// The contract with the app keeps its field names for the Nationality, the World titles and the GP starts
+		country: driverJson.nationality,
+		worldChampionshipsTitle: driverJson.worldTitles,
 		podiums: driverJson.podiums,
-		grandPrixParticipation: driverJson.grandPrixParticipation,
+		grandPrixParticipation: driverJson.gpStarts,
 		grandPrixWins,
 		polePositions,
 		fastestLaps: driverJson.fastestLaps,
@@ -151,8 +150,9 @@ async function findDriver(slug) {
 		code: driverJson.code,
 		dateOfBirth: driverJson.dateOfBirth,
 		wikipediaUrl: driverJson.wikipediaUrl,
-		teams: driverJson.TeamDetails.map((teamDetail) => {
-			const { id, name, slug, logo, Team } = teamDetail.toJSON();
+		// The Team names the driver raced under
+		teams: driverJson.TeamNames.map((teamName) => {
+			const { id, name, slug, logo, Team } = teamName.toJSON();
 
 			return {
 				id: id,
@@ -182,7 +182,7 @@ async function findDriver(slug) {
 
 /**
  * Brings the drivers up to date with the ones a refresh sends, adding the drivers the API does not hold yet
- * @param {object[]} drivers - The drivers, each with their fields and the team names they raced under
+ * @param {object[]} drivers - The drivers, each with their fields and the Team names they raced under
  * @returns {Promise<object>} What changed, or { error } for drivers turned down
  */
 async function replaceDrivers(drivers) {
@@ -190,24 +190,24 @@ async function replaceDrivers(drivers) {
 	if (!Array.isArray(drivers) || !drivers.length || !drivers.every(isValidDriver) ||
 		new Set(drivers.map(({ slug }) => slug)).size !== drivers.length) {
 		return {
-			error: "Drivers must be a list of { slug, firstName, lastName, country, currentTeam, teams, podiums, grandPrixParticipation, worldChampionshipsTitle, fastestLaps, retirements, bestFinish, firsts, recentForm, raceNumber, code, dateOfBirth, wikipediaUrl }, one per slug"
+			error: "Drivers must be a list of { slug, firstName, lastName, nationality, currentTeam, teamNames, podiums, gpStarts, worldTitles, fastestLaps, retirements, bestFinish, firsts, recentForm, raceNumber, code, dateOfBirth, wikipediaUrl }, one per slug"
 		};
 	}
 
-	const [knownDrivers, teams, teamDetails] = await Promise.all([
+	const [knownDrivers, teams, teamNames] = await Promise.all([
 		Driver.findAll({ include: [{ model: Team, attributes: ["slug"] }] }),
 		Team.findAll({ attributes: ["id", "slug"] }),
-		TeamDetail.findAll({ attributes: ["id", "slug"] })
+		TeamName.findAll({ attributes: ["id", "slug"] })
 	]);
 	const knownDriversBySlug = new Map(knownDrivers.map((driver) => [driver.slug, driver]));
-	const { created, updated, unchanged, teamLinks, unknownTeams } = planDriversRefresh(
-		drivers.map((driver) => ({ ...driver, avatar: findDriverAvatar(driver.slug) })),
+	const { created, updated, unchanged, teamNameLinks, unknownTeams } = planDriversRefresh(
+		drivers.map((driver) => ({ ...driver, portrait: findPortrait(driver.slug) })),
 		knownDrivers.map((driver) => ({ ...driver.get({ plain: true }), currentTeam: driver.Team?.slug ?? null })),
 		new Map(teams.map(({ id, slug }) => [slug, id])),
-		new Map(teamDetails.map(({ id, slug }) => [slug, id]))
+		new Map(teamNames.map(({ id, slug }) => [slug, id]))
 	);
-	const teamsBefore = await DriverTeamDetail.count();
-	let teamsAfter = 0;
+	const teamNameLinksBefore = await DriverTeamName.count();
+	let teamNameLinksAfter = 0;
 
 	await sequelize.transaction(async (transaction) => {
 		for (const { slug, fields } of created) {
@@ -218,20 +218,20 @@ async function replaceDrivers(drivers) {
 			await knownDriversBySlug.get(slug).update(fields, { transaction });
 		}
 
-		// A driver Formulix holds without the refresh sending them keeps their teams
+		// A driver Formulix holds without the refresh sending them keeps their Team names
 		const sentIds = drivers.map(({ slug }) => knownDriversBySlug.get(slug).id);
-		const rows = teamLinks.map(({ slug, teamDetailId }) => ({ driverId: knownDriversBySlug.get(slug).id, teamDetailId }));
+		const rows = teamNameLinks.map(({ slug, teamNameId }) => ({ driverId: knownDriversBySlug.get(slug).id, teamNameId }));
 
-		await DriverTeamDetail.destroy({ where: { driverId: sentIds }, transaction });
-		await DriverTeamDetail.bulkCreate(rows, { transaction });
-		teamsAfter = await DriverTeamDetail.count({ transaction });
+		await DriverTeamName.destroy({ where: { driverId: sentIds }, transaction });
+		await DriverTeamName.bulkCreate(rows, { transaction });
+		teamNameLinksAfter = await DriverTeamName.count({ transaction });
 	});
 
 	return {
 		created: created.map(({ slug }) => slug),
 		updated: updated.map(({ slug, changes }) => ({ slug, changes })),
 		unchanged: unchanged.length,
-		teams: [teamsBefore, teamsAfter],
+		teamNameLinks: [teamNameLinksBefore, teamNameLinksAfter],
 		unknownTeams
 	};
 }
@@ -241,7 +241,7 @@ async function replaceDrivers(drivers) {
  * @param {object[]} drivers - The drivers, each with their slug and Drivers' standings
  * @returns {Promise<object>} The counts before and after and the drivers the API does not hold, or { error } for standings turned down
  */
-async function replaceStandings(drivers) {
+async function replaceDriverStandings(drivers) {
 	// Without any standing, the refresh failed: every followed driver raced some season
 	if (!Array.isArray(drivers) || !drivers.every(isValidDriverStandings) || !drivers.some(({ standings }) => standings.length)) {
 		return { error: "Drivers must be a list of { slug, standings }, with at least one standing" };
@@ -264,4 +264,4 @@ async function replaceStandings(drivers) {
 	};
 }
 
-module.exports = { listDrivers, searchDrivers, findDriver, replaceDrivers, replaceStandings };
+module.exports = { listDrivers, searchDrivers, findDriver, replaceDrivers, replaceDriverStandings };

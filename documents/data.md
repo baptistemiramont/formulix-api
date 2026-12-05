@@ -58,8 +58,8 @@ Every driver with a GP start since 1950 is rebuilt from [Jolpica-F1](https://git
 - nginx does not serve the admin routes, so the workflow reaches the API through an SSH tunnel to the server, with the `SERVER_IP`, `SERVER_SSH_KEY` and `SERVER_HOST_KEY` secrets of the deployment.
 - The refresh reads every race result at once: a few hundred requests, within the 500 an hour Jolpica allows, where a page per driver would take more than a thousand.
 - Every request to Jolpica names Formulix in its User-Agent (`JOLPICA.USER_AGENT` in `utils/constants.js`): Jolpica answers 403 to one sent with Node's own.
-- A driver keeps the name, slug and country written in `data/drivers.json`; another takes them from Jolpica, the country from their nationality as `utils/drivers.js` translates it. The refresh lists the nationalities it cannot translate.
-- A driver Jolpica gives no nationality, as it may for a rookie after their first Grand Prix, is left out of the API and the snapshots until `data/drivers.json` gives their country: the other drivers are sent, then the refresh fails naming them.
+- A driver keeps the name, slug and nationality written in `data/drivers.json`, a country's name; another takes them from Jolpica, whose nationality `utils/drivers.js` translates into a country's name. The refresh lists the nationalities it cannot translate.
+- A driver Jolpica gives no nationality, as it may for a rookie after their first Grand Prix, is left out of the API and the snapshots until `data/drivers.json` gives their nationality: the other drivers are sent, then the refresh fails naming them.
 - A driver shows their portrait as [Portraits](#portraits) tells, a default silhouette without one.
 - Fastest laps count from 2004 on, the first season Jolpica gives every one of them: a driver without a Grand Prix since has none rather than 0. A retirement is a start the driver stopped before the end of, neither a disqualification nor a car still running too far behind to be classified. A driver's page adds their first win and pole position from the Grands Prix, and gives no career points total, which the points systems since 1950 would make meaningless.
 - A season goes with the team the driver ended it with, once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`; the refresh lists the seasons raced for a team Formulix does not follow.
@@ -100,27 +100,27 @@ Circuits, the Grands Prix they hosted, their winners and pole positions are rebu
 
 ## Constructors' standings refresh
 
-Each team's place in the constructors' championship, season by season since 1958, is rebuilt from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and replaces the standings in the database through `PUT /api/v1/admin/standings`, protected by the same `REFRESH_TOKEN`. Each team's constructors' titles are recounted from them, whichever of its names it won them under. The `Race results refresh` workflow runs it right after the circuits.
+Each team's place in the constructors' championship, season by season since 1958, is rebuilt from [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and replaces the standings in the database through `PUT /api/v1/admin/constructors-standings`, protected by the same `REFRESH_TOKEN`. Each team's constructors' titles are recounted from them, whichever of its names it won them under. The `Race results refresh` workflow runs it right after the circuits.
 
 - A standing links to its team once one of its names lists the constructor in `jolpicaIds` in `data/teams.json`, over the seasons it raced under that name. The refresh lists the seasons a team still on the grid raced without a standing.
 - The leader of a season still running holds the Constructors' title as a driver holds the World title, with 43 points at stake for each Grand Prix left and 15 for each sprint, its two cars finishing first and second.
-- The seeders load `data/standings.json`, a snapshot each refresh writes, and count the teams' titles from it. To write it without sending it to the API:
+- The seeders load `data/constructors-standings.json`, a snapshot each refresh writes, and count the teams' titles from it. To write it without sending it to the API:
 
   ```sh
-  npm run refresh-standings -- --snapshot
+  npm run refresh-constructors-standings -- --snapshot
   ```
 
 - To run the refresh by hand:
 
   ```sh
-  API_URL=http://localhost:3000 REFRESH_TOKEN=... npm run refresh-standings
+  API_URL=http://localhost:3000 REFRESH_TOKEN=... npm run refresh-constructors-standings
   ```
 
 ## Standings after each round
 
 The drivers' and constructors' standings of `/standings/drivers` and `/standings/teams` come with the season's rounds, each with the name of its Grand Prix, and each standing with its place and points after every one of them (`afterRounds`, `null` before the first round the driver or team raced). A driver's standing also gives their race result at every one of them (`raceResults`, its place or how it ended and its points, `null` at a Grand Prix they were not entered in). They are Jolpica's standings after each round, as the championship counted them then: dropped scores and shared points included, an excluded team unclassified from the first round on.
 
-- Every round since 1950 takes some 2300 requests, about 5 hours at the pace of Jolpica's hourly limit, which the snapshot keeps to: the seeders load them from `data/driver-round-standings.json` and `data/round-standings.json`, a snapshot the `Round standings snapshot` workflow takes on GitHub's runners, run by hand from the Actions tab. It pushes the snapshot to a `round-standings-snapshot-…` branch, to open a pull request from. To take it locally instead:
+- Every round since 1950 takes some 2300 requests, about 5 hours at the pace of Jolpica's hourly limit, which the snapshot keeps to: the seeders load them from `data/driver-round-standings.json` and `data/constructors-round-standings.json`, a snapshot the `Round standings snapshot` workflow takes on GitHub's runners, run by hand from the Actions tab. It pushes the snapshot to a `round-standings-snapshot-…` branch, to open a pull request from. To take it locally instead:
 
   ```sh
   npm run refresh-round-standings -- --snapshot

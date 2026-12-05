@@ -88,14 +88,14 @@ function findPhoto(slug, photos = PHOTOS) {
 
 /**
  * Finds the Photo credit of the Portrait a driver shows
- * @param {string} avatar - The image the driver shows, as the database holds it
+ * @param {string} portrait - The image of the driver's Portrait, as the database holds it
  * @param {object} [photos] - The photos taken, by driver slug, from data/portraits.json
  * @returns {{ author: string|null, license: string, licenseUrl: string|null, source: string }|null} The Photo credit, null for a cutout or the silhouette
  */
-function findAvatarCredit(avatar, photos = PHOTOS) {
-	if (!avatar?.startsWith(`${PHOTOS_FOLDER}/`)) return null;
+function findPhotoCredit(portrait, photos = PHOTOS) {
+	if (!portrait?.startsWith(`${PHOTOS_FOLDER}/`)) return null;
 
-	const slug = path.parse(avatar).name;
+	const slug = path.parse(portrait).name;
 	const { author, license, licenseUrl, source } = photos[slug] ?? {};
 
 	return license ? { author, license, licenseUrl, source } : null;
@@ -108,5 +108,5 @@ module.exports = {
 	toPhotoCredit,
 	findWikidataImage,
 	findPhoto,
-	findAvatarCredit
+	findPhotoCredit
 };

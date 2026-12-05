@@ -1,7 +1,6 @@
 const { Op, col, fn } = require("sequelize");
 const { Circuit, Driver, GrandPrix, GrandPrixWinner, Team } = require("../models/index.js");
-const { formatDriverAvatar, formatTeamLogo } = require("../utils/functions.js");
-const { findAvatarCredit } = require("../utils/portraits.js");
+const { describePortrait, formatTeamLogo } = require("../utils/functions.js");
 const { computeSharesOfWins, findRecord } = require("../utils/records.js");
 
 /**
@@ -27,15 +26,9 @@ function describeRecord(record, describe) {
 	return record && { count: record.count, holders: record.holders.map(describe) };
 }
 
-const describeDriver = ({ firstName, lastName, slug, avatar }) => ({
-	firstName,
-	lastName,
-	slug,
-	avatar: formatDriverAvatar(avatar),
-	avatarCredit: findAvatarCredit(avatar)
-});
-const describeTeam = ({ name, slug, logo, color }) => ({ name, slug, logo: formatTeamLogo(logo), color });
-const describeCircuit = ({ name, slug, locality, country, countryCode }) => ({ name, slug, locality, country, countryCode });
+const describeDriverHolder = ({ firstName, lastName, slug, portrait }) => ({ firstName, lastName, slug, ...describePortrait(portrait) });
+const describeTeamHolder = ({ name, slug, logo, color }) => ({ name, slug, logo: formatTeamLogo(logo), color });
+const describeCircuitHolder = ({ name, slug, locality, country, countryCode }) => ({ name, slug, locality, country, countryCode });
 
 /**
  * Finds Formula 1 since 1950 in numbers, its Records and each Team's Share of wins season by season
@@ -44,11 +37,11 @@ const describeCircuit = ({ name, slug, locality, country, countryCode }) => ({ n
 async function findRecords() {
 	const [drivers, teams, circuits, winsByDriver, grandsPrixByCircuit, seasons, wonGrandsPrix] = await Promise.all([
 		Driver.findAll({
-			attributes: ["firstName", "lastName", "slug", "avatar", "currentTeamId", "worldChampionshipsTitle", "podiums", "grandPrixParticipation"],
+			attributes: ["firstName", "lastName", "slug", "portrait", "currentTeamId", "worldTitles", "podiums", "gpStarts"],
 			order: [["lastName", "ASC"], ["firstName", "ASC"]],
 			raw: true
 		}),
-		Team.findAll({ attributes: ["name", "slug", "logo", "color", "isActive", "worldChampionships"], order: [["name", "ASC"]], raw: true }),
+		Team.findAll({ attributes: ["name", "slug", "logo", "color", "isActive", "constructorsTitles"], order: [["name", "ASC"]], raw: true }),
 		Circuit.findAll({ attributes: ["id", "name", "slug", "locality", "country", "countryCode", "isActive"], order: [["name", "ASC"]], raw: true }),
 		countBy(GrandPrixWinner, "driverSlug", { driverSlug: { [Op.ne]: null } }),
 		countBy(GrandPrix, "circuitId"),
@@ -59,7 +52,7 @@ async function findRecords() {
 		})
 	]);
 
-	const driverRecord = (mark) => describeRecord(findRecord(drivers, mark), describeDriver);
+	const driverRecord = (mark) => describeRecord(findRecord(drivers, mark), describeDriverHolder);
 
 	return {
 		totals: {
@@ -74,12 +67,12 @@ async function findRecords() {
 			seasons
 		},
 		records: {
-			worldTitles: driverRecord(({ worldChampionshipsTitle }) => worldChampionshipsTitle),
+			worldTitles: driverRecord(({ worldTitles }) => worldTitles),
 			grandPrixWins: driverRecord(({ slug }) => winsByDriver.get(slug) ?? 0),
 			podiums: driverRecord(({ podiums }) => podiums),
-			grandPrixStarts: driverRecord(({ grandPrixParticipation }) => grandPrixParticipation),
-			constructorsTitles: describeRecord(findRecord(teams, ({ worldChampionships }) => worldChampionships), describeTeam),
-			grandsPrixHosted: describeRecord(findRecord(circuits, ({ id }) => grandsPrixByCircuit.get(id) ?? 0), describeCircuit)
+			grandPrixStarts: driverRecord(({ gpStarts }) => gpStarts),
+			constructorsTitles: describeRecord(findRecord(teams, ({ constructorsTitles }) => constructorsTitles), describeTeamHolder),
+			grandsPrixHosted: describeRecord(findRecord(circuits, ({ id }) => grandsPrixByCircuit.get(id) ?? 0), describeCircuitHolder)
 		},
 		sharesOfWins: computeSharesOfWins(
 			wonGrandsPrix.map(({ season, winners }) => ({ season, teamSlugs: winners.map(({ teamSlug }) => teamSlug) })),

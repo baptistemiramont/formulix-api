@@ -1,7 +1,7 @@
 const { Model } = require("sequelize");
 
 module.exports = (sequelize, DataTypes) => {
-	class Standing extends Model {
+	class ConstructorsStanding extends Model {
 		static associate(models) {
 			this.belongsTo(models.Team, {
 				foreignKey: "teamId"
@@ -9,7 +9,7 @@ module.exports = (sequelize, DataTypes) => {
 		}
 	}
 
-	Standing.init({
+	ConstructorsStanding.init({
 		teamId: {
 			type: DataTypes.INTEGER.UNSIGNED,
 			allowNull: false,
@@ -52,9 +52,9 @@ module.exports = (sequelize, DataTypes) => {
 		},
 	}, {
 		sequelize,
-		modelName: "Standing",
+		modelName: "ConstructorsStanding",
 		timestamps: true,
 	});
 
-	return Standing;
+	return ConstructorsStanding;
 };

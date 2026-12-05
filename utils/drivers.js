@@ -1,6 +1,6 @@
 const { CAREER_FIELDS, FIGURE_FIELDS, isGrandPrixStart, isValidDriverCareer, isValidDriverFigures } = require("./figures.js");
 const { IDENTITY_FIELDS, isValidDriverIdentity } = require("./identity.js");
-const { findTeam, findTeamName } = require("./teams.js");
+const { findConstructorTeam, findTeamName } = require("./teams.js");
 
 // The countries of the nationalities Jolpica gives, named as data/drivers.json names them
 const NATIONALITY_COUNTRIES = {
@@ -50,7 +50,7 @@ const NATIONALITY_COUNTRIES = {
 const PLAIN_LETTERS = { "ø": "o", "æ": "ae", "ß": "ss", "ł": "l" };
 
 // What the refresh sends of each driver, on top of their figures and identity
-const CATALOGUE_FIELDS = ["firstName", "lastName", "country"];
+const CATALOGUE_FIELDS = ["firstName", "lastName", "nationality"];
 
 /**
  * Turns a driver's name into a slug
@@ -140,15 +140,15 @@ function addNewDrivers(drivers, jolpicaDrivers) {
 }
 
 /**
- * Lists the drivers of race results with their name, slug and country: a driver has at least one GP start
- * A driver data/drivers.json lists keeps the name, slug and country written there, another takes them from Jolpica
+ * Lists the drivers of race results with their name, slug and Nationality: a driver has at least one GP start
+ * A driver data/drivers.json lists keeps the name, slug and Nationality written there, another takes them from Jolpica
  * A slug already taken gets the driver's year of birth
  * @param {object} sources - The data to build from
  * @param {Map<string, object[]>} sources.racesByDriver - Each driver's races, from groupRacesByDriver
  * @param {object[]} sources.drivers - The drivers, as data/drivers.json holds them
- * @returns {{ jolpicaId: string, slug: string, firstName: string, lastName: string, country: string|null }[]} The drivers, in the order of their first GP start
+ * @returns {{ jolpicaId: string, slug: string, firstName: string, lastName: string, nationality: string|null }[]} The drivers, in the order of their first GP start
  */
-function listDrivers({ racesByDriver, drivers }) {
+function listRaceResultDrivers({ racesByDriver, drivers }) {
 	const knownDrivers = new Map(drivers.filter(({ jolpicaId }) => jolpicaId).map((driver) => [driver.jolpicaId, driver]));
 	const takenSlugs = new Set(drivers.map(({ slug }) => slug));
 	const starters = [...racesByDriver]
@@ -160,9 +160,9 @@ function listDrivers({ racesByDriver, drivers }) {
 		const knownDriver = knownDrivers.get(jolpicaId);
 
 		if (knownDriver) {
-			const { slug, firstName, lastName, country } = knownDriver;
+			const { slug, firstName, lastName, nationality } = knownDriver;
 
-			return { jolpicaId, slug, firstName, lastName, country };
+			return { jolpicaId, slug, firstName, lastName, nationality };
 		}
 
 		const { givenName, familyName, nationality } = races.at(-1).Results[0].Driver;
@@ -175,7 +175,7 @@ function listDrivers({ racesByDriver, drivers }) {
 			slug,
 			firstName: givenName,
 			lastName: familyName,
-			country: NATIONALITY_COUNTRIES[nationality] ?? nationality ?? null
+			nationality: NATIONALITY_COUNTRIES[nationality] ?? nationality ?? null
 		};
 	});
 }
@@ -194,7 +194,7 @@ function findCurrentTeams(races, teamNames) {
 	const currentTeams = new Map();
 
 	for (const result of latestRace?.Results ?? []) {
-		const { slug } = findTeam(teamNames, result.Constructor, Number(latestRace.season));
+		const { slug } = findConstructorTeam(teamNames, result.Constructor, Number(latestRace.season));
 
 		if (slug && isGrandPrixStart(result)) currentTeams.set(result.Driver.driverId, slug);
 	}
@@ -218,14 +218,14 @@ function listDriverTeamNames(races, teamNames) {
 
 /**
  * Checks a driver as sent for a drivers refresh
- * @param {object} entry - The driver, with their figures, identity, Current team and team names
+ * @param {object} entry - The driver, with their figures, identity, Current team and Team names
  * @returns {boolean} Whether every field is well formed
  */
 function isValidDriver(entry) {
 	return isValidDriverFigures(entry) && isValidDriverCareer(entry) && isValidDriverIdentity(entry) &&
 		CATALOGUE_FIELDS.every((field) => typeof entry[field] === "string" && entry[field] !== "") &&
 		(entry.currentTeam === null || (typeof entry.currentTeam === "string" && entry.currentTeam !== "")) &&
-		Array.isArray(entry.teams) && entry.teams.every((slug) => typeof slug === "string" && slug !== "");
+		Array.isArray(entry.teamNames) && entry.teamNames.every((slug) => typeof slug === "string" && slug !== "");
 }
 
 /**
@@ -235,7 +235,7 @@ function isValidDriver(entry) {
  * @returns {{ drivers: object[], standings: object[], withoutNationality: string[] }} The drivers and standings kept, and the slugs set aside
  */
 function setAsideWithoutNationality(builtDrivers, builtStandings) {
-	const withoutNationality = builtDrivers.filter(({ country }) => typeof country !== "string" || country === "").map(({ slug }) => slug);
+	const withoutNationality = builtDrivers.filter(({ nationality }) => typeof nationality !== "string" || nationality === "").map(({ slug }) => slug);
 	const setAside = new Set(withoutNationality);
 
 	return {
@@ -250,7 +250,7 @@ module.exports = {
 	REFRESHED_FIELDS: [...CATALOGUE_FIELDS, ...FIGURE_FIELDS, ...CAREER_FIELDS, ...IDENTITY_FIELDS],
 	toDriverSlug,
 	groupRacesByDriver,
-	listDrivers,
+	listRaceResultDrivers,
 	addNewDrivers,
 	findCurrentTeams,
 	listDriverTeamNames,

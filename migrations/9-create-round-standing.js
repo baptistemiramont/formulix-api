@@ -2,11 +2,13 @@
 
 const { TABLE_NAMES } = require("../utils/constants.js");
 
+// The tables a later migration renamed keep here the name they had when this one ran
+
 /** @type {import('sequelize-cli').Migration} */
 
 module.exports = {
 	async up(queryInterface, Sequelize) {
-		await queryInterface.createTable(TABLE_NAMES.ROUND_STANDINGS, {
+		await queryInterface.createTable("RoundStandings", {
 			id: {
 				type: Sequelize.INTEGER.UNSIGNED,
 				allowNull: false,
@@ -50,9 +52,9 @@ module.exports = {
 		});
 
 		// A team has one standing per round; a season's rounds are read together
-		await queryInterface.addIndex(TABLE_NAMES.ROUND_STANDINGS, ["season", "round", "teamId"], { unique: true });
+		await queryInterface.addIndex("RoundStandings", ["season", "round", "teamId"], { unique: true });
 	},
 	async down(queryInterface) {
-		await queryInterface.dropTable(TABLE_NAMES.ROUND_STANDINGS);
+		await queryInterface.dropTable("RoundStandings");
 	}
 };

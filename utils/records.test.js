@@ -3,9 +3,9 @@ const assert = require("node:assert/strict");
 const { findRecord, computeSharesOfWins } = require("./records.js");
 
 const DRIVERS = [
-	{ slug: "lewis-hamilton", worldChampionshipsTitle: 7, podiums: 207 },
-	{ slug: "michael-schumacher", worldChampionshipsTitle: 7, podiums: 155 },
-	{ slug: "max-verstappen", worldChampionshipsTitle: 4, podiums: 127 }
+	{ slug: "lewis-hamilton", worldTitles: 7, podiums: 207 },
+	{ slug: "michael-schumacher", worldTitles: 7, podiums: 155 },
+	{ slug: "max-verstappen", worldTitles: 4, podiums: 127 }
 ];
 
 describe("findRecord", () => {
@@ -14,7 +14,7 @@ describe("findRecord", () => {
 	});
 
 	it("shares a Record between everyone tied on it, in the order given", () => {
-		assert.deepEqual(findRecord(DRIVERS, ({ worldChampionshipsTitle }) => worldChampionshipsTitle), {
+		assert.deepEqual(findRecord(DRIVERS, ({ worldTitles }) => worldTitles), {
 			count: 7,
 			holders: [DRIVERS[0], DRIVERS[1]]
 		});

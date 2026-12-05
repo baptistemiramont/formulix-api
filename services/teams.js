@@ -1,7 +1,7 @@
-const { Driver, DriverStanding, DriverTeamDetail, Standing, TeamDetail, Team, sequelize } = require("../models/index.js");
+const { ConstructorsStanding, Driver, DriverStanding, DriverTeamName, Team, TeamName, sequelize } = require("../models/index.js");
 const { listTeamWinsAndPoles } = require("../utils/circuits.js");
 const { LIST_SPECS, listItems, orderTeams } = require("../utils/lists.js");
-const { planTeamStandingsRefresh } = require("../utils/refreshes.js");
+const { planConstructorsStandingsRefresh } = require("../utils/refreshes.js");
 const { findTeamSeasons, isTitle, isValidTeamStandings } = require("../utils/standings.js");
 const { listTeamDrivers } = require("../utils/teams.js");
 const { findWonOrPoleGrandsPrix } = require("./circuits.js");
@@ -14,7 +14,7 @@ async function listTeams() {
 	const teams = await Team.findAll({ order: [["id", "ASC"]] });
 
 	return orderTeams(teams.map((team) => {
-		const { id, isActive, name, fullName, slug, worldChampionships, yearOfStart, yearOfEnd, logo, color } = team.toJSON();
+		const { id, isActive, name, fullName, slug, constructorsTitles, yearOfStart, yearOfEnd, logo, color } = team.toJSON();
 
 		return {
 			id,
@@ -22,7 +22,8 @@ async function listTeams() {
 			name,
 			fullName,
 			slug,
-			worldChampionships,
+			// The contract with the app keeps its field name for the Constructors' titles
+			worldChampionships: constructorsTitles,
 			yearOfStart,
 			yearOfEnd,
 			logo,
@@ -43,7 +44,7 @@ async function searchTeams(query) {
 }
 
 /**
- * Finds what a team's page shows: its names, its drivers, its Constructors' standings, its Grand Prix wins and Pole positions
+ * Finds what a team's page shows: its Team names, its drivers, its Constructors' standings, its Grand Prix wins and Pole positions
  * @param {string} teamSlug - The team's slug
  * @returns {Promise<object|null>} The team, or null when no team has this slug
  */
@@ -52,13 +53,13 @@ async function findTeam(teamSlug) {
 		where: { slug: teamSlug },
 		include: [
 			{
-				model: TeamDetail,
+				model: TeamName,
 				include: [
 					{
 						model: Driver,
-						attributes: ["id", "firstName", "lastName", "slug", "avatar"],
+						attributes: ["id", "firstName", "lastName", "slug", "portrait"],
 						through: {
-							model: DriverTeamDetail,
+							model: DriverTeamName,
 							attributes: []
 						},
 						// Their Current team, wherever it is: a former driver with one still races in Formula 1
@@ -76,9 +77,9 @@ async function findTeam(teamSlug) {
 				attributes: ["slug"],
 			},
 			{
-				model: Standing,
+				model: ConstructorsStanding,
 				as: "standings",
-				// Its own query: joined, every standing would repeat for each driver of each name
+				// Its own query: joined, every standing would repeat for each driver of each Team name
 				separate: true,
 				order: [["season", "ASC"]]
 			}
@@ -87,8 +88,8 @@ async function findTeam(teamSlug) {
 
 	if (team === null) return null;
 
-	const { id, isActive, name, fullName, slug, logo, color, worldChampionships, yearOfStart, yearOfEnd, TeamDetails, Drivers, standings } = team.toJSON();
-	const driverIds = new Set(TeamDetails.flatMap(({ Drivers: teamDrivers }) => teamDrivers.map(({ id: driverId }) => driverId)));
+	const { id, isActive, name, fullName, slug, logo, color, constructorsTitles, yearOfStart, yearOfEnd, TeamNames, Drivers, standings } = team.toJSON();
+	const driverIds = new Set(TeamNames.flatMap(({ Drivers: teamDrivers }) => teamDrivers.map(({ id: driverId }) => driverId)));
 	const [driverStandings, grandsPrix] = await Promise.all([
 		DriverStanding.findAll({
 			where: { driverId: [...driverIds] },
@@ -107,18 +108,19 @@ async function findTeam(teamSlug) {
 		slug,
 		logo,
 		color,
-		worldChampionships,
+		// The contract with the app keeps its field names for the Constructors' titles and the Team names
+		worldChampionships: constructorsTitles,
 		yearOfStart,
 		yearOfEnd,
-		teamDetails: TeamDetails.map((teamDetail) => {
+		teamDetails: TeamNames.map((teamName) => {
 			// Its toJSON gives the logo's address
-			const { id, name, slug, yearOfStart, yearOfEnd, logo } = teamDetail.toJSON();
+			const { id, name, slug, yearOfStart, yearOfEnd, logo } = teamName.toJSON();
 
 			return { id, name, slug, yearOfStart, yearOfEnd, logo };
 		}),
 		grandPrixWins,
 		polePositions,
-		drivers: listTeamDrivers(TeamDetails, Drivers.map(({ slug }) => slug), teamSeasons),
+		drivers: listTeamDrivers(TeamNames, Drivers.map(({ slug }) => slug), teamSeasons),
 		standings: standings.map(({ season, position, points, wins, isExcluded, isFinal, isClinched }) => ({
 			season,
 			position,
@@ -137,7 +139,7 @@ async function findTeam(teamSlug) {
  * @param {object[]} teams - The teams, each with their slug and Constructors' standings
  * @returns {Promise<object>} The counts before and after, the titles that changed and the teams the API does not hold, or { error } for standings turned down
  */
-async function replaceStandings(teams) {
+async function replaceConstructorsStandings(teams) {
 	// Without any standing, the refresh failed: a season always ranks some team
 	if (!Array.isArray(teams) || !teams.every(isValidTeamStandings) || !teams.some(({ standings }) => standings.length)) {
 		return { error: "Teams must be a list of { slug, standings }, with at least one standing" };
@@ -147,15 +149,15 @@ async function replaceStandings(teams) {
 		where: { slug: teams.map(({ slug }) => slug) }
 	});
 	const knownTeamsBySlug = new Map(knownTeams.map((team) => [team.slug, team]));
-	const { rows, unknown, titles } = planTeamStandingsRefresh(teams, knownTeams.map(({ id, slug, worldChampionships }) => ({ id, slug, worldChampionships })));
-	const before = await Standing.count();
+	const { rows, unknown, titles } = planConstructorsStandingsRefresh(teams, knownTeams.map(({ id, slug, constructorsTitles }) => ({ id, slug, constructorsTitles })));
+	const before = await ConstructorsStanding.count();
 
 	await sequelize.transaction(async (transaction) => {
-		await Standing.destroy({ where: {}, transaction });
-		await Standing.bulkCreate(rows, { transaction });
+		await ConstructorsStanding.destroy({ where: {}, transaction });
+		await ConstructorsStanding.bulkCreate(rows, { transaction });
 
-		for (const { slug, worldChampionships: [, worldChampionships] } of titles) {
-			await knownTeamsBySlug.get(slug).update({ worldChampionships }, { transaction });
+		for (const { slug, constructorsTitles: [, constructorsTitles] } of titles) {
+			await knownTeamsBySlug.get(slug).update({ constructorsTitles }, { transaction });
 		}
 	});
 
@@ -166,4 +168,4 @@ async function replaceStandings(teams) {
 	};
 }
 
-module.exports = { listTeams, searchTeams, findTeam, replaceStandings };
+module.exports = { listTeams, searchTeams, findTeam, replaceConstructorsStandings };

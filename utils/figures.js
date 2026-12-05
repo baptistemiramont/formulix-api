@@ -2,7 +2,7 @@ const { isDeepStrictEqual } = require("node:util");
 const { describeCircuit } = require("./circuits.js");
 const { countTitles } = require("./standings.js");
 
-const FIGURE_FIELDS = ["podiums", "grandPrixParticipation", "worldChampionshipsTitle"];
+const FIGURE_FIELDS = ["podiums", "gpStarts", "worldTitles"];
 
 // Read out of race results along with the figures, objects and lists among them
 const CAREER_FIELDS = ["fastestLaps", "retirements", "bestFinish", "firsts", "recentForm"];
@@ -13,7 +13,7 @@ const PODIUM_POSITIONS = ["1", "2", "3"];
 const NON_START_POSITIONS = ["W", "F"];
 
 // Stopped before the end, as opposed to disqualified (D), excluded (E) or still running too far behind (N)
-const RETIRED_POSITION = "R";
+const RETIREMENT_POSITION = "R";
 
 // Race results give the fastest lap of every Grand Prix from 2004 on, of only a few before
 const FASTEST_LAPS_SINCE = 2004;
@@ -86,7 +86,7 @@ function countFastestLaps(races) {
  * @returns {number} The number of Retirements
  */
 function countRetirements(races) {
-	return races.map(driverResult).filter(({ positionText }) => positionText === RETIRED_POSITION).length;
+	return races.map(driverResult).filter(({ positionText }) => positionText === RETIREMENT_POSITION).length;
 }
 
 /**
@@ -179,13 +179,13 @@ function addFirstWinAndPole(firsts, winsAndPoles) {
  * Computes a driver's figures from their race results and drivers' standings
  * @param {object[]} races - The driver's races, as Jolpica returns them
  * @param {object[]} standings - The driver's standings, as buildDriverStandings returns them
- * @returns {{ podiums: number, grandPrixParticipation: number, worldChampionshipsTitle: number }} The driver's figures
+ * @returns {{ podiums: number, gpStarts: number, worldTitles: number }} The driver's figures
  */
 function computeDriverFigures(races, standings) {
 	return {
 		podiums: countPodiums(races),
-		grandPrixParticipation: countGrandPrixStarts(races),
-		worldChampionshipsTitle: countTitles(standings)
+		gpStarts: countGrandPrixStarts(races),
+		worldTitles: countTitles(standings)
 	};
 }
 
@@ -213,7 +213,7 @@ function isNaturalNumber(value) {
  * @param {object} grandPrix - The Grand Prix
  * @returns {boolean} Whether its season, round, name and circuit are well formed
  */
-function isValidGrandPrix(grandPrix) {
+function isValidCareerGrandPrix(grandPrix) {
 	const { season, round, name, circuit } = grandPrix ?? {};
 
 	return Number.isInteger(season) && Number.isInteger(round) && typeof name === "string" && name !== "" &&
@@ -231,9 +231,9 @@ function isValidDriverCareer(entry) {
 
 	return (fastestLaps === null || isNaturalNumber(fastestLaps)) && isNaturalNumber(retirements) &&
 		(bestFinish === null || (Number.isInteger(bestFinish?.position) && bestFinish.position > 0 && Number.isInteger(bestFinish.count) && bestFinish.count > 0)) &&
-		(firsts?.start === null || isValidGrandPrix(firsts?.start)) && (firsts.podium === null || isValidGrandPrix(firsts.podium)) &&
+		(firsts?.start === null || isValidCareerGrandPrix(firsts?.start)) && (firsts.podium === null || isValidCareerGrandPrix(firsts.podium)) &&
 		(recentForm === null || (Array.isArray(recentForm) && recentForm.length <= RECENT_FORM_LENGTH &&
-			recentForm.every((grandPrix) => isValidGrandPrix(grandPrix) && typeof grandPrix.result === "string" && grandPrix.result !== "")));
+			recentForm.every((grandPrix) => isValidCareerGrandPrix(grandPrix) && typeof grandPrix.result === "string" && grandPrix.result !== "")));
 }
 
 /**

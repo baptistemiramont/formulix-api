@@ -1,4 +1,4 @@
-// Rebuilds every driver from Jolpica race results and standings: identity, figures, Current team, teams and drivers' standings
+// Rebuilds every driver from Jolpica race results and standings: identity, Figures, Current team, Team names and drivers' standings
 // Writes them to data/drivers.json, data/driver-standings.json and data/race-results.json, which the seeders load, and sends them to the API
 // Usage: API_URL=https://... REFRESH_TOKEN=... node scripts/refresh-figures.js
 // With --snapshot, only writes them
@@ -7,7 +7,7 @@ const path = require("path");
 const drivers = require("../data/drivers.json");
 const teams = require("../data/teams.json");
 const { fetchDriverStandings, fetchRaceResults, fetchRaces } = require("../utils/jolpica.js");
-const { NATIONALITY_COUNTRIES, groupRacesByDriver, listDrivers, findCurrentTeams, listDriverTeamNames, setAsideWithoutNationality } = require("../utils/drivers.js");
+const { NATIONALITY_COUNTRIES, groupRacesByDriver, listRaceResultDrivers, findCurrentTeams, listDriverTeamNames, setAsideWithoutNationality } = require("../utils/drivers.js");
 const { computeDriverFigures, readDriverCareer } = require("../utils/figures.js");
 const { readDriverIdentity } = require("../utils/identity.js");
 const { readRaceResults } = require("../utils/results.js");
@@ -37,7 +37,7 @@ function writeByDriver(drivers, key) {
 
 /**
  * Writes the drivers into data/drivers.json, their standings and Race results to their snapshots, one driver, season or Grand Prix per line
- * @param {object[]} builtDrivers - The drivers, with their figures, identity, Current team and teams
+ * @param {object[]} builtDrivers - The drivers, with their Figures, identity, Current team and Team names
  * @param {object[]} builtStandings - The drivers' standings, as buildDriverStandings returns them
  * @param {object[]} builtResults - The drivers' Race results, each driver with their slug
  */
@@ -101,7 +101,7 @@ async function main() {
 	}
 
 	const racesByDriver = groupRacesByDriver(races);
-	const listedDrivers = listDrivers({ racesByDriver, drivers });
+	const listedDrivers = listRaceResultDrivers({ racesByDriver, drivers });
 	const seasons = [...new Set(races.map(({ season }) => season))].sort((a, b) => a - b);
 	const standingsLists = (await Promise.all(seasons.map(fetchDriverStandings))).filter(Boolean);
 
@@ -119,9 +119,9 @@ async function main() {
 	const standingsBySlug = new Map(builtStandings.map(({ slug, standings }) => [slug, standings]));
 	const teamNames = listTeamNames(teams);
 	const currentTeams = findCurrentTeams(races, teamNames);
-	const builtDrivers = listedDrivers.map(({ jolpicaId, slug, firstName, lastName, country }) => {
+	const builtDrivers = listedDrivers.map(({ jolpicaId, slug, firstName, lastName, nationality }) => {
 		const driverRaces = racesByDriver.get(jolpicaId);
-		const { podiums, grandPrixParticipation, worldChampionshipsTitle } = computeDriverFigures(driverRaces, standingsBySlug.get(slug));
+		const { podiums, gpStarts, worldTitles } = computeDriverFigures(driverRaces, standingsBySlug.get(slug));
 		const currentTeam = currentTeams.get(jolpicaId) ?? null;
 
 		return {
@@ -129,13 +129,13 @@ async function main() {
 			lastName,
 			slug,
 			jolpicaId,
-			country,
-			worldChampionshipsTitle,
+			nationality,
+			worldTitles,
 			podiums,
-			grandPrixParticipation,
+			gpStarts,
 			...readDriverCareer(driverRaces, currentTeam !== null),
 			currentTeam,
-			teams: listDriverTeamNames(driverRaces, teamNames),
+			teamNames: listDriverTeamNames(driverRaces, teamNames),
 			...readDriverIdentity(driverRaces)
 		};
 	});
@@ -143,7 +143,7 @@ async function main() {
 	const listedIds = new Set(listedDrivers.map(({ jolpicaId }) => jolpicaId));
 	const knownIds = new Set(drivers.map(({ jolpicaId }) => jolpicaId));
 	const withoutStart = drivers.filter(({ jolpicaId }) => !listedIds.has(jolpicaId));
-	const withoutCountry = listedDrivers.filter(({ jolpicaId }) => !knownIds.has(jolpicaId)).flatMap(({ jolpicaId, slug }) => {
+	const unmappedNationalities = listedDrivers.filter(({ jolpicaId }) => !knownIds.has(jolpicaId)).flatMap(({ jolpicaId, slug }) => {
 		const { nationality } = racesByDriver.get(jolpicaId).at(-1).Results[0].Driver;
 
 		return !nationality || NATIONALITY_COUNTRIES[nationality] ? [] : [`${slug} (${nationality})`];
@@ -153,9 +153,9 @@ async function main() {
 	const { drivers: keptDrivers, standings: keptStandings, withoutNationality } = setAsideWithoutNationality(builtDrivers, builtStandings);
 
 	if (withoutStart.length) console.log(`⚠️  No GP start found, driver kept as is: ${withoutStart.map(({ slug }) => slug).join(", ")}`);
-	if (withoutCountry.length) console.log(`⚠️  No country for the nationality of: ${withoutCountry.join(", ")}`);
+	if (unmappedNationalities.length) console.log(`⚠️  No country for the nationality of: ${unmappedNationalities.join(", ")}`);
 	if (unfollowedTeams.length) console.log(`⚠️  Raced for a team Formulix does not follow: ${unfollowedTeams.join(", ")}`);
-	if (withoutNationality.length) console.log(`⚠️  No nationality, left out until data/drivers.json gives their country: ${withoutNationality.join(", ")}`);
+	if (withoutNationality.length) console.log(`⚠️  No Nationality, left out until data/drivers.json gives it: ${withoutNationality.join(", ")}`);
 
 	const builtResults = keptDrivers.map(({ slug, jolpicaId }) => ({ slug, results: readRaceResults(racesByDriver.get(jolpicaId), teamNames) }));
 
@@ -180,9 +180,9 @@ async function main() {
 	if (driversData.created.length) console.log(`🆕 ${driversData.created.join(", ")}`);
 	if (driversData.unknownTeams.length) console.log(`⚠️  Teams unknown to the API: ${driversData.unknownTeams.join(", ")}`);
 
-	const [teamsBefore, teamsAfter] = driversData.teams;
+	const [linksBefore, linksAfter] = driversData.teamNameLinks;
 
-	console.log(`✅ ${driversData.created.length} driver(s) created, ${driversData.updated.length} updated, ${driversData.unchanged} unchanged; ${teamsAfter} driver's team(s), before ${teamsBefore}`);
+	console.log(`✅ ${driversData.created.length} driver(s) created, ${driversData.updated.length} updated, ${driversData.unchanged} unchanged; ${linksAfter} driver's Team name(s), before ${linksBefore}`);
 
 	const { standings: [before, after], unknown } = await send("/driver-standings", { drivers: keptStandings });
 
