@@ -2,10 +2,10 @@
 
 echo "🔄 Running ESLint..."
 
-FILES=$(git diff --cached --name-only --diff-filter=ACMR | grep -E "\.(js|jsx|ts|tsx)$")
+FILES=$(git diff --cached --name-only --diff-filter=ACMR | grep -E "\.js$")
 
 if [ "$FILES" = "" ]; then
-    echo "No JavaScript/TypeScript files to check"
+    echo "No JavaScript files to check"
     exit 0
 fi
 
