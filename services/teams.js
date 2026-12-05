@@ -137,7 +137,7 @@ async function findTeam(teamSlug) {
  * @param {object[]} teams - The teams, each with their slug and Constructors' standings
  * @returns {Promise<object>} The counts before and after, the titles that changed and the teams the API does not hold, or { error } for standings turned down
  */
-async function replaceStandings(teams) {
+async function replaceConstructorsStandings(teams) {
 	// Without any standing, the refresh failed: a season always ranks some team
 	if (!Array.isArray(teams) || !teams.every(isValidTeamStandings) || !teams.some(({ standings }) => standings.length)) {
 		return { error: "Teams must be a list of { slug, standings }, with at least one standing" };
@@ -166,4 +166,4 @@ async function replaceStandings(teams) {
 	};
 }
 
-module.exports = { listTeams, searchTeams, findTeam, replaceStandings };
+module.exports = { listTeams, searchTeams, findTeam, replaceConstructorsStandings };

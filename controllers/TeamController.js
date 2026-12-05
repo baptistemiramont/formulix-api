@@ -1,4 +1,4 @@
-const { findTeam, replaceStandings, searchTeams } = require("../services/teams.js");
+const { findTeam, replaceConstructorsStandings, searchTeams } = require("../services/teams.js");
 const { CACHE } = require("../utils/constants.js");
 
 const TeamController = {
@@ -38,9 +38,9 @@ const TeamController = {
 			return next(error);
 		}
 	},
-	async replaceStandings(req, res, next) {
+	async replaceConstructorsStandings(req, res, next) {
 		try {
-			const report = await replaceStandings(req.body?.teams);
+			const report = await replaceConstructorsStandings(req.body?.teams);
 
 			if (report.error) {
 				return res.status(400).json({ message: report.error });

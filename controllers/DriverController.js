@@ -1,4 +1,4 @@
-const { findDriver, replaceDrivers, replaceStandings, searchDrivers } = require("../services/drivers.js");
+const { findDriver, replaceDriverStandings, replaceDrivers, searchDrivers } = require("../services/drivers.js");
 const { CACHE } = require("../utils/constants.js");
 
 const DriverController = {
@@ -51,9 +51,9 @@ const DriverController = {
 			return next(error);
 		}
 	},
-	async replaceStandings(req, res, next) {
+	async replaceDriverStandings(req, res, next) {
 		try {
-			const report = await replaceStandings(req.body?.drivers);
+			const report = await replaceDriverStandings(req.body?.drivers);
 
 			if (report.error) {
 				return res.status(400).json({ message: report.error });

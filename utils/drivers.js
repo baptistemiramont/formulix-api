@@ -1,6 +1,6 @@
 const { CAREER_FIELDS, FIGURE_FIELDS, isGrandPrixStart, isValidDriverCareer, isValidDriverFigures } = require("./figures.js");
 const { IDENTITY_FIELDS, isValidDriverIdentity } = require("./identity.js");
-const { findTeam, findTeamName } = require("./teams.js");
+const { findConstructorTeam, findTeamName } = require("./teams.js");
 
 // The countries of the nationalities Jolpica gives, named as data/drivers.json names them
 const NATIONALITY_COUNTRIES = {
@@ -148,7 +148,7 @@ function addNewDrivers(drivers, jolpicaDrivers) {
  * @param {object[]} sources.drivers - The drivers, as data/drivers.json holds them
  * @returns {{ jolpicaId: string, slug: string, firstName: string, lastName: string, country: string|null }[]} The drivers, in the order of their first GP start
  */
-function listDrivers({ racesByDriver, drivers }) {
+function listRaceResultDrivers({ racesByDriver, drivers }) {
 	const knownDrivers = new Map(drivers.filter(({ jolpicaId }) => jolpicaId).map((driver) => [driver.jolpicaId, driver]));
 	const takenSlugs = new Set(drivers.map(({ slug }) => slug));
 	const starters = [...racesByDriver]
@@ -194,7 +194,7 @@ function findCurrentTeams(races, teamNames) {
 	const currentTeams = new Map();
 
 	for (const result of latestRace?.Results ?? []) {
-		const { slug } = findTeam(teamNames, result.Constructor, Number(latestRace.season));
+		const { slug } = findConstructorTeam(teamNames, result.Constructor, Number(latestRace.season));
 
 		if (slug && isGrandPrixStart(result)) currentTeams.set(result.Driver.driverId, slug);
 	}
@@ -250,7 +250,7 @@ module.exports = {
 	REFRESHED_FIELDS: [...CATALOGUE_FIELDS, ...FIGURE_FIELDS, ...CAREER_FIELDS, ...IDENTITY_FIELDS],
 	toDriverSlug,
 	groupRacesByDriver,
-	listDrivers,
+	listRaceResultDrivers,
 	addNewDrivers,
 	findCurrentTeams,
 	listDriverTeamNames,

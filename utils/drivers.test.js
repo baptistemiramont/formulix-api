@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { toDriverSlug, groupRacesByDriver, listDrivers, addNewDrivers, findCurrentTeams, listDriverTeamNames, isValidDriver, setAsideWithoutNationality } = require("./drivers.js");
+const { toDriverSlug, groupRacesByDriver, listRaceResultDrivers, addNewDrivers, findCurrentTeams, listDriverTeamNames, isValidDriver, setAsideWithoutNationality } = require("./drivers.js");
 const { listTeamNames } = require("./teams.js");
 
 const TEAMS = [
@@ -90,7 +90,7 @@ describe("groupRacesByDriver", () => {
 	});
 });
 
-describe("listDrivers", () => {
+describe("listRaceResultDrivers", () => {
 	const racesByDriver = groupRacesByDriver([
 		race("1958", "1", [result(DRIVERS.ecclestone, "connaught", "F", "0")]),
 		race("1994", "1", [result(DRIVERS.jos, "benetton")]),
@@ -101,32 +101,32 @@ describe("listDrivers", () => {
 	];
 
 	it("leaves out a driver without any GP start", () => {
-		const slugs = listDrivers({ racesByDriver, drivers }).map(({ slug }) => slug);
+		const slugs = listRaceResultDrivers({ racesByDriver, drivers }).map(({ slug }) => slug);
 
 		assert.equal(slugs.includes("bernie-ecclestone"), false);
 	});
 
 	it("keeps the name, slug and country written in data/drivers.json", () => {
-		const hulkenberg = listDrivers({ racesByDriver, drivers }).find(({ jolpicaId }) => jolpicaId === "hulkenberg");
+		const hulkenberg = listRaceResultDrivers({ racesByDriver, drivers }).find(({ jolpicaId }) => jolpicaId === "hulkenberg");
 
 		assert.deepEqual(hulkenberg, { jolpicaId: "hulkenberg", slug: "nico-hulkenberg", firstName: "Nico", lastName: "Hulkenberg", country: "Germany" });
 	});
 
 	it("takes a new driver's name from Jolpica, and their country from their nationality", () => {
-		const vergne = listDrivers({ racesByDriver, drivers }).find(({ jolpicaId }) => jolpicaId === "vergne");
+		const vergne = listRaceResultDrivers({ racesByDriver, drivers }).find(({ jolpicaId }) => jolpicaId === "vergne");
 
 		assert.deepEqual(vergne, { jolpicaId: "vergne", slug: "jean-eric-vergne", firstName: "Jean-Éric", lastName: "Vergne", country: "France" });
 	});
 
 	it("gives a slug already taken the driver's year of birth", () => {
-		const jos = listDrivers({ racesByDriver, drivers: [...drivers, { slug: "jos-verstappen", jolpicaId: "jos_namesake" }] })
+		const jos = listRaceResultDrivers({ racesByDriver, drivers: [...drivers, { slug: "jos-verstappen", jolpicaId: "jos_namesake" }] })
 			.find(({ jolpicaId }) => jolpicaId === "verstappen");
 
 		assert.equal(jos.slug, "jos-verstappen-1972");
 	});
 
 	it("lists the drivers in the order of their first GP start", () => {
-		assert.deepEqual(listDrivers({ racesByDriver, drivers }).map(({ jolpicaId }) => jolpicaId), ["verstappen", "hulkenberg", "vergne"]);
+		assert.deepEqual(listRaceResultDrivers({ racesByDriver, drivers }).map(({ jolpicaId }) => jolpicaId), ["verstappen", "hulkenberg", "vergne"]);
 	});
 });
 

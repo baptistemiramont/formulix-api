@@ -7,7 +7,7 @@ const path = require("path");
 const drivers = require("../data/drivers.json");
 const teams = require("../data/teams.json");
 const { fetchDriverStandings, fetchRaceResults, fetchRaces } = require("../utils/jolpica.js");
-const { NATIONALITY_COUNTRIES, groupRacesByDriver, listDrivers, findCurrentTeams, listDriverTeamNames, setAsideWithoutNationality } = require("../utils/drivers.js");
+const { NATIONALITY_COUNTRIES, groupRacesByDriver, listRaceResultDrivers, findCurrentTeams, listDriverTeamNames, setAsideWithoutNationality } = require("../utils/drivers.js");
 const { computeDriverFigures, readDriverCareer } = require("../utils/figures.js");
 const { readDriverIdentity } = require("../utils/identity.js");
 const { readRaceResults } = require("../utils/results.js");
@@ -101,7 +101,7 @@ async function main() {
 	}
 
 	const racesByDriver = groupRacesByDriver(races);
-	const listedDrivers = listDrivers({ racesByDriver, drivers });
+	const listedDrivers = listRaceResultDrivers({ racesByDriver, drivers });
 	const seasons = [...new Set(races.map(({ season }) => season))].sort((a, b) => a - b);
 	const standingsLists = (await Promise.all(seasons.map(fetchDriverStandings))).filter(Boolean);
 

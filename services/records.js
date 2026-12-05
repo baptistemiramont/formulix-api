@@ -27,15 +27,15 @@ function describeRecord(record, describe) {
 	return record && { count: record.count, holders: record.holders.map(describe) };
 }
 
-const describeDriver = ({ firstName, lastName, slug, avatar }) => ({
+const describeDriverHolder = ({ firstName, lastName, slug, avatar }) => ({
 	firstName,
 	lastName,
 	slug,
 	avatar: formatDriverAvatar(avatar),
 	avatarCredit: findAvatarCredit(avatar)
 });
-const describeTeam = ({ name, slug, logo, color }) => ({ name, slug, logo: formatTeamLogo(logo), color });
-const describeCircuit = ({ name, slug, locality, country, countryCode }) => ({ name, slug, locality, country, countryCode });
+const describeTeamHolder = ({ name, slug, logo, color }) => ({ name, slug, logo: formatTeamLogo(logo), color });
+const describeCircuitHolder = ({ name, slug, locality, country, countryCode }) => ({ name, slug, locality, country, countryCode });
 
 /**
  * Finds Formula 1 since 1950 in numbers, its Records and each Team's Share of wins season by season
@@ -59,7 +59,7 @@ async function findRecords() {
 		})
 	]);
 
-	const driverRecord = (mark) => describeRecord(findRecord(drivers, mark), describeDriver);
+	const driverRecord = (mark) => describeRecord(findRecord(drivers, mark), describeDriverHolder);
 
 	return {
 		totals: {
@@ -78,8 +78,8 @@ async function findRecords() {
 			grandPrixWins: driverRecord(({ slug }) => winsByDriver.get(slug) ?? 0),
 			podiums: driverRecord(({ podiums }) => podiums),
 			grandPrixStarts: driverRecord(({ grandPrixParticipation }) => grandPrixParticipation),
-			constructorsTitles: describeRecord(findRecord(teams, ({ worldChampionships }) => worldChampionships), describeTeam),
-			grandsPrixHosted: describeRecord(findRecord(circuits, ({ id }) => grandsPrixByCircuit.get(id) ?? 0), describeCircuit)
+			constructorsTitles: describeRecord(findRecord(teams, ({ worldChampionships }) => worldChampionships), describeTeamHolder),
+			grandsPrixHosted: describeRecord(findRecord(circuits, ({ id }) => grandsPrixByCircuit.get(id) ?? 0), describeCircuitHolder)
 		},
 		sharesOfWins: computeSharesOfWins(
 			wonGrandsPrix.map(({ season, winners }) => ({ season, teamSlugs: winners.map(({ teamSlug }) => teamSlug) })),

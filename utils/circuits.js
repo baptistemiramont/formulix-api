@@ -1,4 +1,4 @@
-const { listTeamNames, findTeam } = require("./teams.js");
+const { listTeamNames, findConstructorTeam } = require("./teams.js");
 
 // ISO 3166-1 codes of the countries as Jolpica names them, for the app to show their flag
 const COUNTRY_CODES = {
@@ -120,11 +120,11 @@ function buildCircuits({ circuits, activeCircuitIds, winnerRaces, poleRaces, dri
 			round: Number(race.round),
 			name: race.raceName,
 			// The team of the car first on the grid takes the pole position too
-			pole: pole ? { ...describeDriver(pole.Driver, driverSlugs), team: findTeam(teamNames, pole.Constructor, season) } : null,
+			pole: pole ? { ...describeDriver(pole.Driver, driverSlugs), team: findConstructorTeam(teamNames, pole.Constructor, season) } : null,
 			// A shared drive credits the win to every driver of the car
 			winners: race.Results.filter(({ position }) => position === WINNER_POSITION).map((result) => ({
 				...describeDriver(result.Driver, driverSlugs),
-				team: findTeam(teamNames, result.Constructor, season)
+				team: findConstructorTeam(teamNames, result.Constructor, season)
 			}))
 		};
 		const circuitId = race.Circuit.circuitId;
@@ -182,7 +182,7 @@ function computeCircuitRecord(grandsPrix) {
  * @param {object} driver - The driver
  * @returns {boolean} Whether the Jolpica id and name are set and the slug is a string or null
  */
-function isValidDriver(driver) {
+function isValidGrandPrixDriver(driver) {
 	return typeof driver?.jolpicaId === "string" && driver.jolpicaId !== "" &&
 		typeof driver.name === "string" && driver.name !== "" &&
 		(driver.slug === null || typeof driver.slug === "string");
@@ -194,7 +194,7 @@ function isValidDriver(driver) {
  * @returns {boolean} Whether the driver is well formed and the team named, its slug a string or null
  */
 function isValidDriverWithTeam(driver) {
-	return isValidDriver(driver) &&
+	return isValidGrandPrixDriver(driver) &&
 		typeof driver.team?.name === "string" && (driver.team.slug === null || typeof driver.team.slug === "string");
 }
 

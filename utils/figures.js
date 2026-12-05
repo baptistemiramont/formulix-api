@@ -213,7 +213,7 @@ function isNaturalNumber(value) {
  * @param {object} grandPrix - The Grand Prix
  * @returns {boolean} Whether its season, round, name and circuit are well formed
  */
-function isValidGrandPrix(grandPrix) {
+function isValidCareerGrandPrix(grandPrix) {
 	const { season, round, name, circuit } = grandPrix ?? {};
 
 	return Number.isInteger(season) && Number.isInteger(round) && typeof name === "string" && name !== "" &&
@@ -231,9 +231,9 @@ function isValidDriverCareer(entry) {
 
 	return (fastestLaps === null || isNaturalNumber(fastestLaps)) && isNaturalNumber(retirements) &&
 		(bestFinish === null || (Number.isInteger(bestFinish?.position) && bestFinish.position > 0 && Number.isInteger(bestFinish.count) && bestFinish.count > 0)) &&
-		(firsts?.start === null || isValidGrandPrix(firsts?.start)) && (firsts.podium === null || isValidGrandPrix(firsts.podium)) &&
+		(firsts?.start === null || isValidCareerGrandPrix(firsts?.start)) && (firsts.podium === null || isValidCareerGrandPrix(firsts.podium)) &&
 		(recentForm === null || (Array.isArray(recentForm) && recentForm.length <= RECENT_FORM_LENGTH &&
-			recentForm.every((grandPrix) => isValidGrandPrix(grandPrix) && typeof grandPrix.result === "string" && grandPrix.result !== "")));
+			recentForm.every((grandPrix) => isValidCareerGrandPrix(grandPrix) && typeof grandPrix.result === "string" && grandPrix.result !== "")));
 }
 
 /**

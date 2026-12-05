@@ -1,4 +1,4 @@
-const { findTeam } = require("./teams.js");
+const { findConstructorTeam } = require("./teams.js");
 
 /**
  * Reads a driver's Race results out of their races
@@ -16,7 +16,7 @@ function readRaceResults(races, teamNames) {
 		points: Math.round(Results.reduce((total, { points }) => total + Number(points), 0) * 100) / 100,
 		// The place on the starting grid, 0 for a start from the pit lane
 		grid: Number(Results[0].grid),
-		team: findTeam(teamNames, Results[0].Constructor, Number(season))
+		team: findConstructorTeam(teamNames, Results[0].Constructor, Number(season))
 	}));
 }
 

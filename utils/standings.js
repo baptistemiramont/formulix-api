@@ -1,4 +1,4 @@
-const { listTeamNames, findTeam } = require("./teams.js");
+const { listTeamNames, findConstructorTeam } = require("./teams.js");
 
 // The constructors' championship started in 1958: earlier seasons have no standings
 const FIRST_SEASON = 1958;
@@ -97,7 +97,7 @@ function compareStandings(standing, other) {
  * @param {number} [sources.pointsAtStake] - The running season's Points at stake, none known without them
  * @returns {{ slug: string, standings: object[] }[]} Every team, with its standings in season order
  */
-function buildStandings({ standingsLists, teams, runningSeason, pointsAtStake = Infinity }) {
+function buildConstructorsStandings({ standingsLists, teams, runningSeason, pointsAtStake = Infinity }) {
 	const teamNames = listTeamNames(teams);
 	const standingsByTeam = new Map(teams.map(({ slug }) => [slug, new Map()]));
 
@@ -107,7 +107,7 @@ function buildStandings({ standingsLists, teams, runningSeason, pointsAtStake = 
 		const isClinched = isRunning && isLeadSafe(ConstructorStandings, pointsAtStake);
 
 		for (const constructorStanding of ConstructorStandings) {
-			const { slug } = findTeam(teamNames, constructorStanding.Constructor, seasonNumber);
+			const { slug } = findConstructorTeam(teamNames, constructorStanding.Constructor, seasonNumber);
 
 			if (!slug) continue;
 
@@ -150,7 +150,7 @@ function buildDriverStandings({ standingsLists, drivers, teams, runningSeason, p
 
 			return [{
 				...toStanding(driverStanding, seasonNumber, !isRunning, isRunning && isLeadSafe(DriverStandings, pointsAtStake)),
-				teams: driverStanding.Constructors.map((constructor) => findTeam(teamNames, constructor, seasonNumber))
+				teams: driverStanding.Constructors.map((constructor) => findConstructorTeam(teamNames, constructor, seasonNumber))
 			}];
 		}).sort((a, b) => a.season - b.season)
 	}));
@@ -193,7 +193,7 @@ function buildTeamRoundStandings({ standingsLists, teams }) {
 		const seasonNumber = Number(season);
 
 		for (const constructorStanding of ConstructorStandings) {
-			const { slug } = findTeam(teamNames, constructorStanding.Constructor, seasonNumber);
+			const { slug } = findConstructorTeam(teamNames, constructorStanding.Constructor, seasonNumber);
 
 			if (!slug) continue;
 
@@ -392,7 +392,7 @@ function findTeamSeasons(driverStandings, teamSlug) {
 
 module.exports = {
 	FIRST_SEASON,
-	buildStandings,
+	buildConstructorsStandings,
 	buildDriverStandings,
 	countPointsAtStake,
 	buildTeamRoundStandings,

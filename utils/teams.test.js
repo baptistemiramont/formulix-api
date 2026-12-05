@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { listTeamNames, findTeamName, findTeam, findSeasonName, findSeasonColor, compareTeamDrivers, listTeamDrivers } = require("./teams.js");
+const { listTeamNames, findTeamName, findConstructorTeam, findSeasonName, findSeasonColor, compareTeamDrivers, listTeamDrivers } = require("./teams.js");
 
 const TEAMS = [
 	{
@@ -51,23 +51,23 @@ describe("findTeamName", () => {
 	});
 });
 
-describe("findTeam", () => {
+describe("findConstructorTeam", () => {
 	const teamNames = listTeamNames(TEAMS);
 
 	it("links a constructor to the team that raced under it that season", () => {
-		assert.deepEqual(findTeam(teamNames, { constructorId: "renault", name: "Renault" }, 2005), { name: "Renault F1 Team", slug: "alpine" });
+		assert.deepEqual(findConstructorTeam(teamNames, { constructorId: "renault", name: "Renault" }, 2005), { name: "Renault F1 Team", slug: "alpine" });
 	});
 
 	it("leaves out a constructor of the same name from another era", () => {
-		assert.deepEqual(findTeam(teamNames, { constructorId: "renault", name: "Renault" }, 1983), { name: "Renault", slug: null });
+		assert.deepEqual(findConstructorTeam(teamNames, { constructorId: "renault", name: "Renault" }, 1983), { name: "Renault", slug: null });
 	});
 
 	it("links every constructor a team raced under", () => {
-		assert.equal(findTeam(teamNames, { constructorId: "mclaren-ford", name: "McLaren-Ford" }, 1968).slug, "mclaren");
+		assert.equal(findConstructorTeam(teamNames, { constructorId: "mclaren-ford", name: "McLaren-Ford" }, 1968).slug, "mclaren");
 	});
 
 	it("leaves out a constructor Formulix does not follow", () => {
-		assert.deepEqual(findTeam(teamNames, { constructorId: "brabham", name: "Brabham" }, 1983), { name: "Brabham", slug: null });
+		assert.deepEqual(findConstructorTeam(teamNames, { constructorId: "brabham", name: "Brabham" }, 1983), { name: "Brabham", slug: null });
 	});
 });
 

@@ -72,7 +72,7 @@ function findSeasonColor(team, season) {
  * @param {number} season - The season
  * @returns {{ name: string, slug: string|null }} The team, without slug when Formulix does not follow it
  */
-function findTeam(teamNames, constructor, season) {
+function findConstructorTeam(teamNames, constructor, season) {
 	const teamName = findTeamName(teamNames, constructor, season);
 
 	return teamName ? { name: teamName.name, slug: teamName.teamSlug } : { name: constructor.name, slug: null };
@@ -118,7 +118,7 @@ function listTeamDrivers(teamDetails, currentDriverSlugs, teamSeasons) {
 module.exports = {
 	listTeamNames,
 	findTeamName,
-	findTeam,
+	findConstructorTeam,
 	findSeasonName,
 	findSeasonColor,
 	compareTeamDrivers,

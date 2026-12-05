@@ -241,7 +241,7 @@ async function replaceDrivers(drivers) {
  * @param {object[]} drivers - The drivers, each with their slug and Drivers' standings
  * @returns {Promise<object>} The counts before and after and the drivers the API does not hold, or { error } for standings turned down
  */
-async function replaceStandings(drivers) {
+async function replaceDriverStandings(drivers) {
 	// Without any standing, the refresh failed: every followed driver raced some season
 	if (!Array.isArray(drivers) || !drivers.every(isValidDriverStandings) || !drivers.some(({ standings }) => standings.length)) {
 		return { error: "Drivers must be a list of { slug, standings }, with at least one standing" };
@@ -264,4 +264,4 @@ async function replaceStandings(drivers) {
 	};
 }
 
-module.exports = { listDrivers, searchDrivers, findDriver, replaceDrivers, replaceStandings };
+module.exports = { listDrivers, searchDrivers, findDriver, replaceDrivers, replaceDriverStandings };
