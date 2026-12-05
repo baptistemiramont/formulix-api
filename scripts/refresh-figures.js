@@ -2,7 +2,6 @@
 // Writes them to data/drivers.json, data/driver-standings.json and data/race-results.json, which the seeders load, and sends them to the API
 // Usage: API_URL=https://... REFRESH_TOKEN=... node scripts/refresh-figures.js
 // With --snapshot, only writes them
-const fs = require("fs");
 const path = require("path");
 const drivers = require("../data/drivers.json");
 const teams = require("../data/teams.json");
@@ -13,66 +12,13 @@ const { readDriverIdentity } = require("../utils/identity.js");
 const { readRaceResults } = require("../utils/results.js");
 const { buildDriverStandings, countPointsAtStake } = require("../utils/standings.js");
 const { listTeamNames } = require("../utils/teams.js");
-const { POINTS_AT_STAKE, RESOURCES_PATH } = require("../utils/constants.js");
+const { runRefresh, sendRefresh } = require("../utils/admin.js");
+const { POINTS_AT_STAKE } = require("../utils/constants.js");
+const { writeSnapshot } = require("../utils/snapshots.js");
 
 const DRIVERS_PATH = path.join(__dirname, "../data/drivers.json");
-const SNAPSHOT_PATH = path.join(__dirname, "../data/driver-standings.json");
+const STANDINGS_PATH = path.join(__dirname, "../data/driver-standings.json");
 const RESULTS_PATH = path.join(__dirname, "../data/race-results.json");
-
-/**
- * Writes lists of each driver's entries, one entry per line to keep the file readable
- * @param {{ slug: string }[]} drivers - The drivers, each with their entries under the given key
- * @param {string} key - The key of the entries, e.g. "standings"
- * @returns {string} The file's content
- */
-function writeByDriver(drivers, key) {
-	const lines = drivers.map(({ slug, [key]: entries }) => {
-		const entryLines = entries.map((entry) => `\t\t\t${JSON.stringify(entry)}`).join(",\n");
-
-		return `\t{\n\t\t"slug": ${JSON.stringify(slug)},\n\t\t${JSON.stringify(key)}: [${entries.length ? `\n${entryLines}\n\t\t` : ""}]\n\t}`;
-	});
-
-	return `[\n${lines.join(",\n")}\n]\n`;
-}
-
-/**
- * Writes the drivers into data/drivers.json, their standings and Race results to their snapshots, one driver, season or Grand Prix per line
- * @param {object[]} builtDrivers - The drivers, with their Figures, identity, Current team and Team names
- * @param {object[]} builtStandings - The drivers' standings, as buildDriverStandings returns them
- * @param {object[]} builtResults - The drivers' Race results, each driver with their slug
- */
-function writeSnapshot(builtDrivers, builtStandings, builtResults) {
-	const driverLines = builtDrivers.map((driver) => `\t${JSON.stringify(driver)}`);
-
-	fs.writeFileSync(DRIVERS_PATH, `[\n${driverLines.join(",\n")}\n]\n`);
-	fs.writeFileSync(SNAPSHOT_PATH, writeByDriver(builtStandings, "standings"));
-	fs.writeFileSync(RESULTS_PATH, writeByDriver(builtResults, "results"));
-}
-
-/**
- * Sends a refresh to the API
- * @param {string} route - The admin route, e.g. "/drivers"
- * @param {object} body - The body to send
- * @returns {Promise<object>} The data the API answered
- */
-async function send(route, body) {
-	const { API_URL, REFRESH_TOKEN } = process.env;
-	const response = await fetch(`${API_URL}${RESOURCES_PATH.ENDPOINTS_ROOT}/admin${route}`, {
-		method: "PUT",
-		headers: {
-			"Content-Type": "application/json",
-			Authorization: `Bearer ${REFRESH_TOKEN}`
-		},
-		body: JSON.stringify(body)
-	});
-	const { message, data } = await response.json().catch(() => ({}));
-
-	if (!response.ok) {
-		throw new Error(`The API answered ${response.status} to ${route}: ${message || response.statusText}`);
-	}
-
-	return data;
-}
 
 /**
  * Lists the seasons a driver raced for a team Formulix does not follow, a sign of a constructor missing from its jolpicaIds
@@ -85,13 +31,7 @@ function findUnfollowedTeams(builtStandings) {
 	}));
 }
 
-async function main() {
-	const isSnapshot = process.argv.includes("--snapshot");
-
-	if (!isSnapshot && (!process.env.API_URL || !process.env.REFRESH_TOKEN)) {
-		throw new Error("API_URL and REFRESH_TOKEN are required");
-	}
-
+async function main({ isSnapshot }) {
 	// Every result at once: a page per driver would take more requests than Jolpica allows in an hour
 	const races = await fetchRaceResults("/results/");
 
@@ -160,14 +100,17 @@ async function main() {
 	const builtResults = keptDrivers.map(({ slug, jolpicaId }) => ({ slug, results: readRaceResults(racesByDriver.get(jolpicaId), teamNames) }));
 
 	// The API keeps a driver without a GP start, such as a rookie written by hand before their first Grand Prix: so does the snapshot
-	writeSnapshot([...keptDrivers, ...withoutStart], keptStandings, builtResults);
+	// One driver per line, then each driver's standings and Race results one season or Grand Prix per line
+	writeSnapshot(DRIVERS_PATH, [...keptDrivers, ...withoutStart]);
+	writeSnapshot(STANDINGS_PATH, keptStandings, "standings");
+	writeSnapshot(RESULTS_PATH, builtResults, "results");
 
 	if (isSnapshot) {
-		console.log(`✅ ${keptDrivers.length} driver(s) written to ${path.relative(process.cwd(), DRIVERS_PATH)} and ${path.relative(process.cwd(), SNAPSHOT_PATH)}`);
+		console.log(`✅ ${keptDrivers.length} driver(s) written to ${path.relative(process.cwd(), DRIVERS_PATH)} and ${path.relative(process.cwd(), STANDINGS_PATH)}`);
 		return;
 	}
 
-	const driversData = await send("/drivers", { drivers: keptDrivers });
+	const driversData = await sendRefresh("/drivers", { drivers: keptDrivers });
 
 	// A part of the career is an object or a list, shown as the JSON it is sent as
 	const show = (value) => (typeof value === "object" && value !== null ? JSON.stringify(value) : value);
@@ -184,13 +127,13 @@ async function main() {
 
 	console.log(`✅ ${driversData.created.length} driver(s) created, ${driversData.updated.length} updated, ${driversData.unchanged} unchanged; ${linksAfter} driver's Team name(s), before ${linksBefore}`);
 
-	const { standings: [before, after], unknown } = await send("/driver-standings", { drivers: keptStandings });
+	const { standings: [before, after], unknown } = await sendRefresh("/driver-standings", { drivers: keptStandings });
 
 	if (unknown.length) console.log(`⚠️  Unknown to the API: ${unknown.join(", ")}`);
 
 	console.log(`✅ ${after} drivers' standing(s), before ${before}; ${runningSeason ? `${runningSeason} still running, ${pointsAtStake} point(s) at stake${champion ? `, won by ${champion.slug}` : ""}` : `${lastList.season} over`}`);
 
-	const { results: [resultsBefore, resultsAfter], unknown: withoutResults } = await send("/race-results", { drivers: builtResults });
+	const { results: [resultsBefore, resultsAfter], unknown: withoutResults } = await sendRefresh("/race-results", { drivers: builtResults });
 
 	if (withoutResults.length) console.log(`⚠️  Race results of drivers unknown to the API: ${withoutResults.join(", ")}`);
 
@@ -202,7 +145,4 @@ async function main() {
 	}
 }
 
-main().catch((error) => {
-	console.error(`❌ ${error.message}`);
-	process.exit(1);
-});
+runRefresh(main);
