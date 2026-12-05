@@ -230,6 +230,7 @@ _Avoid_: Cache, snapshot (the seeders' data files), download
 - "Pole" means the fastest qualifier for some sources and the driver starting first for others, who differ after a grid penalty: resolved, a **Pole position** is taken from the starting grid.
 - "Constructor", as race results use it, splits a **Team** at each change of name and gathers unrelated teams under one name (Team Lotus and the Enstone Lotus): resolved, a Grand Prix win goes to the **Team** that raced under that name that season, whatever engine its chassis carried.
 - Race results list as drivers some who never started a Grand Prix, from those who failed to qualify to those who only drove in practice: resolved, a **Driver** has at least one **GP start**.
+- Race results mark as withdrawn some drivers who stopped after covering laps, Lauda in Japan 1976 after two: resolved, a withdrawal after a lap covered is a **GP start** and a **Retirement**.
 - "Active team" named a driver's team today, while a team is active as long as it is on the grid: resolved, a driver has a **Current team**, and only a **Team** is active or not.
 - "Country" named both where a **Circuit** stands and the country a driver races for: resolved, a driver has a **Nationality**, and only a **Circuit** has a country.
 - A team's "world championships" counted only the titles won under its current name: resolved, a **Team** counts every **Constructors' title** won under any of its names, and a **World title** is only ever a driver's.
