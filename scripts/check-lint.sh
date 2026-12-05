@@ -9,7 +9,8 @@ if [ "$FILES" = "" ]; then
     exit 0
 fi
 
-npm run lint $FILES
+# Only the staged files: npm run lint would add the whole project to them
+npx eslint $FILES
 
 if [ $? -ne 0 ]; then
     echo "❌ ESLint found errors. Please fix them and try committing again"
