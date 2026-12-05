@@ -1,5 +1,6 @@
-const { CAREER_FIELDS, FIGURE_FIELDS, isGrandPrixStart, isValidDriverCareer, isValidDriverFigures } = require("./figures.js");
+const { CAREER_FIELDS, FIGURE_FIELDS, isValidDriverCareer, isValidDriverFigures } = require("./figures.js");
 const { IDENTITY_FIELDS, isValidDriverIdentity } = require("./identity.js");
+const { isGrandPrixStart, readResult } = require("./results.js");
 const { findConstructorTeam, findTeamName } = require("./teams.js");
 
 // The countries of the nationalities Jolpica gives, named as data/drivers.json names them
@@ -95,12 +96,21 @@ function groupRacesByDriver(races) {
 }
 
 /**
+ * Tells whether a race result is a GP start
+ * @param {object} result - The result, as Jolpica returns it
+ * @returns {boolean} Whether the driver started the Grand Prix in that car
+ */
+function isStartedResult(result) {
+	return isGrandPrixStart(readResult(result));
+}
+
+/**
  * Tells whether a driver started a race, in any of the cars they shared
  * @param {object} race - The race, with the driver's results only
  * @returns {boolean} Whether one of the results is a GP start
  */
 function isStartedRace(race) {
-	return race.Results.some(isGrandPrixStart);
+	return race.Results.some(isStartedResult);
 }
 
 /**
@@ -196,7 +206,7 @@ function findCurrentTeams(races, teamNames) {
 	for (const result of latestRace?.Results ?? []) {
 		const { slug } = findConstructorTeam(teamNames, result.Constructor, Number(latestRace.season));
 
-		if (slug && isGrandPrixStart(result)) currentTeams.set(result.Driver.driverId, slug);
+		if (slug && isStartedResult(result)) currentTeams.set(result.Driver.driverId, slug);
 	}
 
 	return currentTeams;
@@ -209,7 +219,7 @@ function findCurrentTeams(races, teamNames) {
  * @returns {string[]} The slugs of the names
  */
 function listDriverTeamNames(races, teamNames) {
-	const slugs = races.flatMap((race) => race.Results.filter(isGrandPrixStart).map((result) => {
+	const slugs = races.flatMap((race) => race.Results.filter(isStartedResult).map((result) => {
 		return findTeamName(teamNames, result.Constructor, Number(race.season))?.slug;
 	}));
 

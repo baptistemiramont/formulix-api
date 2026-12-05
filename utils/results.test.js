@@ -12,14 +12,14 @@ const TEAM_NAMES = listTeamNames([
  * Builds a race as Jolpica returns it for a single driver
  * @param {string} season - The season
  * @param {string} round - The round
- * @param {object[]} results - The driver's results, each a position, points and a constructor
+ * @param {object[]} results - The driver's results, each a position, points and a constructor, then the grid slot and the laps covered
  * @returns {object} The race
  */
 function race(season, round, results) {
 	return {
 		season,
 		round,
-		Results: results.map(([positionText, points, constructorId, grid = "1"]) => ({ positionText, points, grid, Constructor: { constructorId, name: constructorId } }))
+		Results: results.map(([positionText, points, constructorId, grid = "1", laps = "50"]) => ({ positionText, points, grid, laps, Constructor: { constructorId, name: constructorId } }))
 	};
 }
 
@@ -42,6 +42,12 @@ describe("readRaceResults", () => {
 		const [shared] = readRaceResults([race("1956", "1", [["4", "0.333333", "ferrari"], ["5", "0.333333", "ferrari"], ["6", "0.333333", "ferrari"]])], TEAM_NAMES);
 
 		assert.equal(shared.points, 1);
+	});
+
+	it("reads a withdrawal after a lap covered as a Retirement, one before the start as a withdrawal", () => {
+		const results = readRaceResults([race("1976", "16", [["W", "0", "ferrari", "3", "2"]]), race("1977", "1", [["W", "0", "ferrari", "0", "0"]])], TEAM_NAMES);
+
+		assert.deepEqual(results.map(({ result }) => result), ["R", "W"]);
 	});
 
 	it("names a team Formulix does not follow, without slug", () => {
@@ -84,7 +90,7 @@ describe("alignRaceResults", () => {
  * Builds a car of a team at a Grand Prix, as the driver's page reads it
  * @param {string} slug - The driver's slug
  * @param {number} round - The round, in 2026
- * @param {string} result - The result, as race results classify it
+ * @param {string} result - The result, as readResult reads it
  * @param {number} grid - The place on the grid, 0 from the pit lane
  * @param {number} [points] - The points scored
  * @returns {object} The car
@@ -187,5 +193,24 @@ describe("readCareerProgression", () => {
 
 	it("gives an empty progression to a driver without a start", () => {
 		assert.deepEqual(readCareerProgression([]), { wins: [], podiums: [], seasons: [] });
+	});
+});
+
+describe("Race results of data/", () => {
+	// As a refresh writes them: each driver's Race results tell the GP starts and Retirements of their Figures
+	const drivers = require("../data/drivers.json");
+	const resultsBySlug = new Map(require("../data/race-results.json").map(({ slug, results }) => [slug, results]));
+
+	it("give every driver a Career progression as long as their GP starts", () => {
+		const differing = drivers.filter(({ slug, gpStarts }) => readCareerProgression(resultsBySlug.get(slug) ?? []).wins.length !== gpStarts);
+
+		assert.deepEqual(differing.map(({ slug }) => slug), []);
+	});
+
+	// A driver written by hand before their first GP start has no Race result yet
+	it("give every driver as many Retirements as their Figures", () => {
+		const differing = drivers.filter(({ slug, retirements = 0 }) => (resultsBySlug.get(slug) ?? []).filter(({ result }) => result === "R").length !== retirements);
+
+		assert.deepEqual(differing.map(({ slug }) => slug), []);
 	});
 });

@@ -1,5 +1,6 @@
 const { isDeepStrictEqual } = require("node:util");
 const { describeCircuit } = require("./circuits.js");
+const { RETIREMENT, isGrandPrixStart, readResult } = require("./results.js");
 const { countTitles } = require("./standings.js");
 
 const FIGURE_FIELDS = ["podiums", "gpStarts", "worldTitles"];
@@ -9,12 +10,6 @@ const CAREER_FIELDS = ["fastestLaps", "retirements", "bestFinish", "firsts", "re
 
 const PODIUM_POSITIONS = ["1", "2", "3"];
 
-// Withdrawn or failed to qualify: an entry, but a start only if a lap was covered
-const NON_START_POSITIONS = ["W", "F"];
-
-// Stopped before the end, as opposed to disqualified (D), excluded (E) or still running too far behind (N)
-const RETIREMENT_POSITION = "R";
-
 // Race results give the fastest lap of every Grand Prix from 2004 on, of only a few before
 const FASTEST_LAPS_SINCE = 2004;
 
@@ -23,21 +18,12 @@ const FASTEST_LAP_RANK = "1";
 const RECENT_FORM_LENGTH = 5;
 
 /**
- * Gets the driver's result out of a race returned by Jolpica for a single driver
+ * Reads the driver's result out of a race returned by Jolpica for a single driver, as Formulix keeps it
  * @param {object} race - The race, with the driver's result only
- * @returns {object} The driver's result
+ * @returns {string} The place, or a letter ("R", "D", "W"...)
  */
 function driverResult(race) {
-	return race.Results[0];
-}
-
-/**
- * Tells whether a race result is a GP start
- * @param {object} result - The result, as Jolpica returns it
- * @returns {boolean} Whether the driver started the Grand Prix
- */
-function isGrandPrixStart({ positionText, laps }) {
-	return !NON_START_POSITIONS.includes(positionText) || Number(laps) > 0;
+	return readResult(race.Results[0]);
 }
 
 /**
@@ -55,16 +41,16 @@ function countGrandPrixStarts(races) {
  * @returns {number} The number of podiums
  */
 function countPodiums(races) {
-	return races.map(driverResult).filter(({ positionText }) => PODIUM_POSITIONS.includes(positionText)).length;
+	return races.map(driverResult).filter((result) => PODIUM_POSITIONS.includes(result)).length;
 }
 
 /**
  * Tells whether a race result is a finish with a place, whatever stopped the car once classified
- * @param {object} result - The result, as Jolpica returns it
+ * @param {string} result - The result, as driverResult gives it
  * @returns {boolean} Whether the driver was classified at a place
  */
-function isPlaced({ positionText }) {
-	return /^\d+$/.test(positionText);
+function isPlaced(result) {
+	return /^\d+$/.test(result);
 }
 
 /**
@@ -77,7 +63,7 @@ function countFastestLaps(races) {
 
 	if (!countedRaces.length) return null;
 
-	return countedRaces.map(driverResult).filter(({ FastestLap }) => FastestLap?.rank === FASTEST_LAP_RANK).length;
+	return countedRaces.filter(({ Results }) => Results[0].FastestLap?.rank === FASTEST_LAP_RANK).length;
 }
 
 /**
@@ -86,7 +72,7 @@ function countFastestLaps(races) {
  * @returns {number} The number of Retirements
  */
 function countRetirements(races) {
-	return races.map(driverResult).filter(({ positionText }) => positionText === RETIREMENT_POSITION).length;
+	return races.map(driverResult).filter((result) => result === RETIREMENT).length;
 }
 
 /**
@@ -95,7 +81,7 @@ function countRetirements(races) {
  * @returns {{ position: number, count: number }|null} The Best finish, or null for a driver never classified
  */
 function findBestFinish(races) {
-	const positions = races.map(driverResult).filter(isPlaced).map(({ positionText }) => Number(positionText));
+	const positions = races.map(driverResult).filter(isPlaced).map(Number);
 
 	if (!positions.length) return null;
 
@@ -122,7 +108,7 @@ function describeGrandPrix({ season, round, raceName, Circuit }) {
  */
 function findFirsts(races) {
 	const firstStart = races.find((race) => isGrandPrixStart(driverResult(race)));
-	const firstPodium = races.find((race) => PODIUM_POSITIONS.includes(driverResult(race).positionText));
+	const firstPodium = races.find((race) => PODIUM_POSITIONS.includes(driverResult(race)));
 
 	return {
 		start: firstStart ? describeGrandPrix(firstStart) : null,
@@ -134,12 +120,12 @@ function findFirsts(races) {
  * Reads the results of the driver's latest Grands Prix, their Recent form
  * @param {object[]} races - The driver's races, as Jolpica returns them, in season order
  * @param {boolean} hasCurrentTeam - Whether the driver raced the latest Grand Prix
- * @returns {object[]|null} The latest Grands Prix, the oldest first, each with its result as race results classify it ("1", "R", "D"...), or null for a driver without a Current team
+ * @returns {object[]|null} The latest Grands Prix, the oldest first, each with its result as readResult reads it ("1", "R", "D"...), or null for a driver without a Current team
  */
 function readRecentForm(races, hasCurrentTeam) {
 	if (!hasCurrentTeam) return null;
 
-	return races.slice(-RECENT_FORM_LENGTH).map((race) => ({ ...describeGrandPrix(race), result: driverResult(race).positionText }));
+	return races.slice(-RECENT_FORM_LENGTH).map((race) => ({ ...describeGrandPrix(race), result: driverResult(race) }));
 }
 
 /**
@@ -259,7 +245,6 @@ module.exports = {
 	addFirstWinAndPole,
 	isValidDriverCareer,
 	isSameValue,
-	isGrandPrixStart,
 	countGrandPrixStarts,
 	countPodiums,
 	computeDriverFigures,

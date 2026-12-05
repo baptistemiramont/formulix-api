@@ -1,5 +1,30 @@
 const { findConstructorTeam } = require("./teams.js");
 
+// Withdrawn or failed to qualify: an entry, but no start
+const NOT_STARTED = ["W", "F"];
+
+// Stopped before the end, as opposed to disqualified (D), excluded (E) or still running too far behind (N)
+const RETIREMENT = "R";
+
+/**
+ * Reads a driver's result in a race as Formulix keeps it
+ * Race results mark as withdrawn some drivers who stopped after covering laps: a GP start, so a Retirement
+ * @param {{ positionText: string, laps: string }} result - The result, as Jolpica returns it
+ * @returns {string} The place, or a letter ("R", "D", "W"...)
+ */
+function readResult({ positionText, laps }) {
+	return NOT_STARTED.includes(positionText) && Number(laps) > 0 ? RETIREMENT : positionText;
+}
+
+/**
+ * Tells whether a Race result is a GP start
+ * @param {string} result - The result, as readResult gives it
+ * @returns {boolean} Whether the driver started the Grand Prix
+ */
+function isGrandPrixStart(result) {
+	return !NOT_STARTED.includes(result);
+}
+
 /**
  * Reads a driver's Race results out of their races
  * A driver who shared cars in the 1950s keeps their best place, which race results list first, and the points of every car
@@ -11,7 +36,7 @@ function readRaceResults(races, teamNames) {
 	return races.map(({ season, round, Results }) => ({
 		season: Number(season),
 		round: Number(round),
-		result: Results[0].positionText,
+		result: readResult(Results[0]),
 		// Shared points come as fractions: rounded, they add up as the championship counted them
 		points: Math.round(Results.reduce((total, { points }) => total + Number(points), 0) * 100) / 100,
 		// The place on the starting grid, 0 for a start from the pit lane
@@ -56,8 +81,6 @@ function alignRaceResults(rounds, raceResults) {
 	return rounds.map((round) => resultsByRound.get(round) ?? null);
 }
 
-// Withdrawn or failed to qualify: no start, so no duel
-const NOT_STARTED = ["W", "F"];
 // Behind every place: a Retirement, or a car still running too far behind; a disqualification comes behind those too
 const RETIREMENT_OR_TOO_FAR_BEHIND = ["R", "N"];
 const BEHIND_EVERY_PLACE = 1000;
@@ -65,7 +88,7 @@ const BEHIND_EVERY_RETIREMENT = 2000;
 
 /**
  * Orders a Race result for a Teammate duel: the lower, the further ahead
- * @param {string} result - The result, as race results classify it
+ * @param {string} result - The result, as readResult reads it
  * @returns {number} The place, or a number behind every place for a Retirement, a car not classified or a disqualification
  */
 function orderResult(result) {
@@ -111,7 +134,8 @@ function listTeammateDuels(cars, driverSlug) {
 		const car = grandPrixCars.find(({ driver }) => driver.slug === driverSlug);
 		const teammateCar = grandPrixCars.find(({ driver }) => driver.slug !== driverSlug);
 
-		if (!car || !teammateCar || [car, teammateCar].some(({ result }) => NOT_STARTED.includes(result))) continue;
+		// A Grand Prix one of them did not start is no duel
+		if (!car || !teammateCar || [car, teammateCar].some(({ result }) => !isGrandPrixStart(result))) continue;
 
 		const key = `${car.season}-${teammateCar.driver.slug}`;
 
@@ -160,7 +184,7 @@ const PODIUM_RESULTS = ["1", "2", "3"];
  */
 function readCareerProgression(raceResults) {
 	const starts = raceResults
-		.filter(({ result }) => !NOT_STARTED.includes(result))
+		.filter(({ result }) => isGrandPrixStart(result))
 		.sort((a, b) => a.season - b.season || a.round - b.round);
 	const progression = { wins: [], podiums: [], seasons: [] };
 	let wins = 0;
@@ -180,6 +204,9 @@ function readCareerProgression(raceResults) {
 }
 
 module.exports = {
+	RETIREMENT,
+	readResult,
+	isGrandPrixStart,
 	readRaceResults,
 	readCareerProgression,
 	listTeammateDuels,
