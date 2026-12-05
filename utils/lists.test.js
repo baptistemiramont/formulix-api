@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { LIST_SPECS, NO_CURRENT_TEAM, listItems, matchesSearch } = require("./lists.js");
+const { LIST_SPECS, NO_CURRENT_TEAM, listItems, matchesSearch, orderCircuits } = require("./lists.js");
 const { LISTS } = require("./constants.js");
 
 /**
@@ -181,5 +181,17 @@ describe("listItems, by page", () => {
 
 	it("gives no options to a list whose filters have none", () => {
 		assert.deepEqual(listItems(TEAMS, { page: "1" }, LIST_SPECS.teams).meta.filters, {});
+	});
+});
+describe("orderCircuits", () => {
+	it("puts the Active circuits first, each group by name", () => {
+		const circuits = [
+			{ name: "Zandvoort", isActive: true },
+			{ name: "Aintree", isActive: false },
+			{ name: "Albert Park", isActive: true },
+			{ name: "Montjuïc", isActive: false }
+		];
+
+		assert.deepEqual(orderCircuits(circuits).map(({ name }) => name), ["Albert Park", "Zandvoort", "Aintree", "Montjuïc"]);
 	});
 });

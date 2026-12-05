@@ -190,9 +190,23 @@ function listItems(items, query, { searchFields, filters }) {
 	};
 }
 
+/**
+ * Orders the circuits as the app shows them: the active ones first, then by name
+ * @param {object[]} circuits - The circuits
+ * @returns {object[]} The circuits, in order
+ */
+function orderCircuits(circuits) {
+	return [...circuits].sort((a, b) => {
+		if (a.isActive && !b.isActive) return -1;
+		if (!a.isActive && b.isActive) return 1;
+		return a.name.localeCompare(b.name);
+	});
+}
+
 module.exports = {
 	LIST_SPECS,
 	NO_CURRENT_TEAM,
 	listItems,
-	matchesSearch
+	matchesSearch,
+	orderCircuits
 };

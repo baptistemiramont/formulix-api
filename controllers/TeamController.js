@@ -6,7 +6,7 @@ const { findAvatarCredit } = require("../utils/portraits.js");
 const { LIST_SPECS, listItems } = require("../utils/lists.js");
 const { countTitles, findTeamSeasons, isTitle, isValidTeamStandings } = require("../utils/standings.js");
 const { compareTeamDrivers } = require("../utils/teams.js");
-const { findWonOrPoleGrandsPrix } = require("./CircuitController.js");
+const { findWonOrPoleGrandsPrix } = require("../services/circuits.js");
 
 /**
  * Lists every team, in the order the app shows them: the grid first, then the teams that left it, the latest first

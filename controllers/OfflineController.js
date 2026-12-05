@@ -1,7 +1,7 @@
 const { Driver, Team, TeamDetail } = require("../models/index.js");
 const { CACHE } = require("../utils/constants.js");
 const { collectAnswers, listKeptImages } = require("../utils/offline.js");
-const { findCircuit, listCircuits } = require("./CircuitController.js");
+const { findCircuit, listCircuits } = require("../services/circuits.js");
 const { findDriver, listDrivers } = require("./DriverController.js");
 const { findRecords } = require("./RecordController.js");
 const { findConstructorsChampionship, findDriversChampionship } = require("./StandingController.js");
