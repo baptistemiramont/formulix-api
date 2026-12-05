@@ -195,3 +195,22 @@ describe("readCareerProgression", () => {
 		assert.deepEqual(readCareerProgression([]), { wins: [], podiums: [], seasons: [] });
 	});
 });
+
+describe("Race results of data/", () => {
+	// As a refresh writes them: each driver's Race results tell the GP starts and Retirements of their Figures
+	const drivers = require("../data/drivers.json");
+	const resultsBySlug = new Map(require("../data/race-results.json").map(({ slug, results }) => [slug, results]));
+
+	it("give every driver a Career progression as long as their GP starts", () => {
+		const differing = drivers.filter(({ slug, gpStarts }) => readCareerProgression(resultsBySlug.get(slug) ?? []).wins.length !== gpStarts);
+
+		assert.deepEqual(differing.map(({ slug }) => slug), []);
+	});
+
+	// A driver written by hand before their first GP start has no Race result yet
+	it("give every driver as many Retirements as their Figures", () => {
+		const differing = drivers.filter(({ slug, retirements = 0 }) => (resultsBySlug.get(slug) ?? []).filter(({ result }) => result === "R").length !== retirements);
+
+		assert.deepEqual(differing.map(({ slug }) => slug), []);
+	});
+});
