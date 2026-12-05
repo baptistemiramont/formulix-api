@@ -2,7 +2,6 @@
 // Writes them to data/drivers.json, data/driver-standings.json and data/race-results.json, which the seeders load, and sends them to the API
 // Usage: API_URL=https://... REFRESH_TOKEN=... node scripts/refresh-figures.js
 // With --snapshot, only writes them
-const fs = require("fs");
 const path = require("path");
 const drivers = require("../data/drivers.json");
 const teams = require("../data/teams.json");
@@ -14,40 +13,11 @@ const { readRaceResults } = require("../utils/results.js");
 const { buildDriverStandings, countPointsAtStake } = require("../utils/standings.js");
 const { listTeamNames } = require("../utils/teams.js");
 const { POINTS_AT_STAKE, RESOURCES_PATH } = require("../utils/constants.js");
+const { writeSnapshot } = require("../utils/snapshots.js");
 
 const DRIVERS_PATH = path.join(__dirname, "../data/drivers.json");
-const SNAPSHOT_PATH = path.join(__dirname, "../data/driver-standings.json");
+const STANDINGS_PATH = path.join(__dirname, "../data/driver-standings.json");
 const RESULTS_PATH = path.join(__dirname, "../data/race-results.json");
-
-/**
- * Writes lists of each driver's entries, one entry per line to keep the file readable
- * @param {{ slug: string }[]} drivers - The drivers, each with their entries under the given key
- * @param {string} key - The key of the entries, e.g. "standings"
- * @returns {string} The file's content
- */
-function writeByDriver(drivers, key) {
-	const lines = drivers.map(({ slug, [key]: entries }) => {
-		const entryLines = entries.map((entry) => `\t\t\t${JSON.stringify(entry)}`).join(",\n");
-
-		return `\t{\n\t\t"slug": ${JSON.stringify(slug)},\n\t\t${JSON.stringify(key)}: [${entries.length ? `\n${entryLines}\n\t\t` : ""}]\n\t}`;
-	});
-
-	return `[\n${lines.join(",\n")}\n]\n`;
-}
-
-/**
- * Writes the drivers into data/drivers.json, their standings and Race results to their snapshots, one driver, season or Grand Prix per line
- * @param {object[]} builtDrivers - The drivers, with their Figures, identity, Current team and Team names
- * @param {object[]} builtStandings - The drivers' standings, as buildDriverStandings returns them
- * @param {object[]} builtResults - The drivers' Race results, each driver with their slug
- */
-function writeSnapshot(builtDrivers, builtStandings, builtResults) {
-	const driverLines = builtDrivers.map((driver) => `\t${JSON.stringify(driver)}`);
-
-	fs.writeFileSync(DRIVERS_PATH, `[\n${driverLines.join(",\n")}\n]\n`);
-	fs.writeFileSync(SNAPSHOT_PATH, writeByDriver(builtStandings, "standings"));
-	fs.writeFileSync(RESULTS_PATH, writeByDriver(builtResults, "results"));
-}
 
 /**
  * Sends a refresh to the API
@@ -160,10 +130,13 @@ async function main() {
 	const builtResults = keptDrivers.map(({ slug, jolpicaId }) => ({ slug, results: readRaceResults(racesByDriver.get(jolpicaId), teamNames) }));
 
 	// The API keeps a driver without a GP start, such as a rookie written by hand before their first Grand Prix: so does the snapshot
-	writeSnapshot([...keptDrivers, ...withoutStart], keptStandings, builtResults);
+	// One driver per line, then each driver's standings and Race results one season or Grand Prix per line
+	writeSnapshot(DRIVERS_PATH, [...keptDrivers, ...withoutStart]);
+	writeSnapshot(STANDINGS_PATH, keptStandings, "standings");
+	writeSnapshot(RESULTS_PATH, builtResults, "results");
 
 	if (isSnapshot) {
-		console.log(`✅ ${keptDrivers.length} driver(s) written to ${path.relative(process.cwd(), DRIVERS_PATH)} and ${path.relative(process.cwd(), SNAPSHOT_PATH)}`);
+		console.log(`✅ ${keptDrivers.length} driver(s) written to ${path.relative(process.cwd(), DRIVERS_PATH)} and ${path.relative(process.cwd(), STANDINGS_PATH)}`);
 		return;
 	}
 

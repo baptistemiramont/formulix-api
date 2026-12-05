@@ -1,28 +1,14 @@
 // Rebuilds each team's constructors' standings, season by season, from Jolpica, writes them to data/constructors-standings.json, which the seeders load, and sends them to the API
 // Usage: API_URL=https://... REFRESH_TOKEN=... node scripts/refresh-constructors-standings.js
 // With --snapshot, only writes them
-const fs = require("fs");
 const path = require("path");
 const teams = require("../data/teams.json");
 const { fetchConstructorStandings, fetchLatestSeason, fetchRaces } = require("../utils/jolpica.js");
 const { FIRST_SEASON, buildConstructorsStandings, countPointsAtStake } = require("../utils/standings.js");
 const { POINTS_AT_STAKE, RESOURCES_PATH } = require("../utils/constants.js");
+const { writeSnapshot } = require("../utils/snapshots.js");
 
 const SNAPSHOT_PATH = path.join(__dirname, "../data/constructors-standings.json");
-
-/**
- * Writes the standings to the snapshot, one season per line to keep the file readable
- * @param {object[]} builtTeams - The teams, as buildConstructorsStandings returns them
- */
-function writeSnapshot(builtTeams) {
-	const lines = builtTeams.map(({ slug, standings }) => {
-		const standingsLines = standings.map((standing) => `\t\t\t${JSON.stringify(standing)}`).join(",\n");
-
-		return `\t{\n\t\t"slug": ${JSON.stringify(slug)},\n\t\t"standings": [${standings.length ? `\n${standingsLines}\n\t\t` : ""}]\n\t}`;
-	});
-
-	fs.writeFileSync(SNAPSHOT_PATH, `[\n${lines.join(",\n")}\n]\n`);
-}
 
 /**
  * Sends the standings to the API, which replaces the ones it holds
@@ -98,8 +84,8 @@ async function main() {
 		if (missing.length) console.log(`⚠️  No standing for ${team.slug} in ${missing.join(", ")}`);
 	}
 
-	// Written at each refresh: a deployment seeds the snapshot, and starts from this refresh
-	writeSnapshot(builtTeams);
+	// Written at each refresh, one season per line: a deployment seeds the snapshot, and starts from this refresh
+	writeSnapshot(SNAPSHOT_PATH, builtTeams, "standings");
 
 	if (isSnapshot) {
 		console.log(`✅ ${builtTeams.length} team(s) written to ${path.relative(process.cwd(), SNAPSHOT_PATH)}`);

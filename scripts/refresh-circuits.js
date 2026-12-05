@@ -1,30 +1,15 @@
 // Rebuilds the circuits and the Grands Prix they hosted from Jolpica, writes them to data/circuits.json, which the seeders load, and sends them to the API
 // Usage: API_URL=https://... REFRESH_TOKEN=... node scripts/refresh-circuits.js
 // With --snapshot, only writes them
-const fs = require("fs");
 const path = require("path");
 const drivers = require("../data/drivers.json");
 const teams = require("../data/teams.json");
 const { fetchCircuits, fetchLatestSeason, fetchRaceResults } = require("../utils/jolpica.js");
 const { buildCircuits } = require("../utils/circuits.js");
 const { RESOURCES_PATH } = require("../utils/constants.js");
+const { writeSnapshot } = require("../utils/snapshots.js");
 
 const SNAPSHOT_PATH = path.join(__dirname, "../data/circuits.json");
-
-/**
- * Writes the circuits to the snapshot, one Grand Prix per line to keep the file readable
- * @param {object[]} circuits - The circuits, as buildCircuits returns them
- */
-function writeSnapshot(circuits) {
-	const lines = circuits.map(({ grandsPrix, ...circuit }) => {
-		const fields = Object.entries(circuit).map(([key, value]) => `\t\t${JSON.stringify(key)}: ${JSON.stringify(value)},`);
-		const grandsPrixLines = grandsPrix.map((grandPrix) => `\t\t\t${JSON.stringify(grandPrix)}`).join(",\n");
-
-		return `\t{\n${fields.join("\n")}\n\t\t"grandsPrix": [${grandsPrix.length ? `\n${grandsPrixLines}\n\t\t` : ""}]\n\t}`;
-	});
-
-	fs.writeFileSync(SNAPSHOT_PATH, `[\n${lines.join(",\n")}\n]\n`);
-}
 
 /**
  * Sends the circuits to the API, which replaces the ones it holds
@@ -82,8 +67,8 @@ async function main() {
 
 	if (withoutCountryCode.length) console.log(`⚠️  No flag for: ${withoutCountryCode.join(", ")}`);
 
-	// Written at each refresh: a deployment seeds the snapshot, and starts from this refresh
-	writeSnapshot(builtCircuits);
+	// Written at each refresh, one Grand Prix per line: a deployment seeds the snapshot, and starts from this refresh
+	writeSnapshot(SNAPSHOT_PATH, builtCircuits, "grandsPrix");
 
 	if (isSnapshot) {
 		console.log(`✅ ${builtCircuits.length} circuit(s) written to ${path.relative(process.cwd(), SNAPSHOT_PATH)}`);
