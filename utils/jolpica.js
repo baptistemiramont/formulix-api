@@ -81,6 +81,23 @@ async function request(path, params = {}) {
 }
 
 /**
+ * Requests every page of a Jolpica list, one after the other
+ * @param {string} path - The path after the API root, e.g. "/circuits/"
+ * @returns {Promise<object[]>} The MRData content of each page, in order
+ */
+async function requestPages(path) {
+	const pages = [];
+
+	for (let offset = 0; ; offset += JOLPICA.PAGE_SIZE) {
+		const page = await request(path, { limit: JOLPICA.PAGE_SIZE, offset });
+
+		pages.push(page);
+
+		if (offset + JOLPICA.PAGE_SIZE >= Number(page.total)) return pages;
+	}
+}
+
+/**
  * Fetches race results matching a filter, page after page
  * A page holds a set number of results, not of races: a race cut between two pages is put back together
  * @param {string} path - The results path, e.g. "/results/1/" for every winner
@@ -89,18 +106,16 @@ async function request(path, params = {}) {
 async function fetchRaceResults(path) {
 	const races = new Map();
 
-	for (let offset = 0; ; offset += JOLPICA.PAGE_SIZE) {
-		const { total, RaceTable } = await request(path, { limit: JOLPICA.PAGE_SIZE, offset });
-
+	for (const { RaceTable } of await requestPages(path)) {
 		for (const race of RaceTable.Races) {
 			const key = `${race.season}-${race.round}`;
 
 			if (races.has(key)) races.get(key).Results.push(...race.Results);
 			else races.set(key, race);
 		}
-
-		if (offset + JOLPICA.PAGE_SIZE >= Number(total)) return [...races.values()];
 	}
+
+	return [...races.values()];
 }
 
 /**
@@ -127,19 +142,11 @@ async function requestConstructorStandings(path) {
  * @returns {Promise<object|null>} The standings with their season and round, or null when there are none
  */
 async function requestDriverStandings(path) {
-	let standings = null;
+	const lists = (await requestPages(path)).flatMap(({ StandingsTable }) => StandingsTable.StandingsLists);
 
-	for (let offset = 0; ; offset += JOLPICA.PAGE_SIZE) {
-		const { total, StandingsTable } = await request(path, { limit: JOLPICA.PAGE_SIZE, offset });
-		const [page] = StandingsTable.StandingsLists;
+	if (!lists.length) return null;
 
-		if (!page) return standings;
-
-		if (standings) standings.DriverStandings.push(...page.DriverStandings);
-		else standings = page;
-
-		if (offset + JOLPICA.PAGE_SIZE >= Number(total)) return standings;
-	}
+	return { ...lists[0], DriverStandings: lists.flatMap(({ DriverStandings }) => DriverStandings) };
 }
 
 /**
@@ -186,16 +193,9 @@ function fetchDriverStandingsAfterRound(season, round) {
  * @returns {Promise<object[]>} The circuits
  */
 async function fetchCircuits(season) {
-	const path = season ? `/${season}/circuits/` : "/circuits/";
-	const circuits = [];
+	const pages = await requestPages(season ? `/${season}/circuits/` : "/circuits/");
 
-	for (let offset = 0; ; offset += JOLPICA.PAGE_SIZE) {
-		const { total, CircuitTable } = await request(path, { limit: JOLPICA.PAGE_SIZE, offset });
-
-		circuits.push(...CircuitTable.Circuits);
-
-		if (offset + JOLPICA.PAGE_SIZE >= Number(total)) return circuits;
-	}
+	return pages.flatMap(({ CircuitTable }) => CircuitTable.Circuits);
 }
 
 /**
