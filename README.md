@@ -128,7 +128,7 @@ MySQL publishes no port on the host: query it from its own container, `docker ex
 app.js          Express app: security headers, rate limit, routes
 index.js        Server start and reminders' schedule
 config/         Database configuration for Sequelize
-controllers/    One controller per resource, the admin routes beside them
+controllers/    The request read and the response sent, one controller per resource, the admin routes beside them
 data/           Snapshots the refreshes write and the seeders load, the teams written by hand, the portraits' credits
 database/       Database connection, and the script that creates the API's database user
 jobs/           Grand Prix reminders, checked every five minutes
@@ -138,7 +138,8 @@ models/         Sequelize models
 routers/        Routes under /api/v1
 scripts/        Refreshes, portraits, image conversion and the pre-commit lint
 seeders/        Load the snapshots into the database
-utils/          Race results, standings, lists and Jolpica requests, with their tests
+services/       Reads and writes on the database, one service per resource
+utils/          Race results, standings, championships, lists, refreshes and Jolpica requests, with their tests
 assets/images/  Drivers' cutouts and photos, teams' logos
 documents/      API routes, data, security, schema and ADRs
 git/            Pre-commit hook

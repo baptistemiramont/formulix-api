@@ -1,5 +1,4 @@
-const { Subscription } = require("../models/index.js");
-const { isValidSubscription } = require("../utils/reminders.js");
+const { deleteSubscription, saveSubscription } = require("../services/reminders.js");
 
 const ReminderController = {
 	getKey(req, res) {
@@ -16,16 +15,11 @@ const ReminderController = {
 	},
 	async saveSubscription(req, res, next) {
 		try {
-			const { endpoint, keys, timeZone } = req.body || {};
+			const refusal = await saveSubscription(req.body);
 
-			if (!isValidSubscription({ endpoint, keys, timeZone })) {
-				return res.status(400).json({
-					message: "A subscription must be { endpoint, keys: { p256dh, auth }, timeZone }, its endpoint on a known push service"
-				});
+			if (refusal) {
+				return res.status(400).json({ message: refusal.error });
 			}
-
-			// The app sends it again each time it opens: the keys and time zone follow, the Grand Prix last reminded of stays
-			await Subscription.upsert({ endpoint, p256dh: keys.p256dh, auth: keys.auth, timeZone });
 
 			return res.status(200).json({ message: "ok" });
 		} catch (error) {
@@ -34,20 +28,17 @@ const ReminderController = {
 	},
 	async deleteSubscription(req, res, next) {
 		try {
-			const { endpoint } = req.body || {};
+			const refusal = await deleteSubscription(req.body?.endpoint);
 
-			if (typeof endpoint !== "string" || endpoint === "") {
-				return res.status(400).json({ message: "The endpoint of the subscription is required" });
+			if (refusal) {
+				return res.status(400).json({ message: refusal.error });
 			}
-
-			// Deleting a subscription the API no longer holds is fine: the device is unsubscribed either way
-			await Subscription.destroy({ where: { endpoint } });
 
 			return res.status(200).json({ message: "ok" });
 		} catch (error) {
 			return next(error);
 		}
-	},
+	}
 };
 
 module.exports = { ReminderController };
