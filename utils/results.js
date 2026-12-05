@@ -58,32 +58,32 @@ function alignRaceResults(rounds, raceResults) {
 
 // Withdrawn or failed to qualify: no start, so no duel
 const NOT_STARTED = ["W", "F"];
-// Behind every driver classified: a Retirement, or a car still running too far behind; a disqualification comes behind those too
-const RETIRED_RANK = 1000;
-const DISQUALIFIED_RANK = 2000;
-const RETIRED = ["R", "N"];
+// Behind every place: a Retirement, or a car still running too far behind; a disqualification comes behind those too
+const RETIREMENT_OR_TOO_FAR_BEHIND = ["R", "N"];
+const BEHIND_EVERY_PLACE = 1000;
+const BEHIND_EVERY_RETIREMENT = 2000;
 
 /**
- * Ranks a Race result for a Teammate duel: the lower, the further ahead
+ * Orders a Race result for a Teammate duel: the lower, the further ahead
  * @param {string} result - The result, as race results classify it
- * @returns {number} The place, or the rank of a Retirement or a disqualification
+ * @returns {number} The place, or a number behind every place for a Retirement, a car not classified or a disqualification
  */
-function rankResult(result) {
+function orderResult(result) {
 	if (/^\d+$/.test(result)) return Number(result);
 
-	return RETIRED.includes(result) ? RETIRED_RANK : DISQUALIFIED_RANK;
+	return RETIREMENT_OR_TOO_FAR_BEHIND.includes(result) ? BEHIND_EVERY_PLACE : BEHIND_EVERY_RETIREMENT;
 }
 
 /**
- * Compares two drivers' ranks, the lower ahead
- * @param {number} rank - The driver's rank
- * @param {number} teammateRank - Their Teammate's rank
+ * Compares where two drivers ended or started, the lower ahead
+ * @param {number} order - The driver's Race result as orderResult gives it, or their grid slot
+ * @param {number} teammateOrder - Their Teammate's, alike
  * @returns {"ahead"|"behind"|null} Where the driver ended, null when neither is ahead
  */
-function compareRanks(rank, teammateRank) {
-	if (rank === teammateRank) return null;
+function compareOrders(order, teammateOrder) {
+	if (order === teammateOrder) return null;
 
-	return rank < teammateRank ? "ahead" : "behind";
+	return order < teammateOrder ? "ahead" : "behind";
 }
 
 /**
@@ -130,7 +130,7 @@ function listTeammateDuels(cars, driverSlug) {
 		}
 
 		const duel = duels.get(key);
-		const race = compareRanks(rankResult(car.result), rankResult(teammateCar.result));
+		const race = compareOrders(orderResult(car.result), orderResult(teammateCar.result));
 
 		duel.grandsPrix++;
 		duel.points.driver += car.points;
@@ -140,7 +140,7 @@ function listTeammateDuels(cars, driverSlug) {
 		// A result kept from before the grid was is left out of the grid's duel
 		if (car.grid !== null && teammateCar.grid !== null) {
 			// A start from the pit lane comes behind the whole grid
-			const grid = compareRanks(car.grid || Infinity, teammateCar.grid || Infinity);
+			const grid = compareOrders(car.grid || Infinity, teammateCar.grid || Infinity);
 
 			if (grid) duel.grid[grid]++;
 		}

@@ -142,9 +142,9 @@ function buildCircuits({ circuits, activeCircuitIds, winnerRaces, poleRaces, dri
 /**
  * Keeps the drivers who appear the most often
  * @param {{ jolpicaId: string, name: string, slug: string|null }[]} drivers - The drivers, once per win or pole position
- * @returns {{ count: number, drivers: { name: string, slug: string|null }[] }|null} The leaders, all of them when tied, or null without any driver
+ * @returns {{ count: number, drivers: { name: string, slug: string|null }[] }|null} The drivers who appear the most, all of them when tied, or null without any driver
  */
-function findLeaders(drivers) {
+function findMostFrequent(drivers) {
 	const counts = new Map();
 
 	for (const { jolpicaId, name, slug } of drivers) {
@@ -153,11 +153,11 @@ function findLeaders(drivers) {
 
 	if (!counts.size) return null;
 
-	const count = Math.max(...[...counts.values()].map((leader) => leader.count));
+	const count = Math.max(...[...counts.values()].map((counted) => counted.count));
 
 	return {
 		count,
-		drivers: [...counts.values()].filter((leader) => leader.count === count).map(({ name, slug }) => ({ name, slug }))
+		drivers: [...counts.values()].filter((counted) => counted.count === count).map(({ name, slug }) => ({ name, slug }))
 	};
 }
 
@@ -172,8 +172,8 @@ function computeCircuitRecord(grandsPrix) {
 		firstSeason: grandsPrix.at(0)?.season ?? null,
 		lastSeason: grandsPrix.at(-1)?.season ?? null,
 		grandPrixNames: [...new Set(grandsPrix.map(({ name }) => name))],
-		mostWins: findLeaders(grandsPrix.flatMap(({ winners }) => winners)),
-		mostPoles: findLeaders(grandsPrix.map(({ pole }) => pole).filter(Boolean))
+		mostWins: findMostFrequent(grandsPrix.flatMap(({ winners }) => winners)),
+		mostPoles: findMostFrequent(grandsPrix.map(({ pole }) => pole).filter(Boolean))
 	};
 }
 

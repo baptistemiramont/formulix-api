@@ -13,7 +13,7 @@ const PODIUM_POSITIONS = ["1", "2", "3"];
 const NON_START_POSITIONS = ["W", "F"];
 
 // Stopped before the end, as opposed to disqualified (D), excluded (E) or still running too far behind (N)
-const RETIRED_POSITION = "R";
+const RETIREMENT_POSITION = "R";
 
 // Race results give the fastest lap of every Grand Prix from 2004 on, of only a few before
 const FASTEST_LAPS_SINCE = 2004;
@@ -86,7 +86,7 @@ function countFastestLaps(races) {
  * @returns {number} The number of Retirements
  */
 function countRetirements(races) {
-	return races.map(driverResult).filter(({ positionText }) => positionText === RETIRED_POSITION).length;
+	return races.map(driverResult).filter(({ positionText }) => positionText === RETIREMENT_POSITION).length;
 }
 
 /**

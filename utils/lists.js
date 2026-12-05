@@ -191,7 +191,7 @@ function listItems(items, query, { searchFields, filters }) {
 }
 
 /**
- * Orders the drivers as the app shows them: the current grid team by team, then from the latest season raced to the oldest, the best ranked first
+ * Orders the drivers as the app shows them: the current grid team by team, then from the latest season raced to the oldest, the best placed first
  * @param {object[]} drivers - The drivers, each with their id, names and Current team
  * @param {{ driverId: number, season: number, position: number|null }[]} standings - The Drivers' standings of every season
  * @returns {object[]} The drivers, in order

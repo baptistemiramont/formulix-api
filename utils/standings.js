@@ -65,31 +65,31 @@ function countPointsAtStake(races, lastRound, points) {
 }
 
 /**
- * Tells whether a standing ranks above another, an unclassified one ranking below every other
+ * Tells whether a standing comes ahead of another, an unclassified one behind every other
  * @param {object} standing - The standing
  * @param {object} other - The other standing
- * @returns {boolean} Whether the standing ranks above the other one
+ * @returns {boolean} Whether the standing comes ahead of the other one
  */
-function ranksAbove(standing, other) {
+function isAhead(standing, other) {
 	return standing.position !== null && (other.position === null || standing.position < other.position);
 }
 
 /**
- * Orders two standings of a season as the championship ranks them, the unclassified ones last, the most points first
+ * Orders two standings of a season as the championship does, the unclassified ones last, the most points first
  * @param {object} standing - The standing
  * @param {object} other - The other standing
  * @returns {number} Negative when the standing comes first, positive when the other one does, 0 when they tie
  */
 function compareStandings(standing, other) {
-	if (ranksAbove(standing, other)) return -1;
-	if (ranksAbove(other, standing)) return 1;
+	if (isAhead(standing, other)) return -1;
+	if (isAhead(other, standing)) return 1;
 
 	return other.points - standing.points;
 }
 
 /**
  * Builds each team's constructors' standings, season by season, from Jolpica data
- * A team entering several constructors in a season (McLaren-Ford and McLaren-BRM in 1968) keeps the best ranked one
+ * A team entering several constructors in a season (McLaren-Ford and McLaren-BRM in 1968) keeps the one ahead
  * @param {object} sources - The data to build from
  * @param {object[]} sources.standingsLists - The standings of each season, as Jolpica returns them
  * @param {object[]} sources.teams - The teams, as data/teams.json holds them
@@ -115,7 +115,7 @@ function buildConstructorsStandings({ standingsLists, teams, runningSeason, poin
 			const teamStandings = standingsByTeam.get(slug);
 			const current = teamStandings.get(seasonNumber);
 
-			if (!current || ranksAbove(standing, current)) teamStandings.set(seasonNumber, standing);
+			if (!current || isAhead(standing, current)) teamStandings.set(seasonNumber, standing);
 		}
 	}
 
@@ -179,7 +179,7 @@ function compareRounds(standing, other) {
 
 /**
  * Builds each team's Standings after a round from Jolpica data
- * A team entering several constructors in a season keeps the best ranked one, as its season's standing does
+ * A team entering several constructors in a season keeps the one ahead, as its season's standing does
  * @param {object} sources - The data to build from
  * @param {object[]} sources.standingsLists - The constructors' standings after each round, as Jolpica returns them
  * @param {object[]} sources.teams - The teams, as data/teams.json holds them
@@ -202,7 +202,7 @@ function buildTeamRoundStandings({ standingsLists, teams }) {
 			const key = `${season}-${round}`;
 			const current = teamStandings.get(key);
 
-			if (!current || ranksAbove(standing, current)) teamStandings.set(key, standing);
+			if (!current || isAhead(standing, current)) teamStandings.set(key, standing);
 		}
 	}
 
