@@ -5,6 +5,8 @@ module.exports = {
 		password: process.env.DB_PASSWORD,
 		database: process.env.DB_NAME,
 		host: process.env.DB_HOST,
-		dialect: process.env.DB_DIALECT
+		dialect: process.env.DB_DIALECT,
+		// The same public key retrieval as the API's connection (database/index.js)
+		dialectOptions: { allowPublicKeyRetrieval: true }
 	}
 };
