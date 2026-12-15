@@ -8,12 +8,15 @@ const { recordRouter } = require("./RecordRouter.js");
 const { reminderRouter } = require("./ReminderRouter.js");
 const { offlineRouter } = require("./OfflineRouter.js");
 const { adminRouter } = require("./AdminRouter.js");
+const { healthRouter } = require("./HealthRouter.js");
 const { checkToken } = require("../middlewares/index.js");
 
 const router = express.Router();
 
 // Protected by its own token, not by the API key the app ships
 router.use("/admin", adminRouter);
+// Open to anyone, the container's healthcheck holding no key: it tells nothing of the data
+router.use("/health", healthRouter);
 router.use(checkToken);
 router.use("/drivers", driverRouter);
 router.use("/teams", teamRouter);

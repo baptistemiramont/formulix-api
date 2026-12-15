@@ -8,6 +8,7 @@ What guards the API, layer by layer, and what each layer is worth:
 - **nginx filter**: `site.nginx` turns down requests without a referer or with a command-line user agent, while a referer from any other site goes through. The client sets both headers: this discourages naive scraping and guards nothing.
 - **Rate limit**: 200 requests per 15 minutes for each visitor, told apart by the address nginx appends to `X-Forwarded-For`; images do not count. This is what bounds a client's load. It applies unless `NODE_ENV` is `development`, as does the CORS policy that only lets `https://formulix.baptistemiramont.fr` read the answers.
 - **Refreshes**: the admin routes answer only the `REFRESH_TOKEN` bearer token, compared in constant time, and nginx does not serve them: the workflow reaches them through an SSH tunnel.
+- **Health**: `GET /api/v1/health` answers without the key, for the container's healthcheck. It runs a single `SELECT 1` and tells only whether the database was reached, lighter than any route the public key opens.
 - **Reminders**: the API only sends to the push services it knows, so a subscription cannot make it call any other host.
 - **Errors**: a server failure answers `Internal Server Error`, its details stay in the logs.
 - **Headers**: helmet sets the security headers; `Cross-Origin-Resource-Policy: same-site` lets the app show the images.
