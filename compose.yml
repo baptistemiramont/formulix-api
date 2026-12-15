@@ -27,6 +27,8 @@ services:
     formulix_api:
         <<: *node
         container_name: formulix_api
+        # Back up after a crash or a reboot of the server: only a container stopped by hand stays down
+        restart: unless-stopped
         # Production unless the .env says otherwise: every safeguard holds by default
         command: ${API_START_COMMAND:-npm run prod}
         ports:
@@ -60,6 +62,8 @@ services:
 
     formulix_db:
         container_name: formulix_db
+        # Like the API: back up after a crash or a reboot of the server
+        restart: unless-stopped
         # The LTS, pinned: a newer image would upgrade the live data directory (documents/adr/0001-persistent-database.md)
         image: mysql:9.7
         # No published port: the API and the migrations reach MySQL over the formulix network, docker exec reaches it from the host
