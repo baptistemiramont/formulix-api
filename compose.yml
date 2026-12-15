@@ -47,6 +47,19 @@ services:
             REFRESH_TOKEN: ${REFRESH_TOKEN}
             VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY}
             VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY}
+        # Waited for by the deployment: an API that crashes or no longer reaches its database fails it
+        healthcheck:
+            test:
+                - CMD
+                - node
+                - -e
+                - "fetch('http://127.0.0.1:' + process.env.API_PORT + '/api/v1/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+            interval: 30s
+            timeout: 5s
+            retries: 3
+            # Every 2 seconds for the first 30 until the API is healthy, so that the deployment waits no longer than it must
+            start_period: 30s
+            start_interval: 2s
 
     # The migrations and seeds, under the database's owner: started for one command, removed after it
     formulix_migrate:
