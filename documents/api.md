@@ -2,7 +2,7 @@
 
 [Back to Home](../README.md)
 
-Every route below sits under `/api/v1` and answers only the API key, sent in the `APIKey` header, except the admin routes, which answer only the `REFRESH_TOKEN` bearer token. The images, the drivers' cutouts and photos and the teams' logos, are served outside it under `/assets/images`, without the key and outside the rate limit ([Images](./data.md#images)).
+Every route below sits under `/api/v1` and answers only the API key, sent in the `APIKey` header, except the admin routes, which answer only the `REFRESH_TOKEN` bearer token, and the health route, which answers anyone. The images, the drivers' cutouts and photos and the teams' logos, are served outside it under `/assets/images`, without the key and outside the rate limit ([Images](./data.md#images)).
 
 ## Routes
 
@@ -18,6 +18,7 @@ Every route below sits under `/api/v1` and answers only the API key, sent in the
 | `GET /offline` | Every answer the app keeps to work offline ([Offline copy](#offline-copy)) |
 | `GET /reminders/key`, `PUT` and `DELETE /reminders/subscription` | The reminders' public key and a device's subscription ([Grand Prix reminders](#grand-prix-reminders)) |
 | `PUT /admin/…` | The refreshes, with the `REFRESH_TOKEN` ([Data](./data.md)) |
+| `GET /health` | `200` once the API reaches its database through its own user, `503` without the cause otherwise, for the container's healthcheck |
 
 ## Lists
 
