@@ -10,9 +10,9 @@
   </p>
   <p>
     <a href="https://formulix.baptistemiramont.fr"><strong>Open the app</strong></a>
-    ·
+    |
     <a href="#features">Features</a>
-    ·
+    |
     <a href="#getting-started">Getting started</a>
   </p>
   <p>
